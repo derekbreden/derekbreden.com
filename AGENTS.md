@@ -1,10 +1,25 @@
-# door
+# derekbreden.com
+
+Two things live here: the front page of derekbreden.com, and door, the server that answers for
+it and for Derek's other sites.
+
+## The front page
+
+- The machines serve `site/` as it stands on `main`. A push reaches visitors within a minute and
+  releases nothing.
+- `portfolio/build.py` writes `site/index.html` and `site/thumbs/` from `portfolio/sites.toml`.
+  Change the list or the script and run it; its output is not edited by hand.
+  `site/style.css` and `site/favicon.svg` are written by hand.
+- The page loads nothing from another host: no fonts, scripts or images.
+
+## door
 
 One Rust program that answers for Derek's sites, records every connection and request in full
 except for the visitor's address, and serves a private analysis site over those records. It runs on small Linux machines that
-visitors connect to directly; nothing else sits in front of it.
+visitors connect to directly; nothing else sits in front of it. Everything below is about `door/`,
+and its paths start there.
 
-## Layout
+### Layout
 
 | Crate | What it holds |
 | --- | --- |
@@ -25,13 +40,13 @@ visitors connect to directly; nothing else sits in front of it.
 `crates/door-analysis/schema.sql` is the contract between `door-analysis` (writes) and `door-ui`
 (reads). Add columns freely; never rename or repurpose one.
 
-## Working here
+### Working here
 
 - Rust is at `/opt/homebrew/opt/rustup/bin` and is not on `PATH`:
-  `export PATH=/opt/homebrew/opt/rustup/bin:$PATH`.
+  `export PATH=/opt/homebrew/opt/rustup/bin:$PATH`. Run cargo from `door/`.
 - Several agents work in this workspace at once. Stay inside the crate you were given. Keep
   its `Cargo.toml` valid at every moment: a broken manifest stops every other crate from
-  building. Do not edit the root `Cargo.toml`; a dependency only your crate needs goes in your
+  building. Do not edit the workspace's `Cargo.toml`; a dependency only your crate needs goes in your
   crate's manifest with an explicit version.
 - Build and test one crate at a time: `cargo test -p <crate>`, `cargo clippy -p <crate>`.
   This Mac has 8 GB of memory, so never start a second cargo command while one is running and
@@ -41,18 +56,18 @@ visitors connect to directly; nothing else sits in front of it.
 - Do not commit. The session that started you commits.
 - Never print a secret. Keys come from the environment; print lengths or booleans only.
 
-## A client's full address
+### A client's full address
 
 A client's full IP address is known only while that client is connected. Nothing keeps it
 afterwards: not a record, the analysis database, the object store, the machine's log, a file,
-or a table in memory. `README.md` says what is kept instead and why.
+or a table in memory. `door/README.md` says what is kept instead and why.
 
 - The full address exists in `door`'s `ConnCtx::peer` while a connection is open. Nowhere else.
 - Anything new that would write or remember an address (a log line, a column, a header copied
   into a record, an error message, a rate limit, a cache key) uses
   `door_record::net_of(address)` instead, or nothing.
 
-## The page recorder
+### The page recorder
 
 The page reports what happened and the server decides what it means.
 
@@ -64,7 +79,7 @@ The page reports what happened and the server decides what it means.
 - A change to what the script sends is also a change to `door_record::hand`, which describes
   the format, and to the wording of `crates/door/src/privacy.rs`, which tells visitors.
 
-## Code
+### Code
 
 - `#![forbid(unsafe_code)]` in every crate except `door-net`, where each `unsafe` block carries
   a `// SAFETY:` line.

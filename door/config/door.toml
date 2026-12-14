@@ -12,12 +12,28 @@ account_id = "e74c6ab34db572feede34d4b76bc3256"
 bucket = "door-records"
 
 [analysis]
-host = "derekbreden.com"
+host = "door.derekbreden.com"
+# A passkey made for the bare domain signs in on any name under it.
+rp_id = "derekbreden.com"
 
 [update]
 # ash takes each new build first; the others follow once it has run healthily for ten minutes.
 first = "ash"
 healthy_minutes = 10
+
+# The portfolio, from this repository.
+
+[[site]]
+name = "derekbreden"
+hosts = ["derekbreden.com"]
+source = { repo = "derekbreden/derekbreden.com", dir = "site" }
+
+[[site]]
+name = "derekbreden"
+hosts = ["www.derekbreden.com"]
+redirect = { to = "https://derekbreden.com" }
+
+# Project sites, each on its own name under derekbreden.com.
 
 [[site]]
 name = "calipers"

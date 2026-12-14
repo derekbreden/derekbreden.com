@@ -865,6 +865,78 @@ async fn ceremony_cookie_tamper_and_expiry() {
     }
 }
 
+/// A passkey whose id is a domain signs in on a site named under that domain.
+#[tokio::test]
+async fn a_passkey_for_a_domain_signs_in_on_a_name_under_it() {
+    const UNDER: &str = "https://analysis.door.example";
+    let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+    let on_domain = auth_with(store.clone(), [5; 32]).await;
+    let mut soft = SoftPasskey::new(true);
+    enrol(
+        &app(&on_domain),
+        &mut soft,
+        serde_json::json!({ "code": CODE }),
+    )
+    .await
+    .map_err(|r| r.body)
+    .expect("enrol");
+    let ids = stored_ids(&on_domain).await;
+
+    let under = Auth::new(AuthOptions {
+        rp_id: "door.example".into(),
+        origin: UNDER.into(),
+        rp_name: "door.example".into(),
+        secret: [5; 32],
+        store,
+        bootstrap_code: None,
+        session_ttl: AuthOptions::DEFAULT_SESSION_TTL,
+    })
+    .await
+    .expect("auth");
+    let app = app(&under);
+    let post = |path: &str, cookie: Option<&str>, body: &serde_json::Value| {
+        let mut b = Request::post(path)
+            .header(header::ORIGIN, UNDER)
+            .header(header::CONTENT_TYPE, "application/json");
+        if let Some(c) = cookie {
+            b = b.header(header::COOKIE, c);
+        }
+        b.body(Body::from(body.to_string())).expect("request")
+    };
+
+    let start = send(
+        &app,
+        post("/-/auth/signin/start", None, &serde_json::json!({})),
+    )
+    .await;
+    assert_eq!(start.status, StatusCode::OK, "{}", start.body);
+    let ceremony = start.cookie("door_ceremony").expect("ceremony cookie");
+    let mut options = start.json();
+    assert_eq!(options["publicKey"]["rpId"], "door.example");
+    options["publicKey"]["allowCredentials"] = ids
+        .iter()
+        .map(|id| serde_json::json!({ "type": "public-key", "id": id }))
+        .collect();
+    let rcr = serde_json::from_value(options).expect("rcr");
+    let cred = soft
+        .do_authentication(url::Url::parse(UNDER).expect("url"), rcr)
+        .expect("soft authentication");
+    let finish = send(
+        &app,
+        post(
+            "/-/auth/signin/finish",
+            Some(&ceremony),
+            &serde_json::json!({ "credential": cred, "next": "/" }),
+        ),
+    )
+    .await;
+    assert_eq!(finish.status, StatusCode::OK, "{}", finish.body);
+    let session = finish.cookie("door_session").expect("session cookie");
+    let page = send(&app, get_html("/", Some(&session))).await;
+    assert_eq!(page.status, StatusCode::OK);
+    assert_eq!(page.body, "hello");
+}
+
 #[tokio::test]
 async fn options_are_validated() {
     let base = || AuthOptions {

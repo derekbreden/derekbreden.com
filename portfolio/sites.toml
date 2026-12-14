@@ -1,0 +1,48 @@
+# The sites on the front page of derekbreden.com, in the order their groups appear.
+# Within a group, build.py puts the most recently updated site first: a site was updated
+# when any of its repositories was last pushed to.
+
+[[group]]
+name = "Books"
+
+[[group.site]]
+name = "Mere Metaphor"
+url = "https://meremetaphor.com"
+repos = ["derekbreden/meremetaphor"]
+about = "Understanding religious language as a materialist."
+
+[[group.site]]
+name = "Short Big Words"
+url = "https://shortbigwords.com"
+repos = ["derekbreden/shortbigwords"]
+about = "Picture books for young minds about the small, everyday words that shape how we understand each other."
+
+[[group.site]]
+name = "Polite Confessions"
+url = "https://politeconfessions.com"
+repos = ["derekbreden/polite-confessions"]
+about = "A human guide to AI folly: the polite, reassuring phrases AI slips in right before you see what it meant."
+
+[[group]]
+name = "Apps"
+
+[[group.site]]
+name = "Truce"
+url = "https://truce.net"
+repos = ["derekbreden/truce-web", "derekbreden/truce-ios", "derekbreden/truce-android"]
+about = "A new kind of social media, done peacefully. No escalations, no judgments, no name-calling."
+
+[[group.site]]
+name = "bomcad"
+url = "https://bomcad.com"
+repos = ["derekbreden/bomcad"]
+about = "One local-first workspace for CAD, BOM and stock, books, and sales."
+
+[[group]]
+name = "Products"
+
+[[group.site]]
+name = "Home Soda Machine"
+url = "https://homesodamachine.com"
+repos = ["derekbreden/homesodamachine"]
+about = "A kitchen appliance in development: chilled, carbonated soda from a dedicated faucet."

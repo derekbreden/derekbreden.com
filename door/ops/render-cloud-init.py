@@ -81,7 +81,7 @@ def main() -> int:
         metavar="NAME",
         help="environment variable to copy into /etc/door/secrets.env (repeatable)",
     )
-    parser.add_argument("--repo", default="derekbreden/door")
+    parser.add_argument("--repo", default="derekbreden/derekbreden.com")
     parser.add_argument("--asset", default="door-x86_64-unknown-linux-gnu")
     parser.add_argument("--template", type=Path, default=DEPLOY / "cloud-init.yaml")
     parser.add_argument("--out", required=True, type=Path, help="where to write the user data")

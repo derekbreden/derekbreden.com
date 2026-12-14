@@ -100,7 +100,7 @@ visitors ──▶ health-checked DNS ──▶ machines running door ──▶ 
 
 ## Layout
 
-[`AGENTS.md`](AGENTS.md) lists the crates and the rules for working in them.
+[`AGENTS.md`](../AGENTS.md) lists the crates and the rules for working in them.
 [`config/door.toml`](config/door.toml) is what the machines run. [`deploy/`](deploy) holds the
 systemd units and first-boot setup, and [`ops/`](ops) the scripts that create machines and DNS
 records.

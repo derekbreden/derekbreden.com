@@ -27,7 +27,7 @@ import urllib.parse
 import urllib.request
 
 API = "https://api.cloudflare.com/client/v4"
-USER_AGENT = "door-ops/1 (+https://github.com/derekbreden/door)"
+USER_AGENT = "door-ops/1 (+https://github.com/derekbreden/derekbreden.com)"
 PROXIABLE = {"A", "AAAA", "CNAME"}
 WITH_PRIORITY = {"MX", "URI"}
 

@@ -98,7 +98,7 @@ a{{color:LinkText}}
 <h2>Other companies</h2>
 <p>This page covers this server only. If a page here loads something from another company, or you follow a link to one, for example to pay, that company sees your request and its own policy applies.</p>
 
-<p class="small">The server writes this page itself. Its <a href="https://github.com/derekbreden/door#a-visitors-address-is-not-kept">source code is public</a>.</p>
+<p class="small">The server writes this page itself. Its <a href="https://github.com/derekbreden/derekbreden.com/tree/main/door#a-visitors-address-is-not-kept">source code is public</a>.</p>
 </main>
 </body>
 </html>

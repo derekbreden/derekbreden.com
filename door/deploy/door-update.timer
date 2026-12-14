@@ -1,6 +1,6 @@
 [Unit]
 Description=door: look for a new release every 2 minutes
-Documentation=https://github.com/derekbreden/door
+Documentation=https://github.com/derekbreden/derekbreden.com
 
 [Timer]
 OnBootSec=1min

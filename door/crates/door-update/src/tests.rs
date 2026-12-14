@@ -157,7 +157,7 @@ impl Mock {
     }
 }
 
-const LATEST: &str = "/repos/derekbreden/door/releases/latest";
+const LATEST: &str = "/repos/derekbreden/derekbreden.com/releases/latest";
 
 fn fake_binary(version_output: &str) -> Vec<u8> {
     format!("#!/bin/sh\necho '{version_output}'\n").into_bytes()
@@ -171,7 +171,7 @@ struct Machine {
 fn machine(mock: &Mock, current_build: &str) -> Machine {
     let dir = tempfile::tempdir().unwrap();
     let options = UpdateOptions {
-        repo: "derekbreden/door".to_owned(),
+        repo: "derekbreden/derekbreden.com".to_owned(),
         asset: DEFAULT_ASSET.to_owned(),
         install_dir: dir.path().join("opt"),
         current_build: current_build.to_owned(),

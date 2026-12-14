@@ -1,6 +1,6 @@
 [Unit]
 Description=door: install the latest release, then restart door
-Documentation=https://github.com/derekbreden/door
+Documentation=https://github.com/derekbreden/derekbreden.com
 Wants=network-online.target
 After=network-online.target
 

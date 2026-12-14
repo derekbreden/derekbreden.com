@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 
 API = "https://api.hetzner.cloud/v1"
-USER_AGENT = "door-ops/1 (+https://github.com/derekbreden/door)"
+USER_AGENT = "door-ops/1 (+https://github.com/derekbreden/derekbreden.com)"
 ANYWHERE = ["0.0.0.0/0", "::/0"]
 FIREWALL_RULES = [
     {"description": "ssh", "direction": "in", "protocol": "tcp", "port": "22", "source_ips": ANYWHERE},

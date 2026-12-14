@@ -135,7 +135,7 @@ impl Default for Update {
 }
 
 fn default_repo() -> String {
-    "derekbreden/door".to_string()
+    "derekbreden/derekbreden.com".to_string()
 }
 
 fn default_asset() -> String {

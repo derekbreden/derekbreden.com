@@ -3,8 +3,9 @@ name: build
 on:
   push:
     branches: [main]
-    # A push that changes only documentation releases nothing, so machines do not restart for it.
-    paths-ignore: ['**.md']
+    # A push that changes only documentation or the portfolio releases nothing, so machines do
+    # not restart for it. They pick the portfolio up from this repository as they do any site.
+    paths-ignore: ['**.md', 'site/**', 'portfolio/**']
   workflow_dispatch:
 
 # Releases are made one at a time, in push order; machines always take the latest.
@@ -22,6 +23,9 @@ env:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: door
     steps:
       - uses: actions/checkout@v7
       - name: Install build dependencies
@@ -34,15 +38,18 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            target
-          key: cargo-test-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+            door/target
+          key: cargo-test-${{ hashFiles('door/Cargo.lock') }}-${{ github.sha }}
           restore-keys: |
-            cargo-test-${{ hashFiles('Cargo.lock') }}-
+            cargo-test-${{ hashFiles('door/Cargo.lock') }}-
             cargo-test-
       - run: cargo test --workspace --locked
 
   build:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: door
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
     steps:
@@ -60,10 +67,10 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            target
-          key: cargo-release-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+            door/target
+          key: cargo-release-${{ hashFiles('door/Cargo.lock') }}-${{ github.sha }}
           restore-keys: |
-            cargo-release-${{ hashFiles('Cargo.lock') }}-
+            cargo-release-${{ hashFiles('door/Cargo.lock') }}-
             cargo-release-
       - name: Build
         env:
@@ -81,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: release
-          path: dist/
+          path: door/dist/
           if-no-files-found: error
           retention-days: 7
 

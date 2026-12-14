@@ -47,7 +47,7 @@ const VERSION_TIMEOUT: Duration = Duration::from_secs(30);
 
 #[derive(Debug, Clone)]
 pub struct UpdateOptions {
-    /// `owner/name` on GitHub, e.g. `derekbreden/door`.
+    /// `owner/name` on GitHub, e.g. `derekbreden/derekbreden.com`.
     pub repo: String,
     /// Name of the release asset holding the binary.
     pub asset: String,
@@ -226,7 +226,7 @@ async fn check_and_install_at(
         .user_agent(concat!(
             "door-update/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/derekbreden/door)"
+            " (+https://github.com/derekbreden/derekbreden.com)"
         ))
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(300))

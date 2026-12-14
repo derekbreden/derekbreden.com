@@ -56,6 +56,11 @@ hosts = ["shuffler.derekbreden.com"]
 source = { repo = "derekbreden/shuffler", dir = "web" }
 
 [[site]]
+name = "gametable"
+hosts = ["gametable.derekbreden.com"]
+source = { repo = "derekbreden/gametable", dir = "web" }
+
+[[site]]
 name = "good-and-evil-concepts"
 hosts = ["good-and-evil-concepts.derekbreden.com"]
 source = { repo = "derekbreden/good-and-evil-concepts" }

@@ -1,0 +1,14 @@
+{
+  "name": "grail",
+  "private": true,
+  "type": "module",
+  "description": "Draws the pages of the grail notebook into site/grail/.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "fontkit": "^2.0.4",
+    "perfect-freehand": "^1.2.3"
+  }
+}

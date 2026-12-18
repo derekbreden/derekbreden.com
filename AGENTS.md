@@ -12,6 +12,11 @@ it and for Derek's other sites.
   `site/style.css` and `site/favicon.svg` are written by hand.
 - The page loads nothing from another host: no fonts, scripts or images.
 
+## The grail notebook
+
+- `grail/` draws the notebook at derekbreden.com/grail into `site/grail/`. Its limits, and how to
+  draw a page, are in [`grail/AGENTS.md`](grail/AGENTS.md).
+
 ## door
 
 One Rust program that answers for Derek's sites, records every connection and request in full

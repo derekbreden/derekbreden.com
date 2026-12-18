@@ -22,7 +22,7 @@ These are a large paper notebook's, and only those.
   between others, moved or torn out. Page 1 came printed with a place for the owner's address.
 - What comes next goes on the next blank page. The ribbon lies there.
 - Everything on a page is drawn or lettered by hand with the one pen
-  ([`kit/pen.mjs`](kit/pen.mjs)): black ink, a red pen, and a wash of colour where a highlighter
+  ([`kit/pen.mjs`](kit/pen.mjs)): black ink, a red pen, and a wash of color where a highlighter
   or a spill would put one. No photographs, screenshots, printed type or rendered CAD.
 - A page holds still. Nothing on it links, moves, opens or scrolls, and it reads at its real size
   without a magnifier.

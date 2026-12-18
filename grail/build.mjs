@@ -106,7 +106,7 @@ for (const [name, make] of [
 console.log(`${drawn.length} pages drawn: ${drawn.join(' ')}; ribbon at ${manifest.ribbon}`)
 
 // The grain of the paper: fine fibres over a faint, slow mottle, dark on clear, multiplied
-// over the page colour by the browser. Seeded, so it comes out the same every time.
+// over the page color by the browser. Seeded, so it comes out the same every time.
 function paper() {
   const N = 512,
     cv = createCanvas(N, N),

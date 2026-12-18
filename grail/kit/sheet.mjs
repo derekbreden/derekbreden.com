@@ -123,7 +123,7 @@ export function spread(fn) {
       }
       return c
     },
-    // A flat wash of colour under the ink.
+    // A flat wash of color under the ink.
     wash(pts, fill, op = 1) {
       marks.push({ kind: 'wash', pts: T(pts), fill, op })
     },

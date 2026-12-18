@@ -49,7 +49,9 @@ export function spread(fn) {
     box(x, y, w, h, o = {}) {
       const r = Math.min(o.r ?? 0, w / 2, h / 2)
       if (!r) return add(dense([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]), true, o)
-      add([...arcPts(x + w - r, y + r, r, r, -90, 0), ...arcPts(x + w - r, y + h - r, r, r, 0, 90), ...arcPts(x + r, y + h - r, r, r, 90, 180), ...arcPts(x + r, y + r, r, r, 180, 270)].concat([[x + w - r, y]]), true, o)
+      const pts = [...arcPts(x + w - r, y + r, r, r, -90, 0), ...arcPts(x + w - r, y + h - r, r, r, 0, 90), ...arcPts(x + r, y + h - r, r, r, 90, 180), ...arcPts(x + r, y + r, r, r, 180, 270)].concat([[x + w - r, y]])
+      // Dashes are measured point to point, so a dashed box needs points along its straight sides.
+      add(o.dash ? dense(pts) : pts, true, o)
     },
     oval(cx, cy, rx, ry = rx, o = {}) {
       add(round(cx, cy, rx, ry, o.turn ?? 0), true, o)

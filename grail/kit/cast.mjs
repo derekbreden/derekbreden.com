@@ -126,8 +126,16 @@ export function logo(d, x, y, s = 1) {
 // the hands afterwards.
 export function agent(d, x, y, s = 1, mood = 'happy', o = {}) {
   d.at(x, y, s, o.rot ?? 0, () => {
-    d.line([[0, -32], [2, -48], [6, -58]], { w: 5 })
-    d.oval(7, -64, 7, 7, { w: 5 })
+    if (o.hat === 'mortarboard') {
+      d.poly([[-52, -48], [0, -64], [52, -48], [0, -32]], { w: 6 }, true)
+      d.poly([[-26, -40], [-26, -30]], { w: 5 })
+      d.poly([[26, -40], [26, -30]], { w: 5 })
+      d.line([[0, -48], [30, -44], [40, -20]], { w: 4 })
+      d.oval(40, -14, 5, 7, { w: 4 })
+    } else {
+      d.line([[0, -32], [2, -48], [6, -58]], { w: 5 })
+      d.oval(7, -64, 7, 7, { w: 5 })
+    }
     d.box(-40, -32, 80, 66, { w: 7, r: 16 })
     face(d, 0, 2, 0.8, mood)
     d.poly([[0, 34], [0, 42]], { w: 5 })
@@ -174,5 +182,52 @@ export function scissors(d, x, y, s = 1, rot = 0) {
     d.line([[-4, 8], [-30, 26], [-50, 40]], { w: 7 })
     d.oval(-80, -54, 32, 22, { w: 7 })
     d.oval(-80, 54, 32, 22, { w: 7 })
+  })
+}
+
+// An enclosed 3D printer with its filament box on top. (x, y) is the middle of its base.
+// o.part draws what sits on the bed, given the bed's middle; o.face gives it a face.
+export function printer(d, x, y, s = 1, o = {}) {
+  d.at(x, y, s, 0, () => {
+    d.box(-200, -400, 400, 400, { w: 8, r: 20 })
+    d.box(-172, -366, 344, 290, { w: 5, r: 10 })
+    for (const [a, b] of [
+      [[-140, -330], [-100, -370]],
+      [[-128, -300], [-70, -358]],
+    ])
+      d.poly([a, b], { w: 3, op: 0.6 })
+    d.poly([[-160, -300], [160, -300]], { w: 5 })
+    const hx = o.head ?? 10
+    d.box(hx - 34, -322, 68, 56, { w: 6, r: 8 })
+    d.poly([[hx - 8, -266], [hx, -250], [hx + 8, -266]], { w: 5 })
+    d.line([[-150, -112], [0, -114], [150, -112]], { w: 9 })
+    if (o.part) o.part(0, -118)
+    d.poly([[-200, -66], [200, -66]], { w: 5 })
+    d.box(104, -56, 70, 40, { w: 5, r: 5 })
+    if (o.spools !== false) {
+      d.box(-180, -476, 360, 76, { w: 7, r: 12 })
+      for (let i = 0; i < 4; i++) d.oval(-126 + i * 84, -438, 26, 26, { w: 4.5 })
+    }
+    d.poly([[-170, 0], [-170, 14]], { w: 7 })
+    d.poly([[170, 0], [170, 14]], { w: 7 })
+  })
+}
+
+// A hand pinching something small between thumb and finger, the pinch at (x, y); the hand
+// reaches in from the right. Turn it with rot.
+export function pinch(d, x, y, s = 1, rot = 0) {
+  d.at(x, y, s, rot, () => {
+    // Index finger over the top, its tip rounding down onto the thing held.
+    d.line([[104, -22], [80, -31], [42, -34], [12, -27], [3, -17], [12, -8], [44, -11], [74, -7], [94, 3]], { w: 7 })
+    // Thumb under it, tip up.
+    d.line([[92, 46], [68, 28], [40, 15], [14, 9], [4, 17], [10, 27], [38, 37], [66, 51], [86, 70]], { w: 7 })
+    // The other fingers curled into the palm between them.
+    d.line([[94, 3], [114, 7], [120, 22], [108, 31], [122, 40], [124, 55], [106, 62]], { w: 6 })
+    // Back of the hand and the heel of the palm, to the wrist.
+    d.line([[104, -22], [146, -8], [182, 20], [204, 56]], { w: 7 })
+    d.line([[86, 70], [118, 92], [156, 102], [186, 106]], { w: 7 })
+    d.line([[204, 56], [214, 84], [198, 110]], { w: 6 })
+    d.line([[214, 84], [260, 98]], { w: 6 })
+    d.line([[198, 110], [244, 128]], { w: 6 })
   })
 }

@@ -71,7 +71,10 @@ export function spread(fn) {
     },
     // Lettering. size is the em; caps are about 0.7 of it. A hand never letters quite level.
     text(str, x, y, size, o = {}) {
-      const tilt = o.rot ?? ((hash(str + x + y) % 1000) / 1000 - 0.5) * 2.2,
+      // On a long line the tilt is smaller, so its far end strays no more than about a millimetre.
+      const long = measure(str, size, { caps: o.caps ?? true, weight: o.weight }),
+        most = Math.min(1.1, (Math.atan(9 / Math.max(1, long)) * 180) / Math.PI),
+        tilt = o.rot ?? ((hash(str + x + y) % 1000) / 1000 - 0.5) * 2 * most,
         a = (tilt * Math.PI) / 180,
         c = Math.cos(a),
         n = Math.sin(a),

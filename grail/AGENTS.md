@@ -41,7 +41,11 @@ Pages 2 to 101 are the first 50 weeks of the [Home Soda Machine](https://homesod
 spread a week. Week 1 starts on Saturday 7 March 2026, the day its firmware started; week _w_
 is pages 2_w_ and 2_w_ + 1. Each spread is drawn from what that week left behind: the commits
 and their messages, the photographs and documents in the repository, and Derek's own words.
-Someone's words are quoted only as they wrote them, with when.
+Someone's words are quoted only as they wrote them, with when. Derek's typed messages are
+found with `jsonl2md search '<words>' --human-only --since <day> --until <day>`. Until late April
+2026 a commit with no body and no Co-Authored-By trailer is his own; after that Codex and
+scheduled routines write commits like that too, so a commit counts as his words only when a
+transcript or its plain voice says so.
 
 ## Drawing a page
 

@@ -106,3 +106,20 @@ source = { repo = "derekbreden/meremetaphor" }
 name = "meremetaphor"
 hosts = ["www.meremetaphor.com"]
 redirect = { to = "https://meremetaphor.com" }
+
+[[site]]
+name = "howmuchshouldichargefor"
+hosts = ["howmuchshouldichargefor.com"]
+source = { repo = "derekbreden/howmuchshouldichargefor.com", dir = "live" }
+hand = false
+
+[[site]]
+name = "howmuchshouldichargefor"
+hosts = ["www.howmuchshouldichargefor.com"]
+redirect = { to = "https://howmuchshouldichargefor.com" }
+
+[[site]]
+name = "pricing-preview"
+hosts = ["howmuchshouldichargefor.derekbreden.com"]
+source = { repo = "derekbreden/howmuchshouldichargefor.com", dir = "live" }
+hand = false

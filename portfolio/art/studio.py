@@ -16,10 +16,12 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
-CYCLE = 20
-TRY = 2000
+CYCLE = 24
+ALERT, TRY = 4720, 7800
 # Milliseconds from the first word.
-OFF, ON, ANSWER = 3360, 4960, 5360
+OFF, ON, ANSWER = 3600, 5200, 5640
+RESUME = TRY + ANSWER
+BUILD = (CYCLE*1000 - (RESUME - ALERT)) // 2
 INK = "211d1c"
 STEEL = "484442"
 RED = "e03c28"
@@ -109,7 +111,7 @@ class Room:
     def timed(self, key, cues, draw, start=0):
         """Hold the first pose until the cue sequence starts."""
         times = {0: cues[0]}
-        times.update({100 * (start+ms) / (CYCLE * 1000): pose for ms,pose in cues.items()})
+        times.update({round((start+ms) / (CYCLE * 10), 4): pose for ms,pose in sorted(cues.items())})
         self.poses(key, CYCLE, times, draw)
 
     def share(self):
@@ -442,9 +444,10 @@ def laptop(room):
     c.line("526477", 131,65, 163,77)
     c.line("a9bbcc", 152,44, 153,44)
     if room.is_loop:
-        room.timed("apps", {0:3, TRY:2, TRY+ANSWER:3}, laptop_app)
+        design(room)
         room.timed("alert", {
-            0:0, 320:1, 360:2, 400:3, 440:4, 520:3, 560:5, 1000:2, 1040:1, 1080:0,
+            0:0, ALERT:1, ALERT+40:2, ALERT+80:3, ALERT+120:4,
+            ALERT+200:3, ALERT+240:5, ALERT+680:2, ALERT+720:1, ALERT+760:0,
         }, alert)
     else:
         room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
@@ -472,12 +475,117 @@ def alert(image, pose):
     c.line("ffffff", -1,-8, 1,-8, w=2)
 
 
+def check(image, step):
+    if not step:
+        return
+    c = Cel(image,152,38-step)
+    if step in (1, 24):
+        c.rect("34e589", -1,-2, 1,0, edge="086249")
+        return
+    if step in (3, 20):
+        c.oval("19bf74", -4,-7, 4,1, edge=INK)
+        c.line("ffffff", -2,-3, 0,-1, 3,-5)
+        return
+    c.polygon("086249", -7,-11, -3,-14, 3,-14, 7,-11, 7,-4, 3,0,
+              -3,0, -7,-4, edge=INK)
+    c.polygon("10b96a", -6,-10, -3,-13, 3,-13, 6,-10, 6,-6, 3,-3, -3,-3, -6,-6)
+    c.line("78ffbe", -5,-10, -3,-12, 2,-12)
+    for y in (-1,0,1):
+        c.line("ffffff", -4,-8+y, -1,-5+y, 4,-10+y)
+
+
 class Display(Cel):
     """Draw a window on the plane of the open lid."""
 
     def points(self, xy):
         return [(self.x+x-round(y/5), self.y+y+round(x*7/18))
                 for x,y in zip(xy[::2],xy[1::2],strict=True)]
+
+
+def production():
+    # Two builds per lap. Freeze just before inspection passes, then finish it
+    # on the AI's reply. The opening lands midway through cutting the slots.
+    yield 0, (BUILD-ALERT)//80*80
+    for start in (RESUME, RESUME+BUILD):
+        for ms in range(0,BUILD,80):
+            yield (start+ms) % (CYCLE*1000), ms
+
+
+def design(room):
+    frames = {time:(False,ms) for time,ms in production()}
+    frames[ALERT] = (True,0)
+    room.timed("apps", frames, cad)
+    checks = {0:0}
+    pop = {0:1, 40:3, 80:6, 120:8, 160:9, 240:8, 320:7, 520:8,
+           640:9, 720:10, 800:12, 840:14, 880:20, 920:24, 960:0}
+    for start in (RESUME, RESUME+BUILD):
+        for done in (0, 3440, 5600):
+            checks.update({(start+done+dt) % (CYCLE*1000): step for dt,step in pop.items()})
+    room.timed("check", checks, check)
+
+
+def cad(image, pose):
+    """Project the bracket twice, through the CAD camera and onto the tilted lid."""
+    stalled, ms = pose
+    c = Display(image,133,38)
+    c.polygon("d2f2fe", 0,0, 37,0, 37,23, 0,23)
+    for i in range(5,37,5):
+        c.line("afe1f3", i,2, i,22)
+    for j in (6,11,16,21):
+        c.line("afe1f3", 3,j, 36,j)
+    c.polygon("17456c", 0,0, 37,0, 37,2, 0,2)
+    c.polygon("3977ac", 0,2, 3,2, 3,23, 0,23)
+    for y in (4,8,12,16,20):
+        c.line("9bddfa", 1,y, 2,y)
+    for x in (2,5,8):
+        c.line("dfedfe", x,1, x+1,1)
+    light = RED if stalled else "0baf62"
+    c.line(light, 4,22, 36 if stalled else 4+round(32*ms/BUILD),22)
+    c.polygon(light, 31,0, 37,0, 37,2, 31,2)
+    c.line("ffe294" if stalled else "8fff9c", 32,1, 36,1)
+
+    def ease(start, duration):
+        t = min(1, max(0, (ms-start)/duration))
+        return t*t*(3-2*t)
+
+    angle = radians(57 - 40*ease(0,960) + 32*ease(1560,2240)
+                    + 23*ease(4600,920) - 38*ease(5520,1120) + 23*ease(6640,960))
+    u, v = cos(angle), sin(angle)
+
+    def xyz(x,y,z):
+        return 20 + round(x*u+y*v), round(16.6 + .35*(y*u-x*v) - .9*z)
+
+    def block(a,b,d,e,bottom,top,selected):
+        p,q,r,s = (xyz(x,y,top) for x,y in ((a,b),(d,b),(d,e),(a,e)))
+        edge = "067454" if selected else INK
+        front, side, lid = ("24c47e","119775","87ffab") if selected else (RED, PRINT_SIDE, PRINT_TOP)
+        if top > bottom:
+            c.polygon(side, *p,*s,*xyz(a,e,bottom),*xyz(a,b,bottom), edge=edge)
+            c.polygon(front, *s,*r,*xyz(d,e,bottom),*xyz(a,e,bottom), edge=edge)
+        c.polygon(lid, *p,*q,*r,*s, edge=edge)
+        c.line("d4ffc3" if selected else PRINT_LIGHT, *p,*s)
+
+    # The base goes from a constrained sketch to a solid, then two through slots.
+    sketch = 1040 <= ms < 2080
+    height = round(3*ease(1520,560)) if sketch else 3
+    block(-11,-7,11,7,0,height,sketch)
+    if sketch:
+        for x in (-11,11):
+            for y in (-7,7):
+                cx,cy = xyz(x,y,height)
+                c.polygon("04765d", cx-1,cy-1, cx+1,cy-1, cx+1,cy+1, cx-1,cy+1)
+        return
+    for y,cut in ((-3,2640),(3,3440)):
+        if 2080 <= ms < cut-480:
+            continue
+        a,b = xyz(-7,y,3), xyz(1,y,3)
+        c.line(PRINT_LIGHT, a[0],a[1]+2, b[0],b[1]+2)
+        c.line("00f38f" if cut-480 <= ms < cut else PRINT_BASE, *a,*b, w=2)
+    if ms < 1040 or ms >= 3760:
+        for y,start in ((-7,3760),(2,4400)):
+            rise = 7 if ms < 1040 else round(7*ease(start,960))
+            if rise or ms >= start:
+                block(6,y,11,y+5,3,3+rise,rise < 7)
 
 
 def fork_model(image):
@@ -555,6 +663,11 @@ def swivel(room):
     c.box(5,-5,24,25,7,"b43b2c","8b312e","5a2932")
     c.box(5,-9,24,25,6,"f77736","df3825","912730")
     c.line("ff9b47", -17,-26, 5,-16)
+    if not room.is_loop:
+        backrest(c)
+
+
+def backrest(c):
     c.polygon("9c322d", -28,-51, -25,-59, -8,-66, 7,-60, 1,-16, -19,-20, edge=INK)
 
 
@@ -681,6 +794,7 @@ wkkk........wkkk
 .pp..........pp
 """
 BLINK = "pp.pp.......pp.pp\n.ppp.........ppp"
+SQUINT = "ppkkk.......ppkkk\n.wkk.........wkk\n.ppp.........ppp"
 MOUTH_CLOSED = "bb\n.bbbbbb"
 
 
@@ -695,9 +809,10 @@ def portrait(image, x, y, talking):
 
 def gaze(image, x, y, index):
     brow_y, eye_y, eyes = (
-        (-3, 2, LOOK), (-2, 4, DOWN), (-2, 4, BLINK), (-4, 1, LOOK)
+        (-3, 2, LOOK), (-2, 4, DOWN), (-2, 4, BLINK), (-4, 1, LOOK), (0, 4, SQUINT)
     )[index]
-    stamp(image, x+2, y+brow_y, BROWS)
+    brows = ".bbbbbb........bbb\nbb....bb......b...b" if index == 4 else BROWS
+    stamp(image, x+2, y+brow_y, brows)
     stamp(image, x+5, y+eye_y, eyes)
 
 
@@ -707,6 +822,7 @@ def syllable(image, x, y, index):
         (11, 12, "pppppp\n.pppp"),
         (11, 11, ".pppp\npppppp\n.pmmm"),
         (12, 11, ".pp\npppp\npppp\n.pp"),
+        (11, 13, "bbbbb"),
     )[index]
     stamp(image, x+dx, y+dy, mouth)
 
@@ -913,8 +1029,21 @@ def near_keys(image, lift):
     patch(image, 76, 71, NEAR_SLEEVE)
 
 
-def cushion(image):
-    c = Cel(image,84,118)
+class Rocker(Cel):
+    """The back hinges at the round pin above the wheels."""
+
+    def __init__(self, image, tilt):
+        super().__init__(image,84,118)
+        angle = radians(tilt * 1.6)
+        self.cos, self.sin = cos(angle), sin(angle)
+
+    def points(self, xy):
+        return [(68 + round((x+16)*self.cos + (y+17)*self.sin),
+                 101 + round((y+17)*self.cos - (x+16)*self.sin))
+                for x,y in zip(xy[::2],xy[1::2],strict=True)]
+
+
+def cushion(c):
     c.polygon("822414",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
         -11,-26,-10,-16,-16,-10,-22,-12,-28,-19,-31,-42,edge=INK)
     c.polygon("de3020",-29,-55,-25,-60,-19,-60,-11,-55,-7,-49,-8,-37,-13,-25,-12,-15,-16,-13,
@@ -926,6 +1055,7 @@ def cushion(image):
     c.line("575367", -28,-46, -25,-39, -24,-28)
     c.line("fa7141", -16,-37, -12,-35)
     c.line("fa7141", -17,-34, -13,-32)
+    c = Cel(c.image,84,118)
     c.line(INK, -13,-16, -1,-23, 7,-18, w=4)
     c.line("4c4e66", -12,-17, -1,-24, 7,-19, w=2)
     c.oval(STEEL, -19,-20, -12,-13, edge=INK)
@@ -991,8 +1121,72 @@ def resting_arm(image, back, reach, near):
         patch(image, 98-shoulder, 62+back//4, FAR_SLEEVE)
 
 
+CURLED_HAND = """
+.......llllll
+.....llllfffff
+....llffffffff
+...llffffffmm
+..llfffffffffm
+.llffffffffffm
+llffffffffffmm
+lfffffffmmmms
+fffffffmmmm
+ffffffmmm
+ffffmmm
+mmmmm
+"""
+CHIN_HAND = """
+.....lllllll
+...llllffffff
+..llffffffffm
+.llffffffmmm
+llffffffm
+lffffffffffm
+lffffffffffm
+lffffffffmm
+fffffffffm
+fffffffmm
+ffffffmm
+ffffffmm
+"""
+
+
+def chin(image, lift):
+    """Curl the fingers as the forearm swings up from the keyboard."""
+    t = lift / 12
+    angle = radians(21 + 57*t)
+    u, v = cos(angle), sin(angle)
+    ex, ey = 101-round(3*t), 93+round(2*t)
+
+    def point(along, across):
+        return ex+round(along*u+across*v), ey+round(-along*v+across*u)
+
+    arm = Image.new("RGBA", SIZE)
+    c = Cel(arm,0,0)
+    stamp(arm, ex-17, ey-9, NEAR_ELBOW)
+    c.polygon("ec875d", *point(-2,-4), *point(22,-4), *point(22,3),
+              *point(0,5), *point(-3,3))
+    c.polygon("ffbe80", *point(-1,-5), *point(22,-4), *point(22,2),
+              *point(0,3), *point(-3,1))
+    c.line("ffdf9a", *point(1,-5), *point(22,-4))
+    wx, wy = point(19,0)
+    if lift < 3:
+        stamp(arm, wx+2, wy-10, PALM[1])
+    elif lift < 8:
+        stamp(arm, wx-1, wy-12, CURLED_HAND)
+    else:
+        stamp(arm, wx-5, wy-9, CHIN_HAND)
+    c.line(INK, *point(17,-4), *point(17,3), w=3)
+    ax, ay = point(17,0)
+    stamp(arm, ax-3, ay-3, WATCH)
+    ink(image, arm)
+    patch(image, 76, 71, NEAR_SLEEVE)
+
+
 def seated(image, pose):
     (back, head, far, near), eyes, mouth = pose
+    chair = Rocker(image, back-12 if far == near == 24 else 0)
+    backrest(chair)
     resting_arm(image, back, far, False)
 
     # Anchor the shirt at the seat, carrying the shoulders back under the head.
@@ -1001,12 +1195,15 @@ def seated(image, pose):
         shift = round(back*(36-row)/54)
         stamp(shirt, 74-shift, 68+row, pixels)
     ink(image, shirt)
-    cushion(image)
-    x, y = 93-head, 50+round(2*(head/12)**2)
+    cushion(chair)
+    x, y = 93-head, 50+round(2*(head/12)**2)+(eyes == 4)
     portrait(image,x,y,True)
     gaze(image,x,y,eyes)
     syllable(image,x,y,mouth)
-    resting_arm(image, back, near, True)
+    if near < 0:
+        chin(image, -near)
+    else:
+        resting_arm(image, back, near, True)
 
 
 def lean(forward):
@@ -1049,30 +1246,42 @@ def at_desk(room):
         room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
         torso(room,94,63)
         face(room,93,50)
-        cushion(room.cel().image)
+        cushion(room.cel(84,118))
         room.poses("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
         return
 
     ready, relaxed = (0,0,0,0), (12,12,24,24)
-    # Pose, gaze and mouth. The silent reaction finishes before the lean.
     cues = {
-        0:(relaxed,0,0), 480:(relaxed,3,0), 600:(relaxed,3,1),
-        680:(relaxed,3,3), 840:(relaxed,3,1), 920:(relaxed,3,0),
+        ALERT+160:(relaxed,3,0), ALERT+280:(relaxed,3,1),
+        ALERT+360:(relaxed,3,3), ALERT+520:(relaxed,3,1), ALERT+600:(relaxed,3,0),
     }
-    cues.update({1080+ms: pose for ms,pose in lean(True).items()})
+    # Two slow rocks through the loop seam. The wrists stay on the lap.
+    previous = None
+    for ms in range(ALERT-11200, ALERT+1, 40):
+        back = 12 + round(2 * sin((ms-ALERT) * radians(360) / 5600))
+        blink = -6120 <= ms < -5920 or -1000 <= ms < -840 or 1120 <= ms < 1280
+        pose = (back,back,24,24), 2 if blink else 0, 0
+        if not ms or pose != previous:
+            cues[ms % (CYCLE*1000)] = pose
+            previous = pose
+    cues.update({ALERT+760+ms: pose for ms,pose in lean(True).items()})
+    # Wrist arc, eyelids and pursed lips. Hold the chin before letting go.
+    for ms,lift,eyes in (
+        (-1600,0,1), (-1560,1,1), (-1520,2,1), (-1480,4,1),
+        (-1440,6,1), (-1400,8,1), (-1360,10,4), (-1320,11,4), (-1240,12,4),
+        (-480,12,0), (-400,11,0), (-360,10,0), (-320,9,0), (-280,7,0),
+        (-240,5,0), (-200,3,0), (-160,2,0), (-120,1,0), (-40,0,0),
+    ):
+        cues[TRY+ms] = ((0,0,0,-lift),eyes,4 if eyes else 0)
     speech = {
         0:(0,0), 240:(0,1), 320:(0,2), 480:(0,0), 640:(0,3), 800:(0,1),
         960:(0,2), 1120:(0,0), 1200:(2,0), 1280:(2,1), 1320:(0,1), 1440:(0,0),
         1600:(0,3), 1840:(0,1), 1920:(0,0), 2080:(0,2), 2240:(0,1),
         2320:(0,0), 2480:(0,3), 2720:(0,1), 2800:(0,0),
-        ON:(3,0), 5280:(0,0), 6800:(2,0), 6920:(0,0),
+        ON:(3,0), ANSWER:(0,0), 6800:(2,0), 6920:(0,0),
     }
     cues.update({TRY+ms: (ready,eyes,mouth) for ms,(eyes,mouth) in speech.items()})
-    cues.update({10000+ms: pose for ms,pose in lean(False).items()})
-    cues.update({
-        11480:(relaxed,2,0), 11700:(relaxed,0,0),
-        16400:(relaxed,2,0), 16560:(relaxed,0,0),
-    })
+    cues.update({TRY+8320+ms: pose for ms,pose in lean(False).items()})
     room.timed("derek", cues, seated)
 
 
@@ -1161,12 +1370,23 @@ def printer(room):
     c.line("ffd474", -4,-105, -3,-107, 1,-110, 4,-110)
     c.line("ff682e", 1,-92, 4,-92, 8,-96)
     if room.is_loop:
-        c = room.cel(219,56)
+        travel = {}
+        last = None
+        for time,ms in sorted(production()):
+            x = round(5 * sin(radians(4*360*ms/BUILD)))
+            if x != last:
+                travel[time] = x
+                last = x
+        room.timed("extrude", travel, lambda image,x: nozzle(Cel(image,219+x,56+round(x/2))))
     else:
         c = room.cel(219,56,("extrude",3.4,
             "0%,100%{transform:translate(-4px,-2px)}20%{transform:translate(2px,1px);animation-timing-function:steps(2)}"
             "35%{transform:translate(-2px,-1px)}50%{transform:translate(4px,2px)}"
             "60%{transform:translate(2px,1px)}70%{transform:translate(4px,2px)}80%{transform:translate(-2px,-1px)}"))
+        nozzle(c)
+
+
+def nozzle(c):
     c.polygon("222f44", -5,-7, 4,-3, 4,4, 1,6, -4,3, edge=INK)
     c.line("b3d4c8", -4,-6, 2,-3)
     c.rect("4d5d6a", -3,-3, 1,2)
@@ -1601,9 +1821,10 @@ def camera(room):
     c.rect("ff3622", 18,-47, 19,-46)
 
 
-def curled_body(c):
+def curled_body(c, breath=0):
     c.oval("aa6849", -31,-18, 36,10)
     c.oval("774646", -23,-8, 28,9)
+    c.y -= breath
     c.polygon("202436",-30,-11,-27,-20,-19,-25,-10,-25,2,-20,13,-19,
         22,-12,21,0,10,6,-8,4,-22,0,-29,-6,edge="131425")
     c.polygon("363c50", -29,-11, -26,-19, -20,-23, -11,-24, 4,-19, 11,-18, 15,-13, 0,-11, -19,-7)
@@ -1612,6 +1833,7 @@ def curled_body(c):
     c.polygon("2a2b3e", -11,-10, -2,-12, 8,-9, 4,-7, -10,-4)
     c.polygon("181b2f", -27,-8, -17,-14, -4,-11, 4,-6, 1,-2, -11,-2, -19,-2)
     c.line("424a5d", -23,-11, -18,-13, -12,-13, -6,-10)
+    c.y += breath
     c.polygon("262c3d",-27,-16,-26,-9,-18,-4,2,1,13,0,13,3,5,6,-10,6,-20,3,-29,-3,-32,-9,
         -32,-14,-28,-19,edge="1a1d2e")
     c.line("505a6b", -29,-16, -30,-12, -27,-6, -21,-2, -6,3, 1,3)
@@ -1686,11 +1908,10 @@ class LiftedHead(Cel):
                 for x,y in zip(xy[::2],xy[1::2],strict=True)]
 
 
-def doze(room):
-    # Face the ball at the desk. The paws stay planted as the neck arches up.
+def sleeping_body(image, breath):
     body = Image.new("RGBA", (80,64))
     c = Cel(body,39,50)
-    curled_body(c)
+    curled_body(c,breath)
     c.polygon("161d31", 4,-14, 16,-13, 24,-5, 32,-5, 36,-3, 36,0,
               34,2, 19,2, 9,1, 4,-4, edge="101526")
     c.line("434f67", 22,-3, 29,-4, 34,-3, 35,-1)
@@ -1701,11 +1922,37 @@ def doze(room):
     c.line("687889", 15,0, 21,2, 25,1, 28,2)
     c.line("101625", 24,7, 24,5)
     c.line("101625", 27,7, 27,5)
-    room.cel().image.alpha_composite(body.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
+    image.alpha_composite(body.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
+
+
+def snore(image, rise):
+    if not rise:
+        return
+    small = "wwww\n..w\n.w\nwwww"
+    large = "wwwwww\n....ww\n...ww\n..ww\n.ww\nwwwwww"
+    patch(image, 140-rise//2, 136-rise, small if rise < 5 else large)
+    if rise >= 9:
+        patch(image, 140, 144-rise, small)
+
+
+def doze(room):
+    # One sleeping breath per four seconds, skipping the one where Rose wakes.
+    breaths = {0:1}
+    snores = {0:0}
+    rests = {0:(0,0,0)}
+    for start in (-800,3200,7200,15200,19200,23200):
+        for ms,height in ((0,0),(560,1),(1120,2),(2000,1),(2640,0)):
+            if 0 <= start+ms < CYCLE*1000:
+                breaths[start+ms] = height
+                rests[start+ms] = (height//2,0,0)
+        if start in (-800,15200,19200):
+            for ms,rise in ((2200,1),(2320,2),(2440,4),(2560,6),(2680,8),(2840,10),(3040,11),(3280,0)):
+                snores[start+ms] = rise
+    room.timed("breathe", breaths, sleeping_body)
 
     def raise_head(image, pose):
         lift, eyes, ear = pose
-        frame = Image.new("RGBA", body.size)
+        frame = Image.new("RGBA", (80,64))
         c = Cel(frame,39,50)
         head = LiftedHead(frame,39,50,lift)
         back = c.x - head.x
@@ -1725,16 +1972,19 @@ def doze(room):
         image.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
 
     # Lift in pixels, eyelids (closed, half, open), ear lag.
-    room.timed("rose", {
-        0:(0,0,0), 3520:(0,1,0), 3600:(0,2,0),
-        3680:(1,2,0), 3740:(2,2,0), 3780:(3,2,0), 3820:(5,2,1),
-        3860:(7,2,1), 3900:(9,2,1), 3940:(11,2,1), 3980:(12,2,1),
-        4020:(13,2,1), 4080:(14,2,1), 4160:(14,2,0), 4280:(13,2,0),
-        5120:(13,1,0), 5160:(13,0,0), 5240:(13,2,0),
-        6080:(12,2,0), 6160:(11,2,0), 6220:(10,2,0), 6280:(9,1,0),
-        6320:(8,1,0), 6360:(7,1,0), 6400:(6,0,0), 6460:(5,0,0),
-        6520:(4,0,0), 6580:(3,0,0), 6640:(2,0,0), 6720:(1,0,0), 6840:(0,0,0),
-    }, raise_head, start=TRY)
+    wake = {
+        160:(0,1,0), 240:(0,2,0),
+        320:(1,2,0), 380:(2,2,0), 420:(3,2,0), 460:(5,2,1),
+        500:(7,2,1), 540:(9,2,1), 580:(11,2,1), 620:(12,2,1),
+        660:(13,2,1), 720:(14,2,1), 800:(14,2,0), 920:(13,2,0),
+        1760:(13,1,0), 1800:(13,0,0), 1880:(13,2,0),
+        2720:(12,2,0), 2800:(11,2,0), 2860:(10,2,0), 2920:(9,1,0),
+        2960:(8,1,0), 3000:(7,1,0), 3040:(6,0,0), 3100:(5,0,0),
+        3160:(4,0,0), 3220:(3,0,0), 3280:(2,0,0), 3360:(1,0,0), 3480:(0,0,0),
+    }
+    rests.update({TRY+OFF+ms:pose for ms,pose in wake.items()})
+    room.timed("rose", rests, raise_head)
+    room.timed("snore", snores, snore)
 
 
 def power(image, off):

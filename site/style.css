@@ -510,7 +510,7 @@ dialog::backdrop { background: #191813ac; backdrop-filter: blur(5px) }
 dialog[open] { animation: open .23s ease-out }
 @keyframes open { from { opacity: 0; transform: translateY(18px) scale(.98) } }
 #studio {
-  --cycle: 20s;
+  --cycle: 24s;
   --panel: #eeeae0;
   --retro: var(--carbon);
   --poster: #fcfbf7;
@@ -585,22 +585,45 @@ dialog[open] { animation: open .23s ease-out }
 .screen .reply {
   --bright: #d8ebff;
   --tail: 9%;
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
   align-self: end;
-  top: 28px;
+  top: 18px;
   justify-self: start;
   color: #103862;
   text-align: left;
   animation-name: answer;
 }
 .reply strong { padding: 5px 6px; background: #1d63b8; color: white; font: 400 1em/1 var(--display); letter-spacing: 0; border-radius: 3px }
+.reply .verdict, .reply .thinking { grid-area: 1 / 2 }
+.reply .verdict { animation: confirm var(--cycle) steps(1, end) infinite }
+.reply .thinking {
+  justify-self: center;
+  width: .38em;
+  height: .38em;
+  background: currentColor;
+  margin-right: 1.6em;
+  opacity: 0;
+  animation: thinking var(--cycle) steps(1, end) infinite;
+}
 .screen .dialogue::before, .screen .dialogue::after { left: var(--tail) }
 @keyframes speak {
-  0%, 26%, 100% { opacity: 0 }
-  10% { opacity: 1 }
+  0%, 47%, 100% { opacity: 0 }
+  32.5% { opacity: 1 }
 }
 @keyframes answer {
-  0%, 48%, 100% { opacity: 0 }
-  36.8% { opacity: 1 }
+  0%, 66%, 100% { opacity: 0 }
+  48% { opacity: 1 }
+}
+@keyframes thinking {
+  0%, 56%, 100% { opacity: 0; box-shadow: none }
+  48% { opacity: 1; box-shadow: none }
+  50.5% { opacity: 1; box-shadow: .8em 0 }
+  53% { opacity: 1; box-shadow: .8em 0, 1.6em 0 }
+}
+@keyframes confirm {
+  0% { opacity: 0 }
+  56%, 100% { opacity: 1 }
 }
 
 main > #studio { display: none }

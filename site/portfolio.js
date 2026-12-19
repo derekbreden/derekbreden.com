@@ -1,3 +1,16 @@
+const clock = document.querySelector(".location time");
+const local = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago", hour: "numeric", minute: "2-digit"
+});
+function showTime() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = local.format(now);
+  clock.hidden = false;
+  setTimeout(showTime, 60000 - now.getTime() % 60000);
+}
+showTime();
+
 const gallery = document.querySelector(".gallery");
 const entries = Array.from(gallery.querySelectorAll("[data-shelves]"));
 const total = gallery.querySelector("sup");
@@ -97,6 +110,7 @@ function makePlayer(story) {
     cancelAnimationFrame(frame);
     if (running) {
       if (progress === 1) show(0);
+      story.classList.remove("still");
       then = performance.now();
       frame = requestAnimationFrame(tick);
     }

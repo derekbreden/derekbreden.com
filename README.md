@@ -26,8 +26,11 @@ The regular build needs Python 3.11 or newer and the files in this repository.
 The layout, typography and controls live in [the stylesheet](site/style.css)
 and [the player](site/portfolio.js). Fonts and artwork load from this site.
 
-- After changing the pixel art, run `python3 portfolio/art/studio.py` with Pillow
+- After changing the studio art, run `python3 portfolio/art/studio.py` with Pillow
   to draw both rooms and the sharing image, then build the gallery.
+- To draw Lincoln in daylight and at night, run `python3 portfolio/art/lincoln.py`
+  with Pillow. The Workshop display font is built by `python3 portfolio/art/lettering.py`
+  with `fonttools[woff]`.
 - To refresh the book covers, product views and film frames from the original
   projects, use `python3 portfolio/build.py --refresh`. [The reproductions](portfolio/photograph.py)
   use sibling checkouts, ImageMagick and Poppler’s `pdftoppm`.

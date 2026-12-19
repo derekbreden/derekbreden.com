@@ -16,9 +16,8 @@ PROJECT = """<li data-shelves="{categories}">
       <span class="art" aria-hidden="true">{art}</span>
     </span>
     <span class="title">{name}<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
-    <span class="medium">{medium}</span>
     <span class="description">{about}</span>
-    <span class="address">{address}</span>
+    <span class="details"><span>{medium}</span> <span>{address}</span></span>
   </a>
 </li>"""
 
@@ -65,12 +64,14 @@ def build():
     projects = tomllib.loads((HERE / "sites.toml").read_text())["project"]
     categories = sorted({category for project in projects for category in project["categories"]})
     filters = "".join(
-        f'<button data-filter="{escape(name)}" aria-pressed="false">{escape(name)}</button>'
-        for name in categories
+        f'<button data-filter="{escape(value)}" aria-pressed="{str(value == "all").lower()}">'
+        f'<svg width="22" height="22" aria-hidden="true"><use href="#tab-{escape(value.lower())}"/></svg>'
+        f'{escape(value.capitalize())}</button>'
+        for value in ["all", *categories]
     )
     page = (HERE / "front.html").read_text().format(
         count=len(projects), filters=filters, projects="\n".join(map(card, projects)),
-        mark=(SITE / "favicon.svg").read_text().strip(),
+        tabs=(HERE / "art/tabs.svg").read_text().strip(),
         desk=(SITE / "art/desk.svg").read_text().strip(),
         table=(SITE / "art/table.svg").read_text().strip(),
         studio=(HERE / "studio.html").read_text(),

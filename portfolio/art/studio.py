@@ -23,15 +23,14 @@ BLUE = "3badc2"
 MINT = "8aebe4"
 IVORY = "fff4cc"
 SKIN = "ffbc82"
-LIGHT = "ffdb9b"
 BLUSH = "ee8659"
-SHADE = "bf5a43"
 
 
 class Cel:
     """A local pixel grid. Coordinates come in x,y pairs for each stroke."""
 
     def __init__(self, image, x, y):
+        self.image = image
         self.draw = ImageDraw.Draw(image)
         self.x, self.y = x, y
 
@@ -97,7 +96,7 @@ class Room:
         for poses, _ in self.layers:
             still.alpha_composite(poses[0])
         still = still.resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
-        social = Image.new("RGB", (1200, 630), "#f8f6ef")
+        social = Image.new("RGB", (1200, 630), "#fff5a6")
         social.paste(still, ((1200 - still.width) // 2, (630 - still.height) // 2), still)
         target = OUT.parent / "thumbs" / "studio.png"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -149,8 +148,8 @@ class Room:
 def floor(room):
     c = room.cel()
     rng = Random(2026)
-    c.polygon("e4dace", 4,122, 143,54, 284,122, 146,193, 136,193)
-    c.polygon("d8c9b8", 8,120, 143,52, 280,120, 144,191)
+    c.polygon("3d183020", 4,122, 143,54, 284,122, 146,193, 136,193)
+    c.polygon("3d182d32", 8,120, 143,52, 280,120, 144,191)
     c.box(144,187,136,136,7,"ebbc83","955237","613c38")
     c.line("d78c55", 10,115, 143,181)
     c.line("c07647", 10,116, 143,182)
@@ -438,131 +437,349 @@ def shoes(room):
     c.line(ORANGE, 16,14, 19,15)
 
 
+# One character per room pixel. Dots let the layer below show through.
+DYES = {key: (*bytes.fromhex(color), 255) for key, color in {
+    'k':INK, 'p':"422e3a", 'b':"69423d", 'h':"95705a", 't':"dbb985",
+    's':"bc5e49", 'm':"ec875d", 'f':"ffbe80", 'l':"ffdf9a", 'w':"fff1c2",
+    'v':"1d2639", 'n':"30415a", 'd':"476480", 'a':"809aab", 'r':RED,
+    'u':"c77355", 'j':"e89563", 'c':"f79162",
+}.items()}
+
+
+def stamp(image, x, y, pixels):
+    data = image.load()
+    for j, row in enumerate(pixels.strip("\n").splitlines()):
+        for i, key in enumerate(row):
+            if key != ".":
+                data[x+i, y+j] = DYES[key]
+
+
+def ink(image, layer):
+    """Outline the joined shapes once, so no seam crosses the elbow or wrist."""
+    alpha = layer.getchannel("A")
+    for dx, dy in ((-1,0), (1,0), (0,-1), (0,1)):
+        image.paste("#"+INK, (dx, dy, SIZE[0]+dx, SIZE[1]+dy), alpha)
+    image.alpha_composite(layer)
+
+
+def patch(image, x, y, pixels):
+    layer = Image.new("RGBA", SIZE)
+    stamp(layer, x, y, pixels)
+    ink(image, layer)
+
+
+HEAD = """
+.................hhhhmmmmmmmmmm
+.............hhhhhtttmffffffffffff
+...........hhhtttttmmfffffllllllllfff
+.........hhhttttttmmffffllllllllllllfff
+.......hhhhtttttmmmfffflllllwwwwwwllllff
+......hhhttttthhmmffffllllwwwwwwwwwwllfff
+.....hhhtttthhhmmfffflllwwwwwwwwwwwwlllfff
+....hhhtttthhhmmfffflllwwwwwwwwwwwwwllllfff
+...bhhtttthhhmmfffflllwwwwwlllllllllllllfff
+...bhhttthhhhhmmfffllllwwllllllllllllllllfff
+..bhhttthhhhhhmmfffllllllllllllllllllllllfff
+..bhhttthhhhhhmmfffllllllllllllllllllllllffff
+.bbhhhthhhhhhhmmfffflllllllllllllllllllllffff
+.bbhhhhhhhhhhhbmmffffllllllllllllllllllllffff
+.bhhhhhbhhhhhhbbmmfffflllllllllllllllllllffff
+bbhhhhhbbhhhhhhbbbmmffffllllllllllllllllfffff
+bbhhhbbbhhhhhhhbbbmmfffffflllllllllllllffffff
+bbhhhbbbbhhhhhbbbmmffffffffffllllllffffffffff
+bbhhbbbbbbbbhhbbbmmffffffffffffffffffffffffff
+bbhbbbbbbbbbhbbbmmfffffffffffffffffffffffffff
+bbbbbbbbbbbbbbbbmffffffffffffffffffffffffffff
+bbbbbbbbbbbbbbbmfffffffffffffffffffffffffffff
+bbbbbbbbbbbbbbbmfffffffffffffffffffffffffffff
+bbbbbbbmmmmmbbbmfffffffffffffffffffffffffffff
+.bbbbbmfffffmmbmfffffffffffffffffffffffffffff
+.bbbbmfffllffmbmfffffffffffffffffffffffffffff
+.bbbbmfflllffmbmfffffffffffffffffffffffffffff
+..bbbmffmmfffbmmfffffffffffffffffffffffffffff
+..pbbmffssmffbmmmffffffffffffffffffffffffffff
+...pbmmfssmffbmmmmfffffffffffffffffffffffffff
+....pbmfffffmbuuuummmmfffffffffffffffffffffff
+.....pmmfffmmuuuuuuuummmffffffffffffffffffmm
+......psmmmmuuuuuuuuuuummmfffffffffffffffumm
+.......psssuuuuuuuuuuuujjjjjjjjjjjjjjjjjjuu
+.........pppuuuuuuuuuuujjjjjjjjjjjjjjjjjjuu
+...........ppssuuuuuuuuuuuujjjjjjjjjjjjjuu
+.............psssuuuuuuuuuuujjjjjjjjjjjjuu
+...............ssssuuuuuuuuuuujjjjjjjjjuu
+.................ssssuuuuuuuuuuuuuuuuuuu
+...................ssssuuuuuuuuuuuuuuuu
+......................sssssssssssssss
+.........................sssssssss
+"""
+
+CHEEKS = """
+..............lll
+.............fllll
+ccccc.......mfffffm.ccc
+ccccc.......mmfffmm.ccc
+.............mmmmm
+"""
+BROWS = """
+...bbbb........bbb
+.bbbbbbbb.....bbbbb
+bb.....bb.....b
+"""
+LOOK = """
+.kk..........kk
+wkkk........wkkk
+wkkk........wkkk
+kkkk........kkkk
+.pp..........pp
+"""
+DOWN = """
+.kk..........kk
+wkkk........wkkk
+wkkk........wkkk
+.pp..........pp
+"""
+BLINK = "pp.pp.......pp.pp\n.ppp.........ppp"
+MOUTH_CLOSED = "bb\n.bbbbbb"
+
+
+def face(room, x, y, talking=False):
+    x, y = x-22, y-21
+    head = Image.new("RGBA", SIZE)
+    stamp(head, x, y, HEAD)
+    stamp(head, x+22, y+26, CHEEKS)
+    if not talking:
+        stamp(head, x+32, y+33, MOUTH_CLOSED)
+    ink(room.cel().image, head)
+
+    def gaze(image, index):
+        brow_y, eye_y, eyes = (
+            (18, 23, LOOK), (19, 25, DOWN), (19, 25, BLINK), (17, 22, LOOK)
+        )[index]
+        stamp(image, x+24, y+brow_y, BROWS)
+        stamp(image, x+27, y+eye_y, eyes)
+
+    # Glance between the keys and the screen, or follow the raised print.
+    if talking:
+        room.poses("eyes", 7, {
+            0:0, 13:2, 15:3, 30:0, 39:3, 52:0, 71:2, 73:1, 81:0,
+        }, gaze)
+    else:
+        room.poses("eyes", 7, {
+            0:0, 13:1, 21:2, 23:0, 40:3, 51:0, 60:1, 68:0, 85:2, 87:0,
+        }, gaze)
+        return
+
+    def syllable(image, index):
+        dx, dy, mouth = (
+            (32, 33, MOUTH_CLOSED),
+            (33, 33, "pppppp\n.pppp"),
+            (33, 32, ".pppp\npppppp\n.pmmm"),
+            (34, 32, ".pp\npppp\npppp\n.pp"),
+        )[index]
+        stamp(image, x+dx, y+dy, mouth)
+
+    # Two phrases, with a beat between them. The reply enters at 2.6 s.
+    room.poses("talk", 7, {
+        0:0, 2:1, 4:3, 6:2, 8:0, 10:1, 12:0,
+        16:1, 19:0, 21:2, 23:1, 26:0, 28:2, 31:1, 34:0,
+    }, syllable)
+
+
+TORSO = """
+..............nnnnnnnnnnnnnnnnn
+...........dddnnnnnnsssssnnnnnnn
+.........dddddnnnnnsssssssnnnnnn
+........ddaaadddnnnmmmmmmmsndddn
+......dddaaaadddddnnnmmmmssndadd
+.....dddddddddddddannnmmmsnddaad
+....ddddddddddddddaaannssnnnnddd
+...ddddddddddddddnndaaannnndddddd
+..dddddddddddddddnvnddddndddddddd
+..dddddddddnnnnnnnvnnnnvndddddddd
+.ddddddddnnnnnnnnnvvnnnvnddddddddn
+.ddddddnnnnnnnnnnnvvnnnvnddddddddd
+.dddddnnnnnnnnnnnnnvnnnwwddddddddn
+.ddddnnnnnnnnnnnnnnvnnnwwdddddddnnn
+.nnnnnnnnnnnnnnnnnnvvnnvndddddddnnn
+.nnnnnnnnnnnnnnnnnnvvnnvndddddddnnnn
+nnnnnnnnnnnnnnnnnnvvvnnvndddddddnnnnn
+nnnnnnnnnnnnnnnnnnvvvvnnnddddddnnnnnn
+nnnnnnnnnnnnnnnnnnvvvvnnnddddddnnnnnnn
+nnnnnnnnnnnnnnnnnnvvvvnnnddddddnnnnnnn
+vnnnnnvvvvvvvvvvvvvvvnnnnndddnnnnnnnnn
+vvvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnnnnn
+.vvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnnnnvv
+.vvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnnnnvv
+.vvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnnnvvv
+.vvvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnvvvv
+.vvvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnvvvv
+..vvvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnvvvvv
+..vvvvvvvvvvvvvvvvvvvvvvnnnnnnnnnvvvvv
+..vvvvvvvvvvvvvvvvvvvvvvnnnnnnnnvvvvvv
+..vvvvvvvvvvvvvvvvvvvvvvnnnnnnnnvvvvvv
+...vvvvvvvvvvvvvvvvvvvvvnnnnnnnnvvvvvv
+....vvvvvvvvvvvvvvvvvvvvvnnnnnnvvvvvv
+.....vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+.......vvvvvvvvvvvvvvvvvvvvvvvvvvv
+.........vvvvvvvvvvvvvvvvvvvvvvv
+.............vvvvvvvvvvvvvvvv
+"""
+
+
 def torso(room, x, y):
-    c = room.cel(x,y)
-    c.polygon("29374d", -18,11, -13,5, 4,0, 14,7, 18,21, 19,32, 14,37, 4,40, -11,39, -20,33, edge=INK)
-    c.polygon("43546a", -15,10, -9,5, 2,3, 12,7, 16,17, 17,24, 14,22, 9,29, 9,14, -2,10)
-    c.polygon("1c253c", -15,26, -6,18, 2,24, 12,30, 17,29, 15,35, 8,38, -8,38, -16,32)
-    c.line("6d7881", 6,6, 12,10, 14,14)
-    c.line(INK, -4,7, 0,11, 5,12, 9,10)
-    c.polygon("7a8892", -10,6, -4,5, -1,13, 4,15, 0,8, 9,8, 7,12, 14,9, 1,2)
-    c.line(INK, 4,13, 5,20)
-    c.rect("d8c4a3", 5,16, 5,17)
-    c.polygon(SHADE, -6,-7, 4,-5, 7,6, 3,10, 0,9, -6,5, edge=INK)
-    c.line(BLUSH, 2,8, 4,8)
-    c.polygon("344860", -19,10, -12,6, -5,8, -1,14, -1,22, -18,25, -22,20, edge=INK)
-    c.polygon("5b6c81", -19,11, -12,7, -5,9, -3,14, -7,12, -15,13, -19,18)
-    c.line("a6adac", -17,11, -13,9, -9,9)
-    c.polygon("1e2b42", -18,21, -10,19, -9,16, -4,20, -13,22)
-    c.line("647a8c", -17,23, -3,20)
-    c.rect(RED, -15,16, -11,18)
-    c.rect("ffa45c", -15,16, -13,16)
-    c.rect(IVORY, -12,17, -11,17)
+    patch(room.cel().image, x-20, y+5, TORSO)
 
 
-def face(room, x, y):
-    c = room.cel(x,y)
-    # Cropped hair, receding temples, a day or two of stubble.
-    c.polygon(INK,-24,-6,-21,-13,-15,-19,-9,-21,3,-22,12,-20,18,-16,22,-10,
-        24,-4,24,4,24,6,24,9,23,11,22,16,18,20,10,23,1,22,-8,20,-14,16,-19,14,-22,8,-24,3)
-    c.polygon("d8734e",-21,-6,-17,-15,-10,-19,2,-21,12,-19,17,-15,21,-9,23,-3,23,4,23,7,
-        23,9,21,11,20,16,17,19,10,21,0,20,-9,17,-15,13,-20,8)
-    c.polygon(SKIN,-17,-6,-14,-15,-7,-19,1,-21,11,-19,17,-15,21,-9,22,-4,21,4,23,7,
-        20,10,19,15,15,18,8,20,1,18,-5,16,-9,11,-9,5,-16,4)
-    c.polygon(LIGHT,-9,-14,-4,-18,2,-20,10,-18,15,-15,19,-10,21,-5,19,1,17,3,17,10,10,12,
-        3,10,0,5,2,2,-4,1,-7,-7)
-    c.polygon("ffedbb", -4,-17, 2,-19, 8,-18, 14,-15, 16,-12, 12,-14, 6,-15, 1,-14, -4,-11)
-    c.line("fff8d9", 4,-17, 7,-17, 10,-16)
-    c.polygon("765247",-23,-7,-20,-12,-15,-17,-8,-20,-3,-20,-9,-16,-11,-11,-11,-7,-8,-5,-5,-7,
-        -4,-4,-7,0,-8,8,-11,8,-12,5,-16,4,-17,11,-21,7,-23,3)
-    c.polygon("a18773", -22,-7, -20,-12, -15,-17, -8,-20, -3,-20, -8,-17, -13,-13, -14,-8, -10,-3, -5,-6, -8,0, -10,5, -13,1, -20,1)
-    c.polygon("c2ac8a", -21,-9, -17,-15, -10,-19, -7,-19, -13,-15, -17,-9, -18,-4, -21,-2)
-    c.line("fbe0ad", -18,-12, -14,-16, -9,-18)
-    c.line("534040", -21,-1, -18,2, -16,1)
-    c.line("d7ba91", -16,-9, -15,-5)
-    c.line("d7ba91", -12,-5, -11,-2)
-    c.line("5d4644", -10,0, -11,4)
-    c.polygon("f7a16b", -17,3, -14,1, -11,2, -9,5, -8,11, -12,13, -16,10, -18,6, edge="76413c")
-    c.polygon(LIGHT, -16,4, -14,2, -12,3, -11,5, -14,4, -16,7)
-    c.line("bd5645", -15,7, -14,6, -12,7, -12,9)
-    c.polygon("d8825b", -8,9, -3,11, 3,12, 8,11, 13,10, 19,12, 20,15, 17,18, 13,20, 7,20, 1,19, -5,16, -8,13)
-    c.polygon("ed9e6d", 0,12, 8,11, 14,10, 19,12, 18,16, 13,19, 7,19, 3,17)
-    c.line("f9bb85", 7,17, 13,17, 15,16)
-    for a,b in [(-7,11),(-5,14),(-2,13),(-1,16),(2,15),(4,18),(7,19),(10,19),
-                (14,18),(17,16),(19,13),(6,12),(10,11),(14,11)]:
-        c.rect("a95f50", a,b, a,b)
-    c.oval("f89467", 0,7, 5,9)
-    c.line("f39c71", 18,7, 21,6)
-    c.polygon("f2945f", 12,6, 14,4, 16,5, 19,7, 19,9, 16,10, 13,9)
-    c.line("ffdd92", 14,6, 17,7)
-    c.line("b04a3f", 14,9, 17,9, 18,8)
-    c.line("68333a", 5,12, 8,14, 13,14, 16,12)
-    c.line("ffcc8c", 8,15, 13,15)
-    c.line("643833", 0,-3, 4,-5, 8,-5, 10,-4, w=2)
-    c.line("643833", 16,-4, 18,-5, 21,-4, w=2)
-    c.line("8f513b", 1,-4, 4,-6, 7,-6)
-    c.line("8f513b", 17,-6, 19,-6)
-    c.line("783c39", 3,3, 8,3)
-    c.line("783c39", 17,3, 20,3)
-    c = room.cel(x,y,("eyes",5.7,"0%,51%,55%,93%,97%{opacity:1}52%,94%{opacity:0}"))
-    for a,w in [(3,5),(17,4)]:
-        c.oval(IVORY, a,0, a+w,6)
-        c.oval(INK, a+1,-1, a+w,6)
-        c.rect(INK, a+2,0, a+w,4)
-        c.line("794639", a+2,4, a+w-1,4)
-        c.rect("ffffde", a+2,0, a+2,1)
-        c.rect("d38b56", a+2,6, a+w-1,6)
+# Lift the fingertips while the wrist stays planted. Both hands use both poses.
+PALM = ("""
+.......llllll
+.....llllllllff
+....llllffffffff
+..lllffffffffffff
+.llffffffffffffff
+lfffffffffffmmfff
+fffffffffffmmmffm
+fffffffffmmm.mmmm
+ffffffffmm....ss
+fffffffmm
+.mmmmmms
+""","""
+........llllll
+......lllllllff
+.....lllffffffff
+...lllfffffffffff
+..llffffffffmmfff
+.llffffffffmmmffm
+lffffffffmmm.mmmm
+ffffffffmm....ss
+fffffffmm
+ffffffmm
+mmmmms
+""")
+FOREARM = """
+....................llff
+..................llffff
+................llffffff
+..............llffffffff
+............llffffffffff
+..........llffffffffffff
+........llffffffffffffmm
+......llffffffffffffmmm
+....llffffffffffffmmm
+..llffffffffffffmmm
+.llfffffffffffmmm
+ffffffffffffmmm
+ffffffffffmmm
+ffffffffmmm
+ffffffmmm
+ffffmmm
+mmmmm
+"""
+NEAR_ELBOW = """
+.......mmmmmm
+.....mmmmmmffff
+....mmmmmmmmmmmm
+....mmmmmmmmmmfff
+.....mmmmmmfffffff
+.....mmmmffffffffll
+......mmfffffffffllll
+.......mmffffffffffff
+........mmmffffffffff
+.........mmfffffffff
+..........mmmffffff
+...........mmmmfff
+.............mmmmmmmm
+...............sssssss
+"""
+WATCH = """
+..kkk
+.kkadk
+kkaaddk
+kaddddk
+kaddddk
+.kdddk
+..kkkk
+...kk
+"""
+FAR_ELBOW = """
+......mmmmmmm
+....mmmmmmffff
+...mmmmmmmfffff
+..mmmmmmffffffff
+..mmmmffffffffff
+.mmfffffffffffff
+.mmfffffffffffff
+.mmffffffffffffm
+.mmmfffffffffmmm
+..mmmffffffmmm
+...mmmmffmmm
+.....mmmmm
+"""
+FAR_SLEEVE = """
+.....dddddd
+...ddddaaaddd
+..dddaaaaddddd
+.ddddddddddddnn
+.ddddddddddnnnnn
+nddddddddnnnnnnn
+nddddddnnnnnnnnnv
+nddddnnnnnnnnnnvv
+nndnnnnnnnnnvvvvv
+nnnnnnnnnnvvvvv
+nnnnnnnnvvvvv
+nnnnnnvvvvv
+nnnnvvvvv
+nnvvvvv
+"""
+NEAR_SLEEVE = """
+.........dddddddd
+......ddddaaaaddddd
+.....ddaaaaaaddddnnn
+....daaaaddddddddnnnn
+...daadddddddddnnnnnnn
+..dddddddddddnnnnnnnnn
+.dddddddddnnnnnnnnnnnn
+.dddddddnnnnnnnnnnnnnv
+.ddddddnnnnnnnnnnnnnnv
+.dddnrrrrrnnnnnnnnnnvv
+.ddnnrwwrrnnnnnnnnvvvv
+.nnnnrrrrrnnnnnnvvvvvv
+.nnnnnnnnnnnnnvvvvvv
+.nnnnnnnnnvvvvvvvv
+.nnnnnvvvvvvvvv
+.vvvvvvvvvvv
+.vvvvvvvv
+"""
+
+
+def typing_arm(x, y, lift):
+    arm = Image.new("RGBA", SIZE)
+    stamp(arm, x, y+5, FOREARM)
+    stamp(arm, x+21, y-lift, PALM[lift])
+    return arm
 
 
 def far_keys(image, lift):
-    c = Cel(image,0,0)
-    y = 64-lift
-    arm = (109,74, 115,70, 121,y+3, 127,y, 132,y, 137,y+2, 139,y+5, 138,y+7,
-           135,y+7, 133,y+8, 129,y+8, 126,y+8, 121,76, 116,79, 112,79, 109,77)
-    c.polygon(SHADE, *arm)
-    c.polygon(BLUSH, 110,73, 117,70, 127,y+1, 132,y+1, 136,y+3, 138,y+5,
-              137,y+6, 132,y+7, 126,y+7, 121,75, 117,78, 113,78)
-    c.polygon(SKIN, 112,73, 123,y+3, 127,y+1, 132,y+1, 136,y+3, 129,y+3,
-              123,y+7, 116,76, 113,76)
-    c.line(LIGHT, 117,71, 127,y+1, 131,y+1)
-    c.line("9b4739", 134,y+3, 136,y+6)
-    c.line("9b4739", 130,y+4, 132,y+7)
-    c.line(INK, *arm, *arm[:2])
+    arm = typing_arm(96, 65, lift)
+    stamp(arm, 98, 73, FAR_ELBOW)
+    ink(image, arm)
+    patch(image, 98, 62, FAR_SLEEVE)
 
 
 def near_keys(image, lift):
-    c = Cel(image,0,0)
-    y = 76-lift
-    arm = (80,89, 95,87, 103,92, 118,y+7, 129,y+2, 135,y, 141,y+1,
-           145,y+4, 145,y+6, 143,y+6, 141,y+7, 138,y+7, 136,y+8,
-           132,y+8, 130,y+7, 123,y+11, 109,99, 103,101, 96,101, 88,99, 82,96, 80,93)
-    c.polygon(SHADE, *arm)
-    c.polygon(BLUSH, 82,90, 93,88, 102,93, 119,y+7, 130,y+3, 135,y+1,
-              140,y+2, 144,y+4, 144,y+5, 134,y+7, 129,y+6, 122,y+10,
-              107,99, 102,99, 96,99, 85,96)
-    c.polygon(SKIN, 84,91, 92,89, 101,94, 119,y+8, 129,y+3, 136,y+1,
-              141,y+3, 134,y+4, 123,y+9, 106,97, 100,97, 91,95, 85,94)
-    c.line(LIGHT, 96,94, 102,93, 117,y+8)
-    c.line(LIGHT, 125,y+5, 135,y+1, 138,y+2)
-    c.line("d46c4b", 99,91, 101,93, 99,94)
-    c.line(SHADE, 140,y+3, 142,y+5)
-    c.line(SHADE, 136,y+4, 138,y+6)
-    c.line(SHADE, 132,y+5, 134,y+7)
-    c.line(INK, *arm, *arm[:2])
-    c.polygon(INK, 113,y+10, 119,y+6, 123,y+6, 127,y+10, 119,y+15, 117,y+12)
-    c.polygon("466275", 115,y+9, 119,y+7, 122,y+7, 124,y+9, 120,y+12)
-    c.polygon("94bbbd", 116,y+9, 120,y+7, 122,y+8, 119,y+10)
+    arm = typing_arm(101, 76, lift)
+    stamp(arm, 84, 84, NEAR_ELBOW)
+    stamp(arm, 116, 83, WATCH)
+    ink(image, arm)
+    patch(image, 76, 71, NEAR_SLEEVE)
 
 
 def typing(room):
     swivel(room)
     shoes(room)
-    c = room.cel(97,65)
-    c.polygon("3c5064", 2,4, 8,1, 14,2, 19,4, 22,9, 18,15, 8,21, edge=INK)
-    c.line("758698", 12,5, 16,6, 18,8)
     room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
-    torso(room,97,65)
-    face(room,96,49)
+    torso(room,94,63)
+    face(room,93,50)
     c = room.cel(84,118)
     c.polygon("873335",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
         -11,-26,-10,-16,-16,-10,-22,-12,-28,-19,-31,-42,edge=INK)
@@ -886,53 +1103,95 @@ def presenter(room):
     dining_table(room)
     mat(room)
     tabletop_prints(room)
-    room.poses("show", 5.6, {
-        0:0, 10:1, 14:2, 18:3, 23:4, 44:3, 66:4, 72:3, 75:2, 78:1, 85:0,
+    room.poses("show", 7, {
+        0:0, 8:1, 11:2, 14:3, 18:4, 35:3, 55:4, 66:3, 69:2, 72:1, 75:0,
     }, raised_arm)
-    face(room,82,32)
-    c = room.cel(82,32,("talk",3.2,
-        "0%,7%,19%,31%,45%,64%,70%,90%,100%{opacity:0}"
-        "4%,14%,26%,36%,60%,68%,72%,79%{opacity:1}"))
-    c.polygon("723535", 5,12, 9,13, 14,13, 16,12, 14,16, 11,17, 8,16)
-    c.line(IVORY, 8,13, 13,13)
-    c.line("f87256", 10,16, 13,16)
+    face(room,82,32, talking=True)
     pointing_hand(room)
 
 
+# The fingertip points into the gap between the two models.
+POINT = """
+.....llllllllll
+...lllllllllfffff
+lllllfffffffffffff
+lllfffffffffffffff
+lffffffffmmmmmmmm
+ffffffffmm
+fffffffmmff
+ffffffffffm
+ffffffffmm
+.mmmmmmmm
+"""
+REST = """
+.......mmmmmm
+.....mmmmfffff
+...mmmmffffffff
+..mmmmfffffffff
+..mmmmmmmmmffff
+..mmmmmmfffffff
+..mmmmmmfffffff
+..mmmmfffffffff.........llllllllll
+..mmfffffffffff.....llllllffffffff
+..mmffffffffffff.llllfffffffffffff
+..mmffffffffffffffffffffffffffffff
+..mmffffffffffffffffffffffffffmmmm
+...mmfffffffffffffffffffffffffmmm
+...mmffffffffffffffffffffffmmmm
+....mmffffffffffffffffffffmmmm
+.....mmfffffffffffffffmmmm
+......mmmffffffffffmmmms
+.......mmmmfffffmmmm
+.........mmmmmmmmm
+...........sssss
+"""
+
+
 def pointing_hand(room):
-    c = room.cel()
-    c.polygon(SHADE, 65,73, 78,71, 81,77, 92,74, 95,73, 100,73,
-              106,74, 108,76, 107,78, 100,78, 101,81, 99,83,
-              95,83, 92,82, 84,86, 78,89, 72,89, 68,87, 65,82, edge=INK)
-    c.polygon(BLUSH, 66,74, 77,72, 81,78, 91,75, 96,74, 104,75,
-              106,77, 98,77, 100,80, 98,82, 93,81, 84,84, 76,88,
-              71,87, 68,84, 66,79)
-    c.polygon(SKIN, 68,75, 76,73, 79,79, 92,75, 96,74, 104,75,
-              106,76, 99,77, 96,81, 93,80, 83,83, 74,86, 70,84, 68,81)
-    c.line(LIGHT, 77,80, 82,78, 92,75, 96,74, 100,74)
-    c.line("d46c4b", 79,77, 80,79, 78,80)
-    c.line(SHADE, 96,79, 98,78, 100,78)
-    c.line(SHADE, 97,81, 100,81)
-    c.polygon(INK, 82,77, 87,75, 91,77, 93,82, 87,85, 86,81)
-    c.polygon("466275", 84,77, 87,76, 90,78, 90,80, 87,81)
-    c.polygon("94bbbd", 85,77, 87,76, 89,78, 87,79)
+    image = room.cel().image
+    arm = Image.new("RGBA", SIZE)
+    stamp(arm, 64, 68, REST)
+    stamp(arm, 90, 73, POINT)
+    stamp(arm, 84, 75, WATCH)
+    ink(image, arm)
+    patch(image, 61, 56, NEAR_SLEEVE)
 
 
-def raised_arm(image, lift):
-    # The wrist swings toward the shoulder as the print rises. The elbow lifts a pixel.
-    x, y = (125,124,123,121,119)[lift], 60-lift
-    e = 61 - lift//3
-    c = Cel(image,0,0)
-    c.polygon(SHADE, 99,62, 105,56, 112,e-5, x-3,y-17, x+7,y-17,
-              x+6,y-11, 123,e, 121,e+4, 117,e+6, 112,e+6, 102,65, edge=INK)
-    c.polygon(BLUSH, 101,62, 106,57, 113,e-4, x-2,y-16, x+6,y-16,
-              x+4,y-10, 121,e, 119,e+3, 115,e+5, 110,e+4, 103,64)
-    c.polygon(SKIN, 102,61, 106,58, 113,e-4, x-2,y-15, x+3,y-13,
-              118,e, 115,e+3, 111,e+2, 104,63)
-    c.line(LIGHT, 104,60, 107,58, 111,e-3)
-    c.line(LIGHT, 114,e-4, x-2,y-15)
-    c.line("d46c4b", 111,e-4, 112,e-3, 111,e-1)
+HOLD = """
+.....llllll
+...llllllllff
+..lllfffffffff
+.llfffffffffff
+.lfffffffmmmmm
+llfffffm
+lffffff
+lffffff
+ffffffm....llll
+ffffffmmlllllfff
+ffffffllllllllff
+mfffffffffffffff
+mfffffffffffmmmm
+.mfffffffffmmm
+.mmmfffffmmmmm
+..mmmmmmmmms
+"""
+ELBOW = """
+....lllllllll
+...lllllfffffffff
+...lllfffffffffffff
+..mmmffffffffffffffff
+.mmmffffffffffffffffff
+.mmmffffffffffffffffff
+.mmfffffffffffffffffff
+.mmfffffffffffffffffff
+...mmmmfffffffffffffmm
+......mmmmffffffffmmm
+.........mmmmmmmmmmm
+.............sssss
+"""
 
+
+def held_part(image, x, y):
     c = Cel(image,x,y)
     # The print is held upside down, open end toward the tube.
     c.polygon("151825", 0,-26, 28,-33, 41,-30, 43,-27, 12,-17, -1,-22, edge="161622")
@@ -946,17 +1205,27 @@ def raised_arm(image, lift):
     c.line("626175", 27,-21, 27,-11)
     c.line("6f7285", 38,-23, 38,-13)
     c.line("151322", 32,-12, 34,-21, 36,-21)
-    grip = (-3,-15, -4,-17, -5,-21, -5,-26, -4,-29, 0,-33, 5,-33, 11,-30,
-            10,-27, 7,-26, 4,-28, 2,-23, 12,-24, 14,-22, 13,-19, 11,-18,
-            12,-15, 9,-12, 6,-12)
-    c.polygon(SKIN, *grip)
-    c.line(INK, *grip)
-    c.line(BLUSH, -1,-14, 1,-12, 5,-12)
-    c.line(LIGHT, -4,-24, -3,-29, 1,-32, 5,-32, 9,-30)
-    c.line(SHADE, -1,-22, 3,-21, 11,-23)
-    c.line(SHADE, -2,-18, 5,-17, 12,-19)
-    c.line(SHADE, 0,-14, 6,-14, 9,-15)
-    c.line(LIGHT, 0,-20, 5,-19, 11,-21)
+
+
+def raised_arm(image, lift):
+    x, y = (124,123,122,120,118)[lift], 63-lift
+    held_part(image, x, y)
+
+    # The part and the grip share an anchor. Only the span from wrist
+    # to elbow changes as the print comes closer to the shoulder.
+    wrist, elbow = y-17, 61-lift//3
+    arm = Image.new("RGBA", SIZE)
+    stamp(arm, 97, elbow-6, ELBOW)
+    for row in range(wrist, elbow+5):
+        t = (row-wrist)/(elbow+4-wrist)
+        center = round((x+2)*(1-t) + 115*t)
+        radius = 5 + (t > .34) - max(0, row-elbow-1)
+        skin = "m" if row >= elbow+3 else "f"
+        light = "ll" if row < elbow-4 else skin*2
+        stamp(arm, center-radius, row, light + skin*(radius*2-4) + "mm")
+    stamp(arm, x-5, y-31, HOLD)
+    ink(image, arm)
+    patch(image, 86, 48, FAR_SLEEVE)
 
 
 def camera(room):

@@ -13,11 +13,11 @@
 <meta property="og:url" content="https://derekbreden.com/">
 <meta property="og:image" content="https://derekbreden.com/thumbs/studio.png">
 <meta property="og:image:alt" content="Derek at his desk with a model of a printed part, and Rose, his Labrador.">
-<meta name="theme-color" content="#fff5a6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#302b4d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7d917" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#25241f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/workshop.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="portfolio.js"></script>
 </head>
@@ -27,7 +27,7 @@
   <symbol id="out" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h11v11h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-3h2v-2h2V8h2V6h2V4h2V3H4z"/></symbol>
   <symbol id="play" viewBox="0 0 14 16"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></symbol>
   <symbol id="pause" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1h4v14H1zM9 1h4v14H9z"/></symbol>
-  <symbol id="step" viewBox="0 0 20 20"><path d="M2 10h16M10 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
+  <symbol id="step" viewBox="0 0 18 18"><path fill="currentColor" d="M7 2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v-2h2v-2h2v-2H1V8h10V6H9V4H7z"/></symbol>
 </svg>
 <a class="skip" href="#projects">Skip to projects</a>
 <main>
@@ -38,7 +38,7 @@
         <p>I’m a software engineer. I make tools for builders, games for my family, picture books, and a soda machine for my kitchen.</p>
       </div>
       <a class="tour" href="#studio" aria-label="Play the illustrated story of how I work with AI">
-        <span class="dialogue"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg>How I work with AI</span>
+        <span class="dialogue"><svg width="14" height="16" aria-hidden="true"><use href="#play"/></svg>How I work with AI</span>
         <span class="room" aria-hidden="true">{desk}</span>
       </a>
       <nav aria-label="Main">
@@ -76,9 +76,11 @@
         <h2 id="about-title">About me</h2>
         <p>I started programming in QuickBasic when I was nine. Years later, working tech support, I got tired of looking up the same phone number in more than a dozen systems. I wrote a program to put the answers on one screen.</p>
         <p>I still make things that way. I wanted a <a href="https://homesodamachine.com/" target="_blank" rel="noopener">soda fountain</a> in my kitchen. That got me into welding, 3D printing and building <a href="https://bomcad.com/" target="_blank" rel="noopener">Bomcad</a> to keep track of all the parts.</p>
-        <a href="#studio" class="watch"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg> Watch how I work with AI</a>
       </div>
-      <a href="#studio" class="dining" aria-label="Watch how I work with AI"><span class="room" aria-hidden="true">{table}</span></a>
+      <a href="#studio" class="dining">
+        <span class="room" aria-hidden="true">{table}</span>
+        <span class="watch"><svg width="14" height="16" aria-hidden="true"><use href="#play"/></svg>Watch how I work with AI</span>
+      </a>
     </section>
     <footer>
       <span>© Derek Bredensteiner</span>

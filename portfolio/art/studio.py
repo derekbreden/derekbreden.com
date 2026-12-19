@@ -15,15 +15,21 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
-INK = "262334"
-STEEL = "41445b"
-RED = "f04c27"
-ORANGE = "ff8535"
-BLUE = "3badc2"
-MINT = "8aebe4"
-IVORY = "fff4cc"
+INK = "211d1c"
+STEEL = "484442"
+RED = "e03c28"
+ORANGE = "ff7c39"
+BLUE = "2476b4"
+MINT = "99e9f6"
+IVORY = "fff4cf"
 SKIN = "ffbc82"
 BLUSH = "ee8659"
+
+# One spool, from the model on the screen to the print on camera.
+PRINT_LIGHT = "ffad68"
+PRINT_TOP = "ff6037"
+PRINT_SIDE = "ae271c"
+PRINT_BASE = "6e201a"
 
 
 class Cel:
@@ -96,7 +102,7 @@ class Room:
         for poses, _ in self.layers:
             still.alpha_composite(poses[0])
         still = still.resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
-        social = Image.new("RGB", (1200, 630), "#fff5a6")
+        social = Image.new("RGB", (1200, 630), "#f7d917")
         social.paste(still, ((1200 - still.width) // 2, (630 - still.height) // 2), still)
         target = OUT.parent / "thumbs" / "studio.png"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -148,15 +154,15 @@ class Room:
 def floor(room):
     c = room.cel()
     rng = Random(2026)
-    c.polygon("3d183020", 4,122, 143,54, 284,122, 146,193, 136,193)
-    c.polygon("3d182d32", 8,120, 143,52, 280,120, 144,191)
-    c.box(144,187,136,136,7,"ebbc83","955237","613c38")
+    c.polygon("52280826", 4,122, 143,54, 284,122, 146,193, 136,193)
+    c.polygon("46240c3d", 8,120, 143,52, 280,120, 144,191)
+    c.box(144,187,136,136,7,"eca858","99522a","603321")
     c.line("d78c55", 10,115, 143,181)
     c.line("c07647", 10,116, 143,182)
     c.line("b56b45", 145,181, 278,115)
     c.line("6e3f33", 10,117, 143,183)
-    c.line("ffcc84", 10,113, 143,179)
-    oak = ["f3ca8a","edb474","f7c684","eeb873","f7c988","ffc982","ebba7d"]
+    c.line("ffe08b", 10,113, 143,179)
+    oak = ["f5c87e","edaf62","fbc677","f4b769","f7c67d","ffcd88","ebaf65"]
     for i in range(0,136,8):
         a, b = 144-i, 179-i//2
         t = 1
@@ -165,8 +171,8 @@ def floor(room):
             x, y = a+t, b-t//2
             w = e-t
             c.polygon(rng.choice(oak), x-7,y-4, x-1,y-1, x+w-1,y-w//2-1, x+w-7,y-w//2-4)
-            c.line("c88354", x-7,y-4, x+w-7,y-w//2-4, x+w-1,y-w//2-1)
-            c.line("ffda8e", x,y-1, x+w-2,y-w//2)
+            c.line("c77a40", x-7,y-4, x+w-7,y-w//2-4, x+w-1,y-w//2-1)
+            c.line("ffe39d", x,y-1, x+w-2,y-w//2)
             if w > 12:
                 for _ in range(w//10):
                     s = rng.randrange(1, w-8, 2)
@@ -174,7 +180,7 @@ def floor(room):
                     k = rng.choice([2,4])
                     c.line(rng.choice(["e6a463","ffd794","f5bf7c"]), x+s-k,y-s//2-k//2-1, x+s+u-k,y-(s+u)//2-k//2-1)
             t = e
-    c.line("ffe19c", 10,112, 144,179, 278,112)
+    c.line("fff2b3", 10,112, 144,179, 278,112)
     for i in (18,50,84,116):
         c.line("633936", 144-i,181-i//2, 144-i,185-i//2)
         c.line("4e3035", 144+i,181-i//2, 144+i,185-i//2)
@@ -183,10 +189,10 @@ def floor(room):
 def planter(room, x, y):
     c = room.cel(x, y)
     c.oval("ae674c", -14,-5, 20,5)
-    c.polygon("c76d4a", -12,-19, 12,-19, 9,-3, 6,0, -6,0, -10,-4, edge=INK)
-    c.polygon("f8ac67", -10,-17, 4,-16, 2,-2, -6,-2, -9,-5)
+    c.polygon("9b4525", -12,-19, 12,-19, 9,-3, 6,0, -6,0, -10,-4, edge=INK)
+    c.polygon("ee8242", -10,-17, 4,-16, 2,-2, -6,-2, -9,-5)
     c.line("ffdc8a", -8,-13, -7,-6, -5,-4, w=2)
-    c.oval("df8050", -13,-22, 13,-12, edge=INK)
+    c.oval("da602f", -13,-22, 13,-12, edge=INK)
     c.oval("633534", -12,-24, 12,-15, edge=INK)
     c.line("ffb55b", -12,-17, -5,-14, 3,-14)
     c.line("23534e", 0,-17, 3,-47, 12,-57, w=2)
@@ -197,10 +203,10 @@ def planter(room, x, y):
         s = 1 if dx>0 else -1
         X,Y = a+dx,b+dy
         m,n = (X+a)//2,(Y+b)//2
-        c.polygon("206156", a,b, m-5*s,n-3, X-s,Y, X+2*s,Y+1, m+5*s,n+5, edge=INK)
-        c.polygon("45a65b", a,b-1, m-4*s,n-3, X,Y+1, m,n+1)
-        c.line("b7d85c", a,b-2, m-s,n-2, X-s,Y+2)
-        c.line("268060", a+s,b-1, m+4*s,n+3)
+        c.polygon("185638", a,b, m-5*s,n-3, X-s,Y, X+2*s,Y+1, m+5*s,n+5, edge=INK)
+        c.polygon("49943d", a,b-1, m-4*s,n-3, X,Y+1, m,n+1)
+        c.line("b7da51", a,b-2, m-s,n-2, X-s,Y+2)
+        c.line("2b7142", a+s,b-1, m+4*s,n+3)
 
 
 def case(room):
@@ -258,10 +264,14 @@ def desk(room):
         c.line("542d32", 156,107+j, 163,110+j, w=2)
         c.line("ffd579", 156,106+j, 162,109+j)
     c.line("8b4730", 176,110, 176,144)
-    c.box(174,110,82,56,5,"efad62","ce7644","884934")
+    c.box(174,110,82,56,5,"d4813e","b7622e","68331f")
     c.line("ffdf89", 94,64, 174,104, 228,77)
     c.line("ffaf5b", 94,66, 173,105)
-    c.polygon("b26b40", 100,65, 146,42, 224,79, 176,102)
+    c.polygon("9f5429", 100,65, 146,42, 224,79, 176,102)
+    for i in (0,8,16):
+        c.line("b86332", 146+i,44+i//2, 169+i,55+i//2)
+        c.line("8e4421", 198-i,68+i//2, 214-i,76+i//2)
+    c.line("eb994f", 136,90, 175,110, 226,84)
     c.polygon("784340", 109,72, 149,92, 149,96, 109,76)
     laptop(room)
     phone(room)
@@ -270,7 +280,7 @@ def desk(room):
     c.oval("63393b", 177,90, 192,96)
     c.oval(RED, 186,84, 194,91, edge=INK)
     c.oval("c6763c", 188,86, 192,89, edge=INK)
-    c.polygon("c33526", 178,82, 189,82, 188,92, 185,94, 181,94, 178,92, edge=INK)
+    c.polygon("a02819", 178,82, 189,82, 188,92, 185,94, 181,94, 178,92, edge=INK)
     c.rect(RED, 179,84, 185,92)
     c.line("ff9454", 180,85, 180,91)
     c.oval("72342c", 178,80, 189,85, edge=INK)
@@ -344,10 +354,13 @@ class Display(Cel):
 def fork_model(image):
     c = Cel(image,137,56)
     c.polygon("7fb9cb", -1,3, 22,3, 22,10, 6,9, -1,6)
-    c.polygon(STEEL, 0,1, 16,-1, 24,5, 23,8, 6,8, -1,4, edge=INK)
-    c.polygon("76879c", 0,1, 15,-1, 23,4, 7,5, edge=INK)
-    c.line("cdddeb", 2,2, 14,0)
-    c.polygon(ORANGE, 15,0, 16,-7, 19,-6, 18,-2, 21,-1, 22,-5, 25,-4,
+    c.polygon(PRINT_SIDE, 0,1, 16,-1, 24,5, 23,8, 6,8, -1,4, edge=INK)
+    c.polygon(RED, 0,1, 15,-1, 23,4, 7,5, edge=INK)
+    c.line(PRINT_LIGHT, 2,2, 14,0)
+    for u, v in ((7,3),(13,2)):
+        c.line(PRINT_LIGHT, u,v+1, u+2,v+1)
+        c.line(PRINT_BASE, u,v, u+2,v)
+    c.polygon(PRINT_TOP, 15,0, 16,-7, 19,-6, 18,-2, 21,-1, 22,-5, 25,-4,
               24,4, 22,5, 17,3, edge=INK)
     c.line(RED, 16,0, 18,2, 22,4)
     c.line("fff3a4", 17,-5, 17,-2)
@@ -357,14 +370,14 @@ def fork_model(image):
 
 def laptop_app(image, step):
     c = Display(image,133,38)
-    c.polygon("bfeaf0", 0,0, 37,0, 37,23, 0,23)
-    c.polygon("4a9db1", 0,0, 37,0, 37,2, 0,2)
+    c.polygon("d6f0fc", 0,0, 37,0, 37,23, 0,23)
+    c.polygon("3977ac", 0,0, 37,0, 37,2, 0,2)
     for x,color in [(1,"ff6d54"),(3,"ffdc72"),(5,"b9ffd6")]:
         c.line(color, x,1, x,1)
     c.line("d5fbfa", 16,1, 22,1)
 
     if step in (0,1):
-        c.polygon("86c9d2", 0,3, 4,3, 4,23, 0,23)
+        c.polygon("8ec3e8", 0,3, 4,3, 4,23, 0,23)
         for y in (5,9,13,17,21):
             c.line("316780", 1,y, 3,y)
         fork_model(image)
@@ -374,16 +387,16 @@ def laptop_app(image, step):
         c.polygon("38556b", 0,3, 4,3, 4,23, 0,23)
         for y in (5,8,11,14):
             c.line("95cdd7", 1,y, 3,y)
-        c.polygon("2b6195", 15,5, 34,5, 34,11, 33,11, 33,13, 30,11, 15,11)
-        c.line("c5edff", 17,7, 31,7)
-        c.line("c5edff", 17,9, 25,9)
+        c.polygon("ffdf58", 15,5, 34,5, 34,11, 33,11, 33,13, 30,11, 15,11)
+        c.line("82501f", 17,7, 31,7)
+        c.line("82501f", 17,9, 25,9)
         if step >= 3:
-            c.polygon("a5e4d8", 8,13, 27,13, 27,19, 12,19, 9,21, 9,19, 8,19)
-            c.line("1d6e6b", 10,15, 24,15)
-            c.line("1d6e6b", 10,17, 20,17)
+            c.polygon("1d63b8", 8,13, 27,13, 27,19, 12,19, 9,21, 9,19, 8,19)
+            c.line("e3f4ff", 10,15, 24,15)
+            c.line("e3f4ff", 10,17, 20,17)
         else:
             for x in (10,13,16):
-                c.line("389087", x,16, x+1,16)
+                c.line("1d63b8", x,16, x+1,16)
 
     if step in (1,4):
         c.polygon(INK, 6,9, 8,7, 30,7, 32,9, 32,16, 30,18, 8,18, 6,16)
@@ -392,7 +405,7 @@ def laptop_app(image, step):
         c.polygon(ORANGE, 9,11, 11,10, 13,11, 13,14, 9,14)
         c.polygon("df5126", 11,12, 13,11, 13,14, 11,14)
         c.line("ffedaa", 9,11, 11,12, 13,11)
-        c.polygon("20ad92", 17,10, 21,10, 21,14, 19,14, 18,15, 18,14, 17,14)
+        c.polygon("25a5d2", 17,10, 21,10, 21,14, 19,14, 18,15, 18,14, 17,14)
         c.polygon("55a5f8", 25,10, 29,10, 29,14, 25,14)
         c.line("def1f5", 26,12, 28,12)
 
@@ -420,7 +433,7 @@ def shoes(room):
     c = room.cel(96,104)
     c.polygon("27364f", -4,-15, 25,-14, 36,-9, 37,9, 24,14, 18,1, 2,3, edge=INK)
     c.polygon("334e6b", 25,-10, 33,-9, 35,-6, 35,8, 29,9, 28,-4)
-    c.polygon("f27b38", 25,6, 34,6, 41,13, 40,17, 32,18, 25,14, edge=INK)
+    c.polygon("f0572c", 25,6, 34,6, 41,13, 40,17, 32,18, 25,14, edge=INK)
     c.line(IVORY, 26,13, 33,16, 39,15, w=2)
     c.polygon("2f4862", -12,-7, 9,-12, 28,-3, 30,15, 14,19, 11,6, -5,5, -12,1, edge=INK)
     c.polygon("547790", -2,-8, 8,-11, 25,-3, 28,0, 17,-1, 4,-3)
@@ -439,9 +452,9 @@ def shoes(room):
 
 # One character per room pixel. Dots let the layer below show through.
 DYES = {key: (*bytes.fromhex(color), 255) for key, color in {
-    'k':INK, 'p':"422e3a", 'b':"69423d", 'h':"95705a", 't':"dbb985",
+    'k':INK, 'p':"3e2c25", 'b':"69412e", 'h':"976544", 't':"e4b57d",
     's':"bc5e49", 'm':"ec875d", 'f':"ffbe80", 'l':"ffdf9a", 'w':"fff1c2",
-    'v':"1d2639", 'n':"30415a", 'd':"476480", 'a':"809aab", 'r':RED,
+    'v':"152f47", 'n':"155188", 'd':"2776b6", 'a':"7cbae1", 'r':RED,
     'u':"c77355", 'j':"e89563", 'c':"f79162",
 }.items()}
 
@@ -781,9 +794,9 @@ def typing(room):
     torso(room,94,63)
     face(room,93,50)
     c = room.cel(84,118)
-    c.polygon("873335",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
+    c.polygon("822414",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
         -11,-26,-10,-16,-16,-10,-22,-12,-28,-19,-31,-42,edge=INK)
-    c.polygon("e43e26",-29,-55,-25,-60,-19,-60,-11,-55,-7,-49,-8,-37,-13,-25,-12,-15,-16,-13,
+    c.polygon("de3020",-29,-55,-25,-60,-19,-60,-11,-55,-7,-49,-8,-37,-13,-25,-12,-15,-16,-13,
         -20,-14,-26,-19,-29,-39)
     c.polygon(ORANGE, -27,-56, -24,-60, -19,-60, -11,-55, -7,-50, -8,-41, -11,-44, -13,-51, -19,-54)
     c.line("ffd179", -26,-58, -23,-59, -19,-59, -13,-56)
@@ -801,7 +814,7 @@ def typing(room):
 
 def printer(room):
     c = room.cel(239,125)
-    c.polygon("a76649", -47,-12, -32,-28, 26,-13, 3,2, -9,4)
+    c.polygon("9a5428", -47,-12, -32,-28, 26,-13, 3,2, -9,4)
     c.box(0,0,40,28,24,"dfa261","a85734","683835")
     c.box(1,-22,42,30,4,"f7bf7b","da7042","9a4e34")
     c.line("ffdd8e", -39,-45, 1,-25, 29,-39)
@@ -812,7 +825,7 @@ def printer(room):
     c.polygon("905442", 21,-26, 23,-27, 23,-16, 21,-15)
     c.line(IVORY, 4,-13, 9,-15)
     c.line(MINT, 15,-19, 18,-21)
-    c.box(0,-27,38,26,50,"627689","2f3248","242b40")
+    c.box(0,-27,38,26,50,"6c818b","313840","1c222c")
     c.line("b5c3c3", -37,-95, -13,-107, 24,-89)
     c.line("9da9ad", -37,-94, 0,-76)
     c.polygon("3b4e63", 3,-74, 23,-84, 23,-41, 3,-31, edge=INK)
@@ -822,12 +835,12 @@ def printer(room):
     for j in range(4):
         c.line("59839a", 13,-53+j*2, 19,-56+j*2)
     c.polygon("778591", -34,-91, -3,-76, -3,-30, -34,-46, edge=INK)
-    c.polygon("12536a", -33,-88, -5,-74, -5,-36, -33,-50, edge=INK)
-    c.polygon("188299", -31,-86, -6,-73, -6,-48, -17,-53, -31,-53)
+    c.polygon("173e69", -33,-88, -5,-74, -5,-36, -33,-50, edge=INK)
+    c.polygon("1f63a2", -31,-86, -6,-73, -6,-48, -17,-53, -31,-53)
     c.polygon("224559", -31,-79, -26,-77, -26,-55, -31,-54)
-    c.polygon("62bcc1", -30,-86, -27,-85, -27,-55, -30,-54)
+    c.polygon("6daddd", -30,-86, -27,-85, -27,-55, -30,-54)
     c.polygon(MINT, -12,-76, -8,-74, -8,-49, -12,-50)
-    c.polygon("74c1bd", -33,-58, -12,-54, -5,-48, -5,-39, -33,-51)
+    c.polygon("62a3dd", -33,-58, -12,-54, -5,-48, -5,-39, -33,-51)
     c.polygon("e5893c", -33,-56, -22,-61, -5,-53, -5,-44, -12,-41, -33,-52, edge=INK)
     c.polygon("ffd061", -32,-56, -22,-60, -6,-52, -6,-47, -12,-44)
     c.line("ffe875", -32,-54, -12,-44, -6,-47)
@@ -835,11 +848,11 @@ def printer(room):
     c.rect(INK, -22,-55, -20,-50)
     c.line("7a8791", -20,-52, -12,-54)
     c.line("defee8", -32,-84, -6,-71, w=2)
-    c.line("7adacc", -32,-81, -6,-68)
+    c.line("7dd4f7", -32,-81, -6,-68)
     c.line("18243c", -33,-78, -6,-65, w=2)
     c.line("4e8b9e", -31,-75, -6,-63)
-    c.polygon("498496", -32,-64, -23,-74, -19,-72, -32,-58)
-    c.line("58b5c1", -32,-60, -22,-72)
+    c.polygon("3674a7", -32,-64, -23,-74, -19,-72, -32,-58)
+    c.line("4d98de", -32,-60, -22,-72)
     c.line("84c5c4", -13,-47, -7,-54)
     c.line("9cbdc0", -33,-89, -6,-76)
     c.line("a3bfb9", -30,-46, -16,-39)
@@ -849,6 +862,14 @@ def printer(room):
     c.line("769aac", -1,-70, -1,-33)
     c.rect("2c3246", -4,-64, -2,-57, edge=INK)
     c.rect("a5c0c1", -4,-64, -4,-60)
+    # The red bracket sits on the gold build plate beneath the moving nozzle.
+    c.polygon(PRINT_SIDE, -28,-55, -21,-58, -12,-54, -12,-50, -19,-47, -28,-51, edge=INK)
+    c.polygon(PRINT_TOP, -27,-55, -21,-57, -13,-54, -19,-51)
+    c.line(PRINT_LIGHT, -27,-55, -19,-51, -13,-54)
+    c.line(PRINT_BASE, -23,-55, -22,-55)
+    c.line(PRINT_BASE, -19,-53, -18,-53)
+    c.line(RED, -26,-53, -19,-50)
+    c.rect(INK, -16,-52, -15,-49)
     c.polygon("5c6678", -40,-99, -27,-93, -27,-84, -40,-90, edge=INK)
     c.polygon("13283f", -39,-98, -28,-93, -28,-86, -39,-91)
     c.line("7cfde5", -38,-96, -32,-93)
@@ -866,9 +887,9 @@ def printer(room):
     c.line("ff813b", -11,-107, -2,-103)
     c.line("bc3629", -12,-100, -4,-96)
     c.line("802531", -9,-94, 0,-89)
-    c.oval("f64c25", -6,-111, 11,-87, edge=INK)
+    c.oval(PRINT_TOP, -6,-111, 11,-87, edge=INK)
     c.oval("ff953d", -5,-110, 9,-89)
-    c.oval("d23b23", -3,-108, 8,-90)
+    c.oval(RED, -3,-108, 8,-90)
     c.oval("9b332c", -1,-105, 7,-92)
     c.oval("252337", -1,-104, 6,-94)
     c.oval("76869a", 0,-102, 4,-95)
@@ -887,6 +908,7 @@ def printer(room):
     c.line("ff7735", -2,4, 1,5)
     c.rect(INK, -1,5, 0,7)
     c.rect("d5f2dc", -1,7, 0,7)
+    c.line("fbb740", -1,8, -1,10)
 
 
 def rose(room, x, y):
@@ -894,12 +916,20 @@ def rose(room, x, y):
     c.oval("975e47", -15,-6, 27,4)
     c.oval("b9714b", 10,-15, 39,-2)
     c.oval("704641", -8,-8, 27,1)
-    c = room.cel(x,y,("tail",1.8,
-        "0%,80%{transform:translateY(0)}10%,40%,60%{transform:translateY(-2px)}"
-        "20%,50%,70%{transform:translateY(2px)}30%{transform:translateY(-1px)}"))
-    c.polygon("242637", 22,-17, 33,-15, 38,-17, 44,-24, 47,-31, 49,-31, 50,-26, 48,-19, 44,-13, 37,-9, 28,-8, 22,-10, edge=INK)
-    c.line("415166", 31,-14, 38,-15, 45,-23, 47,-28, w=2)
-    c.line("768897", 39,-16, 44,-22)
+
+    def wag(image, pose):
+        c = Cel(image, x, y)
+        dx, dy = ((0, 0), (-3, -2), (2, 4))[pose]
+        c.polygon("242637", 22,-17, 33,-15, 38,-17, 44+dx,-24+dy, 47+dx,-31+dy,
+                  49+dx,-31+dy, 50+dx,-26+dy, 48+dx,-19+dy, 44,-13+dy//2, 37,-9,
+                  28,-8, 22,-10, edge=INK)
+        c.line("415166", 31,-14, 38,-15, 45+dx,-23+dy, 47+dx,-28+dy, w=2)
+        c.line("768897", 39,-16, 44+dx,-22+dy)
+
+    room.poses("tail", 4, {
+        0:0, 5:1, 8:0, 11:2, 14:0, 17:1, 20:0, 23:2, 26:0,
+        65:1, 68:0, 72:2, 75:0, 78:1, 82:0,
+    }, wag)
     c = room.cel(x,y)
     c.polygon("232636",-9,-32,4,-41,16,-32,22,-28,31,-27,36,-23,37,-14,
         32,-7,21,-5,13,-6,5,-10,-9,-13,edge="171929")
@@ -944,10 +974,19 @@ def rose(room, x, y):
     c.polygon("182030", -17,-41, -12,-40, -8,-37, -1,-42, 4,-41, 8,-37, 5,-30, -4,-28, -14,-34)
     c.line("77818d", -15,-44, -12,-45, -10,-44)
     c.line("768493", -4,-45, 0,-46, 3,-45)
-    for a,b in ((-14,-41),(-2,-42)):
-        c.oval("0a101b", a-2,b-2, a+2,b+3)
-        c.line("bf7951", a-1,b+2, a+1,b+2)
-        c.rect("ffefcb", a-1,b-1, a,b)
+
+    def glance(image, blink):
+        c = Cel(image, x, y)
+        for a,b in ((-14,-41),(-2,-42)):
+            if blink:
+                c.line("10151e", a-2,b, a,b+1, a+2,b, w=2)
+            else:
+                c.oval("0a101b", a-2,b-2, a+2,b+3)
+                c.line("bf7951", a-1,b+2, a+1,b+2)
+                c.rect("ffefcb", a-1,b-1, a,b)
+
+    room.poses("blink", 7, {0:0, 30:1, 32:0, 75:1, 77:0}, glance)
+    c = room.cel(x,y)
     c.polygon("090e1d", -17,-35, 1,-35, 0,-29, -7,-26, -14,-27, -18,-31)
     c.polygon("d23c39", -15,-31, -9,-30, -8,-27, -10,-24, -14,-24, -16,-26, edge="261c2b")
     c.line("ff8674", -14,-28, -14,-26, -12,-25, -10,-26)
@@ -964,11 +1003,11 @@ def rose(room, x, y):
 def ball(room, x, y):
     c = room.cel(x,y)
     c.oval("905343", -7,-4, 9,1)
-    c.oval("a6ad34", -7,-13, 6,0, edge=INK)
-    c.oval("dcdb39", -6,-12, 4,-2)
+    c.oval("d2a61a", -7,-13, 6,0, edge=INK)
+    c.oval("f7da16", -6,-12, 4,-2)
     c.line("ffffb1", -6,-10, -3,-9, -2,-6, -3,-4, -5,-3)
     c.line("ffffad", 5,-9, 2,-7, 1,-5, 2,-2)
-    c.line("fff68d", -3,-11, 0,-11)
+    c.line("fff289", -3,-11, 0,-11)
 
 
 def ladderback(room, x, y):
@@ -998,8 +1037,8 @@ def dining_table(room):
         c.box(x,y,7,7,41,"764433","753c30","402735")
         c.line("9b5537", x-5,y-13, x-5,y-4)
         c.line("bd6a3d", x-6,y-21, x-6,y-14)
-    c.box(162,138,84,64,12,"553031","4d2530","38202a")
-    c.box(164,134,92,72,6,"83503d","693033","452331")
+    c.box(162,138,84,64,12,"562814","4b2217","39201a")
+    c.box(164,134,92,72,6,"814026","612b17","3f241d")
     c.line("bf7044", 74,83, 164,129, 234,94)
     c.line("945635", 74,86, 164,132)
     c.line("4a282c", 166,131, 234,97)
@@ -1011,7 +1050,7 @@ def dining_table(room):
         x = 73 + i * 2
         s = rng.randrange(0,68,2)
         w = rng.randrange(20,90-s,2)
-        c.line(rng.choice(("93533b","a46241","6e3d35","8f4b37")),x+s,y+s//2,x+s+w,y+(s+w)//2)
+        c.line(rng.choice(("985832","ae6837","70321e","984d29")),x+s,y+s//2,x+s+w,y+(s+w)//2)
     for i in (17,34,51,68):
         c.line("592f32", 73+i,82-i//2, 162+i,127-i//2)
     c.polygon("613532", 78,80, 140,50, 205,82, 146,112)
@@ -1020,37 +1059,40 @@ def dining_table(room):
 
 def mat(room):
     c = room.cel(148,116)
-    c.box(0,0,72,56,1,"3179a5","235284","0b3351")
+    c.box(0,0,72,56,1,"1f62a6","144077","0b3351")
     c.line("7bb4cc", -70,-37, -16,-64, 54,-29, 0,-2, -70,-37)
     for i in range(4,70,6):
-        c.line("468eb4", -i,-i//2-2, 52-i,-i//2-28)
+        c.line("377cbd", -i,-i//2-2, 52-i,-i//2-28)
     for i in range(6,54,6):
-        c.line("4989af", i,-i//2-2, i-68,-i//2-36)
+        c.line("3175b8", i,-i//2-2, i-68,-i//2-36)
     for i in range(2,69,2):
         c.line("a2d2d6",-i,-i//2-2,-i+(3 if i%10==0 else 1),-i//2-(4 if i%10==0 else 3))
     c.line("94cad6", 1,-6, 13,-12, 2,-18, -10,-12, 1,-6)
     c.line("94cad6", -6,-11, 6,-16)
     c.line("94cad6", -5,-10, 5,-15)
     c.line("b2e1df", 1,-9, 8,-12)
-    c.polygon("1c567c", -52,-41, -41,-47, -13,-34, -24,-27)
-    c.polygon("1c567c", -41,-49, -30,-55, -1,-41, -12,-35)
+    c.polygon("174580", -52,-41, -41,-47, -13,-34, -24,-27)
+    c.polygon("174580", -41,-49, -30,-55, -1,-41, -12,-35)
 
 
 def tabletop_prints(room):
-    for x,y in [(100,81),(113,74)]:
+    for x,y,lean in [(100,81,5),(113,74,2)]:
         c = room.cel(x,y)
         c.polygon("294561", -2,1, 6,-3, 30,9, 22,14)
-        c.box(21,12,22,8,2,"55576a","282735","222633")
-        c.line("a9a09e", 0,-2, 21,8)
-        c.polygon("242335", 20,11, 20,3, 23,2, 23,7, 26,6, 26,1, 29,0, 29,8, edge="101829")
-        c.line("747586", 20,3, 22,2)
-        c.line("929496", 26,1, 28,0)
-        c.line("858ba3", 21,4, 21,9)
-        c.line("aba7a4", 2,-2, 21,7)
-        c.line("bec8c1", 27,1, 28,0)
-        c.line("60657a", 27,2, 27,6)
-        if x==90:
-            c.line("9d948d", 23,4, 24,6, 25,3)
+        c.box(21,12,22,8,2,"7a8191","343342","222633")
+        c.line("ccd0c9", 1,-1, 20,8)
+        for u,v in ((9,0),(16,4)):
+            c.oval("c1c8d0", u-2,v, u+2,v+2)
+            c.oval("262b36", u-2,v-1, u+2,v+1)
+            c.line("141829", u-1,v, u+1,v)
+        # The two trials have the same mounting holes and different fork angles.
+        dx, dy = lean, lean//2
+        c.polygon("343744", 20,11, 20+dx,3+dy, 23+dx,2+dy, 24,7, 27,6,
+                  26+dx,1+dy, 29+dx,dy, 29,8, edge="101829")
+        c.line("b7c3cf", 20+dx,3+dy, 22+dx,2+dy)
+        c.line("b7c3cf", 26+dx,1+dy, 28+dx,dy)
+        c.line("7b8795", 21+dx,4+dy, 21,9)
+        c.line("656d7e", 27+dx,2+dy, 27,6)
     # A little white elbow with a blue collar and its tube.
     c = room.cel(150,88)
     c.oval("294c75", -10,-4, 22,5)
@@ -1194,17 +1236,23 @@ ELBOW = """
 def held_part(image, x, y):
     c = Cel(image,x,y)
     # The print is held upside down, open end toward the tube.
-    c.polygon("151825", 0,-26, 28,-33, 41,-30, 43,-27, 12,-17, -1,-22, edge="161622")
-    c.polygon("53566a", 0,-26, 27,-34, 41,-30, 11,-21, edge=INK)
-    c.line("999798", 2,-26, 27,-32, 38,-30)
-    c.line("747985", 14,-22, 38,-29)
-    c.polygon("292835", 25,-25, 43,-30, 43,-12, 37,-10, 36,-21, 33,-20, 32,-8, 26,-6, edge="171928")
-    c.polygon("464858", 27,-24, 41,-28, 41,-25, 35,-24, 31,-22, 29,-11, 27,-9)
-    c.line("adb4b1", 26,-24, 40,-28)
-    c.line("8d939f", 39,-24, 39,-16)
-    c.line("626175", 27,-21, 27,-11)
-    c.line("6f7285", 38,-23, 38,-13)
-    c.line("151322", 32,-12, 34,-21, 36,-21)
+    c.polygon(PRINT_BASE, 0,-26, 28,-33, 41,-30, 43,-27, 12,-17, -1,-22, edge=INK)
+    c.polygon(PRINT_TOP, 0,-26, 27,-34, 41,-30, 11,-21, edge=INK)
+    c.line(PRINT_LIGHT, 2,-26, 27,-33, 38,-30)
+    c.line("ff8e54", 14,-22, 38,-29)
+    c.line(RED, 13,-19, 27,-23)
+    for u, v in ((14,-26),(26,-29)):
+        c.oval(PRINT_LIGHT, u,v, u+5,v+2)
+        c.oval(PRINT_BASE, u,v-1, u+5,v+1)
+        c.line(INK, u+1,v, u+3,v)
+    c.polygon(PRINT_SIDE, 25,-25, 43,-30, 43,-12, 37,-10, 36,-21, 33,-20,
+              32,-8, 26,-6, edge=INK)
+    c.polygon(RED, 27,-24, 41,-28, 41,-25, 34,-23, 31,-21, 30,-10, 27,-8)
+    c.line(PRINT_LIGHT, 26,-24, 41,-29)
+    c.line(PRINT_TOP, 38,-24, 38,-13)
+    c.line(PRINT_LIGHT, 27,-21, 27,-11)
+    c.line(PRINT_BASE, 31,-9, 32,-21, 36,-22, 37,-13)
+    c.line(PRINT_SIDE, 27,-16, 31,-17)
 
 
 def raised_arm(image, lift):
@@ -1269,13 +1317,15 @@ def camera(room):
         c.oval("818489", 12,-51+5*i, 14,-49+5*i)
     c.polygon("3c4659", 14,-52, 40,-46, 40,-29, 14,-34, edge=INK)
     c.polygon("a9d4cc", 16,-49, 38,-44, 38,-32, 16,-36, edge=INK)
-    c.polygon("485269", 17,-38, 22,-42, 26,-42, 27,-35, 17,-37)
+    c.polygon("155188", 17,-38, 22,-42, 26,-42, 27,-35, 17,-37)
     c.oval(SKIN, 19,-47, 26,-40, edge="955648")
     c.rect(INK, 23,-44, 23,-43)
     c.rect(INK, 25,-44, 25,-43)
     c.line(BLUSH, 26,-40, 30,-41, w=2)
-    c.line(INK, 28,-41, 35,-40, 35,-36, w=2)
-    c.line(INK, 32,-40, 32,-37, w=2)
+    c.line(PRINT_BASE, 28,-41, 35,-40, 35,-36, w=2)
+    c.line(PRINT_BASE, 32,-40, 32,-37, w=2)
+    c.line(PRINT_TOP, 28,-42, 35,-41)
+    c.line(RED, 32,-40, 32,-37)
     c.line("ccd3ae", 15,-51, 39,-45)
     c = room.cel(212,91,("record",2.6,"0%,100%{opacity:1}55%{opacity:.45}"))
     c.oval("ff482e", -17,-48, -14,-45)

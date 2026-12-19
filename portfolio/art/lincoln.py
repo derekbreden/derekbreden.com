@@ -11,21 +11,21 @@ OUT = Path(__file__).resolve().parents[2] / "site/art/lincoln.png"
 SIZE = (240, 52)
 # Sky, limestone and brick, glass, foliage, gilding.
 INK = {
-    ".": "000000", "W": "fffef0", "w": "fffbce", "a": "ffdf90", "b": "efca87",
-    "L": "ffe1a1", "l": "f7c481", "s": "e49d68", "r": "c97554", "R": "975963",
-    "h": "ddc099", "H": "c7aea0", "B": "a1b7bb", "c": "7f9dad", "C": "617694",
-    "D": "4c506b", "K": "282437", "i": "bde1d3", "I": "fff6cc",
-    "j": "d9d47a", "J": "b6bd68", "g": "8fa859", "G": "648958", "p": "476b57",
-    "P": "334c48", "Y": "ffe162", "y": "ffb332", "o": "f07830", "F": "e5523e",
+    ".": "000000", "W": "fffdf0", "w": "fff3aa", "a": "ffc852", "b": "efaf4c",
+    "L": "ffe8a6", "l": "ffbe61", "s": "e79045", "r": "c35532", "R": "883929",
+    "h": "eab674", "H": "c78f62", "B": "8cbcd3", "c": "5184a6", "C": "315277",
+    "D": "2b3642", "K": "211d1c", "i": "bce5f2", "I": "fff8cf",
+    "j": "e2d351", "J": "b6be44", "g": "86a63a", "G": "49843b", "p": "27603e",
+    "P": "203e2e", "Y": "ffe866", "y": "ffb426", "o": "ff721c", "F": "e03c28",
 }
 PENS = {symbol: index for index, symbol in enumerate(INK)}
 NIGHT = {
-    "W": "68628c", "w": "545078", "a": "4c476e", "b": "584c75",
-    "L": "ba8e86", "l": "8c6481", "s": "654d73", "r": "473655", "R": "322945",
-    "h": "494468", "H": "38365b", "B": "686494", "c": "474b7b", "C": "373357",
-    "D": "201d37", "K": "18152d", "i": "9ba4dd", "I": "ffda90",
-    "j": "648882", "J": "486976", "g": "34506a", "G": "293956", "p": "202845",
-    "P": "1f1c3c", "Y": "fff4be", "y": "ffb861", "o": "e2794c",
+    "W": "4a5a69", "w": "424d55", "a": "423e3a", "b": "443a32",
+    "L": "d8a161", "l": "9b6c41", "s": "69513c", "r": "48372c", "R": "271f22",
+    "h": "394453", "H": "293549", "B": "526d92", "c": "3c516e", "C": "233654",
+    "D": "152131", "K": "111624", "i": "8fc8ef", "I": "ffcf75",
+    "j": "62908f", "J": "386e70", "g": "255259", "G": "1a3d48", "p": "142a38",
+    "P": "111c24", "Y": "fff4be", "y": "f7d917", "o": "ff7a38",
 }
 skyline = Image.new("P", SIZE)
 skyline.putpalette(bytes.fromhex("".join(INK.values())))
@@ -321,6 +321,23 @@ def park():
         sprite(x, y - 2, ["..I", "Y.G", "gGg"])
 
 
+def sunlight():
+    # The nearest cloud cuts across the lower edge of the sun.
+    sprite(196, 2, [
+        "....WWWWW....",
+        "..WWWWWWWWW..",
+        ".WWWWWWWWWWW.",
+        ".WWWWWWWWWWW.",
+        "WWWWWWWWWWWWW",
+        "WWWWWWWWWWWWW",
+        "WWWWWWWWWWWWW",
+        ".WWWWWWWWWWW.",
+    ])
+    dash("w", 193, 10, 19)
+    dash("w", 211, 8, 7)
+    dash("W", 190, 8, 4)
+
+
 def night():
     skyline.putpalette(bytes.fromhex("".join(NIGHT.get(k, v) for k, v in INK.items())))
     for x, y in [(18,4), (27,9), (53,3), (122,5), (137,12), (174,6), (221,5), (237,20)]:
@@ -343,6 +360,10 @@ if __name__ == "__main__":
     downtown()
     park()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    skyline.save(OUT, transparency=0, optimize=True)
+    daylight = skyline.copy()
     night()
     skyline.save(OUT.with_name("lincoln-night.png"), transparency=0, optimize=True)
+    skyline = daylight
+    draw = ImageDraw.Draw(skyline)
+    sunlight()
+    skyline.save(OUT, transparency=0, optimize=True)

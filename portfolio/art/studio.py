@@ -2,8 +2,7 @@
 """Draw the two rooms on the front page. Run with Python 3 and Pillow.
 
 One pixel grid, a light from the left and a two-across, one-up projection.
-Still layers share an image. Each animated cel has its own registration point
-so the SVG player can move it a whole pixel at a time.
+Rigid objects move in whole pixels. Jointed gestures use a strip of poses.
 """
 
 import base64
@@ -83,13 +82,20 @@ class Room:
 
     def cel(self, x=0, y=0, motion=None):
         if motion or not self.layers or self.layers[-1][1]:
-            self.layers.append((Image.new("RGBA", SIZE), motion))
-        return Cel(self.layers[-1][0], x, y)
+            self.layers.append(([Image.new("RGBA", SIZE)], motion))
+        return Cel(self.layers[-1][0][0], x, y)
+
+    def poses(self, key, seconds, cues, draw):
+        """Each cue selects a whole pose, including the hand and anything it carries."""
+        images = [Image.new("RGBA", SIZE) for _ in range(max(cues.values()) + 1)]
+        for index, image in enumerate(images):
+            draw(image, index)
+        self.layers.append((images, (key, seconds, cues)))
 
     def share(self):
         still = Image.new("RGBA", SIZE)
-        for layer, _ in self.layers:
-            still.alpha_composite(layer)
+        for poses, _ in self.layers:
+            still.alpha_composite(poses[0])
         still = still.resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
         social = Image.new("RGB", (1200, 630), "#f8f6ef")
         social.paste(still, ((1200 - still.width) // 2, (630 - still.height) // 2), still)
@@ -101,19 +107,37 @@ class Room:
         name = self.name
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-{name}" viewBox="0 0 288 196">']
         style = []
-        for image, motion in self.layers:
-            x, y, r, b = image.getbbox()
+        for poses, motion in self.layers:
+            left, top, right, bottom = zip(*(pose.getbbox() for pose in poses))
+            x, y, r, b = min(left), min(top), max(right), max(bottom)
+            w, h = r-x, b-y
+            strip = len(poses) > 1
+            if strip:
+                # A transparent row either side keeps the next pose out of fractional crops.
+                h += 2
+                y -= 1
+                image = Image.new("RGBA", (w, h * len(poses)))
+                for i, pose in enumerate(poses):
+                    image.paste(pose.crop((x, y, r, y+h)), (0, h*i))
+                parts.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" overflow="hidden">')
+                x = y = 0
+            else:
+                image = poses[0].crop((x, y, r, b))
             data = BytesIO()
-            indexed(image.crop((x, y, r, b))).save(data, "PNG", optimize=True)
+            indexed(image).save(data, "PNG", optimize=True)
             src = base64.b64encode(data.getvalue()).decode()
             cls = ""
             if motion:
                 key, seconds, frames = motion
+                if strip:
+                    frames = ''.join(f'{pct}%{{transform:translateY({-i*h}px)}}' for pct,i in frames.items())
                 cls = f' class="cel-{key}"'
                 anim = f"studio-{name}-{key}"
                 style.append(f'@keyframes {anim}{{{frames}}}')
                 style.append(f'.studio-{name} .cel-{key}{{animation:{anim} {seconds}s steps(1,end) infinite}}')
-            parts.append(f'<image{cls} x="{x}" y="{y}" width="{r-x}" height="{b-y}" style="image-rendering:pixelated" href="data:image/png;base64,{src}"/>')
+            parts.append(f'<image{cls} x="{x}" y="{y}" width="{w}" height="{image.height}" style="image-rendering:pixelated" href="data:image/png;base64,{src}"/>')
+            if strip:
+                parts.append('</svg>')
         style.append('.is-paused .studio-art image,.studio-art.is-paused image{animation-play-state:paused}')
         style.append('@media(prefers-reduced-motion:reduce){.studio-art image{animation:none!important}}')
         parts.insert(1, '<style>' + ''.join(style) + '</style>')
@@ -232,6 +256,9 @@ def desk(room):
     c.line("ffdf89", 98,66, 174,104, 222,80)
     c.line("ffaf5b", 98,68, 173,105)
     c.polygon("b26b40", 108,69, 150,50, 216,82, 176,102)
+    # The wrists cast a shadow across the front edge of the desk.
+    c.polygon("76443f", 111,73, 144,90, 144,94, 111,77)
+    c.line("955948", 111,74, 144,91)
     c = room.cel(-2,2)
     c.polygon("244660", 116,74, 137,64, 189,90, 169,100, edge=INK)
     c.line("4e95a1", 118,74, 137,65, 187,90)
@@ -416,32 +443,53 @@ def face(room, x, y):
         c.rect("d38b56", a+2,6, a+w-1,6)
 
 
+def far_keys(image, lift):
+    c = Cel(image,-4,-1)
+    y = 72-lift
+    c.polygon(SHADE, 111,79, 118,77, 130,y+3, 137,y, 143,y, 149,y+2,
+              151,77, 150,79, 147,79, 146,80, 142,80, 139,79, 134,y+8,
+              119,84, 112,84, edge=INK)
+    c.polygon(BLUSH, 114,80, 120,78, 131,y+4, 137,y+1, 143,y+1, 148,y+3,
+              150,77, 147,78, 142,79, 136,y+6, 130,y+7, 120,83, 114,83)
+    c.polygon(SKIN, 117,79, 130,y+4, 138,y+1, 143,y+1, 147,y+3,
+              139,y+3, 132,y+6, 118,82)
+    c.line(LIGHT, 121,78, 132,y+4, 138,y+1, 143,y+1)
+    c.line("934838", 145,y+4, 147,78)
+    c.line("934838", 141,y+5, 143,79)
+
+
+def near_keys(image, lift):
+    c = Cel(image,0,0)
+    y = 83-lift
+    c.polygon(SHADE, 80,89, 94,87, 98,91, 118,y+3, 126,y+1, 134,y-1,
+              141,y-1, 146,y+1, 148,y+4, 147,y+6, 144,y+6, 142,y+7,
+              137,y+7, 134,y+6, 126,y+8, 122,y+8, 107,99, 98,102,
+              91,102, 86,100, 82,96, 80,93, edge=INK)
+    c.polygon(BLUSH, 81,90, 93,88, 97,92, 118,y+4, 125,y+3, 135,y,
+              141,y, 145,y+2, 147,y+4, 146,y+5, 142,y+6, 135,y+5,
+              123,y+7, 105,98, 96,100, 90,100, 85,96, 82,93)
+    c.polygon(SKIN, 84,91, 92,89, 96,93, 117,y+4, 127,y+2, 135,y,
+              141,y, 145,y+2, 138,y+2, 130,y+5, 120,y+5, 104,96,
+              95,98, 90,97, 86,95)
+    c.line(LIGHT, 93,93, 96,92, 99,92, 118,y+4)
+    c.line(LIGHT, 127,y+2, 135,y, 140,y)
+    c.line("d46c4b", 95,90, 96,92, 94,93)
+    c.line(SHADE, 143,y+2, 145,y+5)
+    c.line(SHADE, 139,y+3, 141,y+6)
+    c.line(SHADE, 135,y+4, 137,y+6)
+    c.polygon(INK, 115,y+4, 121,y+2, 125,y+4, 127,y+8, 119,y+11, 118,y+7)
+    c.polygon("466275", 117,y+4, 121,y+3, 124,y+5, 124,y+7, 120,y+8)
+    c.polygon("94bbbd", 118,y+4, 121,y+3, 123,y+5, 120,y+6)
+
+
 def typing(room):
     swivel(room)
     shoes(room)
     c = room.cel(97,65)
-    c.polygon("3c5064", 2,4, 8,5, 14,7, 21,13, 18,23, 8,21, edge=INK)
+    c.polygon("3c5064", 2,4, 8,5, 14,7, 22,12, 17,22, 8,21, edge=INK)
     c.line("758698", 12,8, 18,13)
-    c = room.cel(100,62,("keys",1.6,"0%,28%,56%,88%{transform:translateY(0)}12%,48%,78%{transform:translateY(-1px)}"))
-    c.polygon(BLUSH, 17,15, 31,14, 37,11, 42,11, 47,13, 48,16, 46,19, 39,19, 36,18, 31,22, 15,25, edge=INK)
-    c.polygon(LIGHT, 19,16, 31,15, 38,12, 43,12, 46,14, 40,14, 34,17, 19,19)
-    c.line("9a4a40", 43,15, 44,18)
-    c.line("9a4a40", 40,16, 41,18)
+    room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
     torso(room,97,65)
-    c = room.cel(97,65)
-    c.polygon(SHADE, -17,23, -4,21, 1,26, 8,25, 9,33, -5,36, -11,35, -16,31, edge=INK)
-    c.polygon(BLUSH, -15,24, -6,22, -1,28, 4,29, 6,35, -8,35, -13,31)
-    c = room.cel(100,62,("type",1.6,"0%,17%,47%,75%,94%{transform:translateY(0)}8%,35%,62%,88%{transform:translateY(-1px)}"))
-    c.polygon(BLUSH,-2,27,15,24,25,21,33,20,39,20,44,22,45,25,43,28,34,28,31,26,26,27,
-        19,31,7,36,-2,37,-7,35,edge=INK)
-    c.polygon(SKIN, -6,28, 13,25, 23,23, 31,21, 39,21, 43,23, 39,24, 30,24, 19,29, 9,32, -4,34, -8,32)
-    c.line(LIGHT, -5,29, 14,25, 25,23, 33,21, 38,21)
-    c.line(INK, -10,35, -5,37, 4,37)
-    c.line(SHADE, 40,24, 41,27)
-    c.line(SHADE, 37,24, 38,27)
-    c.line(SHADE, 33,24, 35,27)
-    c.polygon(INK, 16,24, 21,22, 24,26, 23,29, 18,31)
-    c.polygon("80a9b0", 17,24, 20,23, 22,26, 19,27)
     face(room,96,49)
     c = room.cel(84,118)
     c.polygon("873335",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
@@ -459,6 +507,7 @@ def typing(room):
     c.line("4c4e66", -12,-17, -1,-24, 7,-19, w=2)
     c.oval(STEEL, -19,-20, -12,-13, edge=INK)
     c.oval("a38477", -17,-18, -15,-16)
+    room.poses("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
 
 
 def printer(room):
@@ -765,10 +814,9 @@ def presenter(room):
     dining_table(room)
     mat(room)
     tabletop_prints(room)
-    c = room.cel(82,49)
-    c.polygon("af5141", 18,13, 26,8, 40,6, 44,12, 43,20, 35,22, 21,20, edge=INK)
-    c.polygon(SKIN, 20,14, 26,10, 41,8, 39,17, 25,19)
-    c.line("ffdda5", 22,14, 26,11, 34,9)
+    room.poses("show", 5.6, {
+        0:0, 10:1, 14:2, 18:3, 23:4, 44:3, 66:4, 72:3, 75:2, 78:1, 85:0,
+    }, raised_arm)
     face(room,82,32)
     c = room.cel(82,32,("talk",3.2,
         "0%,7%,19%,31%,45%,64%,70%,90%,100%{opacity:0}"
@@ -776,35 +824,48 @@ def presenter(room):
     c.polygon("723535", 5,12, 9,13, 14,13, 16,12, 14,16, 11,17, 8,16)
     c.line(IVORY, 8,13, 13,13)
     c.line("f87256", 10,16, 13,16)
-    c = room.cel(82,51)
-    c.polygon(SHADE, -17,23, -6,21, 1,27, 6,36, -1,38, -11,36, -16,31, edge=INK)
-    c.polygon(BLUSH, -15,24, -6,22, -1,28, 4,29, 6,35, -8,35, -13,31)
-    c.polygon(BLUSH, -11,30, 12,21, 16,21, 22,26, 17,29, 6,31, -4,37, -8,36, edge=INK)
-    c.polygon(SKIN, -11,30, 10,23, 15,22, 20,26, 9,29, -2,34, -9,34)
-    c.line(LIGHT, -10,30, 10,23)
-    c.polygon(INK, 0,25, 5,23, 11,30, 5,32)
-    c.polygon("92b9c5", 1,25, 4,24, 7,27, 4,29)
-    c.polygon(SKIN, 11,23, 14,19, 19,17, 28,17, 31,19, 30,21, 22,22, 25,24, 24,27, 22,28, 19,27, 15,29, 12,28, edge=INK)
-    c.line(LIGHT, 14,21, 20,18, 28,18)
-    c.line(SHADE, 21,22, 18,24, 23,25)
-    c.line(SHADE, 17,26, 21,26)
+    pointing_hand(room)
 
 
-def held_print(room):
-    c = room.cel(123,60,("show",5.6,
-        "0%,100%{transform:translate(0,0)}14%{transform:translate(0,-2px)}"
-        "23%,66%{transform:translate(1px,-4px)}44%{transform:translate(0,-3px)}"
-        "76%{transform:translate(0,-1px)}85%{transform:translate(0,0)}"))
-    c.polygon(SHADE, -10,-1, 0,-17, 5,-20, 7,-14, 4,1, 2,6, -2,8, -9,7, -11,3, edge=INK)
-    c.polygon(BLUSH, -9,1, -1,-14, 4,-16, 5,-13, 3,0, 0,4, -6,6, -9,4)
-    c.polygon(SKIN, -9,0, -2,-12, 3,-15, 3,-9, -3,1, -6,3)
-    c.line(LIGHT, -8,-1, -1,-13, 3,-16)
-    c.polygon(BLUSH, -4,-16, -2,-24, 4,-29, 12,-30, 17,-25, 14,-16, 6,-11, -2,-12, edge=INK)
-    c.polygon(SKIN, -3,-17, -1,-23, 5,-28, 11,-28, 14,-25, 12,-17, 3,-14)
+def pointing_hand(room):
+    c = room.cel()
+    c.polygon(SHADE, 65,73, 78,71, 81,77, 92,74, 95,73, 100,73,
+              106,74, 108,76, 107,78, 100,78, 101,81, 99,83,
+              95,83, 92,82, 84,86, 78,89, 72,89, 68,87, 65,82, edge=INK)
+    c.polygon(BLUSH, 66,74, 77,72, 81,78, 91,75, 96,74, 104,75,
+              106,77, 98,77, 100,80, 98,82, 93,81, 84,84, 76,88,
+              71,87, 68,84, 66,79)
+    c.polygon(SKIN, 68,75, 76,73, 79,79, 92,75, 96,74, 104,75,
+              106,76, 99,77, 96,81, 93,80, 83,83, 74,86, 70,84, 68,81)
+    c.line(LIGHT, 77,80, 82,78, 92,75, 96,74, 100,74)
+    c.line("d46c4b", 79,77, 80,79, 78,80)
+    c.line(SHADE, 96,79, 98,78, 100,78)
+    c.line(SHADE, 97,81, 100,81)
+    c.polygon(INK, 82,77, 87,75, 91,77, 93,82, 87,85, 86,81)
+    c.polygon("466275", 84,77, 87,76, 90,78, 90,80, 87,81)
+    c.polygon("94bbbd", 85,77, 87,76, 89,78, 87,79)
+
+
+def raised_arm(image, lift):
+    # The wrist swings toward the shoulder as the print rises. The elbow lifts a pixel.
+    x, y = (125,124,123,121,119)[lift], 60-lift
+    e = 61 - lift//3
+    c = Cel(image,0,0)
+    c.polygon(SHADE, 99,62, 105,56, 112,e-5, x-3,y-17, x+7,y-17,
+              x+6,y-11, 123,e, 121,e+4, 117,e+6, 112,e+6, 102,65, edge=INK)
+    c.polygon(BLUSH, 101,62, 106,57, 113,e-4, x-2,y-16, x+6,y-16,
+              x+4,y-10, 121,e, 119,e+3, 115,e+5, 110,e+4, 103,64)
+    c.polygon(SKIN, 102,61, 106,58, 113,e-4, x-2,y-15, x+3,y-13,
+              118,e, 115,e+3, 111,e+2, 104,63)
+    c.line(LIGHT, 104,60, 107,58, 111,e-3)
+    c.line(LIGHT, 114,e-4, x-2,y-15)
+    c.line("d46c4b", 111,e-4, 112,e-3, 111,e-1)
+
+    c = Cel(image,x,y)
     # The print is held upside down, open end toward the tube.
     c.polygon("151825", 0,-26, 28,-33, 41,-30, 43,-27, 12,-17, -1,-22, edge="161622")
     c.polygon("53566a", 0,-26, 27,-34, 41,-30, 11,-21, edge=INK)
-    c.line("999798", 2,-26, 27,-33, 39,-30)
+    c.line("999798", 2,-26, 27,-32, 38,-30)
     c.line("747985", 14,-22, 38,-29)
     c.polygon("292835", 25,-25, 43,-30, 43,-12, 37,-10, 36,-21, 33,-20, 32,-8, 26,-6, edge="171928")
     c.polygon("464858", 27,-24, 41,-28, 41,-25, 35,-24, 31,-22, 29,-11, 27,-9)
@@ -813,8 +874,12 @@ def held_print(room):
     c.line("626175", 27,-21, 27,-11)
     c.line("6f7285", 38,-23, 38,-13)
     c.line("151322", 32,-12, 34,-21, 36,-21)
-    c.polygon(SKIN,-5,-22,-4,-29,0,-33,5,-33,11,-30,10,-27,7,-26,4,-28,2,-23,
-        12,-24,14,-22,13,-19,11,-18,12,-15,9,-12,1,-12,-4,-16,edge=INK)
+    grip = (-3,-15, -4,-17, -5,-21, -5,-26, -4,-29, 0,-33, 5,-33, 11,-30,
+            10,-27, 7,-26, 4,-28, 2,-23, 12,-24, 14,-22, 13,-19, 11,-18,
+            12,-15, 9,-12, 6,-12)
+    c.polygon(SKIN, *grip)
+    c.line(INK, *grip)
+    c.line(BLUSH, -1,-14, 1,-12, 5,-12)
     c.line(LIGHT, -4,-24, -3,-29, 1,-32, 5,-32, 9,-30)
     c.line(SHADE, -1,-22, 3,-21, 11,-23)
     c.line(SHADE, -2,-18, 5,-17, 12,-19)
@@ -941,7 +1006,6 @@ def build():
     planter(room,244,114)
     ladderback(room,78,111)
     presenter(room)
-    held_print(room)
     camera(room)
     nap(room)
     ball(room,133,151)

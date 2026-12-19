@@ -715,7 +715,7 @@ pub fn detail(conn: &Connection, id: &str, now: i64) -> Result<(String, String),
     ));
     cols.push_str("</div>");
     h.push_str(&cols);
-    h.push_str(&crate::hands::for_visit(conn, id)?);
+    h.push_str(&crate::hands::for_visit(conn, id, now)?);
 
     let site_host = db::one(
         conn,

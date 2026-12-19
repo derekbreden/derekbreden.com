@@ -4,7 +4,7 @@
 //! the page scrolled ([`door_record::hand`]). It decides nothing. [`measure`] reads all the
 //! pieces of one page view and [`clears_bar`] is the bar a view must clear for its visitor to
 //! count as a person. Because the pieces are kept as they arrived, raising the bar and
-//! rebuilding the database judges every past recording by the new bar.
+//! rebuilding the database judges each unexpired recording by the new bar.
 
 use door_record::hand::{Event, Piece, What};
 

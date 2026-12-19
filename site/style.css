@@ -145,11 +145,6 @@ footer {
   font-size: 13px;
 }
 
-footer p {
-  max-width: 76ch;
-  margin: 0;
-}
-
 footer a {
   color: inherit;
 }

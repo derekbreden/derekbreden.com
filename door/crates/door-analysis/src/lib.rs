@@ -6,8 +6,8 @@
 //! the database is `schema.sql` ([`SCHEMA`]), the contract with the analysis site. A database
 //! built to an earlier layout is emptied when opened and rebuilt from the store.
 //!
-//! Nothing in the database holds a visitor's full address, because no record does: each row
-//! keeps the record's block, stand-in and looked-up answers, and the line exactly as it arrived.
+//! Records use the visitor's address block and daily stand-in. At 30 days the analysis
+//! keeps measurements and removes replayable events from both the database and the archive.
 
 #![forbid(unsafe_code)]
 
@@ -17,6 +17,7 @@ pub mod fixtures;
 mod geo;
 pub mod hand;
 mod ingest;
+mod retention;
 pub mod shape;
 mod ua;
 
@@ -25,10 +26,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use futures_util::TryStreamExt;
+use futures_util::{StreamExt, TryStreamExt};
 use object_store::path::Path as StorePath;
 use object_store::{ObjectStore, ObjectStoreExt};
-use rusqlite::Connection;
+use rusqlite::{Connection, OptionalExtension};
 
 pub use agent::{AgentClass, classify_agent, classify_user_agent, is_probe_path};
 pub use derive::{os_guess, referer_kind, request_kind};
@@ -246,7 +247,7 @@ impl Inner {
 
     async fn ingest_once(&self) -> Result<IngestReport, AnalysisError> {
         let _pass = self.pass.lock().await;
-        let result = self.pass_inner().await;
+        let result = self.poll().await;
         let totals = self
             .with_writer(|w| {
                 Ok((
@@ -274,9 +275,49 @@ impl Inner {
         result
     }
 
-    async fn pass_inner(&self) -> Result<IngestReport, AnalysisError> {
+    async fn poll(&self) -> Result<IngestReport, AnalysisError> {
+        // A restart can leave recent records in a partially rebuilt database.
+        // Finish the initial scan before freezing a recording's measurements.
+        // A daily full listing also catches late uploads in older prefixes.
+        let today = derive::day_of(door_record::now_micros());
+        let last = self
+            .with_writer(|w| {
+                Ok(w.conn
+                    .query_row("SELECT v FROM meta WHERE k='archive_scan'", [], |r| {
+                        r.get::<_, String>(0)
+                    })
+                    .optional()?)
+            })
+            .await?;
+        let full = last.as_ref() != Some(&today);
+        let newest = if full {
+            None
+        } else {
+            self.with_writer(|w| ingest::newest_ts(&w.conn)).await?
+        };
+        let result = self.pass_inner(newest).await;
+        if self.stopping.load(Ordering::Relaxed) {
+            return result;
+        }
+        if full && result.as_ref().is_ok_and(|r| r.failed_objects == 0) {
+            self.with_writer(move |w| {
+                w.conn.execute(
+                    "INSERT OR REPLACE INTO meta (k, v) VALUES ('archive_scan', ?1)",
+                    [today],
+                )?;
+                Ok(())
+            })
+            .await?;
+        } else if last.is_none() {
+            return result;
+        }
+        // After the initial scan even a failed listing must allow local expiry.
+        self.expire_recordings(door_record::now_micros()).await?;
+        result
+    }
+
+    async fn pass_inner(&self, newest: Option<i64>) -> Result<IngestReport, AnalysisError> {
         let mut report = IngestReport::default();
-        let newest = self.with_writer(|w| ingest::newest_ts(&w.conn)).await?;
         let prefix = self.options.prefix.trim_matches('/').to_string();
         let days = self.days_to_list(&prefix, newest).await?;
         report.days_listed = days.len();
@@ -303,19 +344,24 @@ impl Inner {
         }
         pending.sort();
 
-        for (_, key) in pending {
+        // A rebuild reads many small objects. Overlap the downloads while
+        // keeping the original chronological order for the single SQLite writer.
+        let mut downloads = futures_util::stream::iter(pending)
+            .map(|(_, key)| async move {
+                let path = StorePath::from(key.as_str());
+                let bytes = match self.store.get(&path).await {
+                    Ok(object) => object.bytes().await,
+                    Err(err) => Err(err),
+                };
+                (key, bytes)
+            })
+            .buffered(24);
+        while let Some((key, bytes)) = downloads.next().await {
             if self.stopping.load(Ordering::Relaxed) {
                 break;
             }
-            let bytes = match self.store.get(&StorePath::from(key.as_str())).await {
-                Ok(got) => match got.bytes().await {
-                    Ok(bytes) => bytes,
-                    Err(err) => {
-                        tracing::warn!(%key, %err, "batch object unreadable");
-                        report.failed_objects += 1;
-                        continue;
-                    }
-                },
+            let bytes = match bytes {
+                Ok(bytes) => bytes,
                 Err(err) => {
                     tracing::warn!(%key, %err, "batch object unreadable");
                     report.failed_objects += 1;
@@ -334,7 +380,16 @@ impl Inner {
                         door_record::now_micros(),
                     )
                 })
-                .await?;
+                .await;
+            let result = match result {
+                Ok(result) => result,
+                Err(AnalysisError::Io(err)) => {
+                    tracing::warn!(%key, %err, "batch incomplete, will retry");
+                    report.failed_objects += 1;
+                    continue;
+                }
+                Err(err) => return Err(err),
+            };
             if result.bad_lines > 0 {
                 tracing::warn!(%key, bad_lines = result.bad_lines, "skipped lines that are not records");
             }

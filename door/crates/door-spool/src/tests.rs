@@ -41,6 +41,7 @@ fn record(n: u32, ts: i64) -> Record {
         tcp: None,
         end: None,
         hand: None,
+        hand_summary: None,
     }
 }
 
@@ -326,24 +327,33 @@ async fn crash_recovery_ships_everything_exactly_once() {
 }
 
 #[tokio::test]
-async fn reupload_after_crash_before_delete_lands_on_the_same_key() {
+async fn recovery_after_upload_cannot_restore_an_expired_recording() {
     let dir = tempfile::tempdir().unwrap();
     let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
     let name = BatchName::new(TS);
-    let body = format!("{}{}", record(1, TS).to_line(), record(2, TS).to_line());
+    let mut part = record(1, TS);
+    part.kind = Kind::Request;
+    part.hand = Some(r#"{"v":1,"p":"abc","n":0,"t":80,"e":"M800,20,30"}"#.into());
+    let other = record(2, TS);
     let ready = name.path(dir.path(), READY_EXT);
-    fs::write(&ready, &body).unwrap();
-    // As if the put had succeeded and the process died before deleting the file.
+    fs::write(&ready, part.to_line() + &other.to_line()).unwrap();
+
+    // The process died before deleting the ready file. Another node retired the recording.
     let key = name.object_key("records/v1", "ash");
-    let compressed = zstd::bulk::compress(body.as_bytes(), ZSTD_LEVEL).unwrap();
-    store.put(&key, compressed.into()).await.unwrap();
+    part.hand = None;
+    part.hand_summary = Some([("moves", 1)].into_iter().collect());
+    let archived = part.to_line() + &other.to_line();
+    put_batch(store.as_ref(), key.as_ref(), &archived).await;
 
     let spool = Spool::start(store.clone(), options(dir.path()))
         .await
         .unwrap();
     wait_for("the batch to ship", || spool.stats().batches_uploaded == 1).await;
+    let batch = read_batch(store.as_ref(), &key).await.unwrap();
+    assert_eq!(batch.records, vec![part, other]);
     assert_eq!(all_keys(store.as_ref()).await, vec![key]);
-    assert_eq!(stored_ids(store.as_ref()).await.len(), 2);
+    assert_eq!(spool.stats().upload_failures, 0);
+    assert!(spool_files(dir.path()).is_empty());
     spool.shutdown(Duration::from_secs(5)).await;
 }
 

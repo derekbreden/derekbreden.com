@@ -230,7 +230,7 @@ CREATE INDEX IF NOT EXISTS visits_key ON visits (visitor, last_ts);
 
 -- One piece of a page view's recording of pointer movement and scrolling, as the page's
 -- recorder posted it (door_record::hand describes the format). `json_extract(raw, '$.hand')`
--- is the piece itself.
+-- is the piece itself. All pieces expire together 30 days after the first arrives.
 CREATE TABLE IF NOT EXISTS hand_pieces (
   id        TEXT PRIMARY KEY,           -- record id of the request that posted it
   ts        INTEGER NOT NULL,           -- when it arrived
@@ -246,7 +246,7 @@ CREATE TABLE IF NOT EXISTS hand_pieces (
 CREATE INDEX IF NOT EXISTS hand_pieces_view ON hand_pieces (visitor, view, seq);
 
 -- One page view as its recorder reported it, measured again from all its pieces whenever one
--- arrives. Lengths are whole CSS pixels and times milliseconds.
+-- arrives. Measurements survive expiry. Lengths are whole CSS pixels and times milliseconds.
 CREATE TABLE IF NOT EXISTS hands (
   visitor       TEXT NOT NULL,
   view          TEXT NOT NULL,
@@ -280,11 +280,25 @@ CREATE TABLE IF NOT EXISTS hands (
   scrolls_alone INTEGER,                -- of those, the ones with no input shortly before
   depth         INTEGER,                -- percent of the document that came into view
   untrusted     INTEGER,                -- input events a script made rather than a device
+  expired       INTEGER NOT NULL DEFAULT 0,  -- only the summary remains
   PRIMARY KEY (visitor, view)
 );
 
 CREATE INDEX IF NOT EXISTS hands_visit ON hands (visit_id);
 CREATE INDEX IF NOT EXISTS hands_first ON hands (first_ts);
+
+-- Each recording post can share a batch with unrelated requests. At expiry only
+-- its measurements wait here until the corresponding archive write succeeds.
+CREATE TABLE IF NOT EXISTS recording_sources (
+  id         TEXT NOT NULL,
+  object_key TEXT NOT NULL,
+  ts         INTEGER NOT NULL,
+  summary    TEXT,
+  PRIMARY KEY (id, object_key)
+);
+CREATE INDEX IF NOT EXISTS sources_pending ON recording_sources (object_key) WHERE summary IS NOT NULL;
+CREATE INDEX IF NOT EXISTS sources_time ON recording_sources (ts);
+CREATE INDEX IF NOT EXISTS hands_unexpired ON hands (first_ts) WHERE expired = 0;
 
 CREATE TABLE IF NOT EXISTS ingested_objects (
   key          TEXT PRIMARY KEY,

@@ -1,10 +1,8 @@
-//! The recorder every hosted page loads, and the place it posts what it recorded.
+//! The recorder for sites that enable movement recording.
 //!
-//! [`TAG`] is written into each HTML page a site serves. The script it names ([`SCRIPT_PATH`])
-//! records how the pointer moves and how the page is scrolled, and posts that in pieces to
-//! [`POST_PATH`] on the same site. A piece is kept exactly as it arrived, in the record of the
-//! request that posted it; nothing here reads it. The analysis reads the pieces and decides
-//! what they show, so what counts as a hand can change without a page being loaded again.
+//! Static HTML includes [`TAG`] when the site enables it. [`SCRIPT_PATH`] reports events
+//! to [`POST_PATH`] on the same site. The server stores each piece in its request record.
+//! Analysis keeps the measurements and expires the raw pieces after 30 days.
 
 use std::io::Write;
 use std::sync::OnceLock;

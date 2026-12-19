@@ -269,7 +269,7 @@ pub const EXAMPLES: [(&str, &str); 12] = [
         "-- visitor changes every day, so this counts each day on its own\n-- a person is a browser in which a hand was seen; 'browser' is one where none was\nSELECT day,\n  COUNT(DISTINCT CASE WHEN agent_class = 'human' THEN visitor END) AS people,\n  COUNT(DISTINCT CASE WHEN agent_class = 'browser' THEN visitor END) AS browsers_no_hand\nFROM requests\nGROUP BY day\nORDER BY day DESC\nLIMIT 60",
     ),
     (
-        "Recordings in which a hand was seen",
+        "Measurements of visits in which a hand was seen",
         "SELECT datetime(first_ts / 1000000, 'unixepoch') AS utc, site, path, note,\n  open_ms / 1000 AS seconds_open, depth AS percent_of_page_seen\nFROM hands\nWHERE verdict = 'hand'\nORDER BY first_ts DESC\nLIMIT 50",
     ),
     (
@@ -277,8 +277,8 @@ pub const EXAMPLES: [(&str, &str); 12] = [
         "SELECT why, COUNT(*) AS visits, SUM(requests) AS fetches\nFROM visits\nWHERE agent_class = 'pretender'\nGROUP BY why\nORDER BY visits DESC\nLIMIT 30",
     ),
     (
-        "The latest recording, as the page sent it",
-        "SELECT seq AS piece, json_extract(raw, '$.hand') AS sent\nFROM hand_pieces\nWHERE view = (SELECT view FROM hands ORDER BY first_ts DESC LIMIT 1)\nORDER BY seq",
+        "The latest recording still available (30 days)",
+        "SELECT seq AS piece, json_extract(raw, '$.hand') AS sent\nFROM hand_pieces\nWHERE (visitor, view) = (\n  SELECT visitor, view FROM hands JOIN hand_pieces USING (visitor, view)\n  WHERE expired = 0 AND first_ts > unixepoch('now', '-30 days', 'subsec') * 1000000\n    AND json_type(raw, '$.hand') = 'text'\n  ORDER BY first_ts DESC LIMIT 1\n)\nAND json_type(raw, '$.hand') = 'text'\nORDER BY seq",
     ),
     (
         "How long connections stay open, by kind of visitor",

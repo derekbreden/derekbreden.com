@@ -1,36 +1,56 @@
 # door
 
-One Rust program that answers for a set of websites, records every connection and request in
-full, and serves a private analysis site over those records.
+One Rust program that answers for a set of websites, records connections and requests,
+and serves a private analysis site over those records.
 
-Visitors connect straight to the machines running it. Nothing sits in front, so the program
-sees what a proxy would hide: the client's first TCP packet, the TLS hello before anything is
-negotiated, the HTTP/2 preface, and how many bytes of each answer actually arrived.
+Visitors connect straight to the machines running it. Door sees the client's first TCP packet,
+the TLS hello before anything is negotiated, the HTTP/2 preface and how many bytes the client
+acknowledged.
 
 ## What gets recorded
 
-One JSON record per request and one per connection, written when the connection ends:
+Door writes a [JSON record](crates/door-record/src/lib.rs) for each request when the
+response ends and another when the connection closes.
 
-- **The first packet**: time-to-live, window, TCP options in order, and an operating-system
-  guess from them.
-- **The TLS hello**: every cipher, extension, group and signature algorithm offered, with JA3
-  and JA4 fingerprints, then what was negotiated.
-- **The HTTP/2 preface**: settings, window update and priorities.
-- **The request**: method, host, path, query, and every header. Credentials are redacted
-  before anything is written.
-- **The answer**: status, headers, bytes sent, time to first byte, total time, and whether the
-  visitor left before it finished.
-- **Kernel counters** for the connection: round-trip time, retransmits, bytes acknowledged,
-  delivery rate.
-- **Where it came from**: country, region, city, time zone and network owner.
-- **How long the connection stayed open**, and how many requests it carried.
-- **What the pointer and the page did**: each page loads one script from its own site that
-  posts how the pointer moved, where fingers touched, when the wheel turned and how the page
-  scrolled. A piece is kept exactly as it arrived, in the record of the request that posted
-  it. Nothing typed is recorded.
+- **Each request** includes the time, method, host, path, query, HTTP version and headers
+  (including browser, languages and referrer). Door records the response status and headers,
+  byte counts, timing and whether the transfer finished. It replaces cookie and authorization
+  header values with their lengths and redacts sign-in queries under `/-/auth/`. Other URLs
+  can contain personal information.
+- **The approximate location associated with the IP address** comes from local DB-IP files.
+  Door keeps country, region, city, city coordinates, time zone and network owner when
+  available. It doesn't ask the browser for the device's location.
+- **Each connection** has an ID, address block, port, duration, request count and counters
+  for round-trip time, retransmits, bytes acknowledged and delivery rate. When available,
+  Door records the first packet's TTL, window and TCP options, TLS offers and negotiated
+  settings, JA3 and JA4 fingerprints, and HTTP/2 settings, window update and priorities.
 
-Records are appended to disk, shipped to object storage in compressed batches every few
-seconds, and kept there. The analysis database is a cache rebuilt from those batches.
+### Movement and scrolling
+
+Door adds a [recorder](crates/door/src/hand.js) to static HTML by default. A site can turn it
+off with `hand = false` in [the configuration](config/door.toml). The site's `/-/privacy`
+notice reflects that setting and runs no scripts. Door sets no cookies on public static
+sites. The recorder keeps a random ID in memory for one view and sends
+[timed reports](crates/door-record/src/hand.rs) to `/-/hand` on the same site.
+
+- The path, window size, document height, scroll position, changes in visibility, whether
+  the view is in a frame and whether the browser reports automation.
+- Mouse and pen movements, button presses and releases, touch positions and counts,
+  wheel movements, scrolling and window resizing. The browser flags events made by a script.
+- Space, Page Up, Page Down, Home, End and the arrow keys outside form fields and editable
+  text. The recorder captures neither typed text nor screen images.
+
+### Storage and replay
+
+Door writes batches to disk, uploads them compressed to Cloudflare R2 and removes the
+uploaded files from disk. Each machine builds a local SQLite analysis database from R2.
+The private analysis site can replay the pointer or finger path and show a scroll timeline.
+
+Replay expires **30 days after the first piece of a recording arrives**. On the next
+analysis poll, [Door deletes the raw events](crates/door-analysis/src/retention.rs) from
+SQLite and replaces them in R2 with the recording's summary. Failed updates are retried on
+later polls. Request and connection records, the classification and measurements such as
+input counts, distance travelled, time visible and scroll depth have no automatic expiry.
 
 ## Who is a person
 
@@ -44,9 +64,9 @@ says it is a browser is sorted by what it did:
 | An automated browser | Its browser said software was driving it, or its pointer events were a script's |
 | A pretender | It connects like something else: Go's, Rust's or OpenSSL's hello under Chrome's name, or one browser engine under another's name |
 
-The page's script decides none of this. It sends what happened, and the analysis measures the
-recording and applies the bar (`door_analysis::hand::clears_bar`). The recordings are kept, so
-raising the bar and rebuilding the analysis database judges every past visit by the new bar.
+The server applies [the test for a hand](crates/door-analysis/src/hand.rs). Rebuilding the
+database applies the current test to recordings still available. For expired recordings it
+restores the saved measurements and verdict.
 
 A connection is recognised as a browser engine's by what only that engine sends in its TLS
 hello and its HTTP/2 opening (`door_analysis::shape`), not by a list of known fingerprints, so
@@ -55,27 +75,23 @@ connection's round trip came through a proxy or relay, and is marked so.
 
 ## A visitor's address is not kept
 
-The full IP address is known only while the visitor is connected. It is never written
-anywhere: not to a record, not to a log, not to a file on the machine.
+Door uses the full IP address while the visitor is connected. Its connection records
+keep the network block and the results of the lookups below.
 
 | The address is needed for | What a record holds instead |
 | --- | --- |
 | Location and network owner | The answers, looked up when the connection arrives |
 | Telling a real crawler from an impostor | The verdict, from the address lists Google, OpenAI, Anthropic and others publish |
-| Grouping requests into visits | A stand-in: a keyed hash of address, browser and site. The key is random, shared by the machines for one day, then destroyed, so a stand-in cannot be turned back into an address or linked to another day |
-| Re-sorting old traffic when location data or crawler lists improve | The block the address was in: a /24 for IPv4, a /40 for IPv6 |
+| Grouping requests into visits | A daily keyed hash of the IP address, browser's user agent and site. Connection records use a separate hash of the address alone. |
+| Re-sorting old traffic when location data or crawler lists improve | The address block (`/24` for IPv4, `/40` for IPv6) |
 
-Only the parsed measurements survive from the first packet. The headers themselves contain
-checksums calculated with the full address. Addresses in forwarding headers and in the first
-bytes of a non-TLS connection are shortened to their blocks.
+Door discards the first packet's headers because their checksums depend on the full address.
+It shortens addresses in forwarding headers to their blocks. If a connection sends non-TLS
+data to the TLS port, Door keeps up to 64 initial bytes, shortening any addresses it recognises.
 
-Every hosted site answers `/-/privacy` with a plain page saying this to its visitors, and
-what the page's script records. The server writes that page, so it describes what the server
-does.
-
-The cost: one visitor cannot be recognised across days, so a person who returns on another day
-is counted again. And once a connection has closed nobody can say which address it came from,
-so an attacker or a runaway scraper can be told apart only by its block and what it sent.
+The machines rotate the shared key at 09:00 UTC and delete the old key. A returning visitor
+counts again on the next day. Other details can still connect records across days. For example,
+a tab left open across the key change keeps its recording ID.
 
 ## How it runs
 

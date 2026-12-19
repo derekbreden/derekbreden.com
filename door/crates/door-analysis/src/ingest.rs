@@ -25,11 +25,12 @@ pub const VISIT_GAP_US: i64 = 30 * 60 * 1_000_000;
 /// `meta.schema_version`. A database stamped with anything else is emptied when opened, and
 /// ingest rebuilds it from the record files. Raise it when the layout changes, and when a rule
 /// that decides what a row says changes ([`crate::hand::clears_bar`], [`crate::shape`]), so
-/// that every past record is judged by the rule as it now stands.
-pub(crate) const DB_VERSION: &str = "4";
+/// that recordings still within the retention window are measured again.
+pub(crate) const DB_VERSION: &str = "5";
 
 /// Every table `schema.sql` creates.
-const TABLES: [&str; 8] = [
+const TABLES: [&str; 9] = [
+    "recording_sources",
     "requests",
     "connections",
     "closes",
@@ -41,7 +42,7 @@ const TABLES: [&str; 8] = [
 ];
 
 /// A batch object never legitimately decompresses to more than this.
-const MAX_OBJECT_BYTES: u64 = 1 << 30;
+pub(crate) const MAX_OBJECT_BYTES: u64 = 1 << 30;
 
 /// Opens the database for writing: WAL so readers in other processes never block on the
 /// writer, `synchronous=NORMAL` because the database is a cache that can be rebuilt.
@@ -53,6 +54,7 @@ pub(crate) fn open_db(path: &Path) -> Result<Connection, AnalysisError> {
     conn.busy_timeout(std::time::Duration::from_secs(10))?;
     let _mode: String = conn.query_row("PRAGMA journal_mode=WAL", [], |r| r.get(0))?;
     conn.pragma_update(None, "synchronous", "NORMAL")?;
+    conn.pragma_update(None, "secure_delete", "ON")?;
     empty_if_outdated(&conn)?;
     conn.execute_batch(SCHEMA)?;
     conn.execute(
@@ -141,25 +143,19 @@ pub(crate) struct ObjectResult {
     pub bad_lines: u64,
 }
 
-/// Decompresses a batch and parses one record per line. A truncated or corrupt stream yields
-/// the complete lines before the damage; lines that are not records are counted and skipped.
-pub(crate) fn decode_object(data: &[u8]) -> (Vec<(Record, String)>, u64) {
+// A partial batch must never be marked ingested or used to retire a recording.
+pub(crate) fn decompress(data: &[u8]) -> std::io::Result<Vec<u8>> {
     let mut text = Vec::new();
-    match zstd::stream::read::Decoder::new(data) {
-        Ok(decoder) => {
-            let mut limited = decoder.take(MAX_OBJECT_BYTES);
-            if let Err(err) = limited.read_to_end(&mut text) {
-                tracing::warn!(%err, kept = text.len(), "batch object decompressed only in part");
-                // The last line is likely cut short.
-                if let Some(end) = text.iter().rposition(|b| *b == b'\n') {
-                    text.truncate(end + 1);
-                } else {
-                    text.clear();
-                }
-            }
-        }
-        Err(err) => tracing::warn!(%err, "batch object is not zstd"),
+    zstd::stream::read::Decoder::new(data)?
+        .take(MAX_OBJECT_BYTES + 1)
+        .read_to_end(&mut text)?;
+    if text.len() as u64 > MAX_OBJECT_BYTES {
+        return Err(std::io::Error::other("oversized recording batch"));
     }
+    Ok(text)
+}
+
+pub(crate) fn decode_object(text: &[u8]) -> (Vec<(Record, String)>, u64) {
     let mut records = Vec::new();
     let mut bad = 0;
     for line in text.split(|b| *b == b'\n') {
@@ -195,7 +191,7 @@ pub(crate) fn ingest_object(
     data: &[u8],
     now_us: i64,
 ) -> Result<ObjectResult, AnalysisError> {
-    let (records, bad_lines) = decode_object(data);
+    let (records, bad_lines) = decode_object(&decompress(data)?);
     let tx = conn.transaction()?;
     let mut result = ObjectResult {
         bad_lines,
@@ -203,6 +199,16 @@ pub(crate) fn ingest_object(
     };
     for (record, raw) in &records {
         result.records += 1;
+        if let Some(summary) = &record.hand_summary {
+            crate::retention::restore(&tx, summary, record.ts)?;
+            continue;
+        }
+        if record.hand.is_some() {
+            tx.prepare_cached(
+                "INSERT OR IGNORE INTO recording_sources (id, object_key, ts) VALUES (?1, ?2, ?3)",
+            )?
+            .execute(params![record.id, key, record.ts])?;
+        }
         if is_own_traffic(record) {
             continue;
         }
@@ -1283,7 +1289,7 @@ fn rebuild_visit(tx: &Transaction<'_>, id: &str) -> Result<(), AnalysisError> {
 }
 
 /// Saves the visit again after one of its recordings was measured.
-fn refresh_visit(tx: &Transaction<'_>, id: &str) -> Result<(), AnalysisError> {
+pub(crate) fn refresh_visit(tx: &Transaction<'_>, id: &str) -> Result<(), AnalysisError> {
     match load_visit(tx, id)? {
         Some(agg) => save_visit(tx, &agg, Sync::Refreshed),
         None => Ok(()),
@@ -1292,7 +1298,7 @@ fn refresh_visit(tx: &Transaction<'_>, id: &str) -> Result<(), AnalysisError> {
 
 /// The visit a page view whose first piece arrived at `ts` belongs to: the visitor's visit
 /// that was going on then.
-fn find_visit(
+pub(crate) fn find_visit(
     tx: &Transaction<'_>,
     visitor: &str,
     ts: i64,
@@ -1349,7 +1355,10 @@ fn insert_hand_piece(tx: &Transaction<'_>, rec: &Record, raw: &str) -> Result<bo
     if !insert_row(tx, "hand_pieces", &cols)? {
         return Ok(false);
     }
-    rebuild_hand(tx, &visitor, &view)?;
+    // A different batch may already carry this recording's final measurements.
+    if !crate::retention::extend_expired(tx, &visitor, &view, rec.ts)? {
+        rebuild_hand(tx, &visitor, &view)?;
+    }
     Ok(true)
 }
 
@@ -1569,9 +1578,9 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn corrupt_streams_keep_whole_lines() {
-        assert_eq!(decode_object(b"not zstd at all").0.len(), 0);
-        let (records, bad) = decode_object(&zstd::encode_all(&b"{\"broken\n\n"[..], 3).unwrap());
+    fn corrupt_streams_fail_but_individual_bad_lines_are_counted() {
+        assert!(decompress(b"not zstd at all").is_err());
+        let (records, bad) = decode_object(b"{\"broken\n\n");
         assert_eq!((records.len(), bad), (0, 1));
     }
 }

@@ -1,8 +1,5 @@
-//! The page every hosted site answers at [`PATH`]: what this server records about a visit.
-//!
-//! The server writes it, not the site, so it describes what the server does and changes
-//! with it. A site's own pages link here. It is only answered for sites this server serves
-//! from files: nothing here is true of a site that sets its own cookies.
+//! A script-free privacy notice for each static site. Its recorder setting also
+//! controls what the visitor reads here.
 
 use http::header::{CACHE_CONTROL, CONTENT_TYPE, HeaderValue};
 use http::{Response, StatusCode};
@@ -26,22 +23,18 @@ fn escape(text: &str) -> String {
     out
 }
 
-/// What the page says about the recorder ([`crate::hand`]) on a site whose pages load it.
 const HAND: &str = r#"
-<h2>How the pointer moved and the page was scrolled</h2>
-<p>Pages on this site load one small script from this site itself. While a page is open it notes how the pointer moved, how the page was scrolled and where it was clicked or tapped, each with its timing, and sends that to this server. Software that reads web pages rarely moves the way a hand does, so this is how the site's owner tells readers from machines. It is used for nothing else, and never to recognise a person.</p>
-<ul>
-<li>Nothing you type is recorded. The only keys noted are the ones that scroll a page, such as the space bar and the arrow keys, and never inside a form field.</li>
-<li>The size of the window is noted, and whether the browser itself says that software is driving it.</li>
-<li>The script stores nothing in your browser and sends nothing to anyone else.</li>
-<li>The recording is kept under the same scrambled mark as the rest of the visit, so it cannot be tied to your address or to another day.</li>
-</ul>
-"#;
+<p>I record how you move your mouse or finger, where you click or tap, and how you scroll. The recorder doesn’t capture your screen or the text you type.</p>
+<p>I can replay those movements for <strong>30 days</strong>. Then I delete the recording. I keep measurements such as how far you scrolled and my estimate of whether the visit came from a person.</p>"#;
 
-/// The page as HTML for the site answering on `host`; `hand` says whether that site's pages
-/// load the recorder. The page itself loads nothing: no script, no stylesheet, no font, no
-/// image.
+const ORDERS: &str = r#"
+<p>If you order a book, Stripe processes your payment. I use your order details only to ship your book.</p>"#;
+
 pub fn html(host: &str, hand: bool) -> String {
+    let orders = match host {
+        "politeconfessions.com" | "shortbigwords.com" => ORDERS,
+        _ => "",
+    };
     let host = escape(host);
     let hand = if hand { HAND } else { "" };
     format!(
@@ -52,53 +45,27 @@ pub fn html(host: &str, hand: bool) -> String {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>What {host} records</title>
+<title>Privacy · {host}</title>
 <style>
-body{{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:CanvasText;background:Canvas}}
-main{{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}}
-h1{{font-size:1.75rem;line-height:1.2;margin:0 0 .75rem}}
-h2{{font-size:1.15rem;margin:2.25rem 0 .5rem}}
-p,ul{{margin:.6rem 0}}
-ul{{padding-left:1.25rem}}
-li{{margin:.35rem 0}}
-a{{color:LinkText}}
-.lede{{font-size:1.1rem}}
-.small{{font-size:.9rem;opacity:.75;margin-top:2.5rem}}
+body{{margin:0;font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:CanvasText;background:Canvas}}
+main{{max-width:37rem;margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 1.25rem}}
+h1{{font-size:2rem;line-height:1.15;letter-spacing:-.025em;margin:1.5rem 0 1rem}}
+p{{margin:1rem 0}}
+a{{color:LinkText;text-underline-offset:.15em;overflow-wrap:anywhere}}
+footer{{margin-top:2rem;padding-top:1rem;border-top:1px solid #8886}}
+nav,footer{{font-size:.9rem}}
 </style>
 </head>
 <body>
 <main>
-<p><a href="/">&larr; {host}</a></p>
-<h1>What this site records</h1>
-<p class="lede">{host} runs on a server its owner operates. A web server sees every request a browser sends it. This page says what this one keeps, and what it does not.</p>
-
-<h2>Your IP address is not kept</h2>
-<p>The server knows your address only while your browser is connected, because that is how a page reaches you. When the connection closes the address is gone. It is not written to a record, a log or a file.</p>
-<p>Four things worked out from it are kept in its place:</p>
-<ul>
-<li>the city, time zone and internet provider it points to;</li>
-<li>the block it belongs to: the address with its last part removed, which hundreds of addresses share;</li>
-<li>for a visitor that says it is a search engine or an AI crawler, whether it really came from that company's published addresses;</li>
-<li>a scrambled mark that lets your requests be counted as one visit. The key that makes the marks is destroyed every day, so a mark cannot be turned back into an address, and one day's visit cannot be tied to the next.</li>
-</ul>
-
-<h2>What is kept about each request</h2>
-<ul>
-<li>the time, and the page or file that was asked for;</li>
-<li>what your browser sent with the request, such as its name and version, its languages, and the page that linked you here if there was one;</li>
-<li>technical details of the connection, such as the encryption your browser offered, how long the answer took and how long the connection stayed open.</li>
-</ul>
+<nav><a href="/">&larr; {host}</a></nav>
+<h1>Privacy</h1>
+<p>I count visits to this site and try to distinguish people from automated software.</p>
 {hand}
-<h2>No cookies, nothing that follows you</h2>
-<p>This server sets no cookies on this site, stores nothing in your browser and keeps no mark that lasts from one day to the next. It does not know that you came back.</p>
-
-<h2>Who sees the records</h2>
-<p>Only the person who runs this site. The records are kept on the server and in the storage service it uses. They are not sold, not passed to anyone else and not used for advertising. They show which pages are read, where readers come from, and which requests come from machines instead of people.</p>
-
-<h2>Other companies</h2>
-<p>This page covers this server only. If a page here loads something from another company, or you follow a link to one, for example to pay, that company sees your request and its own policy applies.</p>
-
-<p class="small">The server writes this page itself. Its <a href="https://github.com/derekbreden/derekbreden.com/tree/main/door#a-visitors-address-is-not-kept">source code is public</a>.</p>
+<p>I keep a record of what you visit here and when, the browser you use, and the approximate location associated with your IP address. I also keep part of that address and details about your connection.</p>
+<p>I store these records on my servers and with Cloudflare. I don’t sell them or use them for advertising.</p>
+{orders}
+<footer><a href="https://github.com/derekbreden/derekbreden.com/tree/main/door#what-gets-recorded">Technical details</a> · <a href="mailto:derekbreden@gmail.com">Contact Derek</a></footer>
 </main>
 </body>
 </html>
@@ -129,8 +96,10 @@ mod tests {
     fn the_page_names_the_site_and_loads_nothing() {
         for hand in [false, true] {
             let page = html("books.example", hand);
-            assert!(page.contains("<title>What books.example records</title>"));
-            assert!(page.contains("Your IP address is not kept"));
+            assert!(page.contains("<title>Privacy · books.example</title>"));
+            assert!(page.contains("approximate location associated with your IP address"));
+            assert!(page.contains("#what-gets-recorded"));
+            assert!(!page.contains("Stripe"));
             for load in [
                 "<script", "<link", "<img", "<iframe", "@import", "url(", " src=",
             ] {
@@ -145,11 +114,32 @@ mod tests {
     #[test]
     fn the_recorder_is_described_only_where_pages_load_it() {
         let with = html("books.example", true);
-        assert!(with.contains("How the pointer moved and the page was scrolled"));
-        assert!(with.contains("Nothing you type is recorded"));
+        assert!(with.contains("replay those movements"));
+        assert!(with.contains("the text you type"));
+        assert!(with.contains("30 days</strong>. Then I delete the recording"));
+        assert_eq!(door_record::hand::RETENTION_US, 30 * 86_400_000_000);
         let without = html("books.example", false);
-        assert!(!without.contains("pointer"));
+        assert!(!without.contains("replay") && !without.contains("scroll"));
         assert!(!without.contains("{hand}") && !with.contains("{hand}"));
+    }
+
+    #[test]
+    fn shops_describe_orders_independently_of_the_recorder() {
+        let config = crate::config::Config::load(None).unwrap();
+        for (name, recorder) in [
+            ("shortbigwords.com", false),
+            ("politeconfessions.com", true),
+        ] {
+            let site = config
+                .sites
+                .iter()
+                .find(|s| s.hosts.iter().any(|host| host == name))
+                .unwrap();
+            assert_eq!(site.hand.unwrap_or(true), recorder);
+            let page = html(name, recorder);
+            assert_eq!(page.contains("replay"), recorder);
+            assert!(page.contains("Stripe"));
+        }
     }
 
     #[test]

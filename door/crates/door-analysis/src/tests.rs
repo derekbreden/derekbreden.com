@@ -126,6 +126,7 @@ fn request(
         }),
         end: None,
         hand: None,
+        hand_summary: None,
     }
 }
 
@@ -179,6 +180,7 @@ fn connection(n: u32, ts: i64, node: &str) -> Record {
             first_bytes: Some("474554".into()),
         }),
         hand: None,
+        hand_summary: None,
     }
 }
 
@@ -320,16 +322,21 @@ async fn ingests_requests_and_connections_from_two_nodes() {
 
     let analysis = open(store.clone(), dir.path()).await;
     let report = analysis.ingest_once().await.unwrap();
-    assert_eq!(report.objects, 3);
+    assert_eq!((report.objects, report.failed_objects), (2, 1));
     assert_eq!(report.requests, 6);
     assert_eq!(report.connections, 1);
     assert_eq!(report.duplicates, 1);
     assert_eq!(report.bad_lines, 1);
     let status = analysis.status();
-    assert_eq!(status.objects_ingested, 3);
+    assert_eq!(status.objects_ingested, 2);
     assert_eq!(status.newest_record_ts, Some(t + 2_000_000));
     assert!(status.last_poll_ts.is_some());
-    assert_eq!(status.last_error, None);
+    assert!(status.last_error.is_some());
+    put(&store, &key(t + 2, "fra", "cccc"), compress("")).await;
+    let retry = analysis.ingest_once().await.unwrap();
+    assert_eq!((retry.objects, retry.failed_objects), (1, 0));
+    assert_eq!(analysis.status().objects_ingested, 3);
+    assert_eq!(analysis.status().last_error, None);
 
     let conn = Connection::open(analysis.db_path()).unwrap();
     let row = conn
@@ -992,7 +999,7 @@ fn a_database_stamped_with_the_previous_version_is_emptied() {
     let conn = ingest::open_db(&path).unwrap();
     conn.execute_batch(
         "INSERT INTO ingested_objects VALUES ('records/v1/dt=2026-12-01/hh=00/a-1-x.ndjson.zst', 1, 1);
-         UPDATE meta SET v = '3' WHERE k = 'schema_version';",
+         UPDATE meta SET v = '4' WHERE k = 'schema_version';",
     )
     .unwrap();
     drop(conn);
@@ -1003,7 +1010,7 @@ fn a_database_stamped_with_the_previous_version_is_emptied() {
             r.get(0)
         })
         .unwrap();
-    assert_eq!((ingest::DB_VERSION, version.as_str()), ("4", "4"));
+    assert_eq!((ingest::DB_VERSION, version.as_str()), ("5", "5"));
 }
 
 /// A post from a page's recorder: one piece of a recording.
@@ -1688,4 +1695,261 @@ fn building_a_visit_piece_by_piece_and_all_at_once_agree() {
         "{}",
         together[0]
     );
+}
+
+#[tokio::test]
+async fn thirty_days_retires_whole_recordings_across_batches_and_rebuilds() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Arc::new(InMemory::new());
+    let t = base_ts();
+    let deadline = t + door_record::hand::RETENTION_US;
+    let page = page(1, t, "ash", IP, "/");
+    let first = piece(2, t, IP, CHROME, &hello_piece("older", "/", 0));
+    let last = piece(3, t + MIN, IP, CHROME, &moving_piece("older", 1));
+    let newer = piece(4, t + MIN, IP, CHROME, &hello_piece("newer", "/next", 0));
+    let k1 = key(t, "ash", "a");
+    let k2 = key(t + MIN, "ash", "b");
+    put(&store, &k1, batch(&[page.clone(), first])).await;
+    put(&store, &k2, batch(&[last, newer.clone()])).await;
+    let a = open(store.clone(), &dir.path().join("a")).await;
+    let b = open(store.clone(), &dir.path().join("b")).await;
+    a.ingest_once().await.unwrap();
+    b.ingest_once().await.unwrap();
+    let conn = Connection::open(a.db_path()).unwrap();
+    let before = verdict(&conn);
+    assert_eq!(before.0, "human");
+    a.inner.expire_recordings(deadline - 1).await.unwrap();
+    assert_eq!(count(&conn, "SELECT count(*) FROM hand_pieces"), 3);
+    a.inner.expire_recordings(deadline).await.unwrap();
+    b.inner.expire_recordings(deadline).await.unwrap();
+    for server in [&a, &b] {
+        let db = Connection::open(server.db_path()).unwrap();
+        assert_eq!(count(&db, "SELECT count(*) FROM recording_sources"), 1);
+        assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 1);
+        assert_eq!(
+            count(
+                &db,
+                "SELECT count(*) FROM hands WHERE expired=1 AND moves=3 AND wheels=1"
+            ),
+            1
+        );
+        assert_eq!(verdict(&db), before);
+    }
+    for (key, other) in [(k1, page), (k2, newer)] {
+        let data = store
+            .get(&StorePath::from(key))
+            .await
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap();
+        let (rows, bad) = ingest::decode_object(&ingest::decompress(&data).unwrap());
+        assert_eq!((bad, rows.len()), (0, 2));
+        assert!(rows.iter().any(|(r, _)| r == &other));
+        let (old, raw) = rows.iter().find(|(r, _)| r.id != other.id).unwrap();
+        assert!(old.hand.is_none() && old.hand_summary.is_some());
+        assert!(!raw.contains("M20000"));
+    }
+    let rebuilt = open(store, &dir.path().join("rebuilt")).await;
+    rebuilt.ingest_once().await.unwrap();
+    let db = Connection::open(rebuilt.db_path()).unwrap();
+    assert_eq!(verdict(&db), before);
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM hands WHERE expired=1 AND moves=3 AND wheels=1"
+        ),
+        1
+    );
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 1);
+    rebuilt
+        .inner
+        .expire_recordings(deadline + MIN)
+        .await
+        .unwrap();
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 0);
+    assert_eq!(count(&db, "SELECT count(*) FROM recording_sources"), 0);
+}
+
+#[tokio::test]
+async fn an_archive_failure_leaves_only_a_retry_and_the_measurements_in_sqlite() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Arc::new(InMemory::new());
+    let t = base_ts();
+    let k = key(t, "ash", "failure");
+    let data = batch(&[
+        page(1, t, "ash", IP, "/"),
+        piece(2, t, IP, CHROME, &moving_piece("view", 1)),
+        piece(3, t, IP, CHROME, r#"{"v":2,"p":"unknown","e":"private"}"#),
+    ]);
+    put(&store, &k, data.clone()).await;
+    let a = open(store.clone(), dir.path()).await;
+    a.ingest_once().await.unwrap();
+    let db = Connection::open(a.db_path()).unwrap();
+    let before = verdict(&db);
+    let corrupt = data[..data.len() / 2].to_vec();
+    put(&store, &k, corrupt.clone()).await;
+    let now = t + door_record::hand::RETENTION_US;
+    assert!(a.inner.expire_recordings(now).await.is_err());
+    assert_eq!(
+        store
+            .get(&StorePath::from(k.as_str()))
+            .await
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap(),
+        corrupt
+    );
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 0);
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM recording_sources WHERE summary IS NOT NULL"
+        ),
+        2
+    );
+    assert!(
+        !all_text(&db)
+            .iter()
+            .any(|(_, v)| v.contains("M20000") || v.contains("private"))
+    );
+    put(&store, &k, data).await;
+    a.inner.expire_recordings(now).await.unwrap();
+    assert_eq!(count(&db, "SELECT count(*) FROM recording_sources"), 0);
+    assert_eq!(verdict(&db), before);
+    let rebuilt = open(store, &dir.path().join("new")).await;
+    rebuilt.ingest_once().await.unwrap();
+    let db = Connection::open(rebuilt.db_path()).unwrap();
+    assert_eq!(verdict(&db), before);
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 0);
+}
+
+#[tokio::test]
+async fn finish_an_interrupted_rebuild_before_retiring_recordings() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Arc::new(InMemory::new());
+    let t = base_ts() - door_record::hand::RETENTION_US - 86_400_000_000;
+    let old = key(t, "ash", "first");
+    let late = key(t + MIN, "ash", "last");
+    let recent = key(base_ts(), "ash", "now");
+    put(
+        &store,
+        &old,
+        batch(&[
+            page(1, t, "ash", IP, "/"),
+            piece(2, t, IP, CHROME, &hello_piece("older", "/", 0)),
+        ]),
+    )
+    .await;
+    let data = batch(&[piece(3, t + MIN, IP, CHROME, &moving_piece("older", 1))]);
+    put(&store, &late, data[..data.len() - 1].to_vec()).await;
+    put(
+        &store,
+        &recent,
+        batch(&[page(4, base_ts(), "ash", IP, "/more")]),
+    )
+    .await;
+    let a = open(store.clone(), dir.path()).await;
+    assert_eq!(a.ingest_once().await.unwrap().failed_objects, 1);
+    let db = Connection::open(a.db_path()).unwrap();
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 1);
+    drop(a);
+    put(&store, &late, data).await;
+    let a = open(store.clone(), dir.path()).await;
+    let pass = a.ingest_once().await.unwrap();
+    assert_eq!((pass.objects, pass.failed_objects), (1, 0));
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 0);
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM hands WHERE expired=1 AND moves=3"
+        ),
+        1
+    );
+}
+
+#[tokio::test]
+async fn a_late_piece_does_not_join_separate_visits_when_restoring_summaries() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Arc::new(InMemory::new());
+    let t = base_ts();
+    let data = batch(&[
+        page(1, t, "ash", IP, "/"),
+        piece(2, t, IP, CHROME, &hello_piece("older", "/", 0)),
+        page(3, t + 40 * MIN, "ash", IP, "/more"),
+        piece(4, t + 41 * MIN, IP, CHROME, &moving_piece("older", 1)),
+    ]);
+    put(&store, &key(t, "ash", "open"), data).await;
+    let a = open(store.clone(), dir.path()).await;
+    a.ingest_once().await.unwrap();
+    let db = Connection::open(a.db_path()).unwrap();
+    assert_eq!(count(&db, "SELECT count(*) FROM visits"), 2);
+    a.inner
+        .expire_recordings(t + door_record::hand::RETENTION_US)
+        .await
+        .unwrap();
+    let rebuilt = open(store, &dir.path().join("rebuilt")).await;
+    rebuilt.ingest_once().await.unwrap();
+    let after = Connection::open(rebuilt.db_path()).unwrap();
+    assert_eq!(count(&after, "SELECT count(*) FROM visits"), 2);
+    assert_eq!(
+        count(&after, "SELECT last_ts - first_ts FROM hands"),
+        41 * MIN
+    );
+}
+
+#[tokio::test]
+async fn checkpoint_retries_when_an_open_reader_pins_old_movements() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Arc::new(InMemory::new());
+    let t = base_ts();
+    put(
+        &store,
+        &key(t, "ash", "wal"),
+        batch(&[piece(1, t, IP, CHROME, &moving_piece("view", 1))]),
+    )
+    .await;
+    let a = open(store, dir.path()).await;
+    a.ingest_once().await.unwrap();
+    a.inner
+        .with_writer(|w| {
+            w.conn.busy_timeout(Duration::from_millis(1))?;
+            Ok(())
+        })
+        .await
+        .unwrap();
+    let db = Connection::open(a.db_path()).unwrap();
+    db.execute_batch("BEGIN").unwrap();
+    assert_eq!(count(&db, "SELECT count(*) FROM hand_pieces"), 1);
+    let deadline = t + door_record::hand::RETENTION_US;
+    a.inner.expire_recordings(deadline).await.unwrap();
+    db.execute_batch("COMMIT").unwrap();
+    let pending = "SELECT count(*) FROM meta WHERE k='recording_checkpoint'";
+    assert_eq!(count(&db, pending), 1);
+    a.inner.expire_recordings(deadline).await.unwrap();
+    assert_eq!(count(&db, pending), 0);
+}
+
+#[tokio::test]
+async fn local_development_batches_also_lose_their_raw_movements() {
+    let dir = tempfile::tempdir().unwrap();
+    let store =
+        Arc::new(object_store::local::LocalFileSystem::new_with_prefix(dir.path()).unwrap());
+    let t = base_ts();
+    let path = StorePath::from(key(t, "ash", "local"));
+    let data = batch(&[piece(1, t, IP, CHROME, &moving_piece("view", 1))]);
+    store.put(&path, data.into()).await.unwrap();
+    let options = AnalysisOptions::new(dir.path().join("db.sqlite3"));
+    let a = Analysis::open(store.clone(), options).await.unwrap();
+    assert_eq!(a.ingest_once().await.unwrap().records, 1);
+    a.inner
+        .expire_recordings(t + door_record::hand::RETENTION_US)
+        .await
+        .unwrap();
+    let data = store.get(&path).await.unwrap().bytes().await.unwrap();
+    let (rows, bad) = ingest::decode_object(&ingest::decompress(&data).unwrap());
+    assert_eq!((bad, rows.len()), (0, 1));
+    assert!(rows[0].0.hand.is_none());
+    assert!(rows[0].0.hand_summary.is_some());
 }

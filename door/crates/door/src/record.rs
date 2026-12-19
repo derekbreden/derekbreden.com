@@ -189,6 +189,7 @@ impl ConnCtx {
                 first_bytes,
             }),
             hand: None,
+            hand_summary: None,
         }
     }
 }
@@ -433,6 +434,7 @@ impl RecordBody {
             tcp: ctx.handle.tcp_stats(),
             end: None,
             hand: pending.hand,
+            hand_summary: None,
         };
         pending.spool.push(&record);
     }

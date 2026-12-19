@@ -8,7 +8,7 @@
 
 use std::fmt::Write as _;
 
-use door_record::hand::{Event, Piece, What, parse};
+use door_record::hand::{Event, Piece, RETENTION_US, What, parse};
 use rusqlite::{Connection, Row, params};
 
 use crate::db::{self, DbError, Range, rows, s, z};
@@ -103,12 +103,15 @@ fn verdict_color(verdict: &str) -> &'static str {
     }
 }
 
-/// The pieces of one page view, in order, each number once.
-fn pieces(conn: &Connection, visitor: &str, view: &str) -> Result<Vec<Piece>, DbError> {
+/// Stop serving the replay at its deadline even if the cleanup pass hasn't run yet.
+fn pieces(conn: &Connection, v: &View, now: i64) -> Result<Vec<Piece>, DbError> {
+    if v.first_ts <= now.saturating_sub(RETENTION_US) {
+        return Ok(Vec::new());
+    }
     let bodies = rows(
         conn,
         "SELECT json_extract(raw, '$.hand') FROM hand_pieces WHERE visitor = ?1 AND view = ?2 ORDER BY seq, id LIMIT 200",
-        params![visitor, view],
+        params![v.visitor, v.view],
         |r| Ok(s(r, 0)),
     )?;
     let mut out: Vec<Piece> = bodies
@@ -462,6 +465,8 @@ fn figure(v: &View, pieces: &[Piece]) -> String {
                 );
             }
         }
+        None if v.verdict == "junk" => {}
+        None if pieces.is_empty() => h.push_str(&empty("The replay expired after 30 days.")),
         None => h.push_str(&empty("No pointer or finger moved on this page.")),
     }
     if let Some(svg) = timeline_svg(&laid) {
@@ -508,7 +513,7 @@ fn figure(v: &View, pieces: &[Piece]) -> String {
 }
 
 /// The recordings of a visit's page views, for the visit's page. Empty when it has none.
-pub fn for_visit(conn: &Connection, visit_id: &str) -> Result<String, DbError> {
+pub fn for_visit(conn: &Connection, visit_id: &str, now: i64) -> Result<String, DbError> {
     let views = rows(
         conn,
         &format!(
@@ -522,12 +527,11 @@ pub fn for_visit(conn: &Connection, visit_id: &str) -> Result<String, DbError> {
     }
     let mut body = String::new();
     for v in &views {
-        body.push_str(&figure(v, &pieces(conn, &v.visitor, &v.view)?));
+        body.push_str(&figure(v, &pieces(conn, v, now)?));
     }
     Ok(card(
         "What its pages recorded",
-        "Each page loads a small script that reports how the pointer moved and the page scrolled. \
-         The server decides from that whether a hand was there.",
+        "The server uses pointer movement, touches and scrolling to decide whether a hand was there.",
         &body,
     ))
 }
@@ -656,8 +660,8 @@ pub fn page(
     ladder_html.push_str(
         "<p class=\"small muted\">The bar for a hand: the pointer moved, a button or a scroll key was pressed, \
          a finger touched, or the wheel turned, in a browser that does not say software is driving it. A page \
-         that only scrolled does not clear it. The recordings are kept, so the bar can be raised and every \
-         past visit judged again.</p>",
+         that only scrolled does not clear it. Recordings expire after 30 days. The measurements and \
+         verdicts remain.</p>",
     );
     ladder_html.push_str(&since_note(conn, w.start)?);
     h.push_str(&card(
@@ -671,21 +675,24 @@ pub fn page(
         conn,
         &format!(
             "SELECT {VIEW_COLS} FROM hands WHERE first_ts >= ?1 AND first_ts < ?2 AND (?3 IS NULL OR site = ?3) \
-             AND moves + touch_moves + untrusted > 0 ORDER BY first_ts DESC LIMIT 12"
+             AND expired = 0 AND first_ts > ?4 AND moves + touch_moves + untrusted > 0 \
+             AND EXISTS (SELECT 1 FROM hand_pieces p WHERE p.visitor = hands.visitor AND p.view = hands.view \
+                         AND json_type(p.raw, '$.hand') = 'text') \
+             ORDER BY first_ts DESC LIMIT 12"
         ),
-        p,
+        params![w.start, w.end, site, now.saturating_sub(RETENTION_US)],
         view_of,
     )?;
     let mut grid = String::new();
     if recent.is_empty() {
         grid.push_str(&empty(&format!(
-            "No page recorded a pointer or a finger {}.",
+            "No pointer or finger recordings are available for visits {}.",
             range.phrase()
         )));
     } else {
         grid.push_str("<div class=\"hd-grid\">");
         for v in &recent {
-            let laid = lay_out(&pieces(conn, &v.visitor, &v.view)?);
+            let laid = lay_out(&pieces(conn, v, now)?);
             let Some(svg) = window_svg(v, &laid, THUMB, "Where the pointer and fingers went")
             else {
                 continue;
@@ -918,6 +925,40 @@ mod tests {
             play,
             "0,400,300;8,430,300;16,460,300;516,470,310;526,520,360"
         );
+    }
+
+    #[test]
+    fn an_expired_recording_keeps_its_verdict_and_measurements() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(crate::ask::SCHEMA).unwrap();
+        let start = db::now_us();
+        conn.execute(
+            "INSERT INTO hands (visitor, view, visit_id, first_ts, last_ts, verdict, note, moves, touch_moves, untrusted) \
+             VALUES ('v', 'a1', 'visit', ?1, ?1, 'hand', 'pointer moved twice', 2, 0, 0)",
+            [start],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO hand_pieces (id, ts, node, visitor, view, seq, raw) \
+             VALUES ('one', ?1, 'node', 'v', 'a1', 0, json_object('hand', ?2))",
+            params![start, r#"{"v":1,"p":"a1","n":0,"u":"/","t":300,"b":0,"dh":40000,"w":12800,"h":8000,"e":"M80,400,300;M80,300,0"}"#],
+        )
+        .unwrap();
+        let deadline = start + RETENTION_US;
+        let visit = |now| for_visit(&conn, "visit", now).unwrap();
+        assert!(visit(deadline - 1).contains("Play it back"));
+        let expired = visit(deadline);
+        assert!(expired.contains("A hand was seen") && expired.contains("Pointer moved twice"));
+        assert!(expired.contains("The replay expired after 30 days"));
+        assert!(
+            !expired.contains("Play it back") && !expired.contains("No pointer or finger moved")
+        );
+
+        conn.execute("DELETE FROM hand_pieces", []).unwrap();
+        assert!(visit(start).contains("The replay expired after 30 days"));
+        let (_, people) = page(&conn, Range::Month, None, start).unwrap();
+        assert!(people.contains("No pointer or finger recordings are available"));
+        assert!(!people.contains("hd-cell"));
     }
 
     #[test]

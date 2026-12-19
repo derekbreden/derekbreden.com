@@ -47,7 +47,7 @@ PAGE = """<!doctype html>
 <main>
 {groups}</main>
 <footer>
-<p>This site’s server records each page requested, and how the pointer moves and the page is scrolled on it, without keeping your IP address. It sets no cookies and loads nothing from other companies. <a href="/-/privacy">What this site records</a>.</p>
+<a href="/-/privacy">Privacy</a>
 </footer>
 </div>
 </body>

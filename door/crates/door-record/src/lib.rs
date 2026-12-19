@@ -63,6 +63,10 @@ pub struct Record {
     /// page's recorder posted it. Only the request that posted it carries one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hand: Option<String>,
+    /// The measurements retained in the archive once the recording expires. This is
+    /// written only by Door, never read from the body of a visitor's request.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hand_summary: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -414,6 +418,7 @@ mod tests {
             tcp: None,
             end: None,
             hand: None,
+            hand_summary: None,
         }
     }
 

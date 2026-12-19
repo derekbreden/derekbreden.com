@@ -316,6 +316,7 @@ pub(crate) mod tests {
             tcp: None,
             end: None,
             hand: None,
+            hand_summary: None,
         }
     }
 

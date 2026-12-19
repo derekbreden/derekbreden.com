@@ -1141,6 +1141,7 @@ impl Gen {
             }),
             end: None,
             hand: piece,
+            hand_summary: None,
         });
     }
 
@@ -1221,6 +1222,7 @@ impl Gen {
                 first_bytes: None,
             }),
             hand: None,
+            hand_summary: None,
         });
     }
 
@@ -1273,6 +1275,7 @@ impl Gen {
                 first_bytes: first_bytes.map(str::to_string),
             }),
             hand: None,
+            hand_summary: None,
         });
     }
 }

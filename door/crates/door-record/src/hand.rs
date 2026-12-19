@@ -44,6 +44,9 @@
 
 use serde_json::{Map, Value};
 
+/// A recording expires 30 days after its first piece reaches Door.
+pub const RETENTION_US: i64 = 30 * 86_400_000_000;
+
 /// The format version this module reads.
 pub const VERSION: i64 = 1;
 /// Events read from one piece; the recorder sends far fewer.

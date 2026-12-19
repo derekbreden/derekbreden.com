@@ -7,9 +7,8 @@
 //! deletes it. A crash leaves `.open` and `.ready` files behind; the next [`Spool::start`] drops
 //! any torn final line and ships them.
 //!
-//! A batch's object key is fixed by its file name (creation time, a random part, and the first
-//! record's time), so a file uploaded again after a crash between the put and the delete lands
-//! on the same key instead of a second copy.
+//! A batch's file name fixes its object key. Uploads only create objects, so recovering
+//! after a crash between upload and local deletion cannot restore expired recordings.
 
 #![forbid(unsafe_code)]
 
@@ -25,7 +24,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use door_record::Record;
 use futures_util::TryStreamExt;
 use object_store::path::Path;
-use object_store::{ObjectStore, ObjectStoreExt, PutPayload};
+use object_store::{ObjectStore, ObjectStoreExt, PutMode, PutPayload};
 use tokio::sync::Notify;
 
 const OPEN_EXT: &str = "open";
@@ -857,19 +856,22 @@ impl Uploader {
                     .map_err(io_err("compressing", &path))?;
             let key = name.object_key(&self.prefix, &self.node);
             let compressed_bytes = compressed.len();
-            self.store.put(&key, PutPayload::from(compressed)).await?;
-            tracing::info!(
-                %key,
-                lines,
-                raw_bytes,
-                compressed_bytes,
-                "uploaded batch"
-            );
+            let payload = PutPayload::from(compressed);
+            match self
+                .store
+                .put_opts(&key, payload, PutMode::Create.into())
+                .await
+            {
+                Ok(_) => tracing::info!(%key, lines, raw_bytes, compressed_bytes, "uploaded batch"),
+                Err(object_store::Error::AlreadyExists { .. }) => {
+                    tracing::debug!(%key, "batch already shipped");
+                }
+                Err(e) => return Err(e.into()),
+            }
         }
         match tokio::fs::remove_file(&path).await {
             Ok(()) => {}
             Err(e) if e.kind() == io::ErrorKind::NotFound => {}
-            // Shipped but still on disk: the next attempt puts it to the same key again.
             Err(e) => return Err(io_err("removing shipped batch", &path)(e)),
         }
         self.shared.sub_disk(on_disk);

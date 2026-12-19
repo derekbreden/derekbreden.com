@@ -1,7 +1,6 @@
 # derekbreden.com
 
-Two things live here: the front page of derekbreden.com, and door, the server that answers for
-it and for Derek's other sites.
+This repository holds derekbreden.com and door, the server that answers for it and for Derek's other sites.
 
 ## The front page
 
@@ -16,6 +15,11 @@ it and for Derek's other sites.
 
 - `grail/` draws the notebook at derekbreden.com/grail into `site/grail/`. Its limits, and how to
   draw a page, are in [`grail/AGENTS.md`](grail/AGENTS.md).
+
+## Design idioms
+
+- The [glossary](https://derekbreden.com/idioms/) and its [data](https://derekbreden.com/idioms/glossary.json)
+  share one source. See [how to write an entry](idioms/AGENTS.md).
 
 ## door
 

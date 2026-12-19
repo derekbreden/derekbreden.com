@@ -1,0 +1,35 @@
+# Design idioms
+
+Derek's definition
+
+> A design idiom consists of:
+>
+> - an example of a user interface (e.g. circa 2000 Yahoo)
+> - another example of a user interface (e.g. craigslist)
+> - something they share or some way they contrast
+
+Read the [glossary](https://derekbreden.com/idioms/) or search
+[`site/idioms/glossary.json`](../site/idioms/glossary.json) for terms, keywords,
+examples and observations. Each `url` goes directly to the working comparison.
+
+## Writing an entry
+
+Give the reader a way to notice the relationship. In [Above the fold](https://derekbreden.com/idioms/#above-the-fold),
+the reader looks for a sailing time on the same story in print and online. Changing
+where the paper hangs or how much room the browser has makes the difference visible.
+Choose the examples and the interaction to suit the term. A physical object can be
+an interface. The same two interfaces can illustrate several different observations.
+
+- Use one folder per term beside this file. Its lowercase hyphenated name is the permanent link fragment.
+- Write the term, definition, two interfaces, observation, implication and search words
+  in [`entry.json`](above-the-fold/entry.json). Make the comparison understandable from
+  the text alone. Check the glossary for an existing entry before adding a term.
+- In [`demo.html`](above-the-fold/demo.html), `$first` and `$second` give the interface
+  names. Include a drawing such as `ferry.svg` with `$ferry`. Use `$$` for a literal dollar sign.
+  Keep IDs and form groups distinct across entries.
+- Optional `demo.css` and `demo.js` live in `site/idioms/<term>/`. Scope the styles
+  and interactions to that entry. All assets are local.
+
+From the repository root run `python3 idioms/build.py`. It writes the alphabetized
+`site/idioms/index.html` and `site/idioms/glossary.json` together. Commit both with the
+source. The machines serve `site/` from main.

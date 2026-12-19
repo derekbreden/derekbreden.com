@@ -1,0 +1,188 @@
+<svg viewBox="0 0 480 370" class="paper" xmlns="http://www.w3.org/2000/svg"
+     font-family="Georgia, Times, serif" font-weight="700" fill="#25231e">
+  <defs>
+    <filter id="paper-shadow" x="-15%" y="-60%" width="130%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paper-stock">
+      <stop stop-color="#e3ddcc"/><stop offset=".18" stop-color="#faf7eb"/>
+      <stop offset=".48" stop-color="#f4f0e3"/><stop offset=".76" stop-color="#f9f6eb"/>
+      <stop offset="1" stop-color="#eee8d9"/>
+    </linearGradient>
+    <linearGradient id="paper-fold" x2="0" y2="1">
+      <stop stop-color="#fffdf6" stop-opacity="0"/><stop offset=".36" stop-color="#fffdf6" stop-opacity=".8"/>
+      <stop offset=".78" stop-color="#bcb39f"/><stop offset="1" stop-color="#8d816e"/>
+    </linearGradient>
+    <pattern id="paper-dots" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
+      <path d="M.9.3a.6.6 0 1 1 0 1.2.6.6 0 1 1 0-1.2M2.7 2.1a.6.6 0 1 1 0 1.2.6.6 0 1 1 0-1.2"/>
+    </pattern>
+    <filter id="paper-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="paper-photo" transform="translate(16 114)">
+      <use href="#hf-bay" transform="scale(1.15 1.08)" filter="url(#paper-ink)"/>
+      <path fill="#bc9d55" opacity=".075" d="M0 0h368v135H0z"/>
+      <path fill="url(#paper-dots)" opacity=".48" d="M0 0h368v135H0z"/>
+    </g>
+    <g id="paper-mark" fill="none" stroke="#302e27">
+      <circle r="12.5" stroke-width=".7"/>
+      <circle cy="-6" r="2" stroke-width="1.6"/>
+      <path d="M0-4V8M-5-1H5M-8 2Q-7 6 0 8 7 6 8 2" stroke-width="1.7"/>
+      <path d="M-7 0l-2 5 5-2M7 0l2 5-5-2" fill="#302e27" stroke="none"/>
+    </g>
+    <g id="paper-name">
+      <use href="#paper-mark" x="29" y="28"/><use href="#paper-mark" x="371" y="28"/>
+      <text x="200" y="42" text-anchor="middle" font-size="39" letter-spacing="-2"
+            textLength="301" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
+      <path d="M16 49h368M16 67h368" stroke="#302e27"/>
+      <path d="M16 51h368" stroke="#302e27" stroke-width=".5"/>
+      <g font-family="Times, serif" font-size="11.5" letter-spacing=".7">
+        <text x="16" y="63">RIVER EDITION</text>
+        <text x="200" y="63" text-anchor="middle">MONDAY</text>
+        <text x="384" y="63" text-anchor="end">VOL. LXII</text>
+      </g>
+      <path d="M141 56l3 3-3 3-3-3M259 56l3 3-3 3-3-3"/>
+    </g>
+    <text id="paper-title" x="200" y="103" text-anchor="middle" font-size="40" letter-spacing="-1.75"
+          textLength="327" lengthAdjust="spacingAndGlyphs">The ferry returns</text>
+    <g id="paper-timed-title">
+      <path fill="#f2ca53" d="M281 91l102-2-1 4 2 10-103 3 2-6z"/>
+      <text x="19" y="102" font-size="34" letter-spacing="-1.35"
+            textLength="362" lengthAdjust="spacingAndGlyphs">Ferry returns at 7 a.m.</text>
+    </g>
+    <g id="paper-story">
+      <use href="#paper-title"/>
+      <path fill="#f2ca53" d="M212 267l75-2-1 4 2 7-77 2 2-6z"/>
+      <text x="45" y="274" font-size="24" letter-spacing="-.8"
+            textLength="310" lengthAdjust="spacingAndGlyphs">First sailing at 7 a.m. today</text>
+    </g>
+    <g id="paper-edit">
+      <use href="#paper-timed-title"/>
+      <text x="200" y="274" text-anchor="middle" font-size="24" letter-spacing="-.8"
+            textLength="347" lengthAdjust="spacingAndGlyphs">First sailing from the east pier</text>
+    </g>
+
+    <g id="paper-copy">
+      <path fill="url(#paper-stock)" stroke="#958874" stroke-width=".8"
+            d="M0 0L397 1q4 99 2 160t1 127q0 7-5 7Q282 293 206 295T5 295q-5 0-5-5Q-2 170 0 0Z"/>
+      <path fill="url(#paper-fold)" d="M0 283H400v6q0 6-5 6Q282 293 206 295T5 295q-5 0-5-5Z"/>
+      <path d="M0 69q3 67 1 127t2 92M397 78q2 74 0 125t1 84M11 292q69 3 122 .5M285 292q45-1 90 1"
+            stroke="#77674d" stroke-width=".6" fill="none" opacity=".54"/>
+    </g>
+
+    <linearGradient id="paper-cylinder" x2="0" y2="1">
+      <stop stop-color="#6d5e43" stop-opacity=".58"/><stop offset=".1" stop-color="#b5a280" stop-opacity=".1"/>
+      <stop offset=".26" stop-color="#fffefa" stop-opacity=".27"/><stop offset=".48" stop-color="#fffefa" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#554835" stop-opacity=".22"/><stop offset="1" stop-color="#302413" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="paper-core" x2=".35" y2="1">
+      <stop stop-color="#44372b"/><stop offset=".53" stop-color="#76644e"/><stop offset="1" stop-color="#d4cbb6"/>
+    </linearGradient>
+    <path id="paper-wrap" d="M-4 0H390a39 98 0 0 0 0 196H-4a39 98 0 0 1 0-196Z"/>
+    <clipPath id="paper-boundary"><use href="#paper-wrap"/></clipPath>
+    <path id="paper-tie" d="M24 0C-1-2-18 44-16 97s18 102 40 99M17 0C-4 0-23 45-20 97s24 102 50 99
+        M-10 132C-25 109-44 125-30 135Q-23 140-10 132C22 96 46 152-10 132
+        Q-28 154-19 176M-10 132C-7 160 24 149 25 168"/>
+
+    <linearGradient id="paper-oak">
+      <stop stop-color="#603920"/><stop offset=".12" stop-color="#99633b"/><stop offset=".23" stop-color="#d99a61"/>
+      <stop offset=".4" stop-color="#ba7744"/><stop offset=".77" stop-color="#93552d"/><stop offset="1" stop-color="#4b2b1c"/>
+    </linearGradient>
+    <linearGradient id="paper-rail" href="#paper-oak" x2="0" y2="1"/>
+    <linearGradient id="paper-brass" x2=".6" y2="1">
+      <stop stop-color="#845025"/><stop offset=".4" stop-color="#ffe3a0"/>
+      <stop offset=".72" stop-color="#c08e50"/><stop offset="1" stop-color="#75502a"/>
+    </linearGradient>
+    <g id="paper-post">
+      <path fill="url(#paper-oak)" stroke="#572f1c"
+            d="M11 12Q21-1 31 12v25l-3 5v7l3 4v196l-3 3v7l3 4v80l-5 8H16l-5-8v-80l3-4v-7l-3-3V53l3-4v-7l-3-5Z"/>
+      <path stroke="#6c3d23" fill="none" d="M11 37h20M11 53h20M11 249h20M11 263h20M11 342h20M23 72q-4 54 0 108t-1 57"/>
+      <path fill="url(#paper-brass)" stroke="#633b1f" d="M10 40h22v6H10zM10 253h22v6H10z"/>
+    </g>
+    <g id="paper-pin">
+      <circle r="7" fill="url(#paper-brass)" stroke="#553321"/>
+      <path d="M-3 3l6-6" stroke="#694028" stroke-width="1.8"/>
+    </g>
+    <path id="paper-drape" d="M46 13Q40 13 40 27L39 222Q38 294 46 343Q124 337 219 343T441 341Q439 298 440 235V26Q440 13 434 13Z"/>
+    <g id="paper-column" stroke="#443f38" stroke-width="2.2">
+      <path stroke-dasharray="12 2 5 1 19 1 8 2 9 2 16 1" d="M0 0h114M114 18H0"/>
+      <path stroke-dasharray="7 2 17 2 12 2 4 2 8 2 16 2" d="M114 6H0M0 24H76"/>
+      <path stroke-dasharray="11 1 16 2 5 2 12 2 18 2 9 2" d="M0 12h114"/>
+    </g>
+  </defs>
+  <g class="stack" transform="translate(40 14) rotate(-1.5 200 148)">
+    <path fill="#4f361b" opacity=".43" filter="url(#paper-shadow)"
+          d="M1 30L397 22 409 320 395 335 65 336-5 330Z"/>
+    <use href="#paper-copy" transform="translate(-4 37) rotate(1.3 200 148)"/>
+    <use href="#paper-copy" transform="translate(4 30) rotate(-.4 200 148)"/>
+    <use href="#paper-copy" transform="translate(1 24) rotate(.6 200 148)"/>
+    <use href="#paper-copy" transform="translate(-5 17) rotate(1.7 200 148)"/>
+    <use href="#paper-copy" transform="translate(5 11) rotate(-.3 200 148)"/>
+    <use href="#paper-copy" transform="translate(-1 6) rotate(.75 200 148)"/>
+    <use href="#paper-copy"/>
+    <use href="#paper-name"/><use href="#paper-photo"/>
+    <use class="original" href="#paper-story"/><use class="revised" href="#paper-edit"/>
+  </g>
+  <g class="roll" transform="translate(45 88) rotate(-13 195 98)">
+    <path fill="#412c14" opacity=".4" filter="url(#paper-shadow)"
+          d="M-11 165Q12 194 45 183H414L390 205 40 207Q-19 202-11 165"/>
+    <use href="#paper-wrap" fill="url(#paper-stock)" stroke="#817460"/>
+    <g clip-path="url(#paper-boundary)">
+      <use href="#paper-name" transform="matrix(.93 0 -.23 .77 0 1)"/>
+      <g transform="matrix(.93 0 0 .95 -18 -11)">
+        <use class="original" href="#paper-title"/><use class="revised" href="#paper-timed-title"/>
+      </g>
+      <use href="#paper-photo" transform="matrix(.93 0 .14 .78 -32 8)"/>
+      <use href="#paper-wrap" fill="url(#paper-cylinder)"/>
+      <path d="M-1 2a38 96 0 0 0 0 192M3 2a39 95 0 0 0 0 190" stroke="#766750" fill="none" opacity=".48"/>
+    </g>
+    <g stroke="#84745e">
+      <ellipse cx="390" cy="98" rx="39" ry="98" fill="#f6f0e0"/>
+      <ellipse cx="393" cy="99" rx="36" ry="95" fill="url(#paper-stock)"/>
+      <ellipse cx="392" cy="98" rx="32" ry="88" fill="#fffbee"/>
+      <ellipse cx="394" cy="99" rx="29" ry="82" fill="#e2d8c2"/>
+      <ellipse cx="392" cy="99" rx="26" ry="78" fill="#f7f4e9"/>
+      <ellipse cx="394" cy="99" rx="23" ry="74" fill="url(#paper-core)"/>
+    </g>
+    <path d="M394 25q30-3 23 113l-9-41q-2-61-14-72" fill="#c2b69f" stroke="#827461"/>
+    <g fill="none" stroke-linecap="round">
+      <use href="#paper-tie" transform="translate(2 3)" stroke="#31210b" stroke-width="5" opacity=".3"/>
+      <use href="#paper-tie" stroke="#804421" stroke-width="4.2"/>
+      <use href="#paper-tie" stroke="#cb8646" stroke-width="2.8"/>
+      <use href="#paper-tie" stroke="#ffdc9d" stroke-dasharray="1 3" stroke-width="1.6"/>
+      <path d="M-15 132l8-5m-6 10 9-7" stroke="#96522c" stroke-width="5"/>
+      <path d="M-15 131l8-5m-6 10 9-7" stroke="#f0b868" stroke-width="2"/>
+    </g>
+  </g>
+  <g class="rack">
+    <path fill="#50331b" opacity=".32" filter="url(#paper-shadow)" d="M18 22H465V349H18Z"/>
+    <use href="#paper-post"/><use href="#paper-post" transform="translate(480) scale(-1 1)"/>
+    <rect x="2" y="15" width="476" height="18" rx="8" fill="url(#paper-rail)" stroke="#62391f"/>
+    <use href="#paper-pin" x="21" y="24"/><use href="#paper-pin" x="459" y="24"/>
+    <g stroke="#8e846f" stroke-width=".8">
+      <use href="#paper-drape" transform="translate(-4 8)" fill="#d1c8b3"/>
+      <use href="#paper-drape" transform="translate(3 4)" fill="#ede5d5"/>
+      <use href="#paper-drape" fill="url(#paper-stock)"/>
+    </g>
+    <path d="M40 13Q40 28 46 28H434Q440 28 440 13Z" transform="translate(0 41) scale(1 -1)" fill="url(#paper-fold)"/>
+    <g transform="translate(40 13)">
+      <use href="#paper-name"/><use href="#paper-photo"/>
+      <use class="original" href="#paper-story"/><use class="revised" href="#paper-edit"/>
+    </g>
+    <g opacity=".72">
+      <use href="#paper-column" x="56" y="309"/>
+      <use href="#paper-column" transform="translate(297 333) scale(-1)"/>
+      <use href="#paper-column" x="310" y="309"/>
+      <path d="M176 303v31M303 303v31" stroke="#756a58" stroke-width=".7"/>
+    </g>
+    <g transform="translate(0 267)">
+      <rect x="10" y="6" width="460" height="37" fill="#381f0e" opacity=".42" filter="url(#paper-shadow)"/>
+      <rect x="5" width="470" height="35" rx="5" fill="url(#paper-rail)" stroke="#5b301c" stroke-width="1.2"/>
+      <path d="M10 4H470M10 28H470" stroke="#572f1b" fill="none"/>
+      <path d="M10 5H470M10 29H470" stroke="#e4b276" fill="none" opacity=".75"/>
+      <path d="M44 14q44-4 123 0t115 0 112-1M99 20q82-2 124 1t121-3 95 0M49 22q16-3 34-3"
+            stroke="#5d3018" stroke-width=".8" opacity=".55" fill="none"/>
+      <use href="#paper-pin" x="21" y="17"/><use href="#paper-pin" x="459" y="17"/>
+    </g>
+  </g>
+</svg>

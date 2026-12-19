@@ -1,0 +1,231 @@
+.fold {
+  --desk: #e8e1d4;
+  --sky: #dae7e8;
+  --type: #24332f;
+  --teal: #156961;
+  --paper-accent: #943b1e;
+  color: var(--type);
+}
+.fold .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+.fold .story {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  color: var(--ink);
+}
+.fold h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.fold label { cursor: pointer }
+.fold .rewrite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 38px;
+  font-size: .94rem;
+}
+.fold .rewrite input, .fold .choices input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.fold input:focus-visible + span {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.fold .track {
+  display: block;
+  border-radius: 22px;
+  padding: 3px;
+  width: 39px;
+  background: var(--muted);
+}
+.fold .track::before {
+  content: "";
+  display: block;
+  background: white;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 1px 3px #0002;
+  border-radius: 50%;
+}
+.fold .rewrite:has(:checked) .track { background: var(--teal) }
+.fold .rewrite:has(:checked) .track::before { transform: translateX(17px) }
+.fold .editions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.fold figure {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 8px 10px;
+}
+.fold figcaption {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.fold .print-edition { background: var(--desk); --active: var(--paper-accent) }
+.fold .web-edition { background: var(--sky); --active: var(--teal) }
+.fold .choices { display: flex; justify-content: center; gap: 1.2em; font-size: .91rem }
+.fold .choices label { position: relative; display: grid; align-items: center; min-height: 44px }
+.fold .choices span { padding: .2em 0; border-bottom: 2px solid transparent }
+.fold .choices input:checked + span { color: var(--active); border-color: currentColor; font-weight: 650 }
+.fold .choices label:hover span { border-color: currentColor }
+.fold .stage { width: 100%; aspect-ratio: 480 / 399; position: relative }
+.fold .paper { width: 100%; height: 100%; display: block; position: absolute }
+.fold:not(:has([value="stack"]:checked)) .stack,
+.fold:not(:has([value="roll"]:checked)) .roll,
+.fold:not(:has([value="rack"]:checked)) .rack,
+.fold:not(:has([name="headline"]:checked)) .revised,
+.fold:has([name="headline"]:checked) .original { display: none }
+.fold .print-note, .fold .height {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: .91rem;
+  line-height: 1.3;
+}
+.fold .height {
+  justify-content: space-between;
+  gap: 14px;
+  width: 81%;
+  white-space: nowrap;
+  cursor: auto;
+}
+.fold .height input {
+  width: 100%;
+  min-width: 65px;
+  margin: 0;
+  height: 40px;
+  accent-color: #105b54;
+  cursor: ew-resize;
+}
+.fold .browser {
+  container-type: inline-size;
+  position: absolute;
+  width: 81%;
+  top: 3%;
+  left: 9.5%;
+  color-scheme: light;
+  background: #fffeff;
+  color: #132d32;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #142a2e30, 0 12px 18px -8px #183b3d41, 0 0 0 1px #15292624;
+}
+.fold .chrome {
+  background: #f2f4f3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  height: 7.8cqw;
+  padding: 0 3cqw;
+  color: #364244;
+}
+.fold .chrome i { height: 2cqw; width: 2cqw; border-radius: 50%; background: #8c9c9d }
+.fold .chrome span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 0 6cqw;
+  font-size: max(10px, 3cqw);
+  border-radius: 4px;
+}
+.fold .viewport {
+  container-type: inline-size;
+  height: var(--height, 68cqw);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #839596 transparent;
+}
+.fold .viewport:focus-visible { outline-offset: -3px }
+.fold .webmast {
+  background: #10434c;
+  color: #fffbee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.6cqw 4cqw;
+  font: 700 6cqw/1 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.fold .webmast svg { width: 5cqw; height: 5cqw }
+.fold .news { display: flex; flex-direction: column; padding: 4cqw }
+.fold .kicker {
+  font-size: max(10px,3.2cqw);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #087061;
+}
+.fold .headline {
+  font-size: 8.8cqw;
+  line-height: 1.15;
+  font-weight: bold;
+  padding: 1cqw 0 3cqw;
+  letter-spacing: -.045em;
+}
+.fold .headline .revised { font-size: .89em }
+.fold .ferry { display: block; width: 100%; flex: none }
+.fold .lead { font: 600 max(13px, 4.8cqw)/1.3 -apple-system, BlinkMacSystemFont, Arial, sans-serif; padding: 3cqw 0 2cqw }
+.fold mark { color: inherit; background: linear-gradient(transparent 53%, #ffdb6c 53% 96%, transparent 96%) }
+.fold .news p { font: max(13px, 4.7cqw)/1.35 Georgia, serif; margin-top: 1cqw; order: 2 }
+.fold .grip { display: grid; place-items: center; height: 3.4cqw; background: #eef0f0; cursor: ns-resize; touch-action: none }
+.fold .grip::before { content: ""; width: 12cqw; border-radius: 5px; height: 3px; background: #829294 }
+.fold .time-first .ferry { order: 1 }
+.fold .time-first .lead { padding: 0 0 3cqw }
+@media (min-width: 721px) and (max-height: 880px) {
+  .fold .story { padding: 9px 0 }
+  .fold .stage { max-width: max(370px, 61vh) }
+  .fold .height { max-width: max(300px, 49.4vh) }
+}
+@media (prefers-color-scheme: dark) {
+  .fold { --desk: #cec4b3; --sky: #bed1d2 }
+  .fold .track { background: #686f70 }
+  .fold .rewrite:has(:checked) .track { background: #c34d28 }
+}
+@media (max-width: 870px) {
+  .fold .choices { font-size: .84rem; gap: 1em }
+  .fold .height, .fold .print-note { font-size: .83rem }
+}
+@media (max-width: 720px) {
+  .fold .editions { grid-template-columns: 1fr }
+  .fold .stage { max-width: 440px }
+  .fold .height { max-width: 356px }
+  .fold .choices { font-size: clamp(12px,3.6vw,15px); gap: 1em }
+  .fold .story { padding: 14px 0; gap: 3px 20px }
+  .fold figure { padding: 14px 4px 6px }
+}
+@media print {
+  .fold .editions { grid-template-columns: 1fr 1fr }
+  .fold .choices label:has(input:not(:checked)), .fold .height, .fold .rewrite { display: none }
+}

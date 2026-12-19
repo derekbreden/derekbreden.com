@@ -1,0 +1,68 @@
+<div class="fold">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    $ferry
+  </defs></svg>
+  <div class="story">
+    <h3>When does the first ferry leave?</h3>
+    <label class="rewrite">
+      <input type="checkbox" name="headline">
+      <span class="track"></span>Put the time in the headline
+    </label>
+  </div>
+  <div class="editions">
+    <figure class="print-edition">
+      <figcaption>$first</figcaption>
+      <div class="choices" role="group" aria-label="Where the paper is seen">
+        <label><input type="radio" name="delivery" value="stack" checked><span>Newsstand</span></label>
+        <label><input type="radio" name="delivery" value="roll"><span>Doorstep</span></label>
+        <label><input type="radio" name="delivery" value="rack"><span>Library rack</span></label>
+      </div>
+      <div class="stage" aria-hidden="true">
+        $paper
+      </div>
+      <p class="print-note" aria-live="polite">
+        <span class="stack original">The time sits just above the crease.</span>
+        <span class="stack revised">The time appears above the picture.</span>
+        <span class="roll original">The time wraps around the roll.</span>
+        <span class="rack original">The rail covers the sailing time.</span>
+        <span class="roll revised">The headline faces up on this roll.</span>
+        <span class="rack revised">The headline clears the rail.</span>
+      </p>
+      <span class="sr-only">The Harbor Post reports that the ferry returns at 7 a.m.</span>
+    </figure>
+    <figure class="web-edition">
+      <figcaption>$second</figcaption>
+      <div class="choices" role="group" aria-label="How the news site lays out the story">
+        <label><input type="radio" name="layout" value="fixed" checked><span>Fixed layout</span></label>
+        <label><input type="radio" name="layout" value="adaptive"><span>Responsive layout</span></label>
+      </div>
+      <div class="stage">
+        <div class="browser">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>harborpost.example</span></div>
+          <div class="viewport" role="region" aria-label="Scrollable ferry story" tabindex="0">
+            <div class="webmast">
+              The Harbor Post
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <div class="news">
+              <div class="kicker">Local news</div>
+              <div class="headline">
+                <span class="original">The ferry returns</span>
+                <span class="revised">Ferry returns at <mark>7 a.m.</mark></span>
+              </div>
+              <svg class="ferry" viewBox="0 0 320 125" role="img" aria-label="A ferry passing a lighthouse at sunrise"><use href="#hf-bay"/></svg>
+              <div class="lead">
+                <span class="original">First sailing at <mark>7 a.m.</mark> today</span>
+                <span class="revised">First sailing from the east pier</span>
+              </div>
+              <p>After a winter of repairs, the ferry will once again carry passengers across the harbor to the island.</p>
+            </div>
+          </div>
+          <div class="grip" aria-hidden="true"></div>
+        </div>
+      </div>
+      <label class="height">Window height<input type="range" name="height" min="48" value="68" max="87"></label>
+      <p class="sr-only" role="status"></p>
+    </figure>
+  </div>
+</div>

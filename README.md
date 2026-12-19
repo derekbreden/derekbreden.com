@@ -7,6 +7,7 @@
 | [`site/`](site) | The front page: a gallery of books, apps and products, each opening its own site. The machines serve this folder as it stands on `main`. |
 | [`portfolio/`](portfolio) | What the gallery is made from: [the list of sites](portfolio/sites.toml), and [the script](portfolio/build.py) that sorts them, photographs them and writes `site/`. |
 | [`grail/`](grail) | The notebook at [derekbreden.com/grail](https://derekbreden.com/grail): a plain notebook's 240 pages, drawn by a programmatic pen one page after another, and the script that writes `site/grail/`. |
+| [`idioms/`](idioms/AGENTS.md) | [Design idioms](https://derekbreden.com/idioms/) pairs interfaces to illustrate a similarity or contrast. The [glossary data](https://derekbreden.com/idioms/glossary.json) includes a direct link to each example. |
 | [`door/`](door) | The Rust program that answers for derekbreden.com and the other sites, records every request, and serves a private analysis site over those records at [door.derekbreden.com](https://door.derekbreden.com). |
 
 ## The gallery

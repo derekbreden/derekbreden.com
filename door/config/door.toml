@@ -91,6 +91,7 @@ redirect = { to = "https://politeconfessions.com" }
 name = "shortbigwords"
 hosts = ["shortbigwords.com"]
 source = { repo = "derekbreden/shortbigwords", dir = "docs" }
+hand = false
 
 [[site]]
 name = "shortbigwords"

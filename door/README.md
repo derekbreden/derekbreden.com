@@ -65,9 +65,9 @@ anywhere: not to a record, not to a log, not to a file on the machine.
 | Grouping requests into visits | A stand-in: a keyed hash of address, browser and site. The key is random, shared by the machines for one day, then destroyed, so a stand-in cannot be turned back into an address or linked to another day |
 | Re-sorting old traffic when location data or crawler lists improve | The block the address was in: a /24 for IPv4, a /40 for IPv6 |
 
-The same cut is applied to every other place an address could ride along: the captured first
-packet, the addresses a proxy writes into forwarding headers, and the first bytes of a
-connection that was not TLS. The machine's log never names a client address.
+Only the parsed measurements survive from the first packet. The headers themselves contain
+checksums calculated with the full address. Addresses in forwarding headers and in the first
+bytes of a non-TLS connection are shortened to their blocks.
 
 Every hosted site answers `/-/privacy` with a plain page saying this to its visitors, and
 what the page's script records. The server writes that page, so it describes what the server

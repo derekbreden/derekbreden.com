@@ -1082,7 +1082,6 @@ impl Gen {
                 sack: true,
                 timestamps: client.syn.2.contains("ts"),
                 options: client.syn.2.into(),
-                raw: String::new(),
             }),
             tls: Some(Tls {
                 version: "TLSv1.3".into(),

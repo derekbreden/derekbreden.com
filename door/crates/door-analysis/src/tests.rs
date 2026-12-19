@@ -683,10 +683,8 @@ async fn a_full_address_is_stored_nowhere() {
     let store = Arc::new(InMemory::new());
     let t = base_ts();
     let ip = "203.0.113.77";
-    // A captured header from 203.0.113.77 (cb00714d) as the writer stores it, host byte blanked.
-    let packet = "4500003c1c4640004006b1e6cb007100c6336401c350";
     let mut first = page(1, t, "ash", ip, "/");
-    first.syn.as_mut().unwrap().raw = packet.into();
+    first.v = 3;
     first.req.as_mut().unwrap().headers.push((
         "x-forwarded-for".into(),
         "192.0.2.0/24, 203.0.113.0/24".into(),
@@ -695,13 +693,11 @@ async fn a_full_address_is_stored_nowhere() {
     let mut probe = connection(3, t + 2 * MIN, "ash");
     probe.syn = Some(Syn {
         ip_version: 4,
-        raw: packet.into(),
         ..Syn::default()
     });
-    let lines: String = [&first, &second, &probe]
-        .into_iter()
-        .map(Record::to_line)
-        .collect();
+    let mut older = serde_json::to_value(&first).unwrap();
+    older["syn"]["raw"] = serde_json::json!("legacy-packet");
+    let lines = format!("{older}\n{}{}", second.to_line(), probe.to_line());
     put(&store, &key(t, "ash", "a"), compress(&lines)).await;
 
     let analysis = open_with(store, dir.path(), table_locator()).await;
@@ -711,7 +707,7 @@ async fn a_full_address_is_stored_nowhere() {
     let conn = Connection::open(analysis.db_path()).unwrap();
     let texts = all_text(&conn);
     assert!(texts.len() > 100);
-    for needle in [ip, "192.0.2.43", "cb00714d", "\"ip\""] {
+    for needle in [ip, "192.0.2.43", "legacy-packet", "\"ip\""] {
         let found: Vec<&(String, String)> =
             texts.iter().filter(|(_, v)| v.contains(needle)).collect();
         assert!(

@@ -1,8 +1,7 @@
 //! Keeping a client's full address out of anything that is written down.
 //!
 //! A record names the block of addresses a client was in, never the client's own address.
-//! Everything here applies that one cut, so the block in `conn.net`, the captured first
-//! packet and any address a proxy wrote into a header all agree.
+//! `conn.net` and any addresses a proxy wrote into a header use the same cut.
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
@@ -62,8 +61,13 @@ fn is_address_char(c: char) -> bool {
 
 /// `run` rewritten when it is an address, or an IPv4 address with a port.
 fn shorten_run(run: &str) -> Option<String> {
-    // Punctuation that ends a sentence or a `for=` pair is not part of the address.
-    let core = run.trim_end_matches(['.', ':']);
+    // A final colon can be punctuation, but a pair can be part of an IPv6 address.
+    let core = run.trim_end_matches('.');
+    let core = if core.ends_with("::") {
+        core
+    } else {
+        core.trim_end_matches(':')
+    };
     let tail = run.get(core.len()..).unwrap_or("");
     if let Ok(addr) = core.parse::<IpAddr>() {
         return Some(format!("{}{tail}", net_of(addr)));
@@ -96,25 +100,6 @@ pub fn shorten_in_text(text: &str) -> String {
         rest = after;
     }
     out
-}
-
-/// Blanks the host part of the source address in a captured IP header given as hex, with
-/// the same cut as [`net_of`]. The header checksum is left as captured, so it no longer
-/// matches the header.
-pub fn mask_packet_source_hex(hex: &mut String) {
-    let (kept_until, field_end) = match hex.as_bytes().first() {
-        Some(b'4') => (12 + V4_KEPT, 16),
-        Some(b'6') => (8 + V6_KEPT, 24),
-        _ => return,
-    };
-    if !hex.is_ascii() {
-        return;
-    }
-    let from = kept_until * 2;
-    let to = (field_end * 2).min(hex.len());
-    if from < to {
-        hex.replace_range(from..to, &"0".repeat(to - from));
-    }
 }
 
 #[cfg(test)]
@@ -169,6 +154,10 @@ mod tests {
         assert_eq!(shorten_in_text("192.0.2.43:8080"), "192.0.2.0/24:8080");
         assert_eq!(shorten_in_text("2001:db8:cafe::17"), "2001:db8:ca00::/40");
         assert_eq!(
+            shorten_in_text("for=2001:db8:cafe::"),
+            "for=2001:db8:ca00::/40"
+        );
+        assert_eq!(
             shorten_in_text("seen at 192.0.2.43."),
             "seen at 192.0.2.0/24."
         );
@@ -185,43 +174,5 @@ mod tests {
         ] {
             assert_eq!(shorten_in_text(text), text);
         }
-    }
-
-    #[test]
-    fn the_source_address_in_a_captured_ipv4_header_is_cut() {
-        // version/ihl, tos, length, id, flags, ttl, proto, checksum, src 203.0.113.9, dst 198.51.100.1
-        let mut hex = "4500003c1c4640004006b1e6cb007109c6336401c350".to_string();
-        mask_packet_source_hex(&mut hex);
-        assert_eq!(hex, "4500003c1c4640004006b1e6cb007100c6336401c350");
-    }
-
-    #[test]
-    fn the_source_address_in_a_captured_ipv6_header_is_cut() {
-        let src = "20010db8abcd00120001000200030004";
-        let dst = "2a0104ff00f0dd230000000000000001";
-        let mut hex = format!("6000000000280640{src}{dst}c350");
-        mask_packet_source_hex(&mut hex);
-        let kept = "20010db8ab";
-        let blanked = "0".repeat(src.len() - kept.len());
-        assert_eq!(hex, format!("6000000000280640{kept}{blanked}{dst}c350"));
-    }
-
-    #[test]
-    fn a_short_or_unknown_capture_is_left_or_cut_as_far_as_it_goes() {
-        let mut empty = String::new();
-        mask_packet_source_hex(&mut empty);
-        assert_eq!(empty, "");
-
-        let mut other = "f00dfeed".to_string();
-        mask_packet_source_hex(&mut other);
-        assert_eq!(other, "f00dfeed");
-
-        // An IPv4 header cut off inside the source address.
-        let mut cut = "4500003c1c4640004006b1e6cb0071".to_string();
-        mask_packet_source_hex(&mut cut);
-        assert_eq!(cut, "4500003c1c4640004006b1e6cb0071");
-        let mut cut = "4500003c1c4640004006b1e6cb00719".to_string();
-        mask_packet_source_hex(&mut cut);
-        assert_eq!(cut, "4500003c1c4640004006b1e6cb00710");
     }
 }

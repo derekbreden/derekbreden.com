@@ -55,10 +55,13 @@ fn kept_first_bytes(first: &[u8]) -> String {
             .unwrap_or(kept);
         return hex::encode(head);
     }
-    match std::str::from_utf8(kept) {
-        Ok(text) => hex::encode(shorten_in_text(text)),
-        Err(_) => hex::encode(kept),
+    // A binary prefix or a cut inside a multibyte character mustn't bypass redaction.
+    let mut bytes = Vec::with_capacity(kept.len());
+    for chunk in kept.utf8_chunks() {
+        bytes.extend_from_slice(shorten_in_text(chunk.valid()).as_bytes());
+        bytes.extend_from_slice(chunk.invalid());
     }
+    hex::encode(bytes)
 }
 
 /// Everything known about one connection, shared by the records of all its requests.
@@ -566,6 +569,11 @@ mod tests {
             0x21, 0x11, 0, 12, 198, 51, 100, 22, 203, 0, 113, 7, 0x8b, 0x3e, 0, 80,
         ]);
         assert_eq!(kept_first_bytes(&v2), hex::encode(&v2[..16]));
+
+        assert_eq!(
+            kept_first_bytes(b"\xffX-Real-IP: 198.51.100.22\r\n\xe2"),
+            hex::encode(b"\xffX-Real-IP: 198.51.100.0/24\r\n\xe2")
+        );
 
         // Anything else is kept as sent, up to 64 bytes.
         let binary: Vec<u8> = (0..200u8).map(|b| b.wrapping_mul(7) | 0x80).collect();

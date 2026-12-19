@@ -151,7 +151,9 @@ async fn connection(
     let accepted_at = Instant::now();
     let accepted_ts = door_record::now_micros();
     let _ = stream.set_nodelay(true);
-    let local = stream.local_addr().unwrap_or(peer);
+    let local = stream
+        .local_addr()
+        .unwrap_or_else(|_| SocketAddr::from((Ipv4Addr::UNSPECIFIED, 0)));
     let peer = canonical(peer);
     let syn = door_net::kernel::saved_syn(&stream).and_then(|raw| door_wire::parse_syn(&raw));
     let handle = ConnHandle::new(&stream);

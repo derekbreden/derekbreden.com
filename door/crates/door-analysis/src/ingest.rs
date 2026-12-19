@@ -172,7 +172,15 @@ pub(crate) fn decode_object(data: &[u8]) -> (Vec<(Record, String)>, u64) {
             continue;
         }
         match Record::from_line(line) {
-            Ok(record) => records.push((record, line.to_string())),
+            Ok(record) => {
+                // Re-encode earlier batches so the raw column cannot retain packet headers.
+                let raw = if record.v < 4 {
+                    record.to_line().trim_end().to_owned()
+                } else {
+                    line.to_owned()
+                };
+                records.push((record, raw));
+            }
             Err(_) => bad += 1,
         }
     }

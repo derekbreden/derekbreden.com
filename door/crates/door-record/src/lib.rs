@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 
 pub use address::net_of;
 
-pub const SCHEMA_VERSION: u16 = 3;
+pub const SCHEMA_VERSION: u16 = 4;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Record {
@@ -143,7 +143,8 @@ impl Crawler {
     pub const UNCHECKED: &'static str = "unchecked";
 }
 
-/// Facts from the client's first TCP packet, read back from the kernel on Linux.
+/// Facts from the client's first TCP packet. The headers themselves carry addresses
+/// and checksums over them, so a record keeps only these parsed fields.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Syn {
     pub ip_version: u8,
@@ -162,9 +163,6 @@ pub struct Syn {
     pub timestamps: bool,
     /// TCP option kinds in the order sent, e.g. `mss,nop,ws,nop,nop,ts,sok,eol`.
     pub options: String,
-    /// The saved IP and TCP headers, hex encoded, with the host part of the source address
-    /// blanked by [`address::mask_packet_source_hex`].
-    pub raw: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -426,6 +424,24 @@ mod tests {
         assert!(line.ends_with('\n'));
         assert_eq!(line.matches('\n').count(), 1);
         assert_eq!(Record::from_line(&line).unwrap(), record);
+    }
+
+    #[test]
+    fn reading_a_saved_packet_preserves_only_its_measurements() {
+        let mut record = sample();
+        record.v = 3;
+        record.syn = Some(Syn {
+            ip_version: 4,
+            ttl: 57,
+            window: 64240,
+            options: "mss,sok,ts,nop,ws".into(),
+            ..Syn::default()
+        });
+        let mut legacy = serde_json::to_value(&record).unwrap();
+        legacy["syn"]["raw"] = serde_json::json!("packet-bytes");
+        let parsed = Record::from_line(&legacy.to_string()).unwrap();
+        assert_eq!(parsed, record);
+        assert!(!parsed.to_line().contains(r#""raw""#));
     }
 
     #[test]

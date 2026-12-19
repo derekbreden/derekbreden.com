@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
-CYCLE = 8
-OFF, ON, ANSWER, RESET = 42, 62, 67, 95
+CYCLE = 20
+OFF, ON, ANSWER = 3360, 4960, 5360
 INK = "211d1c"
 STEEL = "484442"
 RED = "e03c28"
@@ -104,12 +104,9 @@ class Room:
         strip = {time: frames[pose] for time,pose in cues.items()}
         self.layers.append((images, (key, seconds, strip)))
 
-    def idle(self, key, seconds, cues, draw):
-        """Hold incidental movement while Derek talks and Rose reacts."""
-        if self.is_loop:
-            draw(self.cel().image, 0)
-        else:
-            self.poses(key, seconds, cues, draw)
+    def timed(self, key, cues, draw):
+        """Place cues in milliseconds so the quiet tail can change independently."""
+        self.poses(key, CYCLE, {100 * ms / (CYCLE * 1000): pose for ms,pose in cues.items()}, draw)
 
     def share(self):
         still = Image.new("RGBA", SIZE)
@@ -441,7 +438,7 @@ def laptop(room):
     c.line("526477", 131,65, 163,77)
     c.line("a9bbcc", 152,44, 153,44)
     if room.is_loop:
-        room.poses("apps", CYCLE, {0:0, ANSWER:1, RESET:0}, lambda image,i: laptop_app(image,2+i))
+        room.timed("apps", {0:2, ANSWER:3}, laptop_app)
     else:
         room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
 
@@ -658,53 +655,44 @@ BLINK = "pp.pp.......pp.pp\n.ppp.........ppp"
 MOUTH_CLOSED = "bb\n.bbbbbb"
 
 
-def face(room, x, y, talking=False):
-    x, y = x-22, y-21
+def portrait(image, x, y, talking):
     head = Image.new("RGBA", SIZE)
-    stamp(head, x, y, HEAD)
-    stamp(head, x+22, y+26, CHEEKS)
+    stamp(head, x-22, y-21, HEAD)
+    stamp(head, x, y+5, CHEEKS)
     if not talking:
-        stamp(head, x+32, y+33, MOUTH_CLOSED)
-    ink(room.cel().image, head)
+        stamp(head, x+10, y+12, MOUTH_CLOSED)
+    ink(image, head)
 
-    def gaze(image, index):
-        brow_y, eye_y, eyes = (
-            (18, 23, LOOK), (19, 25, DOWN), (19, 25, BLINK), (17, 22, LOOK)
-        )[index]
-        stamp(image, x+24, y+brow_y, BROWS)
-        stamp(image, x+27, y+eye_y, eyes)
 
-    if room.is_loop:
-        room.poses("eyes", CYCLE, {0:0, 15:2, 16.5:0, ON:3, 66:0, 85:2, 86.5:0}, gaze)
-    elif talking:
-        room.poses("eyes", 7, {
-            0:0, 13:2, 15:3, 30:0, 39:3, 52:0, 71:2, 73:1, 81:0,
-        }, gaze)
-    else:
-        room.poses("eyes", 7, {
-            0:0, 13:1, 21:2, 23:0, 40:3, 51:0, 60:1, 68:0, 85:2, 87:0,
-        }, gaze)
-        return
+def gaze(image, x, y, index):
+    brow_y, eye_y, eyes = (
+        (-3, 2, LOOK), (-2, 4, DOWN), (-2, 4, BLINK), (-4, 1, LOOK)
+    )[index]
+    stamp(image, x+2, y+brow_y, BROWS)
+    stamp(image, x+5, y+eye_y, eyes)
 
-    def syllable(image, index):
-        dx, dy, mouth = (
-            (32, 33, MOUTH_CLOSED),
-            (33, 33, "pppppp\n.pppp"),
-            (33, 32, ".pppp\npppppp\n.pmmm"),
-            (34, 32, ".pp\npppp\npppp\n.pp"),
-        )[index]
-        stamp(image, x+dx, y+dy, mouth)
 
-    if room.is_loop:
-        room.poses("talk", CYCLE, {
-            0:0, 3:1, 4:2, 6:0, 8:3, 10:1, 12:2, 14:0, 16:1, 18:0,
-            20:3, 23:1, 24:0, 26:2, 28:1, 29:0, 31:3, 34:1, 35:0,
-        }, syllable)
-        return
-    room.poses("talk", 7, {
-        0:0, 2:1, 4:3, 6:2, 8:0, 10:1, 12:0,
-        16:1, 19:0, 21:2, 23:1, 26:0, 28:2, 31:1, 34:0,
-    }, syllable)
+def syllable(image, x, y, index):
+    dx, dy, mouth = (
+        (10, 12, MOUTH_CLOSED),
+        (11, 12, "pppppp\n.pppp"),
+        (11, 11, ".pppp\npppppp\n.pmmm"),
+        (12, 11, ".pp\npppp\npppp\n.pp"),
+    )[index]
+    stamp(image, x+dx, y+dy, mouth)
+
+
+def face(room, x, y, talking=False):
+    portrait(room.cel().image, x, y, talking)
+    eyes = {0:0, 13:2, 15:3, 30:0, 39:3, 52:0, 71:2, 73:1, 81:0} if talking else {
+        0:0, 13:1, 21:2, 23:0, 40:3, 51:0, 60:1, 68:0, 85:2, 87:0,
+    }
+    room.poses("eyes", 7, eyes, lambda image,i: gaze(image,x,y,i))
+    if talking:
+        room.poses("talk", 7, {
+            0:0, 2:1, 4:3, 6:2, 8:0, 10:1, 12:0,
+            16:1, 19:0, 21:2, 23:1, 26:0, 28:2, 31:1, 34:0,
+        }, lambda image,i: syllable(image,x,y,i))
 
 
 TORSO = """
@@ -896,13 +884,8 @@ def near_keys(image, lift):
     patch(image, 76, 71, NEAR_SLEEVE)
 
 
-def typing(room):
-    swivel(room)
-    shoes(room)
-    room.idle("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
-    torso(room,94,63)
-    face(room,93,50,talking=room.is_loop)
-    c = room.cel(84,118)
+def cushion(image):
+    c = Cel(image,84,118)
     c.polygon("822414",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
         -11,-26,-10,-16,-16,-10,-22,-12,-28,-19,-31,-42,edge=INK)
     c.polygon("de3020",-29,-55,-25,-60,-19,-60,-11,-55,-7,-49,-8,-37,-13,-25,-12,-15,-16,-13,
@@ -918,7 +901,120 @@ def typing(room):
     c.line("4c4e66", -12,-17, -1,-24, 7,-19, w=2)
     c.oval(STEEL, -19,-20, -12,-13, edge=INK)
     c.oval("a38477", -17,-18, -15,-16)
-    room.idle("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
+
+
+LOOSE_HAND = """
+....llllll
+..llllllllfff
+.llffffffffffff
+lfffffffffffffff
+fffffffffffffffff
+fffffffffffffffff
+fffffffmmmmffmfff
+ffmmmmm...mmm.mmm
+mm
+"""
+LAP_HAND = """
+..llllll
+.llllllllff
+llfffffffffff
+ffffffffffffff
+fffffffffffffff
+ffffffffffffffff
+ffffmmfffffffffff
+mmmm..mmmffmfffff
+.........mmmffmff
+............mm.mm
+"""
+
+
+def rest_arm(image, back, near):
+    # Lift clear of the keyboard before bringing the wrists down to the knees.
+    dx, dy = (
+        (0,0), (-1,-1), (-3,-2), (-5,-2), (-7,0), (-9,0), (-11,3),
+        (-13,6), (-15,10), (-16,11), (-17,14), (-17,17), (-17,18)
+    )[back]
+    shoulder = round(back*2/3)
+    if near:
+        ex, ey = 101-round(back*1.4), 93+back//2
+        wx, wy = 119+dx, 86+dy
+    else:
+        ex, ey = 102-back, 81+back//2
+        wx, wy = 114+round(dx*.65), 75+dy
+    arm = Image.new("RGBA", SIZE)
+    c = Cel(arm,0,0)
+    c.polygon("ec875d", ex-2,ey-3, wx+4,wy-5, wx+4,wy+2, ex,ey+4, ex-3,ey+3)
+    c.polygon("ffbe80", ex-2,ey-4, wx+4,wy-5, wx+4,wy+1, ex,ey+2, ex-3,ey+1)
+    c.line("ffdf9a", ex,ey-4, wx+4,wy-5)
+    if back < 5:
+        palm, offset = PALM[0], 10
+    elif back < 9:
+        palm, offset = LOOSE_HAND, 7
+    else:
+        palm, offset = LAP_HAND, 5
+    stamp(arm, wx+3, wy-offset, palm)
+    if near:
+        stamp(arm, ex-17, ey-9, NEAR_ELBOW)
+        stamp(arm, wx-3, wy-3-round(back/6), WATCH)
+        ink(image, arm)
+        patch(image, 76-shoulder, 71+back//4, NEAR_SLEEVE)
+    else:
+        stamp(arm, ex-4, ey-8, FAR_ELBOW)
+        ink(image, arm)
+        patch(image, 98-shoulder, 62+back//4, FAR_SLEEVE)
+
+
+def seated(image, pose):
+    back, eyes, mouth = pose
+    if back:
+        rest_arm(image, back, False)
+    else:
+        far_keys(image, 0)
+
+    # Anchor the shirt at the seat, carrying the shoulders back under the head.
+    shirt = Image.new("RGBA", SIZE)
+    for row, pixels in enumerate(TORSO.strip().splitlines()):
+        shift = round(back*(36-row)/54)
+        stamp(shirt, 74-shift, 68+row, pixels)
+    ink(image, shirt)
+    cushion(image)
+    x, y = 93-back, 50+back//5
+    portrait(image,x,y,True)
+    gaze(image,x,y,eyes)
+    syllable(image,x,y,mouth)
+    if back:
+        rest_arm(image, back, True)
+    else:
+        near_keys(image, 0)
+
+
+def at_desk(room):
+    swivel(room)
+    shoes(room)
+    if not room.is_loop:
+        room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
+        torso(room,94,63)
+        face(room,93,50)
+        cushion(room.cel().image)
+        room.poses("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
+        return
+
+    # Lean, gaze, mouth. Let the reply clear before settling into the chair.
+    room.timed("derek", {
+        0:(0,0,0), 240:(0,0,1), 320:(0,0,2), 480:(0,0,0),
+        640:(0,0,3), 800:(0,0,1), 960:(0,0,2), 1120:(0,0,0),
+        1200:(0,2,0), 1280:(0,2,1), 1320:(0,0,1), 1440:(0,0,0),
+        1600:(0,0,3), 1840:(0,0,1), 1920:(0,0,0), 2080:(0,0,2),
+        2240:(0,0,1), 2320:(0,0,0), 2480:(0,0,3), 2720:(0,0,1), 2800:(0,0,0),
+        ON:(0,3,0), 5280:(0,0,0), 6800:(0,2,0), 6920:(0,0,0),
+        8160:(1,0,0), 8260:(2,0,0), 8340:(3,0,0), 8420:(4,0,0),
+        8480:(5,0,0), 8540:(6,0,0), 8600:(7,0,0), 8660:(8,0,0),
+        8720:(9,0,0), 8800:(10,0,0), 8900:(11,0,0), 9020:(12,0,0),
+        9470:(12,2,0), 9690:(12,0,0), 14400:(12,2,0), 14560:(12,0,0),
+        18200:(11,0,0), 18300:(10,0,0), 18380:(9,0,0), 18440:(8,0,0),
+        18500:(7,0,0), 18560:(6,0,0), 18620:(5,0,0), 18680:(4,0,0),
+        18740:(3,0,0), 18820:(2,0,0), 18920:(1,0,0), 19040:(0,0,0),
+    }, seated)
 
 
 def printer(room):
@@ -1038,7 +1134,7 @@ def rose(room, x, y):
         c.line("415166", 31,-14, 38,-15, 45+dx,-23+dy, 47+dx,-28+dy, w=2)
         c.line("768897", 39,-16, 44+dx,-22+dy)
 
-    room.idle("tail", 4, {
+    room.poses("tail", 4, {
         0:0, 5:1, 8:0, 11:2, 14:0, 17:1, 20:0, 23:2, 26:0,
         65:1, 68:0, 72:2, 75:0, 78:1, 82:0,
     }, wag)
@@ -1570,15 +1666,15 @@ def doze(room):
         image.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
 
     # Lift in pixels, eyelids (closed, half, open), ear lag.
-    room.poses("rose", CYCLE, {
-        0:(0,0,0), 44:(0,1,0), 45:(0,2,0),
-        46:(1,2,0), 46.75:(2,2,0), 47.25:(3,2,0), 47.75:(5,2,1),
-        48.25:(7,2,1), 48.75:(9,2,1), 49.25:(11,2,1), 49.75:(12,2,1),
-        50.25:(13,2,1), 51:(14,2,1), 52:(14,2,0), 53.5:(13,2,0),
-        64:(13,1,0), 64.5:(13,0,0), 65.5:(13,2,0),
-        76:(12,2,0), 77:(11,2,0), 77.75:(10,2,0), 78.5:(9,1,0),
-        79:(8,1,0), 79.5:(7,1,0), 80:(6,0,0), 80.75:(5,0,0),
-        81.5:(4,0,0), 82.25:(3,0,0), 83:(2,0,0), 84:(1,0,0), 85.5:(0,0,0),
+    room.timed("rose", {
+        0:(0,0,0), 3520:(0,1,0), 3600:(0,2,0),
+        3680:(1,2,0), 3740:(2,2,0), 3780:(3,2,0), 3820:(5,2,1),
+        3860:(7,2,1), 3900:(9,2,1), 3940:(11,2,1), 3980:(12,2,1),
+        4020:(13,2,1), 4080:(14,2,1), 4160:(14,2,0), 4280:(13,2,0),
+        5120:(13,1,0), 5160:(13,0,0), 5240:(13,2,0),
+        6080:(12,2,0), 6160:(11,2,0), 6220:(10,2,0), 6280:(9,1,0),
+        6320:(8,1,0), 6360:(7,1,0), 6400:(6,0,0), 6460:(5,0,0),
+        6520:(4,0,0), 6580:(3,0,0), 6640:(2,0,0), 6720:(1,0,0), 6840:(0,0,0),
     }, raise_head)
 
 
@@ -1612,9 +1708,9 @@ def workstation(room):
         board_lights(room.cel().image)
     printer(room)
     desk(room)
-    typing(room)
+    at_desk(room)
     if room.is_loop:
-        room.poses("power", CYCLE, {0:0, OFF:1, ON:0}, power)
+        room.timed("power", {0:0, OFF:1, ON:0}, power)
         doze(room)
     else:
         rose(room,170,153)

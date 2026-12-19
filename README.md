@@ -15,7 +15,7 @@
 Edit [the list](portfolio/sites.toml) in display order. Each project has a permanent
 artwork key, a destination and one or more categories. [The builder](portfolio/build.py)
 pairs each key with its illustration. The gallery and studio artwork share one
-HTML file. The eight-second loop plays in a dialog or inline when JavaScript is
+HTML file. The 20-second loop plays in a dialog or inline when JavaScript is
 off. With reduced motion, both lines appear together in a still scene.
 
 ```sh

@@ -529,7 +529,7 @@ dialog::backdrop { background: #191813ac; backdrop-filter: blur(5px) }
 dialog[open] { animation: open .23s ease-out }
 @keyframes open { from { opacity: 0; transform: translateY(18px) scale(.98) } }
 #studio {
-  --cycle: 8s;
+  --cycle: 20s;
   --panel: #eeeae0;
   --retro: var(--carbon);
   --poster: #fcfbf7;
@@ -615,11 +615,11 @@ dialog[open] { animation: open .23s ease-out }
 .screen .dialogue::before, .screen .dialogue::after { left: var(--tail) }
 @keyframes speak {
   0%, 100% { opacity: 1 }
-  40% { opacity: 0 }
+  16% { opacity: 0 }
 }
 @keyframes answer {
-  0%, 95%, 100% { opacity: 0 }
-  67% { opacity: 1 }
+  0%, 38%, 100% { opacity: 0 }
+  26.8% { opacity: 1 }
 }
 
 main > #studio { display: none }

@@ -8,8 +8,8 @@
   "question": "What happens to the dots when there’s no seat number?",
   "states": ["Assigned seats", "General admission"],
   "captions": [
-    ["Pier 4 · Seat 9 · 8 pm", "Pier 4 · 8 pm"],
-    ["8 pm · Pier 4 · Seat 9", "8 pm · Pier 4"]
+    ["The chair sits between two dots.", "One dot separates the location pin and clock."],
+    ["The chair comes last.", "The chair and the dot before it disappear."]
   ],
   "observation": "The ticket puts the seat in the middle. The listing puts it last. In both, three pieces of information take two dots.",
   "implication": "When the seat drops out, one dot goes with it. On a narrow screen, a line break can still strand a dot at the start or end of a line.",

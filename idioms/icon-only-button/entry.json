@@ -2,16 +2,16 @@
   "term": "Icon-only button",
   "definition": "A button that shows a picture or symbol without a visible text label.",
   "interfaces": [
-    {"name": "Cinema listings", "example": "A single star sits beside the film title."},
-    {"name": "Film review form", "example": "Five stars sit in a row below the same title."}
+    {"name": "Cinema watchlist", "example": "A single star sits under a film about a night ride. A row of saved films appears below it."},
+    {"name": "Film review form", "example": "Five stars sit above five faces ranging from a frown to a smile."}
   ],
-  "question": "What would clicking the first star do?",
-  "states": ["At rest", "Point to the star"],
+  "question": "What happens when you press the first star?",
+  "states": ["Before", "Press the star"],
   "captions": [
-    ["One outlined star sits beside Night Ride.", "A tooltip reads “Save for later”."],
-    ["Five outlined stars sit below Night Ride.", "The first star’s tooltip reads “Give one star”."]
+    ["A single star sits above the watchlist. The mountain film is already there.", "The star fills and the cyclist joins the mountain film."],
+    ["The leftmost star sits above a frown.", "One star fills and the frown lights up."]
   ],
-  "observation": "You can recognize a star without knowing what its button does. Four more stars turn a possible bookmark into the low end of a rating scale.",
-  "implication": "Here a tooltip settles the question before a click. A visible label on the lone star would also help someone tapping the listing without a pointer.",
-  "keywords": ["icon button", "symbol", "unlabeled button", "glyph", "tooltip", "hover", "favorite", "star", "rating"]
+  "observation": "A star can save a film you’re excited to see. The very same star can give it the lowest possible rating.",
+  "implication": "Cover the watchlist and the faces. The row of five stars still suggests a scale. What does the lone star tell you on its own?",
+  "keywords": ["icon button", "symbol", "unlabeled button", "glyph", "favorite", "watchlist", "star", "rating"]
 }

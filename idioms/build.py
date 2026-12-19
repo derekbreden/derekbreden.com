@@ -61,23 +61,22 @@ def paired_demo(entry, folder, dest):
   </div>''', titles[0]
 
 
-def part_figure(part):
-    picture = '<img src="cube.svg" alt="Cube outline">'
-    if "thumbnail" in part:
-        picture = f'''<img class="initial" src="cube.svg" alt="Cube outline">
-            <img class="later" src="{escape(part["thumbnail"])}" alt="{escape(part["alt"])}">'''
-    if part["status"] == part["later"]:
-        style = "known failed" if part.get("error") else "known"
-        status = f'<p class="{style}">{escape(part["status"])}</p>'
-    else:
-        style = "later ready" if "thumbnail" in part else "later"
-        status = f'''<p class="status pending">{escape(part["status"])}</p>
-          <p class="{style}">{escape(part["later"])}</p>'''
-    return f'''<figure>
-          <div class="tile">{picture}</div>
-          <figcaption>{escape(part["name"])}</figcaption>
-          {status}
+def part_figure(part, pictures):
+    def view(state, icon, label=""):
+        art = f'<img src="{icon}.svg" alt="{escape(pictures[icon])}">'
+        if icon == "loading":
+            art += '<img class="partial" src="bracket.svg" alt="">'
+        caption = f'<span>{escape(label)}</span>' if label else ""
+        return f'''<figure class="{state} {icon}">
+          <div class="tile">{art}</div>
+          <figcaption>{escape(part["name"])}{caption}</figcaption>
         </figure>'''
+
+    return "\n        ".join([
+        view("first", "cube"),
+        view("status", part["icon"], part["status"]),
+        view("later", part["result"], part["later"]),
+    ])
 
 
 def preview_map(entries):
@@ -95,13 +94,15 @@ def preview_map(entries):
                 for slug, question in item.pop("links").items()
             ]
             item.update(term=entry["term"], url=entry["url"])
-            links.append(f'''<li><a href="../#{item["slug"]}">{escape(item["term"])}</a>
+            links.append(f'''<li><a href="../#{item["slug"]}">
+            <img src="../{item["slug"]}/preview.svg" loading="lazy" width="640" height="240" alt="">
+            {escape(item["term"])}</a>
             <p>{escape(item["note"])}</p></li>''')
         groups.append(f'<section><h2>{escape(section["question"])}</h2><ul>{"".join(links)}</ul></section>')
     example = study["example"]
     page = Template((SOURCE / "previews.html").read_text()).substitute(
         title=escape(study["title"]), groups="\n".join(groups), url=study["url"],
-        parts="\n        ".join(map(part_figure, example["parts"])),
+        parts="\n        ".join(part_figure(part, example["pictures"]) for part in example["parts"]),
         first=escape(example["first"]), status=escape(example["status"]), later=escape(example["later"]))
     (SITE / "previews" / "index.html").write_text(page)
     return study
@@ -116,7 +117,7 @@ def connections(entry):
     )
     return f'''
   <nav class="connections" aria-label="Related terms">
-    <a href="previews/">Preview map</a><div>{links}</div>
+    <a href="previews/">Image placeholders map</a><div>{links}</div>
   </nav>'''
 
 

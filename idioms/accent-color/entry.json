@@ -13,21 +13,21 @@
   ],
   "question": "What does red mean at the station?",
   "states": [
-    "On time",
-    "Line 4 delayed"
+    "Line 4 delayed",
+    "On time"
   ],
   "captions": [
     [
-      "Red traces Line 4, even on a quiet day.",
-      "Line 4 keeps its color when a tram runs late."
+      "The map draws Line 4 in red.",
+      "The route keeps its color when service returns to normal."
     ],
     [
-      "All three departure times are dark.",
-      "The late tram’s new time stands out in red."
+      "A red clock flags a delay on Line 4.",
+      "All three clocks look alike again."
     ]
   ],
   "observation": "A rider can follow the red line all the way to the station. On the board, red changes jobs. It calls attention to a delay.",
-  "implication": "Try giving every departure its route color. How would you spot the one that’s running late? A word like “Late” lets the board use color for either purpose.",
+  "implication": "Route color can stay the same for years. A delay can last a few minutes. A warning beside the clock tells you which job the accent is doing.",
   "keywords": [
     "highlight",
     "tint",

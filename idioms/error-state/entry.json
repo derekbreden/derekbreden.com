@@ -2,16 +2,16 @@
   "term": "Error state",
   "definition": "The feedback and choices an interface gives you when an action fails.",
   "interfaces": [
-    {"name": "Photo backup", "example": "An upload stops when the connection drops. The photo stays in the queue with a retry button."},
-    {"name": "Print kiosk", "example": "The kiosk can’t open the same photo in HEIC format. It asks for a JPEG."}
+    {"name": "Photo backup", "example": "A failed upload leaves the flower photo in place with a retry button."},
+    {"name": "Photo printer", "example": "A jammed sheet sticks out of the printer. A warning lights up beside it."}
   ],
-  "question": "Where can you try the same file again?",
-  "states": ["First attempt", "After the fix"],
+  "question": "Where can you retry straight away?",
+  "states": ["Stopped", "After the fix"],
   "captions": [
-    ["The connection dropped mid-upload. “Try again” sits below the photo.", "When the connection returns, the same file uploads on the next try."],
-    ["The kiosk rejects HEIC and offers a file picker.", "A JPEG copy of the photo is ready to print."]
+    ["An X marks the cloud. A circular arrow offers another try.", "The same photo uploads and a check replaces the X."],
+    ["A warning triangle appears by a crumpled sheet.", "Clearing the jam lets the flower print."]
   ],
-  "observation": "The backup keeps Dahlia.heic in place and offers another try. The kiosk asks you to choose a different file.",
-  "implication": "A “Try again” button on the kiosk could leave you sending the same file over and over. “Choose a JPEG” tells you what needs to change.",
-  "keywords": ["error message", "failure", "failed to load", "retry", "try again", "recovery", "invalid file", "unsupported format", "upload failed", "connection lost"]
+  "observation": "The backup offers the next action on screen. The printer points to the place where you need to act.",
+  "implication": "A retry can recover a dropped upload. Pressing the same button won’t pull the paper out of a printer.",
+  "keywords": ["error message", "failure", "failed to load", "retry", "try again", "recovery", "upload failed", "connection lost", "warning", "paper jam"]
 }

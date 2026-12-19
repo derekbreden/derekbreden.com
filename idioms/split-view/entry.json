@@ -2,39 +2,16 @@
   "term": "Split view",
   "definition": "One window divides its space between two views that stay visible together.",
   "interfaces": [
-    {
-      "name": "Mail reader",
-      "example": "The message list sits beside the selected letter."
-    },
-    {
-      "name": "Parallel text",
-      "example": "A poem sits beside its translation."
-    }
+    {"name": "Photo browser", "example": "A strip of small pictures sits beside a larger view of the selected sailboat."},
+    {"name": "Print comparison", "example": "Two proofs of the sailboat sit side by side, one in black and white and one in color."}
   ],
-  "question": "What would you lose by hiding the left side?",
-  "states": [
-    "Both panes",
-    "Right pane only"
-  ],
+  "question": "What disappears along with the left pane?",
+  "states": ["Both panes", "Right pane only"],
   "captions": [
-    [
-      "The selected row tells you where this letter sits in the inbox.",
-      "Only the letter remains."
-    ],
-    [
-      "Each line of the translation faces the original.",
-      "The translation still reads as a poem. The line pairs are gone."
-    ]
+    ["The yellow frame picks the boat out of three pictures.", "The boat fills the window. The other pictures are out of reach."],
+    ["The two proofs line up across the divider.", "The color proof fills the window. The gray one is gone."]
   ],
-  "observation": "In mail, the pane on the left acts as a way into the pane on the right. The poem gives equal space to two versions of the same thought.",
-  "implication": "Hide the list and you can still finish the letter. Hide the original and the reader who came to compare two words has lost the reason for opening the book.",
-  "keywords": [
-    "split pane",
-    "divider",
-    "master detail",
-    "source list",
-    "navigation",
-    "paired view",
-    "side by side"
-  ]
+  "observation": "The browser gives the larger pane to the picture you chose. The print viewer gives both pictures equal space so you can compare them.",
+  "implication": "Hide the strip and you have more room to inspect the sails. Hide the gray proof and you lose the chance to see how the red sail prints in gray.",
+  "keywords": ["split pane", "divider", "master detail", "source list", "navigation", "paired view", "side by side", "comparison", "filmstrip"]
 }

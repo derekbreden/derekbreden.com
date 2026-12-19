@@ -15,30 +15,48 @@ def cup(x, y, hue, pattern):
     return group(s, f"translate({x} {y})")
 
 
+def train(y, color):
+    s = path("M-20 20l8-10m32 10-8-10M-3-15l-4-6H7l-4 6", stroke=PAPER, sw=3)
+    s += rect(-19, -17, 38, 32, "#eaf3fc", 7)
+    s += rect(-15, -13, 30, 12, "#263653", 3)
+    s += rect(-19, 0, 38, 12, COLORS[color], 3)
+    for x in (-11, 11):
+        s += circle(x, 6, 2.8, PAPER)
+    return group(s, f"translate(159 {y})")
+
+
+def filters(side, filtered):
+    s = rect(0, 0, 105, 240, "#344057" if side else "#eee0c8")
+    for i, color in enumerate(("All", *COLORS)):
+        y = 33+58*i
+        if i == filtered:
+            s += rect(7, y-24, 91, 48, "#fcf9ed", 7, "#5ed7ce" if side else INK, 3)
+            s += path(f"M68 {y}l6 8 13-17", stroke=INK, sw=4)
+        for j, name in enumerate(COLORS if i == 0 else [color]):
+            if side:
+                h = y if i else y-11+11*j
+                s += line(23, h, 55, h, COLORS[name], 7)
+                s += circle(39, h, 4.5, PAPER, COLORS[name], 3)
+            else:
+                x = 39 if i else 27+12*j
+                s += circle(x, y, 16 if i else 10, COLORS[name], "white", 1.5)
+    return s
+
+
 def draw(side, changed):
-    dark = "#20283a"
-    s = bg(dark if side else PAPER)
-    s += rect(0, 0, 104, 240, "#344057" if side else "#eee0c8")
-    ink = "white" if side else INK
-    s += text(15, 35, "Line" if side else "Glaze", 19, ink, 700)
-    for i, label in enumerate(("All", *COLORS)):
-        y = 77+43*i
-        if i == changed:
-            s += rect(7, y-26, 90, 37, "#bceaf3" if side else INK, 6)
-        s += text(18, y, label, 20, (INK if side else PAPER) if i == changed else ink, 700 if i == changed else 400)
+    filtered = not changed
+    s = bg("#20283a" if side else PAPER) + filters(side, filtered)
     if side:
-        s += text(120, 35, "Departures", 22, ink, 700)
-        trains = [("Red", "Pier", "8:15"), ("Blue", "Hill", "8:18"), ("Gold", "Oak", "8:22"), ("Red", "Pier", "8:30")]
-        for i, (color, name, time) in enumerate(t for t in trains if not changed or t[0] == "Red"):
-            y = 77 + i * 43
-            s += line(120, y-26, 301, y-26, "#646b79", 1)
-            s += circle(134, y-7, 14, COLORS[color])
-            s += text(134, y-2, color[0], 15, INK if color == "Gold" else ink, 700, "middle")
-            s += text(159, y, name, 19, ink, 700) + text(299, y, time, 19, "#f8c36e", 700, "end", MONO)
+        trains = [("Red", "8:15"), ("Blue", "8:18"), ("Gold", "8:22"), ("Red", "8:30")]
+        shown = [(c, t) for c, t in trains if not filtered or c == "Red"]
+        for i, (color, time) in enumerate(shown):
+            y = 33+58*i
+            s += line(122, y+27, 302, y+27, "#646b79", 1)
+            s += train(y, color) + text(292, y+8, time, 26, "#f8c36e", 700, "end", MONO)
         return s
-    for y in [79, 152, 225]:
+    for y in (79, 152, 225):
         s += rect(119, y-7, 185, 9, "#d0a479", 1) + rect(119, y, 185, 4, "#885b3e")
     colors = ("Red", "Blue", "Gold", "Red", "Blue", "Gold")
-    for j, i in enumerate(i for i, c in enumerate(colors) if not changed or c == "Red"):
+    for j, i in enumerate(i for i, c in enumerate(colors) if not filtered or c == "Red"):
         s += cup(163+j%2*88, 49+j//2*73, COLORS[colors[i]], i%2)
     return s

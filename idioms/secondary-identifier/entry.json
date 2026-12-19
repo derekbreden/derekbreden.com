@@ -1,17 +1,17 @@
 {
   "term": "Secondary identifier",
-  "definition": "A short code alongside a familiar name singles out one item, even when several items share the name.",
+  "definition": "An extra mark or code that singles out one item among others with the same name.",
   "interfaces": [
-    {"name": "Cabin key tags", "example": "Two brass tags marked Cabin, each with a smaller stamped number."},
-    {"name": "Campground register", "example": "A list matching each cabin’s key code to its location."}
+    {"name": "Cabin key tags", "example": "Two tags say Cabin. One bears a fox and C-71, the other an owl and C-17."},
+    {"name": "Campground register", "example": "The same marks and codes sit beside pictures of the hillside and lakeside cabins."}
   ],
-  "question": "Which key opens the cabin by the lake?",
-  "states": ["Show codes", "Hide codes"],
+  "question": "Which tag belongs to the cabin by the lake?",
+  "states": ["Show identifiers", "Hide identifiers"],
   "captions": [
-    ["The left tag reads C-71. The right tag reads C-17.", "Both tags say only Cabin."],
-    ["Hill is C-17. Lake is C-71.", "The list still has both locations but no key codes."]
+    ["The left tag has a fox and C-71. The right has an owl and C-17.", "Both tags say only Cabin."],
+    ["The owl goes with the hill. The fox goes with the lake.", "You can still see which cabin is by the water. Which tag goes with it?"]
   ],
-  "observation": "The key on the left belongs to the second row. Matching C-71 works even though the two displays put the cabins in opposite orders.",
-  "implication": "The large name helps you find the right kind of thing. The small code is what lets you pick up the right one.",
-  "keywords": ["part number", "short code", "ID", "catalog number", "SKU", "identifier", "serial number", "metadata", "secondary text"]
+  "observation": "The left tag belongs to the second row. Following the fox gets you there even if you never read C-71.",
+  "implication": "An identifier can be a picture. A fox works here because it appears on just one tag and beside just one cabin.",
+  "keywords": ["part number", "short code", "ID", "catalog number", "SKU", "identifier", "serial number", "metadata", "secondary text", "emblem"]
 }

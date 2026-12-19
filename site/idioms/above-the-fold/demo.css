@@ -194,7 +194,8 @@
   padding: 1cqw 0 3cqw;
   letter-spacing: -.045em;
 }
-.fold .headline .revised { font-size: .89em }
+.fold .headline .revised { font-size: .83em }
+.fold .sailing-clock { vertical-align: -.1em }
 .fold .ferry { display: block; width: 100%; flex: none }
 .fold .lead { font: 600 max(13px, 4.8cqw)/1.3 -apple-system, BlinkMacSystemFont, Arial, sans-serif; padding: 3cqw 0 2cqw }
 .fold mark { color: inherit; background: linear-gradient(transparent 53%, #ffdb6c 53% 96%, transparent 96%) }

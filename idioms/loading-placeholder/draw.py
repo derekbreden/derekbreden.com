@@ -8,21 +8,51 @@ def album():
     return out + path("M-34-26l10 4 8-7M8-15l6 3 7-6", stroke="#4c2353", sw=2.5)
 
 
+def blurred_cover():
+    out = """<defs>
+      <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fc8476"/><stop offset=".4" stop-color="#fda472"/>
+        <stop offset=".62" stop-color="#974565"/><stop offset=".84" stop-color="#502963"/>
+        <stop offset="1" stop-color="#281b47"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#ffe58c"/><stop offset="1" stop-color="#ffe58c" stop-opacity="0"/>
+      </radialGradient>
+    </defs>"""
+    return out + rect(-64, -64, 128, 128, "url(#hills)", 3) + circle(0, -16, 48, "url(#glow)")
+
+
+def spinner():
+    out = circle(0, 0, 17, "#291d34")
+    out += circle(0, 0, 10, "none", "#6e596f", 4)
+    return out + path("M0 -10A10 10 0 0 1 6 8", stroke=PAPER, sw=4)
+
+
 def draw(side, changed):
     if not side:
         out = bg("#211b30")
-        colors = rect(-64,-64,128,128,"#fc887a",3) + rect(-64,2,128,62,"#743968",2)
-        colors += rect(-64,39,128,25,"#281b47",2)
-        out += group(album() if changed else colors, "translate(160 84)")
-        out += text(160,179,"Last Light",23,PAPER,700,"middle")
-        return out + text(160,207,"Mira Vale",17,"#d4c5eb",400,"middle")
-    out = bg("#fcf4ef") + text(23,43,"Last Light",26,INK,700,font=SERIF)
-    for i, (name, length) in enumerate([("Southbound",149),("Night fall",112),("Blue hour",128)]):
-        y = 99+i*54
-        out += line(22,y-34,296,y-34,"#d6c6be",1)
-        out += text(28,y,i+1,16,MUTED,700)
+        out += group(album() if changed else blurred_cover(), "translate(160 95) scale(1.23)")
+        if not changed:
+            out += group(spinner(), "translate(160 95) scale(1.2)")
+        out += path("M150 190V222L177 206Z", PAPER)
+        return out + path("M123 196V216L106 206ZM197 196V216L214 206Z", "#d4c5eb") + path(
+            "M105 196V216M215 196V216", stroke="#d4c5eb", sw=4)
+    out = bg("#fcf4ef")
+    samples = ((6, 12, 16, 9, 5, 7, 14, 10, 7, 5, 10, 12, 7, 10, 18, 8, 10, 5, 5),
+               (4, 8, 11, 17, 6, 10, 13, 7, 6, 13, 17, 8, 7, 10, 6),
+               (5, 7, 6, 15, 10, 17, 10, 8, 4, 7, 13, 6, 8, 14, 11, 10, 5))
+    for i, heights in enumerate(samples):
+        y = 44 + i * 76
+        if i:
+            out += line(19, y - 38, 301, y - 38, "#d6c6be", 1)
         if changed:
-            out += text(62,y,name,21,INK,700)
+            out += group(album(), f"translate(44 {y}) scale(.44)")
+            for x, height in enumerate(heights):
+                out += line(95 + x * 8, y - height, 95 + x * 8, y + height, "#743968", 5)
+            out += circle(280, y, 17, "#291d34")
+            out += path(f"M275 {y-8}v16l13-8Z", PAPER)
         else:
-            out += rect(62,y-16,length,17,"#d9d0ce",5)
+            out += rect(16, y - 28, 56, 56, "#d8ccd1", 4)
+            out += rect(92, y - 16, len(heights)*8, 32, "#d8ccd1", 6)
+            out += group(spinner(), f"translate(280 {y})")
     return out

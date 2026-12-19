@@ -1,6 +1,11 @@
 from ink import *
 
 
+def compass(north,x,y,color):
+    arrow = path("M0-10L9 10 0 5-9 10Z",color)
+    return group(arrow, f"translate({x} {y}) rotate({0 if north else 180})")
+
+
 def draw(side, changed):
     if side:
         out = bg("#f1f5fa") + text(16, 34, "Trailheads", 23, "#1f3760", 700)
@@ -11,7 +16,7 @@ def draw(side, changed):
                          f"translate(38 {y+37})")
             out += text(68, y+28, "Cedar Landing" if not changed else "Cedar Landing…", 20, INK, 700)
             if not changed:
-                out += text(68, y+49, word, 20, INK, 700)
+                out += text(68, y+49, word, 20, INK, 700) + compass(i==0,142,y+41,TEAL)
             out += text(68, y+(68 if not changed else 52), ["2 mi", "4 mi"][i], 16, MUTED)
             out += path(f"M271 {y+34}l6 6-6 6", stroke=TEAL, sw=3)
         return out
@@ -27,5 +32,6 @@ def draw(side, changed):
         center = 175 if not i else 145
         out += text(center, y+(31 if not changed else 47), "Cedar Landing" if not changed else "Cedar Landing…", 21, PAPER, 700, "middle")
         if not changed:
-            out += text(center, y+59, word, 23, PAPER, 700, "middle")
+            out += text(center-15, y+59, word, 23, PAPER, 700, "middle")
+            out += compass(i==0,center+34,y+51,GOLD)
     return out

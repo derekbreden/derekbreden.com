@@ -12,7 +12,7 @@
         },
         {
           "name": "News website",
-          "example": "The same ferry story in a browser window that can change height."
+          "example": "The same ferry story in a browser window that can change height. A yellow clock marks the sailing time in both editions."
         }
       ],
       "observation": "In both media, a publisher can plan for what readers will see first. On paper, the ink stays put. A headline that includes 7 a.m. keeps the time in sight on this stack, roll and rack.",
@@ -46,21 +46,21 @@
       ],
       "question": "What does red mean at the station?",
       "states": [
-        "On time",
-        "Line 4 delayed"
+        "Line 4 delayed",
+        "On time"
       ],
       "captions": [
         [
-          "Red traces Line 4, even on a quiet day.",
-          "Line 4 keeps its color when a tram runs late."
+          "The map draws Line 4 in red.",
+          "The route keeps its color when service returns to normal."
         ],
         [
-          "All three departure times are dark.",
-          "The late tram’s new time stands out in red."
+          "A red clock flags a delay on Line 4.",
+          "All three clocks look alike again."
         ]
       ],
       "observation": "A rider can follow the red line all the way to the station. On the board, red changes jobs. It calls attention to a delay.",
-      "implication": "Try giving every departure its route color. How would you spot the one that’s running late? A word like “Late” lets the board use color for either purpose.",
+      "implication": "Route color can stay the same for years. A delay can last a few minutes. A warning beside the clock tells you which job the accent is doing.",
       "keywords": [
         "highlight",
         "tint",
@@ -226,18 +226,18 @@
           "example": "The same two prints on a shared background, with the title and price tucked under each image."
         }
       ],
-      "question": "Which print costs $24? Try reversing the order.",
+      "question": "Which picture travels with the pointed tag?",
       "states": [
         "By title",
         "By price"
       ],
       "captions": [
         [
-          "Two paper cards put Harbor before Terns.",
+          "The harbor has a square-ended tag. The birds have a pointed one.",
           "The $24 Terns card moves to the left."
         ],
         [
-          "The prices line up under two borderless pictures.",
+          "Two different price tags sit beneath the borderless pictures.",
           "The birds, their title and $24 move together."
         ]
       ],
@@ -264,15 +264,30 @@
       "interfaces": [
         {
           "name": "Gallery guide",
-          "example": "A visitor enters the number next to a work of art and asks the guide about it."
+          "example": "The visitor selects a painting before asking who made it."
         },
         {
           "name": "Music player",
-          "example": "A listener asks a question about the current track without typing its title."
+          "example": "The assistant uses the playing track to answer the same question."
         }
       ],
-      "observation": "“Who made this?” works in both places. In the gallery, the number you entered identifies the painting. In the player, the current track supplies the missing title.",
-      "implication": "If the song changes while you’re typing, the title in the answer tells you which recording the assistant identified.",
+      "question": "Which picture does the assistant put beside the artist?",
+      "states": [
+        "First work",
+        "Next work"
+      ],
+      "captions": [
+        [
+          "A pointer selects the seascape. The reply pairs it with the artist in glasses.",
+          "Select the flower and the guide shows it beside a different artist."
+        ],
+        [
+          "The seascape on the playing track appears again in the answer.",
+          "The next track has the flower on its cover. Both the picture and the portrait in the answer change."
+        ]
+      ],
+      "observation": "“Who made this?” works in both places. In the gallery, you point to a painting. In the player, the track can change on its own.",
+      "implication": "If the song changes while you’re asking, the cover beside the portrait tells you which recording the assistant meant.",
       "keywords": [
         "ask your agent",
         "AI",
@@ -285,21 +300,6 @@
         "selection",
         "current item",
         "context"
-      ],
-      "question": "Where does “this” point in each question?",
-      "states": [
-        "First work",
-        "Next work"
-      ],
-      "captions": [
-        [
-          "The guide names Emmy Park for exhibit 7.",
-          "The same question about exhibit 8 gets a new name, Leo Bell."
-        ],
-        [
-          "The player credits Ida Moss for Drift.",
-          "The answer now credits Val West for Bloom."
-        ]
       ],
       "slug": "contextual-assistant",
       "url": "https://derekbreden.com/idioms/#contextual-assistant",
@@ -364,22 +364,22 @@
           "example": "A rounded frame sits just outside the photograph."
         }
       ],
-      "question": "Which frame cuts the date off?",
+      "question": "Which frame clips the flag?",
       "states": [
         "Rounded",
         "Square"
       ],
       "captions": [
         [
-          "The last digit of the date is clipped.",
-          "A margin keeps the entire date inside the frame."
+          "The rounded opening cuts through the flagpole.",
+          "A margin keeps the whole flag in view."
         ],
         [
-          "The square opening reveals the missing digit.",
+          "The square opening reveals the rest of the flag.",
           "The square corners change the frame alone."
         ]
       ],
-      "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the date at the bottom.",
+      "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the flag at the bottom.",
       "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
       "keywords": [
         "rounding",
@@ -402,7 +402,7 @@
       "interfaces": [
         {
           "name": "Reading queue",
-          "example": "A red count beside New tracks the essays you have yet to open."
+          "example": "A red count on an envelope tracks the essays you have yet to open."
         },
         {
           "name": "Seed shop",
@@ -429,8 +429,8 @@
       ],
       "captions": [
         [
-          "Three essays have a dot. New shows 3.",
-          "One essay opens. Two dots and a count of 2 remain."
+          "Three sealed envelopes have red dots. The badge shows 3.",
+          "The first envelope opens. Two dots and a count of 2 remain."
         ],
         [
           "Three seed packets sit under a basket marked 3.",
@@ -539,15 +539,15 @@
       "interfaces": [
         {
           "name": "Folder tree",
-          "example": "A sideways chevron turns down when the Photos folder opens."
+          "example": "A sideways chevron turns down when the Photos folder reveals three pictures."
         },
         {
-          "name": "Museum questions",
-          "example": "A downward chevron turns up when the answer to “Can I take photos?” appears."
+          "name": "Museum guide",
+          "example": "A downward chevron turns up when the guide reveals the photography rules."
         }
       ],
-      "observation": "A downward chevron marks an open folder and a closed question. The shapes match even when the states are opposite.",
-      "implication": "The folder arrow points into the contents on display. The museum arrow hints at the next action. Compare each one with the row left closed beneath it.",
+      "observation": "A downward chevron marks an open folder and a closed museum row. You can see both at once by comparing the photo strip on the left with the café row on the right.",
+      "implication": "The folder arrow points into the pictures on display. The guide’s arrow points the way the panel will move next. Compare each one with the row beneath it before you read the arrow alone.",
       "keywords": [
         "expand",
         "collapse",
@@ -562,17 +562,17 @@
       ],
       "question": "Does a downward chevron mean open or closed?",
       "states": [
-        "Closed",
-        "Open"
+        "Photos open",
+        "Photos closed"
       ],
       "captions": [
         [
-          "The arrow beside Photos points right.",
-          "Photos points down. Two folders appear beneath it."
+          "The arrow turns down to three pictures inside the folder.",
+          "The arrow beside the folder points right. The pictures are hidden."
         ],
         [
-          "The chevron points down beside the unanswered question.",
-          "The answer appears and the chevron points up."
+          "The arrow points up above the camera and the crossed-out flash. The café arrow below still points down.",
+          "The guide hides the rules and both arrows point down."
         ]
       ],
       "slug": "disclosure-chevron",
@@ -675,30 +675,30 @@
       "interfaces": [
         {
           "name": "New photo library",
-          "example": "A new collection has no photos in it."
+          "example": "The grid tab shows an empty tray with a plus sign."
         },
         {
           "name": "Filtered library",
-          "example": "An existing collection has photos, but none are marked as favorites."
+          "example": "The heart tab shows an empty tray because no photos are marked as favorites."
         }
       ],
-      "question": "Which library needs an import?",
+      "question": "Which empty tray hides a whole collection?",
       "states": [
-        "No photos in view",
+        "Empty views",
         "Show all photos"
       ],
       "captions": [
         [
-          "There are no pictures in this library yet.",
-          "All photos is still empty. Importing a picture would change that."
+          "The grid is selected. The plus invites a first photo.",
+          "The whole library is already in view. The tray stays empty."
         ],
         [
-          "Favorites has no matches.",
-          "Removing the filter reveals two photos already in the library."
+          "The heart is selected. There are no favorites.",
+          "Switching to the grid reveals a sunset and a sailboat."
         ]
       ],
       "observation": "An empty view can describe the collection or just the current selection. Clearing a filter helps only in the second case.",
-      "implication": "Count what is missing. An empty photo library has no items to draw. A library with one item and no preview still has a title, a date and a place in the list.",
+      "implication": "Check what’s missing. An empty library has no items. A library with a missing preview still has an item you can select.",
       "keywords": [
         "zero state",
         "no records",
@@ -706,7 +706,9 @@
         "blank slate",
         "missing content",
         "nothing here",
-        "empty list"
+        "empty list",
+        "favorites",
+        "empty tray"
       ],
       "slug": "empty-state",
       "url": "https://derekbreden.com/idioms/#empty-state",
@@ -734,30 +736,30 @@
       "interfaces": [
         {
           "name": "Photo backup",
-          "example": "An upload stops when the connection drops. The photo stays in the queue with a retry button."
+          "example": "A failed upload leaves the flower photo in place with a retry button."
         },
         {
-          "name": "Print kiosk",
-          "example": "The kiosk can’t open the same photo in HEIC format. It asks for a JPEG."
+          "name": "Photo printer",
+          "example": "A jammed sheet sticks out of the printer. A warning lights up beside it."
         }
       ],
-      "question": "Where can you try the same file again?",
+      "question": "Where can you retry straight away?",
       "states": [
-        "First attempt",
+        "Stopped",
         "After the fix"
       ],
       "captions": [
         [
-          "The connection dropped mid-upload. “Try again” sits below the photo.",
-          "When the connection returns, the same file uploads on the next try."
+          "An X marks the cloud. A circular arrow offers another try.",
+          "The same photo uploads and a check replaces the X."
         ],
         [
-          "The kiosk rejects HEIC and offers a file picker.",
-          "A JPEG copy of the photo is ready to print."
+          "A warning triangle appears by a crumpled sheet.",
+          "Clearing the jam lets the flower print."
         ]
       ],
-      "observation": "The backup keeps Dahlia.heic in place and offers another try. The kiosk asks you to choose a different file.",
-      "implication": "A “Try again” button on the kiosk could leave you sending the same file over and over. “Choose a JPEG” tells you what needs to change.",
+      "observation": "The backup offers the next action on screen. The printer points to the place where you need to act.",
+      "implication": "A retry can recover a dropped upload. Pressing the same button won’t pull the paper out of a printer.",
       "keywords": [
         "error message",
         "failure",
@@ -765,10 +767,10 @@
         "retry",
         "try again",
         "recovery",
-        "invalid file",
-        "unsupported format",
         "upload failed",
-        "connection lost"
+        "connection lost",
+        "warning",
+        "paper jam"
       ],
       "slug": "error-state",
       "url": "https://derekbreden.com/idioms/#error-state",
@@ -795,38 +797,39 @@
       "definition": "An alternative the interface can use when its first choice is unavailable.",
       "interfaces": [
         {
-          "name": "Address book",
-          "example": "A contact with no portrait gets a monogram."
+          "name": "Video call",
+          "example": "When the camera is off, a waveform shows the other person speaking."
         },
         {
-          "name": "Route planner",
-          "example": "If the map fails to load, the planner gives written directions."
+          "name": "Navigation app",
+          "example": "The app knows the route. When the street map fails to load, a single arrow shows the next turn."
         }
       ],
       "question": "What can you still do without the picture?",
       "states": [
-        "Pictures unavailable",
-        "Pictures available"
+        "Without pictures",
+        "With pictures"
       ],
       "captions": [
         [
-          "The circle shows Mina Shah’s initials.",
-          "Mina’s portrait takes the place of MS."
+          "The camera is off. You can still hear the call and see the voice trace.",
+          "A face takes the place of the waveform."
         ],
         [
-          "The map request failed. Two steps still get you to the pier.",
-          "The same turn appears on a map."
+          "A left arrow points toward the flag even without the street map.",
+          "The map shows which intersection to turn at."
         ]
       ],
-      "observation": "Mina’s contact never had a photo. The map existed, but this request failed. Both interfaces have a second way to do the job.",
-      "implication": "Initials can fill the very same circle as a photo. Directions can replace a whole map with a few words. A fallback needn’t keep the shape of what it replaces.",
+      "observation": "The caller can keep talking. The driver can follow the next turn. Each fallback keeps part of the original experience available.",
+      "implication": "You lose different things. The waveform can’t show a smile. The arrow can’t show how many streets you’ll pass before the turn.",
       "keywords": [
         "alternative",
         "substitute",
         "missing",
-        "default avatar",
+        "audio only",
+        "turn by turn",
+        "directions",
         "graceful degradation",
-        "monogram",
         "recovery"
       ],
       "slug": "fallback",
@@ -855,15 +858,15 @@
       "interfaces": [
         {
           "name": "Pottery shop",
-          "example": "A glaze list narrows the shelf to red, blue or gold cups."
+          "example": "A list of glaze samples narrows the shelf to red, blue or gold cups."
         },
         {
           "name": "Station kiosk",
-          "example": "A list of train lines narrows a departure board to one route."
+          "example": "A list of train lines narrows the departure board to one route."
         }
       ],
-      "observation": "Red picks out two cups and two trains. The cups share a glaze. The trains share a route, whatever color the cars happen to be.",
-      "implication": "Choose All and the missing entries return in their old order. Keeping All in view gives people a way to recover the full list.",
+      "observation": "Red picks out two cups and two trains. The cups share a glaze. The red stripes on the train icons identify a route.",
+      "implication": "Choose all three colors and the missing items return in their old order. Keeping that choice in sight gives you a way back to the whole collection.",
       "keywords": [
         "sidebar filter",
         "facets",
@@ -875,19 +878,19 @@
         "browse",
         "reset"
       ],
-      "question": "What does choosing Red leave in view?",
+      "question": "What comes back when you clear the red filter?",
       "states": [
-        "All",
-        "Red only"
+        "Red only",
+        "All"
       ],
       "captions": [
         [
-          "Six cups have three different glazes.",
-          "Only the two red cups remain."
+          "Only the two red cups remain.",
+          "Four more cups fill the shelves. The red cups keep their stripes and spots."
         ],
         [
-          "Four trains serve three lines.",
-          "Only the two Red Line departures remain."
+          "Two trains carry the red stripe.",
+          "Blue and gold departures appear between the two red ones."
         ]
       ],
       "slug": "filter-list",
@@ -992,16 +995,31 @@
       "definition": "A picture paired with a word or phrase that spells out what the picture means here.",
       "interfaces": [
         {
-          "name": "Mail reader",
-          "example": "A bent arrow below a note starts a reply."
+          "name": "Message thread",
+          "example": "A bent arrow under a friend’s sailboat picture lets you reply."
         },
         {
           "name": "Sketchpad",
-          "example": "The same arrow below a drawing undoes the last stroke."
+          "example": "The same arrow under the same boat undoes the last stroke."
         }
       ],
-      "observation": "The arrow points back in both places. In mail, back means toward the sender. On the sketchpad, back means one step earlier.",
-      "implication": "Hide the words. How much of the meaning comes from the arrow, and how much comes from the letter or the drawing above it?",
+      "question": "What does the bent arrow do to the boat?",
+      "states": [
+        "Before",
+        "Use each button"
+      ],
+      "captions": [
+        [
+          "The arrow under the incoming picture says Reply.",
+          "A heart goes back to the sender. The boat keeps both sails."
+        ],
+        [
+          "The arrow under the sketch says Undo.",
+          "The red sail disappears from the sketch."
+        ]
+      ],
+      "observation": "The arrow points back in both places. In a conversation, back means toward the sender. On the sketchpad, back means one step earlier.",
+      "implication": "The two labels let you predict the result before you touch either arrow.",
       "keywords": [
         "labeled icon",
         "text label",
@@ -1011,21 +1029,6 @@
         "action label",
         "icon button",
         "ambiguity"
-      ],
-      "question": "What does the bent arrow do?",
-      "states": [
-        "With words",
-        "Icons alone"
-      ],
-      "captions": [
-        [
-          "The arrow under a note says Reply.",
-          "The arrow sits below the note without a label."
-        ],
-        [
-          "The arrow under a sailboat sketch says Undo.",
-          "The drawing has the same bare arrow as the note."
-        ]
       ],
       "slug": "icon-and-label",
       "url": "https://derekbreden.com/idioms/#icon-and-label",
@@ -1037,39 +1040,38 @@
       "definition": "A button that shows a picture or symbol without a visible text label.",
       "interfaces": [
         {
-          "name": "Cinema listings",
-          "example": "A single star sits beside the film title."
+          "name": "Cinema watchlist",
+          "example": "A single star sits under a film about a night ride. A row of saved films appears below it."
         },
         {
           "name": "Film review form",
-          "example": "Five stars sit in a row below the same title."
+          "example": "Five stars sit above five faces ranging from a frown to a smile."
         }
       ],
-      "question": "What would clicking the first star do?",
+      "question": "What happens when you press the first star?",
       "states": [
-        "At rest",
-        "Point to the star"
+        "Before",
+        "Press the star"
       ],
       "captions": [
         [
-          "One outlined star sits beside Night Ride.",
-          "A tooltip reads “Save for later”."
+          "A single star sits above the watchlist. The mountain film is already there.",
+          "The star fills and the cyclist joins the mountain film."
         ],
         [
-          "Five outlined stars sit below Night Ride.",
-          "The first star’s tooltip reads “Give one star”."
+          "The leftmost star sits above a frown.",
+          "One star fills and the frown lights up."
         ]
       ],
-      "observation": "You can recognize a star without knowing what its button does. Four more stars turn a possible bookmark into the low end of a rating scale.",
-      "implication": "Here a tooltip settles the question before a click. A visible label on the lone star would also help someone tapping the listing without a pointer.",
+      "observation": "A star can save a film you’re excited to see. The very same star can give it the lowest possible rating.",
+      "implication": "Cover the watchlist and the faces. The row of five stars still suggests a scale. What does the lone star tell you on its own?",
       "keywords": [
         "icon button",
         "symbol",
         "unlabeled button",
         "glyph",
-        "tooltip",
-        "hover",
         "favorite",
+        "watchlist",
         "star",
         "rating"
       ],
@@ -1084,7 +1086,7 @@
       "interfaces": [
         {
           "name": "Artist directory",
-          "example": "A silhouette occupies the portrait frame while June River’s photo loads."
+          "example": "A silhouette occupies the portrait frame while June River’s photo downloads."
         },
         {
           "name": "Music player",
@@ -1098,11 +1100,11 @@
       ],
       "captions": [
         [
-          "The directory is fetching June’s portrait.",
-          "The portrait replaces the silhouette. June’s name stays put."
+          "A download arrow and a partly filled ring surround the silhouette.",
+          "June’s portrait replaces the silhouette. Her name stays put."
         ],
         [
-          "The recording came without a cover.",
+          "A crossed-out picture marks the missing cover.",
           "The notes stay. Someone would have to supply artwork."
         ]
       ],
@@ -1159,19 +1161,19 @@
           "example": "A label below each piece gives the same details."
         }
       ],
-      "question": "How much taller is the lamp than the chair?",
+      "question": "Where can you compare both heights at once?",
       "states": [
         "Look at the chair",
         "Look at the lamp"
       ],
       "captions": [
         [
-          "The chair has an outline. The panel reads 80 cm.",
-          "The outline moves to the lamp. The panel reads 140 cm."
+          "The inspector shows the chair and its short bar.",
+          "The lamp replaces the chair in the inspector. Its bar is longer."
         ],
         [
-          "The chair’s label reads 80 cm. The lamp’s reads 140 cm.",
-          "You can still read both heights from the same spot."
+          "Both height bars are visible. The chair’s label is lit.",
+          "The lamp’s label lights up. Both bars stay visible."
         ]
       ],
       "observation": "The inspector saves room for the furniture by using one label over and over. That puts the height in a predictable spot, but you have to remember 80 cm while you look up 140 cm.",
@@ -1193,41 +1195,42 @@
     },
     {
       "term": "Label–value pair",
-      "definition": "A short name tells you how to interpret the value next to it.",
+      "definition": "A label tells you what a nearby value measures or describes.",
       "interfaces": [
         {
-          "name": "Train ticket",
-          "example": "From and To sit above the two towns."
+          "name": "Weather station",
+          "example": "A thermometer and a droplet label two readings on a small display."
         },
         {
-          "name": "Station board",
-          "example": "The destination sits beside a departure time under the heading To."
+          "name": "Forecast",
+          "example": "The same two symbols label columns of readings for three different conditions."
         }
       ],
-      "question": "Which way is the train going?",
+      "question": "How many readings does each symbol explain?",
       "states": [
         "Show labels",
         "Cover labels"
       ],
       "captions": [
         [
-          "The ticket takes you from Westport to Linden.",
-          "You still know the towns, but the direction is less certain."
+          "Each symbol goes with one reading.",
+          "The two numbers remain. Which one is humidity?"
         ],
         [
-          "The board lists a departure for Westport.",
-          "Westport could just as easily be the origin of an incoming train."
+          "Each symbol goes with a whole column.",
+          "Three pairs of numbers lose their labels at once."
         ]
       ],
-      "observation": "The ticket gives each town its own label. The board prints To once and shares it down a whole column. Westport plays a different role in each place.",
-      "implication": "Read the values without their labels. When the same word could go on either side of the journey, the smallest type on the page can carry the most important instruction.",
+      "observation": "One thermometer labels one temperature on the instrument. The forecast uses the same little thermometer to label three temperatures.",
+      "implication": "A list can save space by sharing a label. If the heading scrolls away, every value below it loses the same clue.",
       "keywords": [
         "key value",
         "field label",
         "eyebrow",
         "stacked label",
         "value",
-        "project folder",
+        "icon",
+        "measurement",
         "caption",
         "overline"
       ],
@@ -1256,7 +1259,7 @@
       ],
       "captions": [
         [
-          "South appears on the second line of the right arrow.",
+          "South and its compass arrow fit on a second line.",
           "Both arrows say Cedar Landing…"
         ],
         [
@@ -1264,7 +1267,7 @@
           "The distances remain, but the names look identical."
         ]
       ],
-      "observation": "The first two words are the same in every label. The second line carries the one word that distinguishes the destinations. An ellipsis tells you something is missing without telling you which trail to take.",
+      "observation": "The first two words are the same in every label. The second line carries the direction and its compass arrow. An ellipsis tells you something is missing without telling you which trail to take.",
       "implication": "Wrapping needs vertical room. The sign maker reserves it on each board. In the app, watch the mileage move down to make room for the extra line.",
       "keywords": [
         "word wrap",
@@ -1294,7 +1297,7 @@
           "example": "A progress bar fills beneath the previous photo from the same camera."
         }
       ],
-      "question": "Is the puffin still on the ledge at 8:20?",
+      "question": "Which view gets a new picture?",
       "states": [
         "Loading",
         "After the wait"
@@ -1306,7 +1309,7 @@
         ],
         [
           "A bar shows 60% under the 8:15 photo of a puffin.",
-          "The update failed. The puffin photo still says 8:15."
+          "A warning and a retry arrow replace the bar. The puffin photo still says 8:15."
         ]
       ],
       "observation": "A loading indicator can appear alone, over a placeholder or alongside an old picture. The bar also tells you how much of the new photo has arrived.",
@@ -1356,30 +1359,30 @@
       "interfaces": [
         {
           "name": "Album player",
-          "example": "A field of sunset colors fills the cover while a high-resolution image loads."
+          "example": "A blur of sunset colors fills the cover while a sharper image loads."
         },
         {
           "name": "Track listing",
-          "example": "Short gray bars occupy the lines where song names will appear."
+          "example": "Three pairs of gray shapes reserve space for cover art and waveforms."
         }
       ],
-      "question": "How much do you know before the download finishes?",
+      "question": "Where can you see the sunset before the cover arrives?",
       "states": [
         "Loading",
         "Loaded"
       ],
       "captions": [
         [
-          "The colored square hints at the palette of the cover.",
+          "The cover is a blur of yellow, coral and violet.",
           "The sun, birds and hills come into focus."
         ],
         [
-          "Three bars reserve space for three song titles.",
-          "The titles appear in the same positions."
+          "A square and a bar mark each of three tracks.",
+          "The same sunset fills each square. Each bar becomes a different waveform."
         ]
       ],
-      "observation": "The player already knows something about the image. The list knows how many lines to leave. Both can put the rest of the page in place while the details arrive.",
-      "implication": "A loading placeholder describes an expectation. The attempt can still fail. Once the attempt ends, leaving the same mark in place can keep someone waiting for work that has stopped.",
+      "observation": "The player can already show the colors of the picture. The track list shows how many songs to expect and how much space each one needs.",
+      "implication": "The spinner shows that work is underway. The shape behind it holds a place for the result. The two can change independently if a download fails.",
       "keywords": [
         "skeleton",
         "skeleton screen",
@@ -1424,30 +1427,30 @@
       "interfaces": [
         {
           "name": "Stamp album",
-          "example": "The album shows a generic stamp while it checks the archive for a scan of the Penny Red."
+          "example": "Two colorful stamps flank a gray stand-in while the album looks for a scan."
         },
         {
-          "name": "Archive record",
-          "example": "The record shows the same stamp with a line that says the archive is looking for a scan."
+          "name": "Archive viewer",
+          "example": "A spinner overlaps the same stand-in while the viewer checks for a scan."
         }
       ],
-      "question": "Which view tells you when you can stop waiting?",
+      "question": "Where can you see the search end?",
       "states": [
-        "During the search",
+        "Searching",
         "Search finished"
       ],
       "captions": [
         [
-          "The album is checking for a scan. The stamp icon is all you see in the frame.",
-          "The search found no scan. The album looks exactly the same."
+          "The middle stamp is gray.",
+          "The album found no scan. The gray stamp stays put."
         ],
         [
-          "The record says “Looking for scan…”",
-          "The record now says “No scan on file.”"
+          "A spinner sits on the stamp.",
+          "A crossed-out picture replaces the spinner."
         ]
       ],
-      "observation": "Both views go through a loading state. Only the record has a loading indicator. In the album you could watch the entire search without seeing anything change.",
-      "implication": "The archive can finish its work without finding a picture. What would let you tell the moment a loading placeholder became a fallback?",
+      "observation": "Both views go through a loading state. Only the viewer shows a loading indicator.",
+      "implication": "The album’s stand-in changes jobs from loading placeholder to fallback without changing shape. You could watch the whole search and miss the moment it ended.",
       "keywords": [
         "pending",
         "busy",
@@ -1491,31 +1494,31 @@
       "definition": "A button that opens a list of choices beside it.",
       "interfaces": [
         {
-          "name": "Print settings",
-          "example": "The paper size on the button names the current choice."
+          "name": "Stamp picker",
+          "example": "The button shows the stamp you can place on the card. Its menu offers a heart, a star and a circle."
         },
         {
-          "name": "Document toolbar",
-          "example": "The Export button names the action shared by several file formats."
+          "name": "Object tools",
+          "example": "A button with three dots opens commands to duplicate, rotate or delete the selected star."
         }
       ],
-      "question": "Can you tell which choice was made last time?",
+      "question": "Which button keeps a choice in sight after the menu closes?",
       "states": [
-        "Closed",
-        "Open menus"
+        "Menus open",
+        "Menus closed"
       ],
       "captions": [
         [
-          "The paper button reads A4.",
-          "A checkmark confirms A4 among three sizes."
+          "The checked star matches the one on the button.",
+          "The star stays on the button, ready for the next stamp."
         ],
         [
-          "The button says Export.",
-          "You can choose a format. None has a checkmark."
+          "Three commands appear below the dots.",
+          "The dots give no clue which command you used last."
         ]
       ],
-      "observation": "The little down arrows make the same promise. More options are waiting. Only the paper button reports a lasting choice on its face.",
-      "implication": "A button labeled PDF might look like a shortcut to create a PDF immediately. Export leaves the decision until the menu opens.",
+      "observation": "Both down arrows open menus. The stamp picker shows a choice you keep using. The other menu offers actions you take once.",
+      "implication": "Glance at the first button and you can predict the next mark on the card. To find out what you can do to that mark, open the second menu.",
       "keywords": [
         "dropdown",
         "picker",
@@ -1524,7 +1527,8 @@
         "pop-up",
         "menu trigger",
         "chevron",
-        "project selector"
+        "project selector",
+        "action menu"
       ],
       "slug": "menu-button",
       "url": "https://derekbreden.com/idioms/#menu-button",
@@ -1551,12 +1555,12 @@
       ],
       "captions": [
         [
-          "Pier 4 · Seat 9 · 8 pm",
-          "Pier 4 · 8 pm"
+          "The chair sits between two dots.",
+          "One dot separates the location pin and clock."
         ],
         [
-          "8 pm · Pier 4 · Seat 9",
-          "8 pm · Pier 4"
+          "The chair comes last.",
+          "The chair and the dot before it disappear."
         ]
       ],
       "observation": "The ticket puts the seat in the middle. The listing puts it last. In both, three pieces of information take two dots.",
@@ -1591,17 +1595,17 @@
       ],
       "question": "Where does the second half of each code begin?",
       "states": [
-        "Compare codes",
-        "Mark the hyphens"
+        "Mark the hyphens",
+        "Hide marks"
       ],
       "captions": [
         [
-          "The codes line up character by character.",
-          "The three hyphens sit in one column."
+          "The three hyphens sit in one column.",
+          "The codes line up character by character."
         ],
         [
-          "The names and codes take as much room as the letters need.",
-          "Three letters can push the hyphen to three different places."
+          "Three letters can push the hyphen to three different places.",
+          "The names and codes take as much room as the letters need."
         ]
       ],
       "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",
@@ -1668,41 +1672,43 @@
     },
     {
       "term": "No preview",
-      "definition": "A message that tells you the viewer has no picture to show for an item, even if you wait.",
+      "definition": "A sign that the viewer has no picture to show for an item, even if you wait.",
       "interfaces": [
         {
-          "name": "Fabric archive",
-          "example": "A swatch record has measurements but no photograph."
+          "name": "Pet profile",
+          "example": "A cat silhouette and a camera button mark a profile with no photo attached."
         },
         {
-          "name": "Document browser",
-          "example": "An embroidery file is present, but this browser can’t display stitch patterns."
+          "name": "Private gallery",
+          "example": "A closed padlock covers a picture that’s already in the gallery."
         }
       ],
-      "question": "What would let you see a picture?",
+      "question": "Which picture already exists?",
       "states": [
-        "In the catalog",
-        "Take the next step"
+        "No preview",
+        "Reveal the pictures"
       ],
       "captions": [
         [
-          "There’s no photograph attached to the linen sample.",
-          "The archivist adds a photograph of the swatch."
+          "A camera with a plus sign sits on the empty portrait frame.",
+          "Taking a photo fills the frame."
         ],
         [
-          "The design file is listed. This viewer can’t preview it.",
-          "A stitch editor opens the same file and draws the pattern."
+          "A padlock covers the top print.",
+          "Opening the lock reveals a photo already there."
         ]
       ],
-      "observation": "In the archive the picture is absent. In the browser the limitation belongs to the viewer. Time alone will change neither tile.",
-      "implication": "“No preview” answers the question about waiting. “No photo attached” and “Open in a stitch editor” tell you two quite different ways forward.",
+      "observation": "The profile needs a picture. The gallery needs permission to show one.",
+      "implication": "Waiting won’t help in either view. The camera invites you to make something. The lock points you to something you already have.",
       "keywords": [
         "no thumbnail",
         "unavailable",
         "missing image",
         "no model",
         "absent",
-        "unsupported format",
+        "access",
+        "locked",
+        "permission",
         "never loads",
         "will never load",
         "not applicable",
@@ -1867,15 +1873,30 @@
       "interfaces": [
         {
           "name": "Music player",
-          "example": "Playback controls stay below a long queue of tracks."
+          "example": "Playback controls stay below a queue of album covers and waveforms."
         },
         {
           "name": "Diner jukebox",
-          "example": "A metal plate holds page buttons below a rack of song cards."
+          "example": "A metal plate holds page buttons below a rack of album covers."
         }
       ],
-      "observation": "Move to the next four songs. The queue slides past the pause button on the screen. The jukebox buttons stay put while the cards flip above them.",
-      "implication": "A bigger pause button would be easier to hit here, but it would cost the queue space. At this size the player already uses about a quarter of the screen.",
+      "question": "What stays under your thumb when the cherries disappear?",
+      "states": [
+        "First pair",
+        "Next pair"
+      ],
+      "captions": [
+        [
+          "Pause sits below the sunset and the cherries.",
+          "The queue scrolls past the pause button."
+        ],
+        [
+          "Two keys sit below the covers.",
+          "The cards flip to a moon and a flower. The keys stay put."
+        ]
+      ],
+      "observation": "The player pins the controls to the bottom of the screen. The jukebox bolts them to a panel beneath the moving rack.",
+      "implication": "You can reach Pause without scrolling back. The player gives up a strip of space that could have shown part of the next song.",
       "keywords": [
         "sticky footer",
         "bottom bar",
@@ -1887,21 +1908,6 @@
         "anchored button",
         "sidebar footer"
       ],
-      "question": "Which controls stay under your thumb as the songs change?",
-      "states": [
-        "First four",
-        "Next four"
-      ],
-      "captions": [
-        [
-          "Pause sits below tracks 1 to 4.",
-          "Pause stays put below tracks 5 to 8."
-        ],
-        [
-          "Two metal keys sit below four song cards.",
-          "The cards turn. The keys stay in place."
-        ]
-      ],
       "slug": "pinned-actions",
       "url": "https://derekbreden.com/idioms/#pinned-actions",
       "preview": "https://derekbreden.com/idioms/pinned-actions/preview.svg",
@@ -1912,39 +1918,41 @@
       "definition": "A stand-in that marks the place reserved for something else.",
       "interfaces": [
         {
-          "name": "Tournament bracket",
-          "example": "A box marked TBD reserves a place for the winner of a semifinal."
+          "name": "Tool board",
+          "example": "Between a hammer and pliers, a wrench-shaped shadow marks where the wrench belongs."
         },
         {
-          "name": "Dinner place card",
-          "example": "A penciled Guest keeps a seat for a companion whose name the host doesn’t know."
+          "name": "Team directory",
+          "example": "A head and shoulders stand in for a missing portrait among five faces."
         }
       ],
-      "question": "Which name can you learn just by waiting for the match to end?",
+      "question": "How much can you tell about what fits?",
       "states": [
-        "Before the final whistle",
-        "After the whistle"
+        "Gaps",
+        "Filled"
       ],
       "captions": [
         [
-          "TBD faces the Owls in the final.",
-          "The Foxes win the semifinal and take the open spot."
+          "The outline gives away the shape of the missing tool.",
+          "The wrench covers its own shadow."
         ],
         [
-          "The host has set a place for a guest.",
-          "The card still says Guest. Someone has to supply a name."
+          "One circle has a silhouette instead of a face.",
+          "A portrait fills the circle. The other five stay put."
         ]
       ],
-      "observation": "TBD and Guest both tell you what belongs in a particular place. They also let you do something now. You can read the draw or set the table without knowing every name.",
-      "implication": "To recognize a placeholder, ask what would replace it. To decide whether to wait, ask what would cause that replacement.",
+      "observation": "You could pick the right tool from a drawer by its outline. You couldn’t pick the right person from a crowd by that silhouette.",
+      "implication": "A placeholder can tell you exactly what belongs in a space, or just what kind of thing goes there. Neither shape tells you how long the space will stay empty.",
       "keywords": [
         "stand-in",
         "reserved space",
-        "TBD",
-        "pending",
+        "shadow board",
+        "pegboard",
+        "silhouette",
+        "avatar",
+        "portrait",
         "slot",
-        "substitution",
-        "awaiting input"
+        "substitution"
       ],
       "slug": "placeholder",
       "url": "https://derekbreden.com/idioms/#placeholder",
@@ -2017,14 +2025,14 @@
       "interfaces": [
         {
           "name": "Photo booth",
-          "example": "The Print key takes up more space than the Retake key and has its own color."
+          "example": "The printer key takes up more space than the camera key and has its own color."
         },
         {
           "name": "Photo app",
-          "example": "Two equally sized buttons use different fills to make Print stand out."
+          "example": "Two equally sized buttons use different fills to make the printer stand out."
         }
       ],
-      "observation": "At first both designs steer you toward Print. Give each pair matching fills and the booth still has one much larger key. In the app, Print and Retake now compete on equal terms.",
+      "observation": "At first both designs steer you toward Print. Give each pair matching fills and the booth still has one much larger key. In the app, the printer and camera now compete on equal terms.",
       "implication": "Equal buttons might suit a booth where people often try again. To favor Print even when the colors match, the app could borrow the size difference from the booth.",
       "keywords": [
         "primary button",
@@ -2037,18 +2045,18 @@
         "secondary action",
         "filled button"
       ],
-      "question": "Which Print button still stands out when the colors match?",
+      "question": "Which printer button still stands out when the colors match?",
       "states": [
         "Distinct fills",
         "Matching fills"
       ],
       "captions": [
         [
-          "Print is larger and brighter than Retake.",
-          "The booth still has a larger Print key."
+          "The printer has a larger, brighter key than the camera.",
+          "The printer keeps its larger key."
         ],
         [
-          "Print is the only filled button.",
+          "Only the printer gets a solid blue button.",
           "The two actions look equally prominent."
         ]
       ],
@@ -2059,34 +2067,34 @@
     },
     {
       "term": "Progressive disclosure",
-      "definition": "An interface shows the first decision up front and reveals more choices as you need them.",
+      "definition": "An interface reveals more choices as you need them.",
       "interfaces": [
         {
-          "name": "Camera settings",
-          "example": "An Advanced section holds manual exposure controls."
+          "name": "Photo editor",
+          "example": "An adjustments button reveals brightness and contrast sliders."
         },
         {
           "name": "Parcel kiosk",
-          "example": "Selecting a locker reveals the list of locations."
+          "example": "Selecting locker delivery reveals two pickup locations on a map."
         }
       ],
-      "question": "What makes the next choice appear?",
+      "question": "What makes the extra controls appear?",
       "states": [
-        "First choice",
-        "Show more"
+        "Revealed",
+        "First choice"
       ],
       "captions": [
         [
-          "The camera starts in Auto with Advanced closed.",
-          "Opening Advanced reveals shutter speed and aperture."
+          "Two full-size sliders open beneath the photo.",
+          "A pair of tiny sliders marks the adjustments button."
         ],
         [
-          "Home and Locker are the two delivery options.",
-          "Choosing Locker brings up two places to collect the parcel."
+          "Choosing the lockers reveals two pins on a map.",
+          "A house and a bank of lockers offer two ways to get a parcel."
         ]
       ],
-      "observation": "The camera waits for you to ask for more control. The kiosk waits for an answer that makes a new question relevant.",
-      "implication": "A photographer has to know that Advanced might contain the setting they want. The parcel customer can follow a sequence of ordinary questions without knowing what comes next.",
+      "observation": "The editor waits for you to ask for more control. The kiosk waits for an answer that makes another choice relevant.",
+      "implication": "To adjust the picture, you have to recognize the sliders button. To pick a locker location, you can start by choosing lockers without knowing a map is coming.",
       "keywords": [
         "advanced",
         "show more",
@@ -2108,31 +2116,31 @@
       "definition": "The distance between things can tell you which ones belong together.",
       "interfaces": [
         {
-          "name": "Rail timetable",
-          "example": "Each time sits close to the station it serves."
+          "name": "Lunch picker",
+          "example": "A heart sits between two food pictures, closer to the favorite."
         },
         {
           "name": "Trail sign",
-          "example": "The arrow between two trails sits closer to one name than the other."
+          "example": "A single arrow points right between symbols for woods and water."
         }
       ],
-      "question": "Which name does the middle symbol go with?",
+      "question": "Which picture goes with the mark in the middle?",
       "states": [
-        "More space below",
-        "More space above"
+        "First grouping",
+        "Move the marks"
       ],
       "captions": [
         [
-          "The 9:10 sits just under Hill.",
-          "The 9:10 sits just above Lake."
+          "The heart sits next to the burger.",
+          "The heart moves closer to the pizza."
         ],
         [
-          "The right arrow sits under Pines.",
-          "The same arrow now sits over Mill."
+          "The arrow sits just below the trees.",
+          "The arrow sits just above the waves."
         ]
       ],
-      "observation": "Only the space changes. On the board, a time can read like the last line of one stop or the first line of the next. On the sign, that difference can send a walker down a different path.",
-      "implication": "Try covering one of the names. If the gap was doing all the work, a missing label can undo the grouping. Putting the arrow and name on one line gives them a second connection.",
+      "observation": "The arrow points right both times. Move it down a little and the same turn seems to lead to the water instead of the woods.",
+      "implication": "Put a mark midway between two pictures and you leave its meaning up for grabs. Move it close to one and the gap does the work of a connecting line.",
       "keywords": [
         "grouping",
         "spacing",
@@ -2241,19 +2249,34 @@
     },
     {
       "term": "Scope selector",
-      "definition": "A control that names the collection a search or other operation will use.",
+      "definition": "A control that sets which collection a search or other operation will use.",
       "interfaces": [
         {
           "name": "Film archive",
-          "example": "A project folder limits a search for Moon to the artwork for one film."
+          "example": "A folder picker limits the moon search to one film’s posters."
         },
         {
           "name": "Library catalog",
-          "example": "A branch picker limits a search for Moon to the books at one location."
+          "example": "A branch picker limits the moon search to one library’s books."
         }
       ],
-      "observation": "The word Moon stays put. Choosing a different folder turns up a different poster. Choosing a different branch turns up a different book.",
-      "implication": "Looking for Moon Tides at the Hill branch? With the branch name right above the search, you can see where to change libraries and keep your query.",
+      "question": "What changes while the crescent stays in the search box?",
+      "states": [
+        "First collection",
+        "Other collection"
+      ],
+      "captions": [
+        [
+          "The train folder returns a moonlit railway poster.",
+          "The waves folder returns a moon over the sea."
+        ],
+        [
+          "The mountain branch has a book with snowy peaks.",
+          "The lighthouse branch has a book with a beacon."
+        ]
+      ],
+      "observation": "The crescent shows what to look for. The neighboring picker shows where to look. Both posters and both books feature the moon.",
+      "implication": "If the book you want is missing, you can check the branch and search a different collection without changing the query.",
       "keywords": [
         "project folder",
         "project picker",
@@ -2264,21 +2287,6 @@
         "dropdown",
         "location",
         "label and value"
-      ],
-      "question": "What can change while the search still says Moon?",
-      "states": [
-        "First collection",
-        "Other collection"
-      ],
-      "captions": [
-        [
-          "The Night Train folder finds a poster with a train.",
-          "The Sea Cave folder finds a poster with waves."
-        ],
-        [
-          "The Hill branch has Moon Atlas.",
-          "The Bay branch has Moon Tides."
-        ]
       ],
       "slug": "scope-selector",
       "url": "https://derekbreden.com/idioms/#scope-selector",
@@ -2380,34 +2388,34 @@
     },
     {
       "term": "Secondary identifier",
-      "definition": "A short code alongside a familiar name singles out one item, even when several items share the name.",
+      "definition": "An extra mark or code that singles out one item among others with the same name.",
       "interfaces": [
         {
           "name": "Cabin key tags",
-          "example": "Two brass tags marked Cabin, each with a smaller stamped number."
+          "example": "Two tags say Cabin. One bears a fox and C-71, the other an owl and C-17."
         },
         {
           "name": "Campground register",
-          "example": "A list matching each cabin’s key code to its location."
+          "example": "The same marks and codes sit beside pictures of the hillside and lakeside cabins."
         }
       ],
-      "question": "Which key opens the cabin by the lake?",
+      "question": "Which tag belongs to the cabin by the lake?",
       "states": [
-        "Show codes",
-        "Hide codes"
+        "Show identifiers",
+        "Hide identifiers"
       ],
       "captions": [
         [
-          "The left tag reads C-71. The right tag reads C-17.",
+          "The left tag has a fox and C-71. The right has an owl and C-17.",
           "Both tags say only Cabin."
         ],
         [
-          "Hill is C-17. Lake is C-71.",
-          "The list still has both locations but no key codes."
+          "The owl goes with the hill. The fox goes with the lake.",
+          "You can still see which cabin is by the water. Which tag goes with it?"
         ]
       ],
-      "observation": "The key on the left belongs to the second row. Matching C-71 works even though the two displays put the cabins in opposite orders.",
-      "implication": "The large name helps you find the right kind of thing. The small code is what lets you pick up the right one.",
+      "observation": "The left tag belongs to the second row. Following the fox gets you there even if you never read C-71.",
+      "implication": "An identifier can be a picture. A fox works here because it appears on just one tag and beside just one cabin.",
       "keywords": [
         "part number",
         "short code",
@@ -2417,7 +2425,8 @@
         "identifier",
         "serial number",
         "metadata",
-        "secondary text"
+        "secondary text",
+        "emblem"
       ],
       "slug": "secondary-identifier",
       "url": "https://derekbreden.com/idioms/#secondary-identifier",
@@ -2430,30 +2439,30 @@
       "interfaces": [
         {
           "name": "Library search",
-          "example": "A lighter line identifies the edition of each book."
+          "example": "A gray date tells you which edition of Ocean atlas you’re looking at."
         },
         {
           "name": "Playback menu",
-          "example": "A lighter command is unavailable until headphones connect."
+          "example": "The active speaker is bright. The disconnected headphones and their name are both gray."
         }
       ],
-      "question": "Does gray mean you can’t use it?",
+      "question": "Does gray mean you can’t choose it?",
       "states": [
-        "Before choosing",
-        "Choose the second"
+        "Before",
+        "Tap the second row"
       ],
       "captions": [
         [
-          "Two books have the same title and different dates.",
-          "The 2019 edition is selected, gray date and all."
+          "The sailboat and whale tail covers share a title. The dates below it differ.",
+          "A check appears beside the whale tail. The gray date stays gray."
         ],
         [
-          "The speaker is active. The headphones are offline.",
-          "The speaker stays active and a connection prompt appears."
+          "The speaker is active. The headphones are dim.",
+          "A disconnected plug appears. The check stays by the speaker."
         ]
       ],
-      "observation": "In the catalog, the quieter line is the only way to tell the editions apart. In the audio menu, gray belongs to an unavailable choice. The shade alone can’t tell you what a tap will do.",
-      "implication": "Look at where the gray lives. Text under a title reads as more information about it. A dimmed row among other choices needs a reason like “Offline.”",
+      "observation": "In the library, only the supporting line is gray. In the audio menu, the whole choice is gray, including the picture.",
+      "implication": "When gray type does two jobs, what else can you look at? The check shows where the sound is going. The plug shows what needs to change.",
       "keywords": [
         "muted",
         "gray",
@@ -2474,16 +2483,31 @@
       "definition": "A line or gap that separates neighboring groups.",
       "interfaces": [
         {
-          "name": "Cassette insert",
-          "example": "A rule across the track list marks where to flip the tape."
+          "name": "Checkout belt",
+          "example": "A yellow bar separates two shoppers’ groceries."
         },
         {
-          "name": "Concert set list",
-          "example": "A strip of tape across a paper set list marks the band’s break."
+          "name": "Shared shopping list",
+          "example": "A horizontal line splits the same groceries between two bags."
         }
       ],
-      "observation": "Move the line past Blue Sky. The song keeps its place between Dust and Honey, yet it changes sides on the cassette and moves into the first set at the show.",
-      "implication": "A boundary can carry information all by itself. If the line disappears on a faint photocopy, the band can still read every title and miss the break.",
+      "question": "Does the apple go with the milk or the carrot?",
+      "states": [
+        "Before the apple",
+        "After the apple"
+      ],
+      "captions": [
+        [
+          "The bar leaves the apple with the carrot.",
+          "The bar slides past the apple to join it with the milk."
+        ],
+        [
+          "The apple is below the line, in the pink bag’s group.",
+          "The line drops. The apple belongs to the blue bag."
+        ]
+      ],
+      "observation": "The milk, apple and carrot stay in exactly the same places. Moving the divider changes who gets the apple.",
+      "implication": "Losing the line would leave every item visible and the split between shoppers uncertain.",
       "keywords": [
         "separator",
         "horizontal rule",
@@ -2493,22 +2517,7 @@
         "section break",
         "whitespace",
         "spacing",
-        "side A"
-      ],
-      "question": "Will you hear Blue Sky before the break?",
-      "states": [
-        "Break before it",
-        "Break after it"
-      ],
-      "captions": [
-        [
-          "Blue Sky opens side B.",
-          "Blue Sky closes side A."
-        ],
-        [
-          "The band plays Blue Sky after the break.",
-          "The band plays Blue Sky before the break."
-        ]
+        "checkout"
       ],
       "slug": "section-divider",
       "url": "https://derekbreden.com/idioms/#section-divider",
@@ -2517,34 +2526,34 @@
     },
     {
       "term": "Section heading",
-      "definition": "A label above a group tells you what all the items beneath it have in common.",
+      "definition": "A label above a group that tells you what its items have in common.",
       "interfaces": [
         {
-          "name": "Café chalkboard",
-          "example": "Two prices for each coffee, grouped under Hot and Iced."
+          "name": "Tea shop chalkboard",
+          "example": "A steaming cup heads one column and an iced drink heads the other. Each lists lemon and mint."
         },
         {
           "name": "Ordering app",
-          "example": "The same menu, with a picture of the cup beside each choice."
+          "example": "The same cups head two groups and reappear beside each flavor."
         }
       ],
-      "question": "Which latte is iced? Cover the headings and try again.",
+      "question": "Can you still spot the iced tea if the headings disappear?",
       "states": [
         "Show headings",
-        "Cover headings"
+        "Hide headings"
       ],
       "captions": [
         [
-          "The $4 latte sits under Iced.",
-          "The chalkboard lists two lattes with no clue to the difference."
+          "Each cup above the flavors gives the temperature for its column.",
+          "The lemon and mint remain. The cups are gone."
         ],
         [
-          "The Iced section begins with a $4 latte.",
-          "A tall cup with ice still identifies the $4 latte."
+          "Both groups repeat the cup on each order button.",
+          "Tall glasses with ice still mark the cold drinks."
         ]
       ],
-      "observation": "Each heading does the work of naming the temperature for two drinks. A gap still separates the groups when you cover the headings, but the gap can’t tell you what the groups mean.",
-      "implication": "A heading can scroll out of view. The app repeats the clue in the cups so you can still tell what you’re ordering in the middle of a long list.",
+      "observation": "One cup above a group describes both flavors beneath it. A gap keeps the groups apart but can’t tell you what they mean.",
+      "implication": "A heading can scroll out of view. Repeating the cup on each choice lets you see which drink you’re ordering halfway down the menu.",
       "keywords": [
         "grouped results",
         "category",
@@ -2562,34 +2571,34 @@
     },
     {
       "term": "Segmented control",
-      "definition": "A strip of joined choices lets you select one setting and see the alternatives alongside it.",
+      "definition": "A strip of joined choices that lets you select one setting and see its alternatives.",
       "interfaces": [
         {
-          "name": "Calendar",
-          "example": "A single strip switches between a day and the week containing it."
+          "name": "Photo gallery",
+          "example": "A strip switches between one large photo and a grid."
         },
         {
-          "name": "Desk planner",
-          "example": "Two adjoining buttons step the paper roll backward or forward."
+          "name": "Slide viewer",
+          "example": "Two adjoining keys move backward or forward through the pictures."
         }
       ],
-      "question": "What stays pressed after you lift your finger?",
+      "question": "Which half stays selected after you lift your finger?",
       "states": [
         "At rest",
         "Tap the right side"
       ],
       "captions": [
         [
-          "Day is selected. The page shows Monday.",
-          "Week stays selected, with Monday marked in the row."
+          "The single frame is selected. A cactus fills the photo.",
+          "The grid stays selected. The cactus appears in the first tile."
         ],
         [
-          "Neither key is down. The roll reads Monday.",
-          "The roll advances to Tuesday. Both buttons spring back."
+          "The same cactus appears above two arrow keys.",
+          "The slide advances to a sailboat. Both keys spring back."
         ]
       ],
-      "observation": "The outline and the seam look much the same. In the calendar the two halves name modes that last. On the planner they give you two things to do.",
-      "implication": "If you glance back a minute later, the calendar’s control can still tell you which view you’re in. To find out what the planner did you have to look at the date.",
+      "observation": "The outline and seam look much the same. The gallery’s two halves select views that last. The viewer’s two keys each take one step.",
+      "implication": "You can tell which gallery view is active by looking at the control. To see what the viewer did, look at the picture.",
       "keywords": [
         "segment",
         "toggle group",
@@ -2660,26 +2669,26 @@
         },
         {
           "name": "Shared album",
-          "example": "Share invites another person to the collection that holds the photo."
+          "example": "Share invites another person to a collection that holds the photo."
         }
       ],
       "question": "Which Share button lets a friend add a photo?",
       "states": [
-        "View the photo",
+        "View pictures",
         "Open Share"
       ],
       "captions": [
         [
-          "A box with an upward arrow sits beside Poppies.jpg.",
-          "The message will carry a copy of Poppies.jpg."
+          "The arrow sits above one picture of poppies.",
+          "A copy of the picture goes into an envelope."
         ],
         [
-          "The same arrow sits beside Garden album.",
-          "The invitation lets a friend add photos to the album."
+          "The same arrow sits above a grid with room for another picture.",
+          "A person with a plus sign appears beside the album."
         ]
       ],
-      "observation": "The same arrow leads to two different exchanges. A friend can keep the picture you send. A friend who joins the album can put a picture of their own beside it.",
-      "implication": "The titles give a first clue about what you’re sharing. The next step makes the difference explicit before you send a message or an invitation.",
+      "observation": "The arrows look alike. The thing beneath each one gives a first clue about what you’re sharing. Open Share and you can see whether you’re sending a picture or adding a person.",
+      "implication": "A friend can keep the picture you send. A friend who joins the album can put a picture of their own beside it.",
       "keywords": [
         "share sheet",
         "share icon",
@@ -2749,15 +2758,15 @@
       "interfaces": [
         {
           "name": "Ice cream order",
-          "example": "A size menu beside a cone marks the portion you picked."
+          "example": "The menu marks one portion and shows a cone with that many scoops."
         },
         {
-          "name": "Book reader",
-          "example": "A check beside a type size marks how the book will appear."
+          "name": "Sky viewer",
+          "example": "The zoom menu checks one magnification and shows the planet at that scale."
         }
       ],
-      "observation": "Pick Large and the check leaves Small. In both menus the old choice stays available, even though it no longer applies.",
-      "implication": "One still picture of a tick beside Small could also show the first of several choices. Watch what happens to that tick when you pick a second size.",
+      "observation": "One choice adds scoops to your order. The other brings the same planet closer. In both menus the check leaves the first row and reappears on the last.",
+      "implication": "A single picture of a check beside one choice could also show the first of several selections. To tell which kind of menu you have, watch that check when you make another choice.",
       "keywords": [
         "check mark",
         "tick",
@@ -2769,19 +2778,19 @@
         "menu selection",
         "exclusive choice"
       ],
-      "question": "Where does the first check go when you choose Large?",
+      "question": "Where does the first check go when you pick the largest option?",
       "states": [
         "Small",
         "Large"
       ],
       "captions": [
         [
-          "Small has the check. The cone has one scoop.",
-          "Large has the only check. The cone has three scoops."
+          "The check marks one scoop.",
+          "The cone gains two more scoops. Only the three-scoop option has a check."
         ],
         [
-          "A check beside Small matches the small type.",
-          "The same passage grows. Only Large has a check."
+          "The check marks the smallest view of the planet.",
+          "The planet fills the view. Only the largest option has a check."
         ]
       ],
       "slug": "single-choice-checkmark",
@@ -2794,31 +2803,31 @@
       "definition": "One window divides its space between two views that stay visible together.",
       "interfaces": [
         {
-          "name": "Mail reader",
-          "example": "The message list sits beside the selected letter."
+          "name": "Photo browser",
+          "example": "A strip of small pictures sits beside a larger view of the selected sailboat."
         },
         {
-          "name": "Parallel text",
-          "example": "A poem sits beside its translation."
+          "name": "Print comparison",
+          "example": "Two proofs of the sailboat sit side by side, one in black and white and one in color."
         }
       ],
-      "question": "What would you lose by hiding the left side?",
+      "question": "What disappears along with the left pane?",
       "states": [
         "Both panes",
         "Right pane only"
       ],
       "captions": [
         [
-          "The selected row tells you where this letter sits in the inbox.",
-          "Only the letter remains."
+          "The yellow frame picks the boat out of three pictures.",
+          "The boat fills the window. The other pictures are out of reach."
         ],
         [
-          "Each line of the translation faces the original.",
-          "The translation still reads as a poem. The line pairs are gone."
+          "The two proofs line up across the divider.",
+          "The color proof fills the window. The gray one is gone."
         ]
       ],
-      "observation": "In mail, the pane on the left acts as a way into the pane on the right. The poem gives equal space to two versions of the same thought.",
-      "implication": "Hide the list and you can still finish the letter. Hide the original and the reader who came to compare two words has lost the reason for opening the book.",
+      "observation": "The browser gives the larger pane to the picture you chose. The print viewer gives both pictures equal space so you can compare them.",
+      "implication": "Hide the strip and you have more room to inspect the sails. Hide the gray proof and you lose the chance to see how the red sail prints in gray.",
       "keywords": [
         "split pane",
         "divider",
@@ -2826,7 +2835,9 @@
         "source list",
         "navigation",
         "paired view",
-        "side by side"
+        "side by side",
+        "comparison",
+        "filmstrip"
       ],
       "slug": "split-view",
       "url": "https://derekbreden.com/idioms/#split-view",
@@ -2835,19 +2846,34 @@
     },
     {
       "term": "Status indicator",
-      "definition": "A small sign, often a colored dot with a label, that tells you what a system is doing right now.",
+      "definition": "A small sign that tells you the current state of something.",
       "interfaces": [
         {
           "name": "Studio console",
-          "example": "Two lamps have permanent labels for live and recorded programming."
+          "example": "Two lamps sit beneath a microphone and a crossed-out microphone. One lamp lights at a time."
         },
         {
-          "name": "Radio stream",
-          "example": "A dot below the station name changes color as the label switches between Live and Replay."
+          "name": "Video call",
+          "example": "A microphone badge on a portrait changes as the speaker mutes and unmutes."
         }
       ],
-      "observation": "Both displays can tell you whether the host is live. The console lights a different lamp. The stream keeps its dot in one place and swaps the label.",
-      "implication": "Cover the dot on the stream and the words still tell you what’s playing. On the console you need to see which label has the light beside it.",
+      "question": "When the speaker mutes, what moves?",
+      "states": [
+        "Mic on",
+        "Muted"
+      ],
+      "captions": [
+        [
+          "The lamp below the open microphone glows.",
+          "The other lamp lights beneath the crossed-out microphone."
+        ],
+        [
+          "A microphone appears on the portrait.",
+          "A slash appears across the microphone in the same spot."
+        ]
+      ],
+      "observation": "On the console the light changes position. On the portrait the badge changes shape.",
+      "implication": "Even without color you can read both signals. Look for the lit lamp on the console and the slash on the portrait.",
       "keywords": [
         "status light",
         "dot",
@@ -2859,23 +2885,9 @@
         "on",
         "off",
         "availability",
-        "live",
-        "label"
-      ],
-      "question": "Can you tell if the show is live from the words alone?",
-      "states": [
-        "Live",
-        "Replay"
-      ],
-      "captions": [
-        [
-          "The lamp beside LIVE glows.",
-          "The lamp beside REPLAY glows."
-        ],
-        [
-          "A red dot sits beside Live.",
-          "A blue dot and the word Replay take its place."
-        ]
+        "muted",
+        "microphone",
+        "badge"
       ],
       "slug": "status-indicator",
       "url": "https://derekbreden.com/idioms/#status-indicator",
@@ -3106,19 +3118,19 @@
           "example": "The window keeps the name of the boat project above its tabs."
         }
       ],
-      "question": "Which title tells you the name of this sheet?",
+      "question": "Which symbol in the title bar follows the selected tab?",
       "states": [
         "Hull",
         "Rigging"
       ],
       "captions": [
         [
-          "Hull appears on the tab and in the title bar.",
-          "Both labels change to Rigging."
+          "The hull appears on the tab and in the title bar.",
+          "Sails replace both hulls when you switch to Rigging."
         ],
         [
-          "Sea Lark appears above the Hull tab.",
-          "Sea Lark stays above the Rigging tab."
+          "The whole boat appears above the Hull tab.",
+          "The whole boat and its name stay put above the Rigging tab."
         ]
       ],
       "observation": "The first title repeats the selected tab. The second tells you which boat the drawings belong to.",
@@ -3187,34 +3199,33 @@
       "definition": "Items of different lengths line up at the end of the space set aside for them.",
       "interfaces": [
         {
-          "name": "Café menu",
-          "example": "Prices sit at the right edge of the menu."
+          "name": "Pencil tray",
+          "example": "Four colored pencils of different lengths rest with their tips against the right edge."
         },
         {
-          "name": "Grocery list",
-          "example": "Quantities follow the names of the items."
+          "name": "Drawing app",
+          "example": "Four brush settings start at the same point. Their handles sit at different distances along each stroke."
         }
       ],
-      "question": "Which list is easier to scan for numbers?",
+      "question": "Which ends stay in a straight line?",
       "states": [
-        "Short names",
-        "Longer names"
+        "First set",
+        "Change lengths"
       ],
       "captions": [
         [
-          "Prices share a right margin.",
-          "The prices stay put as the dishes get longer names."
+          "The tips line up. The blunt ends form steps.",
+          "Even the shortest pencil reaches the right edge."
         ],
         [
-          "Each quantity sits beside its item.",
-          "The numbers move to make room for longer labels."
+          "The stroke handles form steps.",
+          "Change the lengths and every handle moves."
         ]
       ],
-      "observation": "Run a finger down the menu. Each price ends under the one above it, even when one has an extra digit. The grocery list asks your eye to follow each word to its end.",
-      "implication": "A shared edge helps you compare numbers. Putting a quantity right beside a name makes it easier to take in the pair as you shop.",
+      "observation": "Your eye can travel straight down the pencil tips. It has to zigzag to follow the handles. In both sets, the longest item changes from red to yellow.",
+      "implication": "What do you need to scan? A menu can line up the last digit of every price down the right side. A row of sliders puts the handles at different distances so you can compare their settings.",
       "keywords": [
         "right aligned",
-        "count",
         "numbers",
         "alignment",
         "trailing edge",
@@ -3233,11 +3244,11 @@
       "interfaces": [
         {
           "name": "File list",
-          "example": "Firefly.mp3 and Blue Moon.mp3 share a pair of notes. A sheet of paper marks Lyrics.pdf."
+          "example": "Two different waveforms share a pair of musical notes. A sheet of paper marks the document below."
         },
         {
           "name": "Music library",
-          "example": "The same notes fill the square where the cover for Firefly will go."
+          "example": "The same notes fill a square beside an album cover of a moonlit cat."
         }
       ],
       "question": "Which notes disappear when the cover arrives?",
@@ -3247,11 +3258,11 @@
       ],
       "captions": [
         [
-          "Both songs have notes beside their names. Only Blue Moon has cover art.",
-          "Firefly gains a cover and keeps its notes."
+          "Both songs have notes. A spinner fills the first cover slot.",
+          "The first song gains a firefly cover and keeps its notes."
         ],
         [
-          "Notes sit beside a moonlit cat.",
+          "The first song has notes where the second has a cover.",
           "A glowing firefly takes the place of the notes."
         ]
       ],
@@ -3265,7 +3276,8 @@
         "symbol",
         "audio",
         "image placeholder",
-        "cover art"
+        "cover art",
+        "waveform"
       ],
       "slug": "type-icon",
       "url": "https://derekbreden.com/idioms/#type-icon",
@@ -3480,15 +3492,15 @@
       "interfaces": [
         {
           "name": "Band chat",
-          "example": "A menu beside the band name switches between two bands you play in."
+          "example": "A menu shows the current band’s emblem above its voice messages."
         },
         {
           "name": "Stage planner",
-          "example": "Two band emblems stay in a narrow strip beside the stage plan."
+          "example": "A strip beside the stage shows both band emblems and outlines the active one."
         }
       ],
-      "observation": "In chat, the band name shares a button with two little arrows. In the planner you can see both bands all the time. Switch bands and you get a different conversation and a different stage plan.",
-      "implication": "Look at the band name before you send the rehearsal time. The same message box can reach two different groups.",
+      "observation": "The chat gives one band the whole button. The planner gives each band a button of its own. In both, switching from sun to moon changes the people you’re working with.",
+      "implication": "The same message box can reach two different bands. If the emblem is unfamiliar, the faces beside the recordings give you another way to check who’s here.",
       "keywords": [
         "team switcher",
         "workspace menu",
@@ -3499,19 +3511,19 @@
         "up down arrows",
         "context switch"
       ],
-      "question": "Who will hear about the next rehearsal?",
+      "question": "Which faces move onto the stage when you switch bands?",
       "states": [
         "Suns",
         "Moons"
       ],
       "captions": [
         [
-          "Suns chat shows Ira and Bo planning a rehearsal.",
-          "Moons chat shows Luz and Kit planning a different one."
+          "The sun button sits above two musicians’ recordings.",
+          "The moon replaces the sun. Two new faces appear beside the recordings."
         ],
         [
-          "The sun emblem opens a plan for Ira and Bo.",
-          "The moon emblem opens a plan for Luz and Kit."
+          "The sun has a white frame. The same two musicians appear on stage.",
+          "The frame moves to the moon. The performers with headphones and sunglasses take the stage."
         ]
       ],
       "slug": "workspace-switcher",
@@ -3522,36 +3534,49 @@
   ],
   "maps": [
     {
-      "title": "Is a picture coming?",
+      "title": "Image placeholders",
       "example": {
-        "first": "Each cube marks a part made in the shop. Which of these cubes would you wait for?",
-        "status": "Waiting can answer two questions. Does the cap have a model? Can the catalog draw the bracket?",
-        "later": "Only the bracket got a picture. The cap and knob need models. The block has one, but the catalog couldn’t draw it.",
+        "first": "The same cube fills all four spaces. Which pictures are on their way?",
+        "status": "The magnifier is still searching. The bracket is taking shape. Waiting won’t change the other two.",
+        "later": "The search found no model. The bracket is ready. The knob still needs a model and the block still needs a fix.",
         "parts": [
           {
             "name": "End cap",
-            "status": "Checking for a model…",
-            "later": "No model attached"
+            "status": "Checking for a model",
+            "later": "Missing model",
+            "icon": "checking",
+            "result": "missing"
           },
           {
             "name": "Angle bracket",
-            "status": "Drawing preview…",
-            "later": "Preview ready",
-            "thumbnail": "bracket.svg",
-            "alt": "An angle bracket with two mounting holes"
+            "status": "Loading",
+            "later": "Ready",
+            "icon": "loading",
+            "result": "bracket"
           },
           {
             "name": "Pull knob",
-            "status": "No model attached",
-            "later": "No model attached"
+            "status": "Missing model",
+            "later": "Missing model",
+            "icon": "missing",
+            "result": "missing"
           },
           {
             "name": "Stop block",
             "status": "Preview failed",
             "later": "Preview failed",
-            "error": true
+            "icon": "failed",
+            "result": "failed"
           }
-        ]
+        ],
+        "pictures": {
+          "cube": "An outline of a cube",
+          "checking": "A magnifying glass searches over a dotted cube.",
+          "loading": "The left side of a bracket is solid. The right side is still wireframe. A bar below is partly full.",
+          "missing": "A diagonal slash crosses an empty, dashed cube.",
+          "failed": "A warning triangle sits beside a cracked cube.",
+          "bracket": "A solid angle bracket with two mounting holes."
+        }
       },
       "groups": [
         {
@@ -3559,25 +3584,25 @@
           "terms": [
             {
               "slug": "type-icon",
-              "note": "All four cubes tell you the part was made in the shop. None tells you whether it has a model.",
+              "note": "One cube can stand for every part made in the shop.",
               "term": "Type icon",
               "url": "https://derekbreden.com/idioms/#type-icon"
             },
             {
               "slug": "thumbnail",
-              "note": "A small drawing shows the holes in this particular bracket.",
+              "note": "The two holes belong to this particular bracket.",
               "term": "Thumbnail",
               "url": "https://derekbreden.com/idioms/#thumbnail"
             },
             {
               "slug": "status-indicator",
-              "note": "“Checking for a model” tells you what the catalog is doing. It still doesn’t know whether there’s a model.",
+              "note": "The magnifier shows the catalog is checking for a model.",
               "term": "Status indicator",
               "url": "https://derekbreden.com/idioms/#status-indicator"
             },
             {
               "slug": "loading-indicator",
-              "note": "“Drawing preview” tells you work is underway. Waiting will tell you how it turns out.",
+              "note": "The partly filled bar tells you the bracket is still loading.",
               "term": "Loading indicator",
               "url": "https://derekbreden.com/idioms/#loading-indicator"
             }
@@ -3588,7 +3613,7 @@
           "terms": [
             {
               "slug": "placeholder",
-              "note": "A stand-in marks a reserved spot. What belongs in that spot?",
+              "note": "A spot is reserved even before you know what belongs there.",
               "term": "Placeholder",
               "url": "https://derekbreden.com/idioms/#placeholder"
             },
@@ -3600,13 +3625,13 @@
             },
             {
               "slug": "loading-placeholder",
-              "note": "The bracket’s cube holds the spot while the catalog draws the bracket.",
+              "note": "The wireframe holds the spot as the picture fills in.",
               "term": "Loading placeholder",
               "url": "https://derekbreden.com/idioms/#loading-placeholder"
             },
             {
               "slug": "fallback",
-              "note": "Even after the preview fails, the block’s cube still tells you what kind of part it is.",
+              "note": "Even after a failure, the cube still identifies the kind of part.",
               "term": "Fallback",
               "url": "https://derekbreden.com/idioms/#fallback"
             }
@@ -3617,25 +3642,25 @@
           "terms": [
             {
               "slug": "loading-state",
-              "note": "The catalog learns the cap has no model. The cube looks the same before and after that discovery.",
+              "note": "The search can end with an answer and no picture.",
               "term": "Loading state",
               "url": "https://derekbreden.com/idioms/#loading-state"
             },
             {
               "slug": "no-preview",
-              "note": "The knob has no model. Someone has to supply one before the catalog can draw it.",
+              "note": "The knob needs a model before the catalog can draw it.",
               "term": "No preview",
               "url": "https://derekbreden.com/idioms/#no-preview"
             },
             {
               "slug": "error-state",
-              "note": "The catalog tried to draw the block and failed. A retry or a repair might help.",
+              "note": "The block has a model. Drawing it failed.",
               "term": "Error state",
               "url": "https://derekbreden.com/idioms/#error-state"
             },
             {
               "slug": "empty-state",
-              "note": "If a filter hid all four parts, the catalog would have no items to show. Here, every item is present.",
+              "note": "Each part still has a place. An empty catalog would have no parts at all.",
               "term": "Empty state",
               "url": "https://derekbreden.com/idioms/#empty-state"
             }

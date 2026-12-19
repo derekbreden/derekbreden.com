@@ -2,16 +2,16 @@
   "term": "Filter list",
   "definition": "A set of choices that hides items outside the chosen group while you browse a collection.",
   "interfaces": [
-    {"name": "Pottery shop", "example": "A glaze list narrows the shelf to red, blue or gold cups."},
-    {"name": "Station kiosk", "example": "A list of train lines narrows a departure board to one route."}
+    {"name": "Pottery shop", "example": "A list of glaze samples narrows the shelf to red, blue or gold cups."},
+    {"name": "Station kiosk", "example": "A list of train lines narrows the departure board to one route."}
   ],
-  "observation": "Red picks out two cups and two trains. The cups share a glaze. The trains share a route, whatever color the cars happen to be.",
-  "implication": "Choose All and the missing entries return in their old order. Keeping All in view gives people a way to recover the full list.",
+  "observation": "Red picks out two cups and two trains. The cups share a glaze. The red stripes on the train icons identify a route.",
+  "implication": "Choose all three colors and the missing items return in their old order. Keeping that choice in sight gives you a way back to the whole collection.",
   "keywords": ["sidebar filter", "facets", "category list", "show all", "show in catalog", "narrow results", "subset", "browse", "reset"],
-  "question": "What does choosing Red leave in view?",
-  "states": ["All", "Red only"],
+  "question": "What comes back when you clear the red filter?",
+  "states": ["Red only", "All"],
   "captions": [
-    ["Six cups have three different glazes.", "Only the two red cups remain."],
-    ["Four trains serve three lines.", "Only the two Red Line departures remain."]
+    ["Only the two red cups remain.", "Four more cups fill the shelves. The red cups keep their stripes and spots."],
+    ["Two trains carry the red stripe.", "Blue and gold departures appear between the two red ones."]
   ]
 }

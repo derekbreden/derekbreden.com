@@ -13,7 +13,7 @@ Read the [glossary](https://derekbreden.com/idioms/) or search
 examples and observations. Each `url` opens the working comparison. `preview`
 links to its thumbnail. When present, `changed` shows the second state.
 
-The [preview map](https://derekbreden.com/idioms/previews/) groups terms by
+The [Image placeholders map](https://derekbreden.com/idioms/previews/) groups terms by
 the questions they answer about one picture. In the JSON, `maps` holds these
 groups. A term’s `connections` pairs each related name with the question
 that takes you there. [Type icon](https://derekbreden.com/idioms/#type-icon)
@@ -21,6 +21,13 @@ and [Placeholder](https://derekbreden.com/idioms/#placeholder) can both
 describe the same mark. Each says something different about it.
 
 ## Writing an entry
+
+Use the familiar name for the idiom when one exists. Give the exercise
+its own question. Choose examples that let the reader see the answer
+with the words covered. In [Placeholder](https://derekbreden.com/idioms/#placeholder),
+a missing wrench and a missing portrait each leave a recognizable shape.
+When the subject is type, spacing or numbers, make the visual difference
+apparent without requiring the reader to understand the sample copy.
 
 Give the reader a way to notice the relationship. In [Above the fold](https://derekbreden.com/idioms/#above-the-fold),
 the reader looks for a sailing time on the same story in print and online. Changing

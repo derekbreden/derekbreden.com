@@ -8,10 +8,10 @@
   "question": "Which way is Cedar Landing South? How far is it?",
   "states": ["Wrap the name", "Cut it short"],
   "captions": [
-    ["South appears on the second line of the right arrow.", "Both arrows say Cedar Landing…"],
+    ["South and its compass arrow fit on a second line.", "Both arrows say Cedar Landing…"],
     ["Cedar Landing South is 4 miles away.", "The distances remain, but the names look identical."]
   ],
-  "observation": "The first two words are the same in every label. The second line carries the one word that distinguishes the destinations. An ellipsis tells you something is missing without telling you which trail to take.",
+  "observation": "The first two words are the same in every label. The second line carries the direction and its compass arrow. An ellipsis tells you something is missing without telling you which trail to take.",
   "implication": "Wrapping needs vertical room. The sign maker reserves it on each board. In the app, watch the mileage move down to make room for the extra line.",
   "keywords": ["word wrap", "multi-line label", "text wrapping", "long names", "caption", "truncation", "ellipsis", "overflow"]
 }

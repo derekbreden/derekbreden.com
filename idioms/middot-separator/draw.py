@@ -2,15 +2,21 @@ from ink import *
 
 
 def details(items, color, dot):
-    widths = {"Pier 4": 61, "8 pm": 52, "Seat 9": 68}
-    x = (320 - sum(widths[s] for s in items) - 32 * (len(items) - 1)) / 2
+    icons = {
+        "Pier 4": path("M0 16Q-13 1 -13 -5A13 13 0 1 1 13 -5Q13 1 0 16Z",color)
+                  + circle(0,-5,5,"#2b3658" if color==PAPER else "#ffe9c3"),
+        "Seat 9": rect(-11,-14,22,18,color,5) + rect(-16,1,32,10,color,3)
+                  + path("M-12 9v6M12 9v6",stroke=color,sw=4),
+        "8 pm": circle(0,0,14,"none",color,3) + path("M0-9V0L-7 4",stroke=color,sw=3),
+    }
+    x = 160 - 46*(len(items)-1)
     out = ""
-    for j, item in enumerate(items):
-        if j:
-            out += circle(x + 16, 0, 3.6, dot)
-            x += 32
-        out += text(x + widths[item] / 2, 8, item, 21, color, 700, "middle")
-        x += widths[item]
+    for item in items:
+        if out:
+            out += circle(x-46,0,4.5,dot)
+        out += group(icons[item],f"translate({x-14} 0)")
+        out += text(x+15,9,item[-1] if item != "8 pm" else "8",25,color,700,"middle")
+        x += 92
     return out
 
 

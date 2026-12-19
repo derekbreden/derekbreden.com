@@ -2,42 +2,16 @@
   "term": "Loading placeholder",
   "definition": "A temporary stand-in for content the interface is trying to retrieve or produce.",
   "interfaces": [
-    {
-      "name": "Album player",
-      "example": "A field of sunset colors fills the cover while a high-resolution image loads."
-    },
-    {
-      "name": "Track listing",
-      "example": "Short gray bars occupy the lines where song names will appear."
-    }
+    {"name": "Album player", "example": "A blur of sunset colors fills the cover while a sharper image loads."},
+    {"name": "Track listing", "example": "Three pairs of gray shapes reserve space for cover art and waveforms."}
   ],
-  "question": "How much do you know before the download finishes?",
-  "states": [
-    "Loading",
-    "Loaded"
-  ],
+  "question": "Where can you see the sunset before the cover arrives?",
+  "states": ["Loading", "Loaded"],
   "captions": [
-    [
-      "The colored square hints at the palette of the cover.",
-      "The sun, birds and hills come into focus."
-    ],
-    [
-      "Three bars reserve space for three song titles.",
-      "The titles appear in the same positions."
-    ]
+    ["The cover is a blur of yellow, coral and violet.", "The sun, birds and hills come into focus."],
+    ["A square and a bar mark each of three tracks.", "The same sunset fills each square. Each bar becomes a different waveform."]
   ],
-  "observation": "The player already knows something about the image. The list knows how many lines to leave. Both can put the rest of the page in place while the details arrive.",
-  "implication": "A loading placeholder describes an expectation. The attempt can still fail. Once the attempt ends, leaving the same mark in place can keep someone waiting for work that has stopped.",
-  "keywords": [
-    "skeleton",
-    "skeleton screen",
-    "loading state",
-    "temporary",
-    "pending",
-    "blur",
-    "dominant color",
-    "pending preview",
-    "not loaded yet",
-    "loading image"
-  ]
+  "observation": "The player can already show the colors of the picture. The track list shows how many songs to expect and how much space each one needs.",
+  "implication": "The spinner shows that work is underway. The shape behind it holds a place for the result. The two can change independently if a download fails.",
+  "keywords": ["skeleton", "skeleton screen", "loading state", "temporary", "pending", "blur", "dominant color", "pending preview", "not loaded yet", "loading image"]
 }

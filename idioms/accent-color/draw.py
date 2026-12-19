@@ -17,12 +17,22 @@ def draw(side, changed):
                 + text(48,226,"Library",15))
     out = bg("#d8e1e0") + rect(12,18,296,204,"#fffdf6",8)
     out += rect(12,18,296,48,INK,8) + text(29,50,"Departures",24,PAPER,700)
+    out += rect(251,25,33,29,PAPER,6) + rect(255,29,25,11,INK,3)
+    out += circle(259,47,3,INK) + circle(276,47,3,INK)
+    out += path("M259 54l-5 6M276 54l5 6",stroke=PAPER,sw=3)
     for i, (number, stop, time) in enumerate([("2","Quay","8:02"),("4","Market","8:06"),("7","East","8:10")]):
         y = 100+i*50
-        late = i == 1 and changed
-        out += text(31,y,number,22,INK,700) + text(70,y,stop,20)
+        late = i == 1 and not changed
+        out += circle(40,y-8,16,red if late else INK)
+        out += text(40,y-1,number,20,PAPER,700,"middle") + text(66,y,stop,20)
+        out += circle(183,y-8,14,"none",red if late else MUTED,2.8)
+        minutes = 18 if late else int(time[-2:])
+        for angle, length in ((240 + minutes/2, 7), (minutes*6, 10)):
+            hand = line(183,y-8,183,y-8-length,red if late else MUTED,2.6)
+            out += group(hand,f"rotate({angle} 183 {y-8})")
         if late:
-            out += text(156,y,"Late",15,red,700)
+            out += path(f"M154 {y-22}v15",stroke=red,sw=4)
+            out += circle(154,y,2.7,red)
         out += text(289,y,"8:18" if late else time,23,red if late else INK,700,"end",MONO)
         if i < 2:
             out += line(28,y+15,291,y+15,"#ced3ce",1)

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <path d="M111 19 156 44V96L111 121 66 96V44ZM66 44 111 69 156 44M111 69V121" fill="none" stroke="#9fb9be" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .glass {animation: search 3.6s ease-in-out infinite}
+      @keyframes search {
+        0%,100% {transform: translate(0,0)}
+        32% {transform: translate(-43px,-24px)}
+        65% {transform: translate(-35px,7px)}
+      }
+    }
+  </style>
+  <g class="glass">
+    <path d="M157 99 186 128" stroke="#1b2730" stroke-linecap="round" stroke-width="21"/>
+    <path d="M157 99 186 128" stroke="#80d5ff" stroke-linecap="round" stroke-width="13"/>
+    <circle cx="137" cy="79" r="33" fill="#285675" fill-opacity=".8" stroke="#192934" stroke-width="13"/>
+    <circle cx="137" cy="79" r="33" fill="none" stroke="#b3e8ff" stroke-width="7"/>
+    <path d="M117 76Q119 63 133 59" stroke-linecap="round" fill="none" stroke="#fff" stroke-width="5"/>
+  </g>
+</svg>

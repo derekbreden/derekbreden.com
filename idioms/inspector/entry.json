@@ -2,16 +2,40 @@
   "term": "Inspector",
   "definition": "A panel that shows the properties of whatever you select.",
   "interfaces": [
-    {"name": "Room planner", "example": "A panel on the right gives the height and price of one piece of furniture."},
-    {"name": "Furniture showroom", "example": "A label below each piece gives the same details."}
+    {
+      "name": "Room planner",
+      "example": "A panel on the right gives the height and price of one piece of furniture."
+    },
+    {
+      "name": "Furniture showroom",
+      "example": "A label below each piece gives the same details."
+    }
   ],
-  "question": "How much taller is the lamp than the chair?",
-  "states": ["Look at the chair", "Look at the lamp"],
+  "question": "Where can you compare both heights at once?",
+  "states": [
+    "Look at the chair",
+    "Look at the lamp"
+  ],
   "captions": [
-    ["The chair has an outline. The panel reads 80 cm.", "The outline moves to the lamp. The panel reads 140 cm."],
-    ["The chair’s label reads 80 cm. The lamp’s reads 140 cm.", "You can still read both heights from the same spot."]
+    [
+      "The inspector shows the chair and its short bar.",
+      "The lamp replaces the chair in the inspector. Its bar is longer."
+    ],
+    [
+      "Both height bars are visible. The chair’s label is lit.",
+      "The lamp’s label lights up. Both bars stay visible."
+    ]
   ],
   "observation": "The inspector saves room for the furniture by using one label over and over. That puts the height in a predictable spot, but you have to remember 80 cm while you look up 140 cm.",
   "implication": "The showroom spends more space on labels. With both in view you can check the 60 cm difference as often as you like without switching back and forth.",
-  "keywords": ["inspector panel", "properties panel", "details pane", "right sidebar", "sidebar", "selection", "contextual panel", "comparison"]
+  "keywords": [
+    "inspector panel",
+    "properties panel",
+    "details pane",
+    "right sidebar",
+    "sidebar",
+    "selection",
+    "contextual panel",
+    "comparison"
+  ]
 }

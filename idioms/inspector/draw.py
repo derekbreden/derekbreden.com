@@ -35,9 +35,11 @@ def draw(side, changed):
             result += group(furniture(i),f"translate({x} 133) scale(.85)")
             fill = "#ffdc79" if i==changed else PAPER
             result += frame(x-62,148,124,75,fill,2)
-            result += label(x,172,name,20)
-            result += label(x,194,height,18,INK,400)
-            result += label(x,214,price,17,INK,400)
+            result += label(x,168,name,18)
+            result += rect(x-45,175,90,6,"#d3cbb9",3)
+            result += rect(x-45,175,90 if i else 51,6,TEAL,3)
+            result += label(x,199,height,17,INK,400)
+            result += label(x,217,price,15,INK,400)
         return result
     result += frame(11,14,298,208,"#f7dfc0")
     result += rect(11,168,179,44,"#c29166")
@@ -49,9 +51,12 @@ def draw(side, changed):
         for cy in [y,y+h]:
             result += rect(cx-3,cy-3,6,6,PAPER,0,"#0d4b9c",1.5)
     name, height, price = ITEMS[changed]
-    result += text(202,51,name,23,INK,700)
+    result += text(202,51,name,20,INK,700)
+    result += group(furniture(changed),"translate(283 58) scale(.28)")
+    result += rect(202,131,92,8,"#d3cbb9",4)
+    result += rect(202,131,92 if changed else 53,8,TEAL,4)
     result += line(202,65,294,65,"#bdc9b5",1.5)
-    for y, field, value in [(94,"Height",height),(156,"Price",price)]:
+    for y, field, value in [(94,"Height",height),(170,"Price",price)]:
         result += text(202,y,field,16,MUTED)
         result += text(202,y+26,value,21,INK,700)
     return result

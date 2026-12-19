@@ -2,39 +2,16 @@
   "term": "Fallback",
   "definition": "An alternative the interface can use when its first choice is unavailable.",
   "interfaces": [
-    {
-      "name": "Address book",
-      "example": "A contact with no portrait gets a monogram."
-    },
-    {
-      "name": "Route planner",
-      "example": "If the map fails to load, the planner gives written directions."
-    }
+    {"name": "Video call", "example": "When the camera is off, a waveform shows the other person speaking."},
+    {"name": "Navigation app", "example": "The app knows the route. When the street map fails to load, a single arrow shows the next turn."}
   ],
   "question": "What can you still do without the picture?",
-  "states": [
-    "Pictures unavailable",
-    "Pictures available"
-  ],
+  "states": ["Without pictures", "With pictures"],
   "captions": [
-    [
-      "The circle shows Mina Shah’s initials.",
-      "Mina’s portrait takes the place of MS."
-    ],
-    [
-      "The map request failed. Two steps still get you to the pier.",
-      "The same turn appears on a map."
-    ]
+    ["The camera is off. You can still hear the call and see the voice trace.", "A face takes the place of the waveform."],
+    ["A left arrow points toward the flag even without the street map.", "The map shows which intersection to turn at."]
   ],
-  "observation": "Mina’s contact never had a photo. The map existed, but this request failed. Both interfaces have a second way to do the job.",
-  "implication": "Initials can fill the very same circle as a photo. Directions can replace a whole map with a few words. A fallback needn’t keep the shape of what it replaces.",
-  "keywords": [
-    "alternative",
-    "substitute",
-    "missing",
-    "default avatar",
-    "graceful degradation",
-    "monogram",
-    "recovery"
-  ]
+  "observation": "The caller can keep talking. The driver can follow the next turn. Each fallback keeps part of the original experience available.",
+  "implication": "You lose different things. The waveform can’t show a smile. The arrow can’t show how many streets you’ll pass before the turn.",
+  "keywords": ["alternative", "substitute", "missing", "audio only", "turn by turn", "directions", "graceful degradation", "recovery"]
 }

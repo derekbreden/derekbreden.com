@@ -41,25 +41,36 @@ def firefly():
     return out + group(bug, "translate(69 61) rotate(29)")
 
 
+def waveform(index, color):
+    samples = ((6, 10, 18, 11, 6, 10, 14, 8, 5, 5, 7, 16, 12, 7, 4, 9, 13, 8, 4),
+               (5, 8, 6, 10, 8, 16, 12, 6, 9, 12, 6, 4, 6, 11, 18, 12, 7, 5, 4))
+    return "".join(line(i * 7, -h, i * 7, h, color, 4) for i, h in enumerate(samples[index]))
+
+
 def draw(side, changed):
     covers = (firefly() if changed else "", moon())
-    songs = ("Firefly", "Blue Moon")
     if side:
-        out = bg("#241d36") + text(16, 35, "Singles", 25, PAPER, 700)
-        for x, title, art in zip((16, 168), songs, covers):
-            out += group(art or notes(), f"translate({x} 51)")
-            out += text(x, 217, title, 21, PAPER, 700)
+        out = bg("#241d36")
+        for i, x in enumerate((16, 168)):
+            out += group(covers[i] or notes(), f"translate({x} 26)")
+            out += group(waveform(i, "#cfbeee"), f"translate({x + 5} 201)")
         return out
-    out = bg("#f8f7fc") + text(16, 35, "Files", 25, INK, 700)
-    out += text(306, 34, "Cover", 17, MUTED, 400, "end")
-    page = path("M6 2H25L38 15V42H6Z", "#b5423a") + path("M25 2V15H38Z", "#ffb6a6")
-    page += path("M13 23H31M13 30H26", stroke=PAPER, sw=3)
-    for i, name in enumerate(("Firefly.mp3", "Blue Moon.mp3", "Lyrics.pdf")):
-        y = 48 + i * 63
-        out += line(16, y, 304, y, "#d7d4e1", 1)
-        icon = group(notes(), "scale(.33)") if i < 2 else page
-        out += group(icon, f"translate(15 {y + 9})")
-        out += text(72, y + 39, name, 21)
-        if i < 2 and covers[i]:
-            out += group(covers[i], f"translate(256 {y + 7}) scale(.36)")
+    out = bg("#f8f7fc")
+    for i, y in enumerate((42, 120, 198)):
+        if i:
+            out += line(16, y - 39, 304, y - 39, "#d7d4e1", 1)
+        if i < 2:
+            out += group(notes(), f"translate(14 {y - 29}) scale(.43)")
+            out += group(waveform(i, "#67479a"), f"translate(94 {y})")
+            if covers[i]:
+                out += group(covers[i], f"translate(245 {y - 29}) scale(.43)")
+            else:
+                out += rect(245, y - 29, 58, 58, "#e6e4ee", 4)
+                out += circle(274, y, 15, "none", "#c2bdd0", 5)
+                out += path(f"M274 {y-15}a15 15 0 0 1 15 15", stroke="#67479a", sw=5)
+        else:
+            out += path("M21 169H50L66 185V227H21Z", "#b5423a")
+            out += path("M50 169V185H66Z", "#ffb6a6")
+            out += path("M31 196H55M31 207H50", stroke=PAPER, sw=4)
+            out += path("M94 183H190M94 198H222M94 213H171", stroke="#867986", sw=6)
     return out

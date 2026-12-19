@@ -1,4 +1,5 @@
-from ink import bg, circle, group, line, path, rect, text, INK, GOLD, PAPER, TEAL, SERIF
+from ink import bg, circle, group, line, path, rect, text, INK, GOLD, PAPER, TEAL
+from window_art import cursor
 
 
 def painting(changed):
@@ -14,30 +15,46 @@ def painting(changed):
     return s + path("M0 87 Q29 64 57 80 T100 76 V100 H0 Z", TEAL)
 
 
-def draw(side, changed):
-    if side:
-        title, artist = ("Bloom", "Val West") if changed else ("Drift", "Ida Moss")
-        s = bg("#1f273a") + group(painting(changed), "translate(20 17)")
-        s += text(141, 39, "NOW PLAYING", 15, "#c2cddd", 700)
-        s += text(141, 73, title, 28, "white", 700)
-        s += line(142, 97, 292, 97, "#7b8ba5", 4) + line(142, 97, 202, 97, "#7dd3c4", 4)
-        s += circle(202, 97, 6, PAPER)
-        answer, fill = f"{title} by {artist}.", "#a4e4d8"
+def artist(changed):
+    hair = "#443039" if changed else "#492a20"
+    skin = "#f2b886" if changed else "#bd744b"
+    s = circle(0, 0, 37, "#c9beea" if changed else "#ffd180")
+    s += path("M-25 26Q0-3 25 26Q0 48-25 26Z", "#ee6540" if changed else "#375baa")
+    s += circle(0, -3, 21, hair) + circle(0, 1, 17, skin)
+    if changed:
+        s += path("M-20-3Q-19-25 3-22T20 3Q11-5 8-12Q-6 0-20-3", hair)
+        s += circle(12, -20, 11, hair)
     else:
-        number = 7+changed
+        s += path("M-20-5Q-23-25 2-24T20-1Q9-5 6-13Q-6-3-20-5", hair)
+        for x in (-8, 8):
+            s += circle(x, 0, 7, "none", INK, 2)
+        s += line(-1, -1, 1, -1)
+    for x in (-8, 8):
+        s += circle(x, 0, 2, INK)
+    return s + path("M-4 8q4 4 8 0", stroke=INK)
+
+
+def draw(side, changed):
+    work = painting(changed)
+    if side:
+        s = bg("#1f273a") + group(work, "translate(18 15)")
+        s += path("M178 34v29l-23-14Z M148 34h6v29h-6Z M269 34v29l23-14Z M293 34h6v29h-6Z", PAPER)
+        s += rect(198, 22, 50, 52, "#7dd3c4", 26)
+        for x in (212, 227):
+            s += rect(x, 36, 7, 24, INK, 2)
+        s += line(146, 95, 297, 95, "#7b8ba5", 5) + line(146, 95, 190, 95, "#7dd3c4", 5)
+        s += circle(190, 95, 7, PAPER)
+    else:
         s = bg("#eddfc3")
-        s += rect(21, 10, 116, 116, "#8c6b42", 1) + rect(25, 14, 108, 108, PAPER)
-        s += group(painting(changed), "translate(29 18)")
-        s += rect(147, 86, 34, 34, PAPER) + text(164, 110, number, 20, INK, 700, "middle")
-        s += rect(193, 13, 104, 110, "#303c3d", 13)
-        s += text(245, 38, "GUIDE", 15, PAPER, 700, "middle")
-        s += rect(205, 47, 80, 37, "#b5dac1", 3)
-        s += text(245, 75, number, 28, INK, 700, "middle")
-        for i in range(4):
-            s += circle(219+17*i, 103, 5, "#94a6a1")
-        artist = "Leo Bell" if changed else "Emmy Park"
-        answer, fill = f"No. {number} by {artist}.", "white"
-    s += rect(97, 133, 205, 40, TEAL, 15) + path("M288 168 l15 8 -4 -17 Z", TEAL)
-    s += text(199, 160, "Who made this?", 21, PAPER, 700, "middle")
-    s += rect(18, 183, 231, 42, fill, 16) + path("M31 220 l-14 8 4 -18 Z", fill)
-    return s + text(134, 211, answer, 19, INK, 700, "middle", SERIF)
+        for i in (0, 1):
+            x = 41 + 138*i
+            s += rect(x-8, 12, 116, 116, TEAL if i == changed else "#ab926d", 4)
+            s += rect(x-3, 17, 106, 106, PAPER)
+            s += group(painting(i), f"translate({x} 20)")
+        s += cursor(116 + 138*changed, 100)
+    s += rect(190, 146, 119, 68, TEAL, 16) + path("M295 202l13 17-21-8Z", TEAL)
+    for y, words in [(173, "Who made"), (197, "this?")]:
+        s += text(249, y, words, 19, PAPER, 700, "middle")
+    s += rect(11, 137, 169, 90, "white", 17) + path("M18 212l-9 19 22-8Z", "white")
+    s += group(artist(changed), "translate(57 182)")
+    return s + group(work, "translate(104 151) scale(.62)")

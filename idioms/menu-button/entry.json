@@ -2,40 +2,16 @@
   "term": "Menu button",
   "definition": "A button that opens a list of choices beside it.",
   "interfaces": [
-    {
-      "name": "Print settings",
-      "example": "The paper size on the button names the current choice."
-    },
-    {
-      "name": "Document toolbar",
-      "example": "The Export button names the action shared by several file formats."
-    }
+    {"name": "Stamp picker", "example": "The button shows the stamp you can place on the card. Its menu offers a heart, a star and a circle."},
+    {"name": "Object tools", "example": "A button with three dots opens commands to duplicate, rotate or delete the selected star."}
   ],
-  "question": "Can you tell which choice was made last time?",
-  "states": [
-    "Closed",
-    "Open menus"
-  ],
+  "question": "Which button keeps a choice in sight after the menu closes?",
+  "states": ["Menus open", "Menus closed"],
   "captions": [
-    [
-      "The paper button reads A4.",
-      "A checkmark confirms A4 among three sizes."
-    ],
-    [
-      "The button says Export.",
-      "You can choose a format. None has a checkmark."
-    ]
+    ["The checked star matches the one on the button.", "The star stays on the button, ready for the next stamp."],
+    ["Three commands appear below the dots.", "The dots give no clue which command you used last."]
   ],
-  "observation": "The little down arrows make the same promise. More options are waiting. Only the paper button reports a lasting choice on its face.",
-  "implication": "A button labeled PDF might look like a shortcut to create a PDF immediately. Export leaves the decision until the menu opens.",
-  "keywords": [
-    "dropdown",
-    "picker",
-    "menu indicator",
-    "pull-down",
-    "pop-up",
-    "menu trigger",
-    "chevron",
-    "project selector"
-  ]
+  "observation": "Both down arrows open menus. The stamp picker shows a choice you keep using. The other menu offers actions you take once.",
+  "implication": "Glance at the first button and you can predict the next mark on the card. To find out what you can do to that mark, open the second menu.",
+  "keywords": ["dropdown", "picker", "menu indicator", "pull-down", "pop-up", "menu trigger", "chevron", "project selector", "action menu"]
 }

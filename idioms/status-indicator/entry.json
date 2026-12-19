@@ -1,17 +1,17 @@
 {
   "term": "Status indicator",
-  "definition": "A small sign, often a colored dot with a label, that tells you what a system is doing right now.",
+  "definition": "A small sign that tells you the current state of something.",
   "interfaces": [
-    {"name": "Studio console", "example": "Two lamps have permanent labels for live and recorded programming."},
-    {"name": "Radio stream", "example": "A dot below the station name changes color as the label switches between Live and Replay."}
+    {"name": "Studio console", "example": "Two lamps sit beneath a microphone and a crossed-out microphone. One lamp lights at a time."},
+    {"name": "Video call", "example": "A microphone badge on a portrait changes as the speaker mutes and unmutes."}
   ],
-  "observation": "Both displays can tell you whether the host is live. The console lights a different lamp. The stream keeps its dot in one place and swaps the label.",
-  "implication": "Cover the dot on the stream and the words still tell you what’s playing. On the console you need to see which label has the light beside it.",
-  "keywords": ["status light", "dot", "indicator light", "LED", "connection status", "online", "offline", "on", "off", "availability", "live", "label"],
-  "question": "Can you tell if the show is live from the words alone?",
-  "states": ["Live", "Replay"],
+  "question": "When the speaker mutes, what moves?",
+  "states": ["Mic on", "Muted"],
   "captions": [
-    ["The lamp beside LIVE glows.", "The lamp beside REPLAY glows."],
-    ["A red dot sits beside Live.", "A blue dot and the word Replay take its place."]
-  ]
+    ["The lamp below the open microphone glows.", "The other lamp lights beneath the crossed-out microphone."],
+    ["A microphone appears on the portrait.", "A slash appears across the microphone in the same spot."]
+  ],
+  "observation": "On the console the light changes position. On the portrait the badge changes shape.",
+  "implication": "Even without color you can read both signals. Look for the lit lamp on the console and the slash on the portrait.",
+  "keywords": ["status light", "dot", "indicator light", "LED", "connection status", "online", "offline", "on", "off", "availability", "muted", "microphone", "badge"]
 }

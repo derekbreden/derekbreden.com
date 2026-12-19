@@ -5,11 +5,11 @@
     {"name": "Print sale", "example": "Two paper cards on a table, each with a specimen print, a title and a price."},
     {"name": "Print shop website", "example": "The same two prints on a shared background, with the title and price tucked under each image."}
   ],
-  "question": "Which print costs $24? Try reversing the order.",
+  "question": "Which picture travels with the pointed tag?",
   "states": ["By title", "By price"],
   "captions": [
-    ["Two paper cards put Harbor before Terns.", "The $24 Terns card moves to the left."],
-    ["The prices line up under two borderless pictures.", "The birds, their title and $24 move together."]
+    ["The harbor has a square-ended tag. The birds have a pointed one.", "The $24 Terns card moves to the left."],
+    ["Two different price tags sit beneath the borderless pictures.", "The birds, their title and $24 move together."]
   ],
   "observation": "At the sale you can pick up the birds and their price in one hand. The website gets the same grouping from spacing and alignment. Each price sits closer to its own title than to anything else.",
   "implication": "Watch what stays together when you sort. Even without a visible edge, you can tell where one card ends and the next begins.",

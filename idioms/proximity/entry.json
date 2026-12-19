@@ -2,40 +2,16 @@
   "term": "Proximity",
   "definition": "The distance between things can tell you which ones belong together.",
   "interfaces": [
-    {
-      "name": "Rail timetable",
-      "example": "Each time sits close to the station it serves."
-    },
-    {
-      "name": "Trail sign",
-      "example": "The arrow between two trails sits closer to one name than the other."
-    }
+    {"name": "Lunch picker", "example": "A heart sits between two food pictures, closer to the favorite."},
+    {"name": "Trail sign", "example": "A single arrow points right between symbols for woods and water."}
   ],
-  "question": "Which name does the middle symbol go with?",
-  "states": [
-    "More space below",
-    "More space above"
-  ],
+  "question": "Which picture goes with the mark in the middle?",
+  "states": ["First grouping", "Move the marks"],
   "captions": [
-    [
-      "The 9:10 sits just under Hill.",
-      "The 9:10 sits just above Lake."
-    ],
-    [
-      "The right arrow sits under Pines.",
-      "The same arrow now sits over Mill."
-    ]
+    ["The heart sits next to the burger.", "The heart moves closer to the pizza."],
+    ["The arrow sits just below the trees.", "The arrow sits just above the waves."]
   ],
-  "observation": "Only the space changes. On the board, a time can read like the last line of one stop or the first line of the next. On the sign, that difference can send a walker down a different path.",
-  "implication": "Try covering one of the names. If the gap was doing all the work, a missing label can undo the grouping. Putting the arrow and name on one line gives them a second connection.",
-  "keywords": [
-    "grouping",
-    "spacing",
-    "negative space",
-    "white space",
-    "gestalt",
-    "gutters",
-    "margin",
-    "padding"
-  ]
+  "observation": "The arrow points right both times. Move it down a little and the same turn seems to lead to the water instead of the woods.",
+  "implication": "Put a mark midway between two pictures and you leave its meaning up for grabs. Move it close to one and the gap does the work of a connecting line.",
+  "keywords": ["grouping", "spacing", "negative space", "white space", "gestalt", "gutters", "margin", "padding"]
 }

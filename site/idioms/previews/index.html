@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is a picture coming? · Design idioms</title>
-<meta name="description" content="Four identical cubes. Which parts have a preview on the way? Explore the names for what a picture means, what it replaces and what can change it.">
+<title>Image placeholders · Design idioms</title>
+<meta name="description" content="Compare an image loading, a missing model and a failed preview. Explore twelve related terms through illustrated examples.">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="https://derekbreden.com/idioms/previews/">
 <link rel="alternate" href="../glossary.json" type="application/json" title="Design idioms">
@@ -19,62 +19,111 @@
 <main>
   <div class="trial">
     <div class="intro">
-      <h1>Is a picture coming?</h1>
+      <h1>Image placeholders</h1>
       <div class="switch" role="radiogroup" aria-label="Inspect the four parts">
-        <label><input type="radio" name="view" value="first" checked><span>First look</span></label>
-        <label><input type="radio" name="view" value="status"><span>Show status</span></label>
-        <label><input type="radio" name="view" value="later"><span>After a moment</span></label>
+        <label><input type="radio" name="view" value="first"><span>Same icon</span></label>
+        <label><input type="radio" name="view" value="status" checked><span>Show states</span></label>
+        <label><input type="radio" name="view" value="later"><span>Later</span></label>
       </div>
     </div>
     <div aria-live="polite">
       <div class="parts">
-        <figure>
-          <div class="tile"><img src="cube.svg" alt="Cube outline"></div>
+        <figure class="first cube">
+          <div class="tile"><img src="cube.svg" alt="An outline of a cube"></div>
           <figcaption>End cap</figcaption>
-          <p class="status pending">Checking for a model…</p>
-          <p class="later">No model attached</p>
         </figure>
-        <figure>
-          <div class="tile"><img class="initial" src="cube.svg" alt="Cube outline">
-            <img class="later" src="bracket.svg" alt="An angle bracket with two mounting holes"></div>
+        <figure class="status checking">
+          <div class="tile"><img src="checking.svg" alt="A magnifying glass searches over a dotted cube."></div>
+          <figcaption>End cap<span>Checking for a model</span></figcaption>
+        </figure>
+        <figure class="later missing">
+          <div class="tile"><img src="missing.svg" alt="A diagonal slash crosses an empty, dashed cube."></div>
+          <figcaption>End cap<span>Missing model</span></figcaption>
+        </figure>
+        <figure class="first cube">
+          <div class="tile"><img src="cube.svg" alt="An outline of a cube"></div>
           <figcaption>Angle bracket</figcaption>
-          <p class="status pending">Drawing preview…</p>
-          <p class="later ready">Preview ready</p>
         </figure>
-        <figure>
-          <div class="tile"><img src="cube.svg" alt="Cube outline"></div>
+        <figure class="status loading">
+          <div class="tile"><img src="loading.svg" alt="The left side of a bracket is solid. The right side is still wireframe. A bar below is partly full."><img class="partial" src="bracket.svg" alt=""></div>
+          <figcaption>Angle bracket<span>Loading</span></figcaption>
+        </figure>
+        <figure class="later bracket">
+          <div class="tile"><img src="bracket.svg" alt="A solid angle bracket with two mounting holes."></div>
+          <figcaption>Angle bracket<span>Ready</span></figcaption>
+        </figure>
+        <figure class="first cube">
+          <div class="tile"><img src="cube.svg" alt="An outline of a cube"></div>
           <figcaption>Pull knob</figcaption>
-          <p class="known">No model attached</p>
         </figure>
-        <figure>
-          <div class="tile"><img src="cube.svg" alt="Cube outline"></div>
+        <figure class="status missing">
+          <div class="tile"><img src="missing.svg" alt="A diagonal slash crosses an empty, dashed cube."></div>
+          <figcaption>Pull knob<span>Missing model</span></figcaption>
+        </figure>
+        <figure class="later missing">
+          <div class="tile"><img src="missing.svg" alt="A diagonal slash crosses an empty, dashed cube."></div>
+          <figcaption>Pull knob<span>Missing model</span></figcaption>
+        </figure>
+        <figure class="first cube">
+          <div class="tile"><img src="cube.svg" alt="An outline of a cube"></div>
           <figcaption>Stop block</figcaption>
-          <p class="known failed">Preview failed</p>
+        </figure>
+        <figure class="status failed">
+          <div class="tile"><img src="failed.svg" alt="A warning triangle sits beside a cracked cube."></div>
+          <figcaption>Stop block<span>Preview failed</span></figcaption>
+        </figure>
+        <figure class="later failed">
+          <div class="tile"><img src="failed.svg" alt="A warning triangle sits beside a cracked cube."></div>
+          <figcaption>Stop block<span>Preview failed</span></figcaption>
         </figure>
       </div>
       <div class="notes">
-        <p class="first">Each cube marks a part made in the shop. Which of these cubes would you wait for?</p>
-        <p class="status">Waiting can answer two questions. Does the cap have a model? Can the catalog draw the bracket?</p>
-        <p class="later">Only the bracket got a picture. The cap and knob need models. The block has one, but the catalog couldn’t draw it.</p>
+        <p class="first">The same cube fills all four spaces. Which pictures are on their way?</p>
+        <p class="status">The magnifier is still searching. The bracket is taking shape. Waiting won’t change the other two.</p>
+        <p class="later">The search found no model. The bracket is ready. The knob still needs a model and the block still needs a fix.</p>
       </div>
     </div>
   </div>
   <div class="branches">
-    <section><h2>What does it show?</h2><ul><li><a href="../#type-icon">Type icon</a>
-            <p>All four cubes tell you the part was made in the shop. None tells you whether it has a model.</p></li><li><a href="../#thumbnail">Thumbnail</a>
-            <p>A small drawing shows the holes in this particular bracket.</p></li><li><a href="../#status-indicator">Status indicator</a>
-            <p>“Checking for a model” tells you what the catalog is doing. It still doesn’t know whether there’s a model.</p></li><li><a href="../#loading-indicator">Loading indicator</a>
-            <p>“Drawing preview” tells you work is underway. Waiting will tell you how it turns out.</p></li></ul></section>
-<section><h2>What job is it doing?</h2><ul><li><a href="../#placeholder">Placeholder</a>
-            <p>A stand-in marks a reserved spot. What belongs in that spot?</p></li><li><a href="../#image-placeholder">Image placeholder</a>
-            <p>The cube sits where a picture of the part would go.</p></li><li><a href="../#loading-placeholder">Loading placeholder</a>
-            <p>The bracket’s cube holds the spot while the catalog draws the bracket.</p></li><li><a href="../#fallback">Fallback</a>
-            <p>Even after the preview fails, the block’s cube still tells you what kind of part it is.</p></li></ul></section>
-<section><h2>What can change it?</h2><ul><li><a href="../#loading-state">Loading state</a>
-            <p>The catalog learns the cap has no model. The cube looks the same before and after that discovery.</p></li><li><a href="../#no-preview">No preview</a>
-            <p>The knob has no model. Someone has to supply one before the catalog can draw it.</p></li><li><a href="../#error-state">Error state</a>
-            <p>The catalog tried to draw the block and failed. A retry or a repair might help.</p></li><li><a href="../#empty-state">Empty state</a>
-            <p>If a filter hid all four parts, the catalog would have no items to show. Here, every item is present.</p></li></ul></section>
+    <section><h2>What does it show?</h2><ul><li><a href="../#type-icon">
+            <img src="../type-icon/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Type icon</a>
+            <p>One cube can stand for every part made in the shop.</p></li><li><a href="../#thumbnail">
+            <img src="../thumbnail/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Thumbnail</a>
+            <p>The two holes belong to this particular bracket.</p></li><li><a href="../#status-indicator">
+            <img src="../status-indicator/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Status indicator</a>
+            <p>The magnifier shows the catalog is checking for a model.</p></li><li><a href="../#loading-indicator">
+            <img src="../loading-indicator/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Loading indicator</a>
+            <p>The partly filled bar tells you the bracket is still loading.</p></li></ul></section>
+<section><h2>What job is it doing?</h2><ul><li><a href="../#placeholder">
+            <img src="../placeholder/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Placeholder</a>
+            <p>A spot is reserved even before you know what belongs there.</p></li><li><a href="../#image-placeholder">
+            <img src="../image-placeholder/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Image placeholder</a>
+            <p>The cube sits where a picture of the part would go.</p></li><li><a href="../#loading-placeholder">
+            <img src="../loading-placeholder/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Loading placeholder</a>
+            <p>The wireframe holds the spot as the picture fills in.</p></li><li><a href="../#fallback">
+            <img src="../fallback/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Fallback</a>
+            <p>Even after a failure, the cube still identifies the kind of part.</p></li></ul></section>
+<section><h2>What can change it?</h2><ul><li><a href="../#loading-state">
+            <img src="../loading-state/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Loading state</a>
+            <p>The search can end with an answer and no picture.</p></li><li><a href="../#no-preview">
+            <img src="../no-preview/preview.svg" loading="lazy" width="640" height="240" alt="">
+            No preview</a>
+            <p>The knob needs a model before the catalog can draw it.</p></li><li><a href="../#error-state">
+            <img src="../error-state/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Error state</a>
+            <p>The block has a model. Drawing it failed.</p></li><li><a href="../#empty-state">
+            <img src="../empty-state/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Empty state</a>
+            <p>Each part still has a place. An empty catalog would have no parts at all.</p></li></ul></section>
   </div>
 </main>
 <footer><a href="../#image-placeholder">Image placeholder</a><a href="../glossary.json">Glossary as JSON</a></footer>

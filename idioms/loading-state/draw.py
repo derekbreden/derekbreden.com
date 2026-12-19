@@ -1,31 +1,51 @@
 from ink import *
 
 
-def stamp():
-    cut = "#e6dcca"
-    out = rect(-41, -48, 82, 96, PAPER)
-    for x in range(-36, 37, 9):
-        out += circle(x, -48, 2.5, cut) + circle(x, 48, 2.5, cut)
-    for y in range(-43, 44, 9):
-        out += circle(-41, y, 2.5, cut) + circle(41, y, 2.5, cut)
-    out += rect(-34, -41, 68, 82, "#718485")
-    out += rect(-30, -37, 60, 74, "none", PAPER, 1.3)
-    out += circle(11, -15, 8, PAPER)
-    out += path("M-27 17L-11 -10 4 9 12 -1 27 17Z", PAPER)
-    return out + line(-24, 26, 24, 26, PAPER, 3)
+def stamp(paper, kind):
+    out = rect(-60, -77, 120, 154, PAPER)
+    for x in range(-55, 56, 10):
+        out += circle(x, -77, 3, paper) + circle(x, 77, 3, paper)
+    for y in range(-70, 71, 10):
+        out += circle(-60, y, 3, paper) + circle(60, y, 3, paper)
+    if kind == 0:
+        out += rect(-50, -67, 100, 134, "#d7ddd8")
+        out += rect(-31, -25, 62, 50, "none", 6, "#879994", 4)
+        out += circle(15, -10, 5.5, "#879994")
+        return out + path("M-24 17L-8 -10 6 8 13 -1 24 17Z", "#879994")
+    if kind < 0:
+        out += rect(-50, -67, 100, 134, "#e5a048")
+        out += circle(16, -30, 23, "#fff2a6")
+        out += path("M-50-3L-11-47 38 7 50-5V67H-50Z", "#b94538")
+        out += path("M-50 24L-20 11 37 28 50 20V67H-50Z", "#712b3a")
+        return out + path("M-50 44L-14 37 50 48V67H-50Z", "#452c41")
+    out += rect(-50, -67, 100, 134, "#33668a")
+    out += circle(-21, -36, 17, "#ffe5b8")
+    out += path("M-50 23Q-14-17 11 4T50 8V67H-50Z", "#5dc9c1")
+    out += path("M-50 42Q-29 8 0 26T50 21V67H-50Z", "#18506a")
+    return out + path("M-50 61Q-14 34 5 47T50 38V67H-50Z", "#112e40")
+
+
+def badge(done):
+    out = circle(0, 0, 38, "#354854" if done else TEAL, PAPER, 5)
+    if done:
+        out += rect(-19, -15, 38, 30, "none", 4, PAPER, 3)
+        out += path("M-13 9L-5 -4 6 9Z", PAPER) + circle(9, -6, 3.5, PAPER)
+        out += line(-19, -19, 19, 19, "#354854", 10)
+        return out + line(-19, -19, 19, 19, PAPER, 4)
+    for i, shade in enumerate(["#3a8481", "#559995", "#77ada6", "#96c0b9",
+                               "#b7d7d2", "#cfe9e2", "#e6f8ef", PAPER]):
+        out += group(line(0, -13, 0, -24, shade, 6), f"rotate({45*i})")
+    return out
 
 
 def draw(side, changed):
-    if not side:
-        out = bg("#1e443e") + rect(18, 13, 284, 213, "none", "#cca86c", 1.4)
-        out += rect(77, 31, 166, 131, "#e6dcca", 3)
-        out += group(stamp(), "translate(160 96)")
-        return out + text(160, 204, "Penny Red", 27, PAPER, 500, "middle", SERIF)
-    out = bg("#f6f1e7")
-    out += rect(19, 20, 124, 140, "#e6dcca", 5) + group(stamp(), "translate(81 90)")
-    out += text(162, 67, "Penny Red", 24, INK, 700, "start", SERIF)
-    out += text(162, 96, "Great Britain", 17, MUTED)
-    out += text(162, 122, "1 penny", 17, MUTED)
-    out += line(19, 177, 301, 177, "#c9beac", 1.5)
-    return out + text(160, 215, "No scan on file" if changed else "Looking for scan…",
-                      22, MUTED if changed else TEAL, 700, "middle")
+    paper = "#efe6d3" if side else "#1e443e"
+    out = bg(paper)
+    if side:
+        out += rect(42, 18, 236, 204, "#b9aa90", 10)
+        out += rect(42, 14, 236, 204, "#d1c4ac", 10)
+        out += group(stamp("#d1c4ac", 0), "translate(152 114)")
+        return out + group(badge(changed), "translate(218 167)")
+    for i in [-1, 0, 1]:
+        out += group(stamp(paper, i), f"translate({160+i*146} 120)")
+    return out + rect(92, 34, 136, 172, "none", 2, "#d9b975", 1.5)

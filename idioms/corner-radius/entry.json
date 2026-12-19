@@ -11,22 +11,22 @@
       "example": "A rounded frame sits just outside the photograph."
     }
   ],
-  "question": "Which frame cuts the date off?",
+  "question": "Which frame clips the flag?",
   "states": [
     "Rounded",
     "Square"
   ],
   "captions": [
     [
-      "The last digit of the date is clipped.",
-      "A margin keeps the entire date inside the frame."
+      "The rounded opening cuts through the flagpole.",
+      "A margin keeps the whole flag in view."
     ],
     [
-      "The square opening reveals the missing digit.",
+      "The square opening reveals the rest of the flag.",
       "The square corners change the frame alone."
     ]
   ],
-  "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the date at the bottom.",
+  "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the flag at the bottom.",
   "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
   "keywords": [
     "rounding",

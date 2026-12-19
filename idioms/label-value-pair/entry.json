@@ -1,41 +1,17 @@
 {
   "term": "Label–value pair",
-  "definition": "A short name tells you how to interpret the value next to it.",
+  "definition": "A label tells you what a nearby value measures or describes.",
   "interfaces": [
-    {
-      "name": "Train ticket",
-      "example": "From and To sit above the two towns."
-    },
-    {
-      "name": "Station board",
-      "example": "The destination sits beside a departure time under the heading To."
-    }
+    {"name": "Weather station", "example": "A thermometer and a droplet label two readings on a small display."},
+    {"name": "Forecast", "example": "The same two symbols label columns of readings for three different conditions."}
   ],
-  "question": "Which way is the train going?",
-  "states": [
-    "Show labels",
-    "Cover labels"
-  ],
+  "question": "How many readings does each symbol explain?",
+  "states": ["Show labels", "Cover labels"],
   "captions": [
-    [
-      "The ticket takes you from Westport to Linden.",
-      "You still know the towns, but the direction is less certain."
-    ],
-    [
-      "The board lists a departure for Westport.",
-      "Westport could just as easily be the origin of an incoming train."
-    ]
+    ["Each symbol goes with one reading.", "The two numbers remain. Which one is humidity?"],
+    ["Each symbol goes with a whole column.", "Three pairs of numbers lose their labels at once."]
   ],
-  "observation": "The ticket gives each town its own label. The board prints To once and shares it down a whole column. Westport plays a different role in each place.",
-  "implication": "Read the values without their labels. When the same word could go on either side of the journey, the smallest type on the page can carry the most important instruction.",
-  "keywords": [
-    "key value",
-    "field label",
-    "eyebrow",
-    "stacked label",
-    "value",
-    "project folder",
-    "caption",
-    "overline"
-  ]
+  "observation": "One thermometer labels one temperature on the instrument. The forecast uses the same little thermometer to label three temperatures.",
+  "implication": "A list can save space by sharing a label. If the heading scrolls away, every value below it loses the same clue.",
+  "keywords": ["key value", "field label", "eyebrow", "stacked label", "value", "icon", "measurement", "caption", "overline"]
 }

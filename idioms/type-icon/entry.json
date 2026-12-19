@@ -2,16 +2,16 @@
   "term": "Type icon",
   "definition": "A symbol that tells you what kind of item you’re looking at.",
   "interfaces": [
-    {"name": "File list", "example": "Firefly.mp3 and Blue Moon.mp3 share a pair of notes. A sheet of paper marks Lyrics.pdf."},
-    {"name": "Music library", "example": "The same notes fill the square where the cover for Firefly will go."}
+    {"name": "File list", "example": "Two different waveforms share a pair of musical notes. A sheet of paper marks the document below."},
+    {"name": "Music library", "example": "The same notes fill a square beside an album cover of a moonlit cat."}
   ],
   "question": "Which notes disappear when the cover arrives?",
   "states": ["Loading cover", "Cover ready"],
   "captions": [
-    ["Both songs have notes beside their names. Only Blue Moon has cover art.", "Firefly gains a cover and keeps its notes."],
-    ["Notes sit beside a moonlit cat.", "A glowing firefly takes the place of the notes."]
+    ["Both songs have notes. A spinner fills the first cover slot.", "The first song gains a firefly cover and keeps its notes."],
+    ["The first song has notes where the second has a cover.", "A glowing firefly takes the place of the notes."]
   ],
   "observation": "The notes mean music in both places. In the library they have a second job, holding a cover’s place.",
   "implication": "You can spot the audio files by their notes. The notes alone can’t tell you whether a picture is coming.",
-  "keywords": ["file type", "file icon", "category", "kind", "symbol", "audio", "image placeholder", "cover art"]
+  "keywords": ["file type", "file icon", "category", "kind", "symbol", "audio", "image placeholder", "cover art", "waveform"]
 }

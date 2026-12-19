@@ -1,17 +1,17 @@
 {
   "term": "Scope selector",
-  "definition": "A control that names the collection a search or other operation will use.",
+  "definition": "A control that sets which collection a search or other operation will use.",
   "interfaces": [
-    {"name": "Film archive", "example": "A project folder limits a search for Moon to the artwork for one film."},
-    {"name": "Library catalog", "example": "A branch picker limits a search for Moon to the books at one location."}
+    {"name": "Film archive", "example": "A folder picker limits the moon search to one film’s posters."},
+    {"name": "Library catalog", "example": "A branch picker limits the moon search to one library’s books."}
   ],
-  "observation": "The word Moon stays put. Choosing a different folder turns up a different poster. Choosing a different branch turns up a different book.",
-  "implication": "Looking for Moon Tides at the Hill branch? With the branch name right above the search, you can see where to change libraries and keep your query.",
-  "keywords": ["project folder", "project picker", "directory", "scope picker", "search scope", "folder picker", "dropdown", "location", "label and value"],
-  "question": "What can change while the search still says Moon?",
+  "question": "What changes while the crescent stays in the search box?",
   "states": ["First collection", "Other collection"],
   "captions": [
-    ["The Night Train folder finds a poster with a train.", "The Sea Cave folder finds a poster with waves."],
-    ["The Hill branch has Moon Atlas.", "The Bay branch has Moon Tides."]
-  ]
+    ["The train folder returns a moonlit railway poster.", "The waves folder returns a moon over the sea."],
+    ["The mountain branch has a book with snowy peaks.", "The lighthouse branch has a book with a beacon."]
+  ],
+  "observation": "The crescent shows what to look for. The neighboring picker shows where to look. Both posters and both books feature the moon.",
+  "implication": "If the book you want is missing, you can check the branch and search a different collection without changing the query.",
+  "keywords": ["project folder", "project picker", "directory", "scope picker", "search scope", "folder picker", "dropdown", "location", "label and value"]
 }

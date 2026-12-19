@@ -17,20 +17,32 @@ def plan(rigging):
     return group(shape, "translate(54 166)")
 
 
+def emblem(kind, color):
+    hull = path("M-18-5Q0-1 18-6L11 6H-10Z", color)
+    hull += path("M-7-4l4-5h7l4 5", stroke=color, sw=3)
+    sails = path("M1-15V10H-17ZM5-10L18 10H5Z", color)
+    if kind == 2:
+        return group(sails, "translate(0 -4) scale(.72)") + path("M-18 6H18L11 13H-11Z", RUST)
+    return sails if kind else hull
+
+
 def draw(side, changed):
     pages = ["Hull", "Rigging"]
     result = bg("#c6d4de" if not side else "#c5dcd7")
     result += frame(14,13,292,209,"#f8f8f4")
     for x in [32, 48, 64]:
         result += circle(x,33,4.4,"#a4b5b9")
-    result += label(160,40,"Sea Lark" if side else pages[changed],21)
+    result += group(emblem(2 if side else changed, TEAL), "translate(118 34)")
+    result += text(145, 41, "Sea Lark" if side else pages[changed], 21, INK, 700)
     result += rect(14,54,292,34,"#bfd1da")
     for index, page in enumerate(pages):
         active = index == changed
         x = 20+144*index
         if active:
             result += rect(x,57,136,38,"#195370",6)
-        result += label(x+68,79,page,16,PAPER if active else INK,700 if active else 400)
+        color = PAPER if active else INK
+        result += group(emblem(index, color), f"translate({x+30} 73) scale(.77)")
+        result += text(x+54, 79, page, 17, color, 700 if active else 400)
     result += rect(14,86,292,127,"#195370")
     for x in range(20,306,14):
         result += line(x,86,x,213,"#28647f",.8)

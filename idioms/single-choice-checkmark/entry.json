@@ -2,16 +2,16 @@
   "term": "Single-choice checkmark",
   "definition": "One tick that moves to the most recent choice in a group.",
   "interfaces": [
-    {"name": "Ice cream order", "example": "A size menu beside a cone marks the portion you picked."},
-    {"name": "Book reader", "example": "A check beside a type size marks how the book will appear."}
+    {"name": "Ice cream order", "example": "The menu marks one portion and shows a cone with that many scoops."},
+    {"name": "Sky viewer", "example": "The zoom menu checks one magnification and shows the planet at that scale."}
   ],
-  "observation": "Pick Large and the check leaves Small. In both menus the old choice stays available, even though it no longer applies.",
-  "implication": "One still picture of a tick beside Small could also show the first of several choices. Watch what happens to that tick when you pick a second size.",
+  "observation": "One choice adds scoops to your order. The other brings the same planet closer. In both menus the check leaves the first row and reappears on the last.",
+  "implication": "A single picture of a check beside one choice could also show the first of several selections. To tell which kind of menu you have, watch that check when you make another choice.",
   "keywords": ["check mark", "tick", "checkmark", "radio group", "single select", "mutually exclusive", "checked item", "menu selection", "exclusive choice"],
-  "question": "Where does the first check go when you choose Large?",
+  "question": "Where does the first check go when you pick the largest option?",
   "states": ["Small", "Large"],
   "captions": [
-    ["Small has the check. The cone has one scoop.", "Large has the only check. The cone has three scoops."],
-    ["A check beside Small matches the small type.", "The same passage grows. Only Large has a check."]
+    ["The check marks one scoop.", "The cone gains two more scoops. Only the three-scoop option has a check."],
+    ["The check marks the smallest view of the planet.", "The planet fills the view. Only the largest option has a check."]
   ]
 }

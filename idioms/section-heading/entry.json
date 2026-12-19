@@ -1,17 +1,17 @@
 {
   "term": "Section heading",
-  "definition": "A label above a group tells you what all the items beneath it have in common.",
+  "definition": "A label above a group that tells you what its items have in common.",
   "interfaces": [
-    {"name": "Café chalkboard", "example": "Two prices for each coffee, grouped under Hot and Iced."},
-    {"name": "Ordering app", "example": "The same menu, with a picture of the cup beside each choice."}
+    {"name": "Tea shop chalkboard", "example": "A steaming cup heads one column and an iced drink heads the other. Each lists lemon and mint."},
+    {"name": "Ordering app", "example": "The same cups head two groups and reappear beside each flavor."}
   ],
-  "question": "Which latte is iced? Cover the headings and try again.",
-  "states": ["Show headings", "Cover headings"],
+  "question": "Can you still spot the iced tea if the headings disappear?",
+  "states": ["Show headings", "Hide headings"],
   "captions": [
-    ["The $4 latte sits under Iced.", "The chalkboard lists two lattes with no clue to the difference."],
-    ["The Iced section begins with a $4 latte.", "A tall cup with ice still identifies the $4 latte."]
+    ["Each cup above the flavors gives the temperature for its column.", "The lemon and mint remain. The cups are gone."],
+    ["Both groups repeat the cup on each order button.", "Tall glasses with ice still mark the cold drinks."]
   ],
-  "observation": "Each heading does the work of naming the temperature for two drinks. A gap still separates the groups when you cover the headings, but the gap can’t tell you what the groups mean.",
-  "implication": "A heading can scroll out of view. The app repeats the clue in the cups so you can still tell what you’re ordering in the middle of a long list.",
+  "observation": "One cup above a group describes both flavors beneath it. A gap keeps the groups apart but can’t tell you what they mean.",
+  "implication": "A heading can scroll out of view. Repeating the cup on each choice lets you see which drink you’re ordering halfway down the menu.",
   "keywords": ["grouped results", "category", "group heading", "section header", "subheading", "list", "typography", "hierarchy"]
 }

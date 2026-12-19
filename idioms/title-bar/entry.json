@@ -5,11 +5,11 @@
     {"name": "Drawing viewer", "example": "The window takes its title from the current drawing tab."},
     {"name": "Project viewer", "example": "The window keeps the name of the boat project above its tabs."}
   ],
-  "question": "Which title tells you the name of this sheet?",
+  "question": "Which symbol in the title bar follows the selected tab?",
   "states": ["Hull", "Rigging"],
   "captions": [
-    ["Hull appears on the tab and in the title bar.", "Both labels change to Rigging."],
-    ["Sea Lark appears above the Hull tab.", "Sea Lark stays above the Rigging tab."]
+    ["The hull appears on the tab and in the title bar.", "Sails replace both hulls when you switch to Rigging."],
+    ["The whole boat appears above the Hull tab.", "The whole boat and its name stay put above the Rigging tab."]
   ],
   "observation": "The first title repeats the selected tab. The second tells you which boat the drawings belong to.",
   "implication": "Imagine the windows stacked so only the title bars show. The first lets you pick Rigging out of a stack of drawings. The second lets you pick Sea Lark out of a fleet.",

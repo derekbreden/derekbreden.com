@@ -1,4 +1,4 @@
-from ink import bg, circle, line, path, rect, text, INK, PAPER, GOLD
+from ink import bg, circle, group, line, path, rect, INK, PAPER, GOLD
 
 
 def draw(side, changed):
@@ -22,7 +22,7 @@ def draw(side, changed):
             s += path(f"M{x+29} 87 q7 8 14 0", stroke=PAPER, sw=3)
         if i == 2:
             s += path(f"M{x+7} 69 h58 M{x+13} 70 q12 23 22 0 M{x+38} 70 q12 23 22 0", INK, INK, 4)
-    for i, label in enumerate(("Retake", "Print")):
+    for i in range(2):
         x = (17+i*149) if side else (14+i*106)
         w = 137 if side else (96 if not i else 186)
         accent = i and not changed
@@ -33,5 +33,11 @@ def draw(side, changed):
             s += rect(x, 179, w, 47, "#50483d", 8)
             s += rect(x, 174, w, 45, GOLD if accent else PAPER, 8, INK, 2)
             color = INK
-        s += text(x+w/2, 205, label, 21, color, 700, "middle")
+        if i:
+            icon = path("M-12-8v-8h24v8M-12 9h-8V-7h40V9h-8M-12 3h24v13h-24z", stroke=color, sw=3)
+            icon += circle(13, -2, 1.8, color) + line(-6, 9, 6, 9, color, 2)
+        else:
+            icon = path("M-20-9h10l4-6h12l4 6h10v23h-40Z", stroke=color, sw=3)
+            icon += circle(0, 2, 7, "none", color, 3)
+        s += group(icon, f"translate({x+w/2} {199 if side else 196})")
     return s

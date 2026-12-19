@@ -17,8 +17,8 @@ def draw(side, changed):
             x = 79
             font = MONO
             out += text(x,y,code,30,fg,anchor="end",font=MONO)
-        if changed:
+        if not changed:
             out += rect(x-1,y-26,14 if side else 19,34,GOLD,2)
-        out += text(x,y,"-",30,INK if changed else fg,font=font)
+        out += text(x,y,"-",30,fg if changed else INK,font=font)
         out += text(x+(12 if side else 18),y,102+i,30,fg,font=font)
     return out

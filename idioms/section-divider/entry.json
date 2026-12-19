@@ -2,16 +2,16 @@
   "term": "Section divider",
   "definition": "A line or gap that separates neighboring groups.",
   "interfaces": [
-    {"name": "Cassette insert", "example": "A rule across the track list marks where to flip the tape."},
-    {"name": "Concert set list", "example": "A strip of tape across a paper set list marks the band’s break."}
+    {"name": "Checkout belt", "example": "A yellow bar separates two shoppers’ groceries."},
+    {"name": "Shared shopping list", "example": "A horizontal line splits the same groceries between two bags."}
   ],
-  "observation": "Move the line past Blue Sky. The song keeps its place between Dust and Honey, yet it changes sides on the cassette and moves into the first set at the show.",
-  "implication": "A boundary can carry information all by itself. If the line disappears on a faint photocopy, the band can still read every title and miss the break.",
-  "keywords": ["separator", "horizontal rule", "hairline", "border", "grouping", "section break", "whitespace", "spacing", "side A"],
-  "question": "Will you hear Blue Sky before the break?",
-  "states": ["Break before it", "Break after it"],
+  "question": "Does the apple go with the milk or the carrot?",
+  "states": ["Before the apple", "After the apple"],
   "captions": [
-    ["Blue Sky opens side B.", "Blue Sky closes side A."],
-    ["The band plays Blue Sky after the break.", "The band plays Blue Sky before the break."]
-  ]
+    ["The bar leaves the apple with the carrot.", "The bar slides past the apple to join it with the milk."],
+    ["The apple is below the line, in the pink bag’s group.", "The line drops. The apple belongs to the blue bag."]
+  ],
+  "observation": "The milk, apple and carrot stay in exactly the same places. Moving the divider changes who gets the apple.",
+  "implication": "Losing the line would leave every item visible and the split between shoppers uncertain.",
+  "keywords": ["separator", "horizontal rule", "hairline", "border", "grouping", "section break", "whitespace", "spacing", "checkout"]
 }

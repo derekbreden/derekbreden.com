@@ -1,43 +1,17 @@
 {
   "term": "No preview",
-  "definition": "A message that tells you the viewer has no picture to show for an item, even if you wait.",
+  "definition": "A sign that the viewer has no picture to show for an item, even if you wait.",
   "interfaces": [
-    {
-      "name": "Fabric archive",
-      "example": "A swatch record has measurements but no photograph."
-    },
-    {
-      "name": "Document browser",
-      "example": "An embroidery file is present, but this browser can’t display stitch patterns."
-    }
+    {"name": "Pet profile", "example": "A cat silhouette and a camera button mark a profile with no photo attached."},
+    {"name": "Private gallery", "example": "A closed padlock covers a picture that’s already in the gallery."}
   ],
-  "question": "What would let you see a picture?",
-  "states": [
-    "In the catalog",
-    "Take the next step"
-  ],
+  "question": "Which picture already exists?",
+  "states": ["No preview", "Reveal the pictures"],
   "captions": [
-    [
-      "There’s no photograph attached to the linen sample.",
-      "The archivist adds a photograph of the swatch."
-    ],
-    [
-      "The design file is listed. This viewer can’t preview it.",
-      "A stitch editor opens the same file and draws the pattern."
-    ]
+    ["A camera with a plus sign sits on the empty portrait frame.", "Taking a photo fills the frame."],
+    ["A padlock covers the top print.", "Opening the lock reveals a photo already there."]
   ],
-  "observation": "In the archive the picture is absent. In the browser the limitation belongs to the viewer. Time alone will change neither tile.",
-  "implication": "“No preview” answers the question about waiting. “No photo attached” and “Open in a stitch editor” tell you two quite different ways forward.",
-  "keywords": [
-    "no thumbnail",
-    "unavailable",
-    "missing image",
-    "no model",
-    "absent",
-    "unsupported format",
-    "never loads",
-    "will never load",
-    "not applicable",
-    "known absence"
-  ]
+  "observation": "The profile needs a picture. The gallery needs permission to show one.",
+  "implication": "Waiting won’t help in either view. The camera invites you to make something. The lock points you to something you already have.",
+  "keywords": ["no thumbnail", "unavailable", "missing image", "no model", "absent", "access", "locked", "permission", "never loads", "will never load", "not applicable", "known absence"]
 }

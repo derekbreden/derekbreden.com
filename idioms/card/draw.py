@@ -2,6 +2,13 @@ from catalogue_art import coast
 from ink import *
 
 
+def tag(price, birds):
+    shape = "M0 0L15-15H78V15H15Z" if birds else "M0-15H78V15H0Z"
+    mark = path(shape, "#ffce67" if birds else "#f4a493")
+    mark += circle(15 if birds else 10, 0, 3, PAPER)
+    return mark + text(48, 7, price, 20, INK, 700, "middle")
+
+
 def draw(side, changed):
     out = bg("#f7f6ee" if side else "#ac8461")
     if side:
@@ -16,13 +23,13 @@ def draw(side, changed):
         title, price, print_id = ("Terns", "$24", 5) if birds else ("Harbor", "$38", 2)
         if side:
             card = group(coast(print_id), "translate(0 58) scale(1.38)")
-            card += text(0, 188, title, 22, INK, 700) + text(0, 214, price, 19, TEAL)
+            card += text(0, 187, title, 22, INK, 700)
+            card += group(tag(price, birds), "translate(0 210)")
             out += group(card, f"translate({x} 0)")
         else:
             card = rect(3, 6, 138, 181, "#765335", 2) + rect(0, 0, 138, 181, PAPER, 2)
             card += group(coast(print_id), "translate(8 8) scale(1.22)")
             card += text(69, 130, title, 23, INK, 700, "middle", SERIF)
-            card += line(49, 140, 89, 140, "#c5ba9f", 1)
-            card += text(69, 166, price, 22, RUST, 700, "middle", SERIF)
+            card += group(tag(price, birds), "translate(30 154)")
             out += group(card, f"translate({x} 28) rotate({3 if birds else -3} 69 91)")
     return out

@@ -45,13 +45,19 @@
     </g>
     <text id="paper-title" x="200" y="103" text-anchor="middle" font-size="40" letter-spacing="-1.75"
           textLength="327" lengthAdjust="spacingAndGlyphs">The ferry returns</text>
+    <g id="paper-clock" stroke="#292d2a" stroke-width="2.5" stroke-linecap="round">
+      <circle r="13" fill="#f2ca53"/>
+      <path d="M0-8V0L-4 6" fill="none"/>
+    </g>
     <g id="paper-timed-title">
+      <use href="#paper-clock" x="32" y="91"/>
       <path fill="#f2ca53" d="M281 91l102-2-1 4 2 10-103 3 2-6z"/>
-      <text x="19" y="102" font-size="34" letter-spacing="-1.35"
-            textLength="362" lengthAdjust="spacingAndGlyphs">Ferry returns at 7 a.m.</text>
+      <text x="55" y="102" font-size="34" letter-spacing="-1.35"
+            textLength="326" lengthAdjust="spacingAndGlyphs">Ferry returns at 7 a.m.</text>
     </g>
     <g id="paper-story">
       <use href="#paper-title"/>
+      <use href="#paper-clock" transform="translate(29 267) scale(.9)"/>
       <path fill="#f2ca53" d="M212 267l75-2-1 4 2 7-77 2 2-6z"/>
       <text x="45" y="274" font-size="24" letter-spacing="-.8"
             textLength="310" lengthAdjust="spacingAndGlyphs">First sailing at 7 a.m. today</text>

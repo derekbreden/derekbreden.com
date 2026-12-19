@@ -20,6 +20,8 @@ def draw(side, changed):
         x = 21+i*66
         if i == active:
             result += rect(x,164,64,48,"#fffdf3",6)
+        else:
+            result += rect(x,173,63,39,"#426763",5)
         result += label(x+32,198,name,19,TEAL if i==active else PAPER)
     x = 278 if side else 178+66*changed
     result += circle(x,191,18,GOLD)

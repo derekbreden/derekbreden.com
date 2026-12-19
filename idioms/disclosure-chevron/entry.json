@@ -2,16 +2,16 @@
   "term": "Disclosure chevron",
   "definition": "A small angle that turns when a row reveals or hides more information.",
   "interfaces": [
-    {"name": "Folder tree", "example": "A sideways chevron turns down when the Photos folder opens."},
-    {"name": "Museum questions", "example": "A downward chevron turns up when the answer to “Can I take photos?” appears."}
+    {"name": "Folder tree", "example": "A sideways chevron turns down when the Photos folder reveals three pictures."},
+    {"name": "Museum guide", "example": "A downward chevron turns up when the guide reveals the photography rules."}
   ],
-  "observation": "A downward chevron marks an open folder and a closed question. The shapes match even when the states are opposite.",
-  "implication": "The folder arrow points into the contents on display. The museum arrow hints at the next action. Compare each one with the row left closed beneath it.",
+  "observation": "A downward chevron marks an open folder and a closed museum row. You can see both at once by comparing the photo strip on the left with the café row on the right.",
+  "implication": "The folder arrow points into the pictures on display. The guide’s arrow points the way the panel will move next. Compare each one with the row beneath it before you read the arrow alone.",
   "keywords": ["expand", "collapse", "caret", "disclosure triangle", "twisty", "accordion", "nested list", "FAQ", "progressive disclosure", "arrow"],
   "question": "Does a downward chevron mean open or closed?",
-  "states": ["Closed", "Open"],
+  "states": ["Photos open", "Photos closed"],
   "captions": [
-    ["The arrow beside Photos points right.", "Photos points down. Two folders appear beneath it."],
-    ["The chevron points down beside the unanswered question.", "The answer appears and the chevron points up."]
+    ["The arrow turns down to three pictures inside the folder.", "The arrow beside the folder points right. The pictures are hidden."],
+    ["The arrow points up above the camera and the crossed-out flash. The café arrow below still points down.", "The guide hides the rules and both arrows point down."]
   ]
 }

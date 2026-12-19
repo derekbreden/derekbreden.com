@@ -2,40 +2,16 @@
   "term": "Trailing alignment",
   "definition": "Items of different lengths line up at the end of the space set aside for them.",
   "interfaces": [
-    {
-      "name": "Café menu",
-      "example": "Prices sit at the right edge of the menu."
-    },
-    {
-      "name": "Grocery list",
-      "example": "Quantities follow the names of the items."
-    }
+    {"name": "Pencil tray", "example": "Four colored pencils of different lengths rest with their tips against the right edge."},
+    {"name": "Drawing app", "example": "Four brush settings start at the same point. Their handles sit at different distances along each stroke."}
   ],
-  "question": "Which list is easier to scan for numbers?",
-  "states": [
-    "Short names",
-    "Longer names"
-  ],
+  "question": "Which ends stay in a straight line?",
+  "states": ["First set", "Change lengths"],
   "captions": [
-    [
-      "Prices share a right margin.",
-      "The prices stay put as the dishes get longer names."
-    ],
-    [
-      "Each quantity sits beside its item.",
-      "The numbers move to make room for longer labels."
-    ]
+    ["The tips line up. The blunt ends form steps.", "Even the shortest pencil reaches the right edge."],
+    ["The stroke handles form steps.", "Change the lengths and every handle moves."]
   ],
-  "observation": "Run a finger down the menu. Each price ends under the one above it, even when one has an extra digit. The grocery list asks your eye to follow each word to its end.",
-  "implication": "A shared edge helps you compare numbers. Putting a quantity right beside a name makes it easier to take in the pair as you shop.",
-  "keywords": [
-    "right aligned",
-    "count",
-    "numbers",
-    "alignment",
-    "trailing edge",
-    "column",
-    "right justify",
-    "end alignment"
-  ]
+  "observation": "Your eye can travel straight down the pencil tips. It has to zigzag to follow the handles. In both sets, the longest item changes from red to yellow.",
+  "implication": "What do you need to scan? A menu can line up the last digit of every price down the right side. A row of sliders puts the handles at different distances so you can compare their settings.",
+  "keywords": ["right aligned", "numbers", "alignment", "trailing edge", "column", "right justify", "end alignment"]
 }

@@ -54,16 +54,17 @@ def ferns():
 
 def draw(side, changed):
     if side:
-        out = bg("#f6f9f4") + text(16, 32, "Recent files", 24, INK, 700)
-        for y, name, when, art in ((43, "Birds.pdf", "Just now", poster(changed)),
-                                   (141, "Ferns.pdf", "Monday", ferns())):
-            out += line(16, y, 304, y, "#cbd9ce", 1)
-            out += group(art, f"translate(16 {y + 7}) scale(.5)")
-            out += text(104, y + 45, name, 23, INK, 700) + text(104, y + 69, when, 17, MUTED)
+        out = bg("#f6f9f4") + line(15, 120, 305, 120, "#cbd9ce", 1)
+        for y, name, art in ((60, "Birds.pdf", poster(changed)), (180, "Ferns.pdf", ferns())):
+            out += rect(20, y - 47, 84, 101, "#cbd9ce")
+            out += group(art, f"translate(16 {y-50}) scale(.6)")
+            out += text(119, y + 8, name, 23, INK, 700)
+            for dx in (-10, 0, 10):
+                out += circle(280 + dx, y, 3, MUTED)
         return out
     out = bg("#405261") + rect(0, 0, 320, 44, "#f2f2ef")
-    out += path("M82 6H98L108 16V38H82Z", "#b43131") + path("M98 6V16H108Z", "#ffb2a3")
-    out += text(95, 31, "PDF", 11, PAPER, 700, "middle") + text(119, 30, "Birds.pdf", 22, INK, 700)
+    out += path("M82 4H101L112 15V40H82Z", "#b43131") + path("M101 4V15H112Z", "#ffb2a3")
+    out += text(97, 32, "PDF", 12, PAPER, 700, "middle") + text(125, 30, "Birds.pdf", 22, INK, 700)
     out += rect(94, 62, 140, 168, "#253847") + group(poster(changed), "translate(90 58)")
     out += rect(13, 58, 44, 168, "#23333f", 6) + rect(17, 62, 36, 36, "#5b7488", 4)
     out += path("M27 67L48 81L38 82L43 91L38 94L33 84L27 91Z", PAPER)

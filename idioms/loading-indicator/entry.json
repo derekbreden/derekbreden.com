@@ -5,11 +5,11 @@
     {"name": "Cliff camera viewer", "example": "A spinner occupies the screen while the viewer fetches a photo of a puffin ledge."},
     {"name": "Birdwatching dashboard", "example": "A progress bar fills beneath the previous photo from the same camera."}
   ],
-  "question": "Is the puffin still on the ledge at 8:20?",
+  "question": "Which view gets a new picture?",
   "states": ["Loading", "After the wait"],
   "captions": [
     ["A spinner appears in place of the camera view.", "The 8:20 photo shows an empty ledge."],
-    ["A bar shows 60% under the 8:15 photo of a puffin.", "The update failed. The puffin photo still says 8:15."]
+    ["A bar shows 60% under the 8:15 photo of a puffin.", "A warning and a retry arrow replace the bar. The puffin photo still says 8:15."]
   ],
   "observation": "A loading indicator can appear alone, over a placeholder or alongside an old picture. The bar also tells you how much of the new photo has arrived.",
   "implication": "Both indicators disappear. Only one view gets a new photo. Check the time on the picture before you tell a friend the puffin is still there.",

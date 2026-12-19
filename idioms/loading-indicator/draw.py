@@ -32,17 +32,20 @@ def draw(side, changed):
     if side:
         out = bg("#f2f7f4") + ledge(earlier=True)
         if changed:
-            out += text(17, 210, "Update failed", 22, RUST, 700)
-            out += rect(211, 182, 92, 42, TEAL, 9)
-            return out + text(257, 210, "Retry", 20, "white", 700, "middle")
-        out += text(17, 196, "Updating…", 21, INK, 700) + text(303, 196, "60%", 20, TEAL, 700, "end")
-        return out + rect(17, 208, 286, 13, "#c5dcd6", 7) + rect(17, 208, 172, 13, TEAL, 7)
+            out += path("M40 180L65 222H15Z", RUST, RUST, 3)
+            out += line(40, 193, 40, 205, PAPER, 5) + circle(40, 214, 2.8, PAPER)
+            out += text(79, 210, "Update failed", 20, RUST, 700)
+            out += rect(241, 180, 62, 46, TEAL, 9)
+            return out + path("M285 204A13 13 0 1 1 281 193L285 197M285 186V197H274",
+                              stroke=PAPER, sw=3.6)
+        out += path("M34 181V208M23 198L34 209 45 198M21 219H47", stroke=TEAL, sw=4)
+        out += rect(65, 193, 172, 19, "#c5dcd6", 10) + rect(65, 193, 103, 19, TEAL, 10)
+        return out + text(305, 210, "60%", 21, TEAL, 700, "end")
 
     out = bg("#162533")
     out += rect(20, 24, 26, 20, PAPER, 4) + path("M49 29L59 23V45L49 39Z", PAPER)
     out += text(74, 42, "Cliff cam", 24, PAPER, 700)
     if changed:
         return out + group(ledge(earlier=False), "translate(0 64)")
-    out += circle(160, 125, 34, "none", "#405566", 10)
-    out += path("M160 91A34 34 0 0 1 184 149", stroke="#75e3d7", sw=10)
-    return out + text(160, 202, "Loading…", 22, PAPER, 400, "middle")
+    out += circle(160, 143, 49, "none", "#405566", 13)
+    return out + path("M160 94A49 49 0 0 1 196 176", stroke="#75e3d7", sw=13)

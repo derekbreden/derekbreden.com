@@ -13,17 +13,17 @@
   ],
   "question": "Where does the second half of each code begin?",
   "states": [
-    "Compare codes",
-    "Mark the hyphens"
+    "Mark the hyphens",
+    "Hide marks"
   ],
   "captions": [
     [
-      "The codes line up character by character.",
-      "The three hyphens sit in one column."
+      "The three hyphens sit in one column.",
+      "The codes line up character by character."
     ],
     [
-      "The names and codes take as much room as the letters need.",
-      "Three letters can push the hyphen to three different places."
+      "Three letters can push the hyphen to three different places.",
+      "The names and codes take as much room as the letters need."
     ]
   ],
   "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",

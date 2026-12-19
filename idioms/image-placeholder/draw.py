@@ -14,19 +14,33 @@ def portrait():
     return out + line(-3, -3, 3, -3, dark, 2) + path("M-6 10q6 5 12 0", stroke=dark, sw=2)
 
 
+def missing_artwork():
+    out = circle(0, 0, 25, "#f8e7d8", "#211b30", 3)
+    out += rect(-13, -11, 26, 22, "none", 3, "#583346", 2.8)
+    out += path("M-12 7L-5 -1 1 6 6 0 12 6", stroke="#583346", sw=2.5)
+    out += circle(6, -5, 2.5, "#583346")
+    return out + line(-14, -14, 14, 14, "#f8e7d8", 7) + line(-14, -14, 14, 14, RUST, 4)
+
+
 def draw(side, changed):
     if side:
         out = bg("#211b30")
-        cover = rect(-64, -64, 128, 128, "#423a53", 3)
-        cover += path("M-15 16V-20L20-28V8M-15-10L20-18", stroke="#cdc2dc", sw=6)
-        for x, y in ((-23, 16), (12, 8)):
-            cover += circle(x, y, 10, "#cdc2dc")
-        out += group(cover, "translate(160 84)")
-        out += text(160, 179, "Afterglow", 23, PAPER, 700, "middle")
-        return out + text(160, 207, "No cover supplied", 17, "#d4c5eb", 400, "middle")
+        cover = rect(-78, -78, 156, 156, "#423a53", 6)
+        cover += path("M-19 23V-27L28-38V12M-19-14L28-25", stroke="#d4c5eb", sw=8)
+        for x, y in ((-29, 23), (18, 12)):
+            cover += group(circle(0, 0, 14, "#d4c5eb"), f"translate({x} {y}) rotate(-20) scale(1 .8)")
+        out += group(cover, "translate(160 98)")
+        out += group(missing_artwork(), "translate(227 160) scale(1.17)")
+        out += path("M150 191V223L177 207Z", PAPER)
+        return out + path("M123 197V217L106 207ZM197 197V217L214 207Z", "#d4c5eb") + path(
+            "M105 197V217M215 197V217", stroke="#d4c5eb", sw=4)
     out = bg("#eff5f2")
     placeholder = circle(0, 0, 64, "#d6e3de") + circle(0, -16, 20, "#6a827d")
     placeholder += path("M-39 36C-38-2 38-2 39 36Z", "#6a827d")
-    out += group(portrait() if changed else placeholder, "translate(160 84)")
-    out += text(160, 179, "June River", 23, INK, 700, "middle")
-    return out + text(160, 207, "Songwriter" if changed else "Loading portrait…", 17, MUTED, 400, "middle")
+    out += group(portrait() if changed else placeholder, "translate(160 98) scale(1.08)")
+    if not changed:
+        out += circle(160, 98, 79, "none", "#cbdbd8", 8)
+        out += path("M160 19A79 79 0 1 1 97 146", stroke=TEAL, sw=8)
+        out += circle(222, 149, 26, TEAL, "#eff5f2", 3)
+        out += path("M222 136V155M213 146L222 155 231 146M211 162H233", stroke=PAPER, sw=3.5)
+    return out + text(160, 218, "June River", 23, INK, 700, "middle")

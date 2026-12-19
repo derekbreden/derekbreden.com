@@ -2,16 +2,16 @@
   "term": "Primary action button",
   "definition": "The button given the most visual weight among several possible next steps.",
   "interfaces": [
-    {"name": "Photo booth", "example": "The Print key takes up more space than the Retake key and has its own color."},
-    {"name": "Photo app", "example": "Two equally sized buttons use different fills to make Print stand out."}
+    {"name": "Photo booth", "example": "The printer key takes up more space than the camera key and has its own color."},
+    {"name": "Photo app", "example": "Two equally sized buttons use different fills to make the printer stand out."}
   ],
-  "observation": "At first both designs steer you toward Print. Give each pair matching fills and the booth still has one much larger key. In the app, Print and Retake now compete on equal terms.",
+  "observation": "At first both designs steer you toward Print. Give each pair matching fills and the booth still has one much larger key. In the app, the printer and camera now compete on equal terms.",
   "implication": "Equal buttons might suit a booth where people often try again. To favor Print even when the colors match, the app could borrow the size difference from the booth.",
   "keywords": ["primary button", "primary action", "call to action", "CTA", "prominence", "emphasis", "button hierarchy", "secondary action", "filled button"],
-  "question": "Which Print button still stands out when the colors match?",
+  "question": "Which printer button still stands out when the colors match?",
   "states": ["Distinct fills", "Matching fills"],
   "captions": [
-    ["Print is larger and brighter than Retake.", "The booth still has a larger Print key."],
-    ["Print is the only filled button.", "The two actions look equally prominent."]
+    ["The printer has a larger, brighter key than the camera.", "The printer keeps its larger key."],
+    ["Only the printer gets a solid blue button.", "The two actions look equally prominent."]
   ]
 }

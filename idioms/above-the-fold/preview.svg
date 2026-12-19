@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 128" width="334" height="128">
-  <title>The folded newspaper shows the 7 a.m. sailing time. The news website cuts off at the ferry photo.</title>
+  <title>A yellow clock marks the 7 a.m. sailing time on the folded newspaper. The news website cuts off at the ferry photo.</title>
   <defs>
     $ferry
     <filter id="ink" color-interpolation-filters="sRGB">
@@ -27,8 +27,10 @@
     <text x="68" y="17" text-anchor="middle" font-size="15" textLength="119" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
     <path d="M6 21h124m0 2H6" fill="none" stroke="#484337" stroke-width=".8"/>
     <use href="#hf-bay" transform="translate(6 26) scale(.3875 .36)" filter="url(#ink)"/>
+    <circle cx="13" cy="81" r="7" fill="#ffdb62" stroke="#2c261e" stroke-width="1.3"/>
+    <path d="M13 76V81L10 85" fill="none" stroke="#2c261e" stroke-width="1.6"/>
     <path d="M83 76l42-1-1 12-42 1Z" fill="#ffdb62"/>
-    <text x="12" y="86" font-size="13.5" textLength="110" lengthAdjust="spacingAndGlyphs">First ferry at 7 a.m.</text>
+    <text x="24" y="86" font-size="13.5" textLength="100" lengthAdjust="spacingAndGlyphs">First ferry at 7 a.m.</text>
   </g>
   <g transform="translate(181.5 12)" filter="url(#shadow)">
     <rect width="138" height="98" rx="5" fill="#f9faf9" stroke="#aabfc0" stroke-width=".7"/>

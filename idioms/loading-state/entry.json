@@ -2,16 +2,16 @@
   "term": "Loading state",
   "definition": "What an interface shows and lets you do while it gets content ready.",
   "interfaces": [
-    {"name": "Stamp album", "example": "The album shows a generic stamp while it checks the archive for a scan of the Penny Red."},
-    {"name": "Archive record", "example": "The record shows the same stamp with a line that says the archive is looking for a scan."}
+    {"name": "Stamp album", "example": "Two colorful stamps flank a gray stand-in while the album looks for a scan."},
+    {"name": "Archive viewer", "example": "A spinner overlaps the same stand-in while the viewer checks for a scan."}
   ],
-  "question": "Which view tells you when you can stop waiting?",
-  "states": ["During the search", "Search finished"],
+  "question": "Where can you see the search end?",
+  "states": ["Searching", "Search finished"],
   "captions": [
-    ["The album is checking for a scan. The stamp icon is all you see in the frame.", "The search found no scan. The album looks exactly the same."],
-    ["The record says “Looking for scan…”", "The record now says “No scan on file.”"]
+    ["The middle stamp is gray.", "The album found no scan. The gray stamp stays put."],
+    ["A spinner sits on the stamp.", "A crossed-out picture replaces the spinner."]
   ],
-  "observation": "Both views go through a loading state. Only the record has a loading indicator. In the album you could watch the entire search without seeing anything change.",
-  "implication": "The archive can finish its work without finding a picture. What would let you tell the moment a loading placeholder became a fallback?",
+  "observation": "Both views go through a loading state. Only the viewer shows a loading indicator.",
+  "implication": "The album’s stand-in changes jobs from loading placeholder to fallback without changing shape. You could watch the whole search and miss the moment it ended.",
   "keywords": ["pending", "busy", "unknown", "checking", "waiting", "not loaded yet", "still loading", "loading indicator", "missing image", "no scan"]
 }

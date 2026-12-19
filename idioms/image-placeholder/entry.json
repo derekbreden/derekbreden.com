@@ -2,14 +2,14 @@
   "term": "Image placeholder",
   "definition": "A stand-in that marks the space set aside for a picture.",
   "interfaces": [
-    {"name": "Artist directory", "example": "A silhouette occupies the portrait frame while June River’s photo loads."},
+    {"name": "Artist directory", "example": "A silhouette occupies the portrait frame while June River’s photo downloads."},
     {"name": "Music player", "example": "A pair of notes fills the cover slot on a recording supplied without artwork."}
   ],
   "question": "Which picture will appear if you wait?",
   "states": ["At first", "A moment later"],
   "captions": [
-    ["The directory is fetching June’s portrait.", "The portrait replaces the silhouette. June’s name stays put."],
-    ["The recording came without a cover.", "The notes stay. Someone would have to supply artwork."]
+    ["A download arrow and a partly filled ring surround the silhouette.", "June’s portrait replaces the silhouette. Her name stays put."],
+    ["A crossed-out picture marks the missing cover.", "The notes stay. Someone would have to supply artwork."]
   ],
   "observation": "Both marks hold a picture’s place. Only the silhouette is a loading placeholder. The notes are the player’s fallback for a recording with no cover.",
   "implication": "The notes also identify the kind of file. Put them beside a real cover and they’re still a type icon. They stop being a placeholder the moment they stop occupying the cover’s place.",

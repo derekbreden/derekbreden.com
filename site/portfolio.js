@@ -56,15 +56,14 @@ function makeDialog(story) {
   dialog.addEventListener("click", event => {
     if (event.target === dialog) closeStory();
   });
-  for (const link of document.querySelectorAll('a[href="#studio"]')) {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      history.pushState({story: true}, "", "#studio");
-      dialog.showModal();
-    });
-  }
+  const tour = document.querySelector(".tour");
+  tour.setAttribute("aria-haspopup", "dialog");
+  tour.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({story: true}, "", "#studio");
+    dialog.showModal();
+  });
   function closeStory() {
     dialog.close();
     if (location.hash !== "#studio") return;

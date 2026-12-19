@@ -17,6 +17,8 @@ from PIL import Image, ImageDraw
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
 CYCLE = 20
+TRY = 2000
+# Milliseconds from the first word.
 OFF, ON, ANSWER = 3360, 4960, 5360
 INK = "211d1c"
 STEEL = "484442"
@@ -104,9 +106,11 @@ class Room:
         strip = {time: frames[pose] for time,pose in cues.items()}
         self.layers.append((images, (key, seconds, strip)))
 
-    def timed(self, key, cues, draw):
-        """Place cues in milliseconds so the quiet tail can change independently."""
-        self.poses(key, CYCLE, {100 * ms / (CYCLE * 1000): pose for ms,pose in cues.items()}, draw)
+    def timed(self, key, cues, draw, start=0):
+        """Hold the first pose until the cue sequence starts."""
+        times = {0: cues[0]}
+        times.update({100 * (start+ms) / (CYCLE * 1000): pose for ms,pose in cues.items()})
+        self.poses(key, CYCLE, times, draw)
 
     def share(self):
         still = Image.new("RGBA", SIZE)
@@ -124,7 +128,7 @@ class Room:
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-{name}" viewBox="0 0 288 196">']
         style = []
         for poses, motion in self.layers:
-            left, top, right, bottom = zip(*(pose.getbbox() for pose in poses))
+            left, top, right, bottom = zip(*(box for pose in poses if (box := pose.getbbox())))
             x, y, r, b = min(left), min(top), max(right), max(bottom)
             w, h = r-x, b-y
             strip = len(poses) > 1
@@ -438,9 +442,34 @@ def laptop(room):
     c.line("526477", 131,65, 163,77)
     c.line("a9bbcc", 152,44, 153,44)
     if room.is_loop:
-        room.timed("apps", {0:2, ANSWER:3}, laptop_app)
+        room.timed("apps", {0:3, TRY:2, TRY+ANSWER:3}, laptop_app)
+        room.timed("alert", {
+            0:0, 320:1, 360:2, 400:3, 440:4, 520:3, 560:5, 1000:2, 1040:1, 1080:0,
+        }, alert)
     else:
         room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
+
+
+def alert(image, pose):
+    """A single pop from the lip of the laptop, with a two-pixel overshoot."""
+    if not pose:
+        return
+    c = Cel(image, 152, 38)
+    if pose == 1:
+        c.rect(RED, -2,-4, 2,0, edge=INK)
+        return
+    if pose == 2:
+        c.polygon(RED, -5,-9, -4,-10, 4,-10, 5,-9, 5,-3, 1,-3, 0,-1,
+                  -1,-3, -5,-3, edge=INK)
+        c.rect("fffaf0", -1,-8, 0,-6)
+        return
+    c.y -= {3:1, 4:2, 5:0}[pose]
+    c.polygon("a62419", -7,-16, -5,-18, 5,-18, 7,-16, 7,-6, 5,-4,
+              2,-4, 0,0, -2,-4, -5,-4, -7,-6, edge=INK)
+    c.polygon(RED, -6,-16, -5,-17, 5,-17, 6,-16, 6,-8, 5,-6, -5,-6, -6,-7)
+    c.line("ff8862", -5,-15, -4,-16, 3,-16)
+    c.rect("ffffff", -1,-15, 1,-11)
+    c.line("ffffff", -1,-8, 1,-8, w=2)
 
 
 class Display(Cel):
@@ -928,34 +957,32 @@ mmmm..mmmffmfffff
 """
 
 
-def rest_arm(image, back, near):
-    # Lift clear of the keyboard before bringing the wrists down to the knees.
-    dx, dy = (
-        (0,0), (-1,-1), (-3,-2), (-5,-2), (-7,0), (-9,0), (-11,3),
-        (-13,6), (-15,10), (-16,11), (-17,14), (-17,17), (-17,18)
-    )[back]
+def resting_arm(image, back, reach, near):
+    if not reach:
+        (near_keys if near else far_keys)(image, 0)
+        return
+
+    # The wrists lift clear of the keys, then drop almost vertically onto the lap.
+    t = reach / 24
+    dx = -17 * t * (2-t)
+    dy = round(18*t*t - 12*t*(1-t))
     shoulder = round(back*2/3)
     if near:
-        ex, ey = 101-round(back*1.4), 93+back//2
-        wx, wy = 119+dx, 86+dy
+        ex, ey = 101-round(shoulder+9*t), 93+round(6*t)
+        wx, wy = 119+round(dx), 86+dy
     else:
-        ex, ey = 102-back, 81+back//2
+        ex, ey = 102-round(shoulder+4*t), 81+round(6*t)
         wx, wy = 114+round(dx*.65), 75+dy
     arm = Image.new("RGBA", SIZE)
     c = Cel(arm,0,0)
     c.polygon("ec875d", ex-2,ey-3, wx+4,wy-5, wx+4,wy+2, ex,ey+4, ex-3,ey+3)
     c.polygon("ffbe80", ex-2,ey-4, wx+4,wy-5, wx+4,wy+1, ex,ey+2, ex-3,ey+1)
     c.line("ffdf9a", ex,ey-4, wx+4,wy-5)
-    if back < 5:
-        palm, offset = PALM[0], 10
-    elif back < 9:
-        palm, offset = LOOSE_HAND, 7
-    else:
-        palm, offset = LAP_HAND, 5
-    stamp(arm, wx+3, wy-offset, palm)
+    palm = PALM[0] if t < .34 else LOOSE_HAND if t < .72 else LAP_HAND
+    stamp(arm, wx+3, wy-10+round(5*t), palm)
     if near:
         stamp(arm, ex-17, ey-9, NEAR_ELBOW)
-        stamp(arm, wx-3, wy-3-round(back/6), WATCH)
+        stamp(arm, wx-3, wy-3-round(2*t), WATCH)
         ink(image, arm)
         patch(image, 76-shoulder, 71+back//4, NEAR_SLEEVE)
     else:
@@ -965,11 +992,8 @@ def rest_arm(image, back, near):
 
 
 def seated(image, pose):
-    back, eyes, mouth = pose
-    if back:
-        rest_arm(image, back, False)
-    else:
-        far_keys(image, 0)
+    (back, head, far, near), eyes, mouth = pose
+    resting_arm(image, back, far, False)
 
     # Anchor the shirt at the seat, carrying the shoulders back under the head.
     shirt = Image.new("RGBA", SIZE)
@@ -978,14 +1002,44 @@ def seated(image, pose):
         stamp(shirt, 74-shift, 68+row, pixels)
     ink(image, shirt)
     cushion(image)
-    x, y = 93-back, 50+back//5
+    x, y = 93-head, 50+round(2*(head/12)**2)
     portrait(image,x,y,True)
     gaze(image,x,y,eyes)
     syllable(image,x,y,mouth)
-    if back:
-        rest_arm(image, back, True)
-    else:
-        near_keys(image, 0)
+    resting_arm(image, back, near, True)
+
+
+def lean(forward):
+    """Sample separate motion curves at 25 fps, snapping only the finished poses."""
+    def position(ms, delay, duration, travel):
+        t = min(1, max(0, (ms-delay)/duration))
+        if forward:
+            # Peak speed one third of the way in, then brake gently at the desk.
+            distance = (1-t)**3 * (1+3*t)
+        else:
+            # A slower weight shift into the cushion, at rest at both ends.
+            distance = t*t*t*(10 - 15*t + 6*t*t)
+        return round(travel*distance)
+
+    # Head first on the way in. Hands first on the way out.
+    cues = {}
+    previous = None
+    for ms in range(0, 1201, 40):
+        if forward:
+            body = position(ms, 80, 640, 12)
+            head = position(ms, 0, 640, 12)
+            far = position(ms, 120, 640, 24)
+            near = position(ms, 160, 640, 24)
+        else:
+            far = position(ms, 0, 960, 24)
+            near = position(ms, 80, 960, 24)
+            body = position(ms, 120, 1000, 12)
+            head = position(ms, 160, 1040, 12)
+        pose = (body, head, far, near)
+        if pose != previous:
+            cues[ms] = (pose, 0, 0)
+            previous = pose
+    return cues
 
 
 def at_desk(room):
@@ -999,22 +1053,27 @@ def at_desk(room):
         room.poses("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
         return
 
-    # Lean, gaze, mouth. Let the reply clear before settling into the chair.
-    room.timed("derek", {
-        0:(0,0,0), 240:(0,0,1), 320:(0,0,2), 480:(0,0,0),
-        640:(0,0,3), 800:(0,0,1), 960:(0,0,2), 1120:(0,0,0),
-        1200:(0,2,0), 1280:(0,2,1), 1320:(0,0,1), 1440:(0,0,0),
-        1600:(0,0,3), 1840:(0,0,1), 1920:(0,0,0), 2080:(0,0,2),
-        2240:(0,0,1), 2320:(0,0,0), 2480:(0,0,3), 2720:(0,0,1), 2800:(0,0,0),
-        ON:(0,3,0), 5280:(0,0,0), 6800:(0,2,0), 6920:(0,0,0),
-        8160:(1,0,0), 8260:(2,0,0), 8340:(3,0,0), 8420:(4,0,0),
-        8480:(5,0,0), 8540:(6,0,0), 8600:(7,0,0), 8660:(8,0,0),
-        8720:(9,0,0), 8800:(10,0,0), 8900:(11,0,0), 9020:(12,0,0),
-        9470:(12,2,0), 9690:(12,0,0), 14400:(12,2,0), 14560:(12,0,0),
-        18200:(11,0,0), 18300:(10,0,0), 18380:(9,0,0), 18440:(8,0,0),
-        18500:(7,0,0), 18560:(6,0,0), 18620:(5,0,0), 18680:(4,0,0),
-        18740:(3,0,0), 18820:(2,0,0), 18920:(1,0,0), 19040:(0,0,0),
-    }, seated)
+    ready, relaxed = (0,0,0,0), (12,12,24,24)
+    # Pose, gaze and mouth. The silent reaction finishes before the lean.
+    cues = {
+        0:(relaxed,0,0), 480:(relaxed,3,0), 600:(relaxed,3,1),
+        680:(relaxed,3,3), 840:(relaxed,3,1), 920:(relaxed,3,0),
+    }
+    cues.update({1080+ms: pose for ms,pose in lean(True).items()})
+    speech = {
+        0:(0,0), 240:(0,1), 320:(0,2), 480:(0,0), 640:(0,3), 800:(0,1),
+        960:(0,2), 1120:(0,0), 1200:(2,0), 1280:(2,1), 1320:(0,1), 1440:(0,0),
+        1600:(0,3), 1840:(0,1), 1920:(0,0), 2080:(0,2), 2240:(0,1),
+        2320:(0,0), 2480:(0,3), 2720:(0,1), 2800:(0,0),
+        ON:(3,0), 5280:(0,0), 6800:(2,0), 6920:(0,0),
+    }
+    cues.update({TRY+ms: (ready,eyes,mouth) for ms,(eyes,mouth) in speech.items()})
+    cues.update({10000+ms: pose for ms,pose in lean(False).items()})
+    cues.update({
+        11480:(relaxed,2,0), 11700:(relaxed,0,0),
+        16400:(relaxed,2,0), 16560:(relaxed,0,0),
+    })
+    room.timed("derek", cues, seated)
 
 
 def printer(room):
@@ -1675,7 +1734,7 @@ def doze(room):
         6080:(12,2,0), 6160:(11,2,0), 6220:(10,2,0), 6280:(9,1,0),
         6320:(8,1,0), 6360:(7,1,0), 6400:(6,0,0), 6460:(5,0,0),
         6520:(4,0,0), 6580:(3,0,0), 6640:(2,0,0), 6720:(1,0,0), 6840:(0,0,0),
-    }, raise_head)
+    }, raise_head, start=TRY)
 
 
 def power(image, off):
@@ -1710,7 +1769,7 @@ def workstation(room):
     desk(room)
     at_desk(room)
     if room.is_loop:
-        room.timed("power", {0:0, OFF:1, ON:0}, power)
+        room.timed("power", {0:0, OFF:1, ON:0}, power, start=TRY)
         doze(room)
     else:
         rose(room,170,153)

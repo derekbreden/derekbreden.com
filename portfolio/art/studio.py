@@ -226,13 +226,19 @@ def case(room):
     c.box(6,-60,16,20,3,"f44d26","dd4d2c","fbe0ac")
     c.box(4,-63,16,20,3,"3589a2","1b5675","eed4a5")
     c.box(5,-66,14,18,2,"ffcf62","a46036","fff1c1")
-    # Frame on the bookcase.
+    # San Francisco postcard.
     c.polygon("83513b", 19,-72, 21,-94, 39,-103, 37,-81, edge=INK)
     c.polygon("ffebbb", 21,-75, 23,-93, 37,-100, 35,-82)
     c.polygon("72aec0", 23,-79, 24,-92, 35,-97, 34,-84)
     c.oval("ffde69", 25,-92, 29,-88)
-    c.polygon("276469", 23,-80, 28,-88, 30,-86, 34,-93, 34,-84, 23,-78)
-    c.line("f9af44", 23,-78, 33,-83)
+    c.polygon("347991", 23,-82, 35,-88, 34,-84, 23,-78)
+    c.line("ffe6a6", 24,-80, 31,-84)
+    c.line("8b3831", 23,-83, 35,-89)
+    c.line("b33e1c", 23,-85, 26,-90, 29,-88, 32,-94, 35,-91)
+    c.line("ef411d", 26,-91, 26,-82)
+    c.line("aa321c", 32,-95, 32,-85)
+    c.line("ff8040", 31,-93, 31,-86)
+    c.line("ffb14d", 23,-84, 34,-89)
     c.polygon(IVORY, -17,-62, -6,-56, -6,-41, -17,-47, edge="88503d")
     c.line(RED, -12,-57, -11,-56, w=2)
     c.line("b58056", -15,-54, -9,-51)
@@ -244,6 +250,7 @@ def desk(room):
     c = room.cel()
     c.polygon("b87751", 80,103, 147,71, 241,114, 155,159)
     c.polygon("905a49", 95,97, 144,72, 231,115, 163,148)
+    c = room.cel(-2,5)
     c.box(108,113,6,36,38,"8b5351","654044","3e3641")
     c.box(174,146,28,44,37,"593841","995337","6a3936")
     for j in (0,11,22):
@@ -252,24 +259,14 @@ def desk(room):
         c.line("542d32", 156,107+j, 163,110+j, w=2)
         c.line("ffd579", 156,106+j, 162,109+j)
     c.line("8b4730", 176,110, 176,144)
-    c.box(174,110,78,50,5,"efad62","ce7644","884934")
-    c.line("ffdf89", 98,66, 174,104, 222,80)
-    c.line("ffaf5b", 98,68, 173,105)
-    c.polygon("b26b40", 108,69, 150,50, 216,82, 176,102)
-    # The wrists cast a shadow across the front edge of the desk.
-    c.polygon("76443f", 111,73, 144,90, 144,94, 111,77)
-    c.line("955948", 111,74, 144,91)
-    c = room.cel(-2,2)
-    c.polygon("244660", 116,74, 137,64, 189,90, 169,100, edge=INK)
-    c.line("4e95a1", 118,74, 137,65, 187,90)
-    c.box(151,91,32,12,2,"fce2ab","ab8262","7e5545")
-    for j in (0,3,6):
-        for k in range(8):
-            x,y = 122+j+4*k,73-j//2+2*k
-            c.line("545467" if k!=7 else RED, x,y, x+2,y+1)
-    c.oval("fff5ce", 161,87, 168,93, edge=INK)
-    c.line("aa9069", 164,88, 165,90)
-    c = room.cel()
+    c.box(174,110,82,56,5,"efad62","ce7644","884934")
+    c.line("ffdf89", 94,64, 174,104, 228,77)
+    c.line("ffaf5b", 94,66, 173,105)
+    c.polygon("b26b40", 100,65, 146,42, 224,79, 176,102)
+    c.polygon("784340", 109,72, 149,92, 149,96, 109,76)
+    laptop(room)
+    phone(room)
+    c = room.cel(22,-10)
     # Mug.
     c.oval("63393b", 177,90, 192,96)
     c.oval(RED, 186,84, 194,91, edge=INK)
@@ -279,52 +276,128 @@ def desk(room):
     c.line("ff9454", 180,85, 180,91)
     c.oval("72342c", 178,80, 189,85, edge=INK)
     c.line("ffde91", 179,83, 181,84, 186,84, 188,83)
-    c = room.cel(182,79,("steam",2.7,"0%,100%{opacity:0}20%{opacity:.7}45%{transform:translate(1px,-2px)}70%{transform:translate(-1px,-4px);opacity:.4}85%{opacity:0}"))
+    c = room.cel(204,69,("steam",2.7,"0%,100%{opacity:0}20%{opacity:.7}45%{transform:translate(1px,-2px)}70%{transform:translate(-1px,-4px);opacity:.4}85%{opacity:0}"))
     c.line("fff6ca", 0,0, -1,-3, 1,-6, 0,-8)
     c.line("fff6ca", 4,-1, 5,-3, 4,-5)
 
 
-def display(room):
-    c = room.cel(149,20)
-    c.box(27,59,18,12,2,"818597",STEEL,INK)
-    c.rect(STEEL, 20,38, 28,54, edge=INK)
-    c.line("a3acbe", 21,41, 21,52)
-    c.polygon("65728a", -1,0, 3,-2, 59,17, 59,55, 56,57, -1,38, edge=INK)
-    c.polygon("34364b", -1,0, 56,19, 56,57, -1,38, edge=INK)
-    c.polygon("b3e7e7", 1,3, 53,20, 53,53, 1,35, edge=INK)
-    c.polygon("4493af", 2,4, 52,20, 52,24, 2,8)
-    c.polygon("75b9ca", 2,8, 10,11, 10,36, 2,34)
-    for y in (11,15,19,23,27,31):
-        c.line("286183", 4,y, 8,y+1)
-    for x in (4,7,10):
-        c.line("fff0ad", x,6+x//3, x+1,6+x//3)
-    c.line("f7ffff", 36,17, 46,20)
-    c.line(MINT, 32,45, 40,48)
-    c.line("fcb751", 49,54, 51,55)
-    # Fork with the bend and open slot visible.
-    c.polygon("5895ad", 13,31, 35,28, 44,28, 44,37, 22,41)
-    c.polygon(STEEL, 13,30, 34,23, 45,26, 45,34, 22,39, 13,35, edge=INK)
-    c.polygon("68758a", 13,30, 34,23, 44,29, 22,35, edge=INK)
-    c.line("b7cede", 15,30, 33,25)
-    c.polygon("ff8e35", 33,24, 33,14, 36,15, 36,22, 40,23, 40,16, 44,18, 44,30, edge=INK)
-    c.line(RED, 34,20, 34,24, 43,28)
-    c.line("ffe194", 34,16, 35,17)
-    c.line("1a6779", 18,24, 25,22)
-    c.line("fff9d9", 15,38, 22,41, 40,37)
-    c.line("1a6779", 30,17, 30,22)
-    c.line("1a6779", 47,22, 47,31)
-    c.line("2392a9", 20,21, 20,25)
-    c.line("286783", 46,42, 51,44)
-    c.line("286783", 48,41, 48,46)
-    c = room.cel(124,20)
-    c.polygon("61657b", 0,6, 21,0, 23,2, 23,40, 1,45, 0,44, edge=INK)
-    c.polygon("17334b", 2,8, 21,3, 21,38, 2,42, edge=INK)
-    for j,w in enumerate([9,12,8,6,12,4,8,6,12,8]):
-        y = 11+3*j
-        x = 5+2*(j%3)
-        c.line([ORANGE,MINT,BLUE,"d8f3ef"][j%4],x,y,x+w,y-w//4)
-    c = room.cel(133,39,("blink",1,"0%{opacity:1}50%{opacity:0}"))
-    c.rect(IVORY, 0,0, 2,1)
+def phone(room):
+    c = room.cel(182,97)
+    c.polygon("8f5241", -13,-5, 6,-15, 19,-10, 2,2, -2,2)
+    c.polygon("657286", -11,-6, 6,-14, 17,-9, 17,-7, 1,1, -2,1, -11,-4, edge=INK)
+    c.line("c0d6d8", -10,-5, -2,-1)
+    c.polygon("13172c", -11,-6, 5,-14, 7,-14, 17,-9, 0,0, -2,0, -11,-5, edge=INK)
+    c.polygon("2a4a71", -9,-6, 5,-13, 7,-13, 15,-9, -1,-1)
+    c.polygon("48769a", -9,-6, 3,-12, -2,-3, -5,-4)
+    c.line("91bbce", -7,-6, -3,-8)
+    c.line("12182a", 9,-11, 11,-10)
+    c.line("e0f3ea", -6,-5, -3,-4)
+    c.line("3fa6ba", 0,-7, 5,-10)
+    c.line("72d4da", 0,-7, 3,-9)
+    c.line("28618d", 2,-6, 8,-9)
+    c.line("c8ebfa", 5,-12, 6,-12)
+
+
+def laptop(room):
+    c = room.cel()
+    # The palm rest and its thin aluminum edge.
+    c.polygon("864639", 101,76, 131,57, 191,79, 159,99, 154,99)
+    c.polygon("6f7d93", 102,74, 130,57, 185,78, 185,80, 159,97, 155,97, 103,77, edge=INK)
+    c.line("a6b5c4", 158,96, 183,80)
+    c.line(INK, 175,86, 178,84)
+    c.line(INK, 170,89, 172,88)
+    c.polygon("c6d2db", 102,74, 129,56, 184,78, 157,95, 154,95, edge=INK)
+    c.line("f8fcf4", 104,74, 155,94, 157,94, 182,78)
+    c.line("718296", 124,82, 132,85)
+    c.polygon("b5c5d1", 123,80, 131,75, 149,82, 141,87, edge="7f8fa6")
+    c.line("ecf0e8", 124,81, 141,88, 149,83)
+    c.polygon("232537", 116,68, 130,59, 180,78, 165,87, edge="7f8fa6")
+    for row in range(4):
+        for col in range(12):
+            if row == 0 and 3 <= col <= 7:
+                continue
+            dx = 4*col + row%2
+            x, y = 119+dx+row*3, 68+round(dx*7/18)-row*2
+            c.line("536175", x,y, x+2,y+1)
+            c.line("9ba9b6", x+2,y, x+3,y-1)
+    c.line("74839a", 131,73, 148,80)
+    c.line("404458", 132,72, 149,79)
+    c.line("202134", 129,57, 183,78, w=2)
+    # The lid leans away from the keyboard.
+    c.polygon("8295a9", 129,56, 136,21, 138,19, 141,19, 192,39,
+              193,41, 186,77, 184,79, edge=INK)
+    c.line("f9ffff", 138,20, 140,20, 191,40)
+    c.line("c1d2d9", 192,42, 185,76)
+    c.polygon("212537", 129,56, 136,22, 138,20, 190,40, 191,42, 184,78, edge=INK)
+    c.line("526477", 135,59, 179,76)
+    c.line("a9bbcc", 163,31, 164,31)
+    room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
+
+
+class Display(Cel):
+    """Draw a window on the plane of the open lid."""
+
+    def points(self, xy):
+        return [(self.x+x-round(y*7/37), self.y+y+round(x*7/18))
+                for x,y in zip(xy[::2],xy[1::2],strict=True)]
+
+
+def fork_model(image):
+    c = Cel(image,145,48)
+    c.polygon("7fb9cb", -2,4, 30,5, 30,13, 7,12, -2,7)
+    c.polygon(STEEL, 0,1, 21,-1, 32,6, 30,11, 8,11, -1,5, edge=INK)
+    c.polygon("76879c", 0,1, 21,-1, 31,6, 9,7, edge=INK)
+    c.line("cdddeb", 2,2, 20,0)
+    c.line("56677c", 10,8, 27,7)
+    c.polygon(ORANGE, 20,0, 21,-9, 25,-7, 24,-2, 28,0, 30,-6, 34,-4,
+              32,6, 29,8, 22,4, edge=INK)
+    c.line(RED, 21,0, 23,3, 29,6, 31,5)
+    c.line("fff3a4", 22,-7, 22,-3)
+    c.line("ffc858", 31,-4, 32,-3)
+    c.polygon(INK, 25,4, 33,11, 30,11, 32,14, 29,15, 28,12, 25,14)
+    c.polygon("ffffff", 26,6, 30,10, 28,10, 30,14, 29,13, 28,10, 26,12)
+
+
+def laptop_app(image, step):
+    c = Display(image,138,23)
+    c.polygon("bfeaf0", 0,0, 50,0, 50,32, 0,32)
+    c.polygon("4a9db1", 0,0, 50,0, 50,3, 0,3)
+    for x,color in [(2,"ff6d54"),(5,"ffdc72"),(8,"b9ffd6")]:
+        c.line(color, x,1, x+1,1)
+    c.line("d5fbfa", 21,1, 29,1)
+
+    if step in (0,1):
+        c.polygon("86c9d2", 0,4, 5,4, 5,32, 0,32)
+        for y in (6,11,16,21,26):
+            c.line("316780", 2,y, 4,y)
+        fork_model(image)
+        c.line("268497", 44,28, 47,28, 47,25)
+    else:
+        c.polygon("f1faf5", 0,4, 50,4, 50,32, 0,32)
+        c.polygon("38556b", 0,4, 6,4, 6,32, 0,32)
+        for y in (7,11,15,19):
+            c.line("95cdd7", 2,y, 4,y)
+        c.polygon("2b6195", 21,7, 46,7, 46,15, 44,15, 44,18, 40,15, 21,15)
+        c.line("c5edff", 24,10, 42,10)
+        c.line("c5edff", 24,12, 34,12)
+        if step >= 3:
+            c.polygon("a5e4d8", 11,18, 36,18, 36,26, 16,26, 12,29, 12,26, 11,26)
+            c.line("1d6e6b", 14,21, 33,21)
+            c.line("1d6e6b", 14,23, 27,23)
+        else:
+            for x in (13,16,19):
+                c.line("389087", x,22, x+1,22)
+
+    if step in (1,4):
+        c.polygon(INK, 9,12, 11,10, 39,10, 41,12, 41,22, 39,24, 11,24, 9,22)
+        x = 21 if step == 1 else 11
+        c.polygon("dae9f3", x,12, x+8,12, x+8,21, x,21)
+        c.polygon(ORANGE, 12,14, 15,13, 18,14, 18,19, 12,19)
+        c.polygon("df5126", 15,16, 18,14, 18,18, 15,19)
+        c.line("ffedaa", 12,14, 15,16, 18,14)
+        c.polygon("20ad92", 22,14, 28,14, 28,18, 25,18, 23,20, 23,18, 22,18)
+        c.polygon("55a5f8", 32,14, 38,14, 38,20, 32,20)
+        c.line("def1f5", 33,16, 36,16)
 
 
 def swivel(room):
@@ -444,50 +517,52 @@ def face(room, x, y):
 
 
 def far_keys(image, lift):
-    c = Cel(image,-4,-1)
-    y = 72-lift
-    c.polygon(SHADE, 111,79, 118,77, 130,y+3, 137,y, 143,y, 149,y+2,
-              151,77, 150,79, 147,79, 146,80, 142,80, 139,79, 134,y+8,
-              119,84, 112,84, edge=INK)
-    c.polygon(BLUSH, 114,80, 120,78, 131,y+4, 137,y+1, 143,y+1, 148,y+3,
-              150,77, 147,78, 142,79, 136,y+6, 130,y+7, 120,83, 114,83)
-    c.polygon(SKIN, 117,79, 130,y+4, 138,y+1, 143,y+1, 147,y+3,
-              139,y+3, 132,y+6, 118,82)
-    c.line(LIGHT, 121,78, 132,y+4, 138,y+1, 143,y+1)
-    c.line("934838", 145,y+4, 147,78)
-    c.line("934838", 141,y+5, 143,79)
+    c = Cel(image,0,0)
+    y = 64-lift
+    c.polygon(SHADE, 111,75, 118,72, 126,y+5, 133,y, 139,y, 145,y+2,
+              147,69, 146,71, 143,71, 142,72, 138,72, 135,71, 130,y+8,
+              119,79, 114,80, edge=INK)
+    c.polygon(BLUSH, 113,75, 120,72, 127,y+6, 133,y+1, 139,y+1, 144,y+3,
+              146,69, 143,70, 138,71, 132,y+6, 129,y+7, 119,78, 115,78)
+    c.polygon(SKIN, 115,74, 125,y+6, 134,y+1, 139,y+1, 143,y+3,
+              135,y+3, 128,y+7, 117,77)
+    c.line(LIGHT, 120,73, 126,y+6, 134,y+1, 139,y+1)
+    c.line("934838", 141,y+4, 143,70)
+    c.line("934838", 137,y+5, 139,71)
 
 
 def near_keys(image, lift):
     c = Cel(image,0,0)
-    y = 83-lift
-    c.polygon(SHADE, 80,89, 94,87, 98,91, 118,y+3, 126,y+1, 134,y-1,
-              141,y-1, 146,y+1, 148,y+4, 147,y+6, 144,y+6, 142,y+7,
-              137,y+7, 134,y+6, 126,y+8, 122,y+8, 107,99, 98,102,
-              91,102, 86,100, 82,96, 80,93, edge=INK)
-    c.polygon(BLUSH, 81,90, 93,88, 97,92, 118,y+4, 125,y+3, 135,y,
-              141,y, 145,y+2, 147,y+4, 146,y+5, 142,y+6, 135,y+5,
-              123,y+7, 105,98, 96,100, 90,100, 85,96, 82,93)
-    c.polygon(SKIN, 84,91, 92,89, 96,93, 117,y+4, 127,y+2, 135,y,
-              141,y, 145,y+2, 138,y+2, 130,y+5, 120,y+5, 104,96,
-              95,98, 90,97, 86,95)
-    c.line(LIGHT, 93,93, 96,92, 99,92, 118,y+4)
-    c.line(LIGHT, 127,y+2, 135,y, 140,y)
-    c.line("d46c4b", 95,90, 96,92, 94,93)
-    c.line(SHADE, 143,y+2, 145,y+5)
-    c.line(SHADE, 139,y+3, 141,y+6)
-    c.line(SHADE, 135,y+4, 137,y+6)
-    c.polygon(INK, 115,y+4, 121,y+2, 125,y+4, 127,y+8, 119,y+11, 118,y+7)
-    c.polygon("466275", 117,y+4, 121,y+3, 124,y+5, 124,y+7, 120,y+8)
-    c.polygon("94bbbd", 118,y+4, 121,y+3, 123,y+5, 120,y+6)
+    y = 77-lift
+    arm = (80,89, 94,87, 100,91, 125,y+3, 133,y+1, 141,y-1,
+           148,y-1, 153,y+1, 155,y+4, 154,y+6, 151,y+6, 149,y+7,
+           144,y+7, 141,y+6, 133,y+8, 129,y+8, 108,101, 101,104,
+           94,104, 88,101, 82,96, 80,93)
+    c.polygon(SHADE, *arm)
+    c.polygon(BLUSH, 81,90, 93,88, 99,92, 125,y+4, 132,y+3, 142,y,
+              148,y, 152,y+2, 154,y+4, 153,y+5, 149,y+6, 142,y+5,
+              130,y+7, 107,100, 101,102, 94,102, 87,97, 82,93)
+    c.polygon(SKIN, 84,91, 92,89, 98,93, 124,y+5, 134,y+2, 142,y,
+              148,y, 152,y+2, 145,y+2, 137,y+5, 127,y+5, 106,97,
+              98,100, 92,98, 86,95)
+    c.line(LIGHT, 95,94, 99,93, 101,92, 125,y+4)
+    c.line(LIGHT, 134,y+2, 142,y, 147,y)
+    c.line("d46c4b", 96,90, 98,92, 96,94)
+    c.line(SHADE, 150,y+2, 152,y+5)
+    c.line(SHADE, 146,y+3, 148,y+6)
+    c.line(SHADE, 142,y+4, 144,y+6)
+    c.line(INK, *arm, *arm[:2])
+    c.polygon(INK, 122,y+4, 128,y+2, 132,y+4, 134,y+8, 126,y+11, 125,y+7)
+    c.polygon("466275", 124,y+4, 128,y+3, 131,y+5, 131,y+7, 127,y+8)
+    c.polygon("94bbbd", 125,y+4, 128,y+3, 130,y+5, 127,y+6)
 
 
 def typing(room):
     swivel(room)
     shoes(room)
     c = room.cel(97,65)
-    c.polygon("3c5064", 2,4, 8,5, 14,7, 22,12, 17,22, 8,21, edge=INK)
-    c.line("758698", 12,8, 18,13)
+    c.polygon("3c5064", 2,4, 8,1, 14,2, 20,5, 21,9, 18,16, 8,21, edge=INK)
+    c.line("758698", 12,4, 16,5, 19,8)
     room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
     torso(room,97,65)
     face(room,96,49)
@@ -994,10 +1069,9 @@ def build():
     planter(room,31,110)
     printer(room)
     desk(room)
-    display(room)
     typing(room)
-    rose(room,183,147)
-    ball(room,160,154)
+    rose(room,170,153)
+    ball(room,145,156)
     room.write()
     room.share()
 

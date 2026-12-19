@@ -123,3 +123,14 @@ name = "pricing-preview"
 hosts = ["howmuchshouldichargefor.derekbreden.com"]
 source = { repo = "derekbreden/howmuchshouldichargefor.com", dir = "live" }
 hand = false
+
+[[site]]
+name = "familycardhouse"
+hosts = ["familycardhouse.com"]
+source = { repo = "derekbreden/familycardhouse", dir = "site" }
+hand = false
+
+[[site]]
+name = "familycardhouse"
+hosts = ["www.familycardhouse.com"]
+redirect = { to = "https://familycardhouse.com" }

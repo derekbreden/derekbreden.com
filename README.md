@@ -14,7 +14,7 @@
 
 Edit [the list](portfolio/sites.toml) in display order. Each project has a permanent
 artwork key, a destination and one or more categories. [The builder](portfolio/build.py)
-pairs each key with its illustration. It writes the gallery and all seven scenes
+pairs each key with its illustration. It writes the gallery and both scenes
 into one HTML file. With JavaScript on, the scenes play in a dialog. Without it,
 the same link opens them in reading order.
 
@@ -24,11 +24,10 @@ python3 portfolio/build.py
 
 The regular build needs Python 3.11 or newer and the files in this repository.
 The layout, typography and controls live in [the stylesheet](site/style.css)
-and [the player](site/portfolio.js). Fonts, artwork and photos load from this site.
+and [the player](site/portfolio.js). Fonts and artwork load from this site.
 
 - After changing the pixel art, run `python3 portfolio/art/studio.py` with Pillow
   to draw both rooms and the sharing image, then build the gallery.
-- To refresh the book covers, product views and camera stills from the original
+- To refresh the book covers, product views and film frames from the original
   projects, use `python3 portfolio/build.py --refresh`. [The reproductions](portfolio/photograph.py)
-  use sibling checkouts, Git history, ImageMagick and Poppler’s `pdftoppm`.
-  The December 5 test photos come from the [three-print comparison](https://github.com/derekbreden/homesodamachine/tree/66ab4f655093aba85e9345e6c205258256015611/hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2).
+  use sibling checkouts, ImageMagick and Poppler’s `pdftoppm`.

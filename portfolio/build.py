@@ -50,9 +50,7 @@ def artwork(key):
             f'<img loading="lazy" src="idioms/diorama/{state}.svg" class="{state}" alt="">'
             for state in ("changed", "preview")
         )
-    # The faucet also appears as an image in the credits.
-    folder = SITE if key == "soda" else HERE
-    return (folder / "art" / f"{key}.svg").read_text().strip()
+    return (HERE / "art" / f"{key}.svg").read_text().strip()
 
 
 def card(project):

@@ -42,11 +42,9 @@ function makePlayer(story) {
   const track = story.querySelector(".track");
   const scenes = [...story.querySelectorAll(".story > li")];
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const rooms = {
-    desk: document.querySelector(".studio-desk").cloneNode(true),
-    table: document.querySelector(".studio-table").cloneNode(true),
-  };
   const steps = scenes.map((scene, index) => {
+    const room = document.querySelector(`.studio-${scene.dataset.room}`);
+    scene.querySelector(".actor").append(room.cloneNode(true));
     const step = document.createElement("button");
     step.setAttribute("aria-label", `${index + 1}. ${scene.getAttribute("aria-label")}`);
     step.addEventListener("click", () => seek(index));
@@ -73,8 +71,6 @@ function makePlayer(story) {
       steps[i].setAttribute("aria-current", i === index ? "step" : "false");
       steps[i].firstChild.style.transform = i < index ? "scaleX(1)" : "scaleX(0)";
     });
-    const scene = scenes[index];
-    scene.querySelector(".actor").append(rooms[scene.dataset.room]);
     counter.textContent = `${index + 1} / ${scenes.length}`;
     back.disabled = index === 0;
     forward.disabled = index === last;
@@ -118,10 +114,6 @@ function makePlayer(story) {
   function switchPlayback() {
     play(story.classList.contains("is-paused"));
   }
-
-  story.querySelectorAll(".pan i").forEach((brownie, i) => {
-    brownie.style.animationDelay = `${1.25 + i * .14}s`;
-  });
 
   story.querySelector(".story").setAttribute("aria-live", "polite");
   toggle.addEventListener("click", switchPlayback);

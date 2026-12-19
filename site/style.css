@@ -422,7 +422,7 @@ footer svg { transform: rotate(-90deg) }
 body:has(dialog[open]) { overflow: hidden }
 dialog {
   padding: 0;
-  width: min(980px, 94vw);
+  width: min(716px, 94vw);
   max-width: none;
   max-height: 94dvh;
   background: var(--paper);
@@ -436,14 +436,13 @@ dialog::backdrop { background: #11131ab5; backdrop-filter: blur(5px) }
 dialog[open] { animation: open .23s ease-out }
 @keyframes open { from { opacity: 0; transform: translateY(18px) scale(.98) } }
 #studio { --retro: #252430; --poster: #fffef6; --tone: #d5421e; color: var(--retro); background: #f6f1e6 }
-.show-title, .transport, .track, .assignments > div, .filmstrip figcaption, .kit, .credits figure {
+.show-title, .transport, .track {
   display: flex;
   align-items: center;
 }
 .show-title, .transport { background: var(--poster); gap: 20px; padding: 10px 22px }
 .show-title { border-bottom: 2px solid var(--retro) }
 .show-title h2 { font: 660 21px/1.14 "DM Sans", sans-serif; letter-spacing: -.045em }
-.show-title span { font: 13px/1.3 var(--mono); color: #59565a }
 .exit { margin-left: auto; margin-right: -8px }
 #studio button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 6px }
 #studio button:hover:enabled { color: var(--tone); background: #f5eeeb }
@@ -453,50 +452,49 @@ dialog[open] { animation: open .23s ease-out }
 .screen {
   position: relative;
   display: grid;
-  grid-template-columns: 49% 44%;
-  gap: 7%;
-  align-items: center;
-  padding: 24px 5% 10px;
-  min-height: 380px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  column-gap: 18px;
+  padding: 28px 5% 20px;
 }
 .screen::before { inset: 0; background-image: radial-gradient(circle, #797568 .9px, transparent 1.15px); mask-image: none; opacity: .24 }
-.actor { position: relative; padding-top: 76px; align-self: center }
-.actor .dialogue {
-  font-size: clamp(15px, 1.68vw, 18px);
-  line-height: 1.32;
-  top: auto;
-  bottom: calc(100% - 68px);
-  white-space: normal;
-  background: var(--poster);
-  border-color: var(--retro);
-  box-shadow: 3px 3px var(--retro);
-  left: 13%;
-  width: 86%;
-  text-wrap: balance;
-  font-weight: 550;
-  letter-spacing: -.04em;
+.actor {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, clamp(274px, 135dvh - 410px, 576px));
+  margin-top: 21px;
 }
-.actor .dialogue::before { left: 21%; background: var(--retro) }
-.actor .dialogue::after { left: 21%; background: var(--poster) }
-.actor .reply { color: #153d3e; background: #d1f7ed; display: block }
-.actor .reply strong { color: #fff; background: #155a56; padding-inline: 4px; white-space: nowrap }
-.actor .dialogue.reply::before, .actor .dialogue.reply::after { left: 59% }
-.actor .reply::after { background: #d1f7ed }
-.actor .studio-art { position: relative; z-index: -1 }
-[data-room="table"] .actor .dialogue { bottom: calc(100% - 61px) }
-[data-room="table"] .actor .dialogue::before, [data-room="table"] .actor .dialogue::after { left: 17% }
-.caption {
-  margin: 0 auto;
-  max-width: 850px;
-  padding: 12px 32px 22px;
-  font-size: clamp(18px, 2vw, 22px);
-  letter-spacing: -.024em;
-  font-weight: 480;
+.screen .dialogue {
+  --tail: 66%;
+  --bright: var(--poster);
+  --ink: var(--retro);
+  position: relative;
+  justify-self: end;
+  left: auto;
+  width: fit-content;
+  max-width: min(100%, 14.5em);
+  min-height: 4.2em;
+  justify-content: center;
   text-align: center;
+  font-size: clamp(15px, 2.5vw, 18px);
+  letter-spacing: -.04em;
+  white-space: normal;
   text-wrap: balance;
-  line-height: 1.38;
 }
-dialog .caption { min-height: 5.7em }
+.screen .reply {
+  --bright: #d1f7ed;
+  --tail: 21%;
+  justify-self: start;
+  color: #153d3e;
+  text-align: left;
+}
+.reply strong { padding: 4px 6px; background: #155a56; color: #fff; font-size: .82em; letter-spacing: 0 }
+[data-room="table"] .dialogue { --tail: 51% }
+[data-room="table"] .reply { --tail: 49% }
+.screen .dialogue::before, .screen .dialogue::after { left: var(--tail) }
+@keyframes answer { from { translate: -5px 9px; scale: .85; opacity: 0 } }
+dialog #studio:not(.still) .reply { transform-origin: var(--tail) bottom; animation: answer .24s 2.6s both }
+.is-paused * { animation-play-state: paused !important }
 .transport { gap: 10px; border-top: 2px solid var(--retro); padding-block: 12px }
 .toggle { color: var(--poster); background: var(--retro) }
 #studio .toggle:hover:enabled { color: white; background: var(--tone) }
@@ -515,161 +513,43 @@ dialog .caption { min-height: 5.7em }
 .track button span { background: var(--tone) }
 .track button[aria-current="step"]::before { background: #f6a68b }
 .counter { font: 600 14px/1 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap }
-.evidence {
-  font: 600 16px/1.28 var(--mono);
-  letter-spacing: -.04em;
-  position: relative;
-}
-.filmstrip, .sample, .assignments > div, .job, .credits figure, .kit figure {
-  background: var(--poster);
-  border: 2px solid var(--retro);
-  box-shadow: 4px 5px var(--retro);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.filmstrip { transform: rotate(3deg); animation: reveal .34s both }
-.filmstrip img, .sample img { width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover }
-.filmstrip figcaption { padding: 10px 14px; border-top: 2px solid var(--retro) }
-.filmstrip time { margin-left: auto }
-.filmstrip figcaption::before { content: ""; width: 10px; height: 10px; margin-right: 9px; background: var(--tone) }
-.circle { position: absolute; top: 0; width: 100%; fill: none; stroke: #ffdb4d; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 500; animation: trace 1.3s 1.4s ease-out both }
-@keyframes trace { from { stroke-dashoffset: 500 } }
-@keyframes reveal { from { opacity: 0; translate: 0 12px } }
-@keyframes arrive { from { scale: .7; translate: -12% 8%; opacity: 0 } 70% { scale: 1.03 } to { scale: 1; opacity: 1 } }
-.assignments, .credits { display: grid; gap: 19px }
-.assignments > div { padding: 17px 14px; gap: 16px; position: relative }
-.assignments b { background: #194f4d; color: white; padding: 6px; white-space: nowrap; font-size: 14px }
-.assignments div:nth-child(2) b { background: #245293 }
-.assignments div:nth-child(3) b { background: #aa3219 }
-.assignments div::after { content: ""; position: absolute; height: 5px; background: #189879; inset: auto 0 0; transform-origin: left }
-@keyframes run-task { from { transform: scaleX(.03) } to { transform: scaleX(1) } }
-dialog .assignments div::after { animation: run-task 3s steps(12) both }
-dialog .assignments div:nth-child(2)::after { animation-duration: 3.8s }
-dialog .assignments div:nth-child(3)::after { animation-delay: 4.2s }
-dialog .assignments > div, dialog .credits figure, dialog .sample, dialog .kit > *, dialog .job { animation: arrive .4s ease-out both }
-dialog .assignments > :nth-child(2), dialog .credits figure:nth-child(2) { animation-delay: .55s }
-dialog .assignments > :nth-child(3) { animation-delay: 2.4s }
-dialog .credits figure:nth-child(3) { animation-delay: 1.2s }
-.comparisons { height: 310px }
-@media (min-width: 716px) {
-  .sample:first-child { display: flex; flex-direction: column-reverse }
-  .sample:first-child figcaption { border-top: none; border-bottom: 2px solid var(--retro) }
-}
-.sample { position: absolute; width: 72%; left: -2%; transform: rotate(-6deg) }
-.sample:nth-child(2) { right: 0; bottom: 0; left: auto; transform: rotate(6deg) }
-.sample figcaption { display: flex; gap: 12px; align-items: center; justify-content: center; border-top: 2px solid var(--retro); padding: 7px 3px }
-.sample figcaption::before { content: "×"; font-size: 1.45em; line-height: .9; color: #c42f13 }
-.kept figcaption::before { content: "✓"; font-size: 1.25em; color: #057858 }
-dialog .sample:nth-child(2), dialog .kit figure:last-child { animation-delay: 2.9s }
-.kit { gap: 2%; justify-content: center }
-.kit figure { width: 48%; text-align: center; padding: 10px 6px 14px }
-.kit figure img, .job img { width: 100%; aspect-ratio: 1.12; object-fit: contain; height: auto; margin-bottom: 9px }
-.kit svg { flex: none; color: var(--tone) }
-dialog .kit > svg { animation-delay: 2.2s }
-.plate { position: relative }
-.kit .plate svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; fill: none; stroke: var(--tone); stroke-width: 10; stroke-dasharray: 500 }
-dialog .plate svg { animation: trace 1.1s 3.5s ease-out both }
-.kit figure:first-child img { filter: contrast(1.8) }
-.parallel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-inline: -4% }
-.job { text-align: center; padding-bottom: 13px; background: #fffefa }
-.job b { display: block; text-align: center; font-size: .88em; color: white; background: #145955; padding: 9px 3px }
-.job + .job b { background: #b53d16 }
-.job img { width: 89%; margin: 12px auto }
-.pan {
-  margin: 12px auto;
-  width: 89%;
-  aspect-ratio: 1.12;
-  display: grid;
-  align-content: center;
-  gap: 2px;
-  grid-template-columns: repeat(5,1fr);
-}
-.pan i {
-  aspect-ratio: 1;
-  background: radial-gradient(ellipse at 27% 30%,#77381e 7%, transparent 9%), radial-gradient(ellipse at 70% 72%, #652c1c 8%,transparent 10%), #9b4d29;
-  border: 2px solid #74341b;
-  box-shadow: inset 0 2px #d47b43, 0 2px #391912;
-  border-radius: 4px;
-}
-.pan i:last-child { background: transparent; border: 2px dashed #c7baa9; box-shadow: none }
-dialog .job:last-child { animation-delay: 1.1s }
-dialog .pan i { animation: arrive .35s ease-out both }
-.credits figure { font-size: 17px; gap: 15px }
-.credits img { width: 30%; aspect-ratio: 1.6; object-fit: cover; border-right: 2px solid var(--retro) }
-.credits figure:first-child img { object-fit: contain; background: #ffe9c2 }
-.is-paused *, .is-paused *::after, .is-paused *::before { animation-play-state: paused !important }
-.still .evidence, .still .evidence *, .still .evidence *::after { animation: none !important }
 main > #studio { display: none }
-main > #studio:target { display: block; margin: 0 auto 32px; width: min(94%, 900px); border: 2px solid var(--retro) }
-main > #studio .actor { padding: 0 }
-main > #studio .actor::after { content: ""; display: block; width: 100%; aspect-ratio: 288/196; background: url(art/desk.svg) center/contain no-repeat }
-main > #studio [data-room="table"] .actor::after { background-image: url(art/table.svg) }
-main > #studio .dialogue { position: relative; bottom: 0; margin-bottom: 20px }
+main > #studio:target { display: block; margin: 0 auto 32px; width: min(94%, 716px); border: 2px solid var(--retro) }
+main > #studio .actor { aspect-ratio: 288/196; background: url(art/desk.svg) center/contain no-repeat }
+main > #studio [data-room="table"] .actor { background-image: url(art/table.svg) }
 main > #studio .enhanced { display: none }
 main > #studio li + li { border-top: 2px solid var(--retro) }
 
-@media (max-width: 900px) {
-  .evidence, .credits figure { font-size: clamp(13px, 1.8vw, 16px) }
-  .actor .dialogue { width: 95%; left: 5%; padding: 10px 12px }
-  .screen { min-height: 340px }
-  .assignments, .credits { gap: 13px }
-  .assignments > div { padding: 12px 8px; gap: 10px }
-  .comparisons { height: 34vw }
-  .sample { width: 74% }
-  .job b { font-size: .8em }
-  .parallel { gap: 10px }
-  .kit svg { width: 20px }
-}
-@media (max-width: 715px) {
-  dialog { width: min(94vw, 470px); max-height: 96dvh; border-radius: 13px; border-width: 2px; box-shadow: 4px 5px #131527 }
-  .show-title { padding: 4px 14px; gap: 1px 10px; display: grid; grid-template-columns: 1fr auto }
-  .show-title h2 { font-size: 18px; align-self: end }
-  .show-title span { font-size: 11px; align-self: start; grid-column: 1 }
-  .exit { grid-column: 2; grid-row: 1/3 }
-  .screen { display: flex; flex-direction: column; justify-content: center; padding: 12px 10px; gap: 9px }
-  .actor { width: clamp(212px, 31dvh, 297px); max-width: 88%; padding-top: 68px }
-  .actor .dialogue { left: -3%; width: 106%; bottom: calc(100% - 57px); text-align: center; font-size: 14px; padding: 7px 9px; line-height: 1.22; letter-spacing: -.04em }
-  [data-room="table"] .actor .dialogue { bottom: calc(100% - 49px) }
-  .actor .dialogue::before, .actor .dialogue::after { left: 31% }
-  .actor .dialogue.reply::before, .actor .dialogue.reply::after { left: 63% }
-  [data-room="table"] .actor .dialogue::before, [data-room="table"] .actor .dialogue::after { left: 25% }
-  .actor .dialogue::before { height: 17px; width: 18px }
-  .actor .dialogue::after { height: 12px; width: 11px }
-  .evidence { display: flex; align-items: center; justify-content: center; height: clamp(130px, 19dvh, 172px); width: 94%; font-size: 13px }
-  .filmstrip.evidence { display: block; transform: none; width: auto; max-width: 94%; aspect-ratio: 16/9 }
-  .filmstrip figcaption { position: absolute; top: 0; inset-inline: 0; padding: 5px 9px; background: #211b29ad; color: #fff9ec; font-size: 11px; border: none }
-  .filmstrip figcaption::before { width: 7px; height: 7px; background: #ff5a2e }
-  .sample { position: static; width: 51%; transform: rotate(-4deg); flex-shrink: 0; margin-top: -28px }
-  .sample:nth-child(2) { transform: rotate(4deg); margin-top: 28px; margin-left: -1% }
-  .sample figcaption { padding: 6px 1px; gap: 5px; font-size: 12px }
-  .sample figcaption::before { font-size: 1.2em }
-  .assignments, .credits { flex-direction: column; gap: 8px }
-  .assignments > div, .credits figure { width: 96%; height: 29%; padding: 4px 7px; gap: 9px; font-size: 13px; border-radius: 6px; box-shadow: 2px 2px var(--retro) }
-  .assignments b { font-size: 12px; padding: 3px 6px }
-  .assignments div::after { height: 3px }
-  .kit figure, .job { padding-bottom: 8px; width: 48%; font-size: 12px }
-  .kit figure img, .job img, .pan { height: clamp(67px, 11dvh, 100px); margin: 4px auto; aspect-ratio: auto; object-fit: contain }
-  .job b { padding: 6px 1px; font-size: 10.5px }
-  .pan { aspect-ratio: 5/4; width: auto; max-width: 86% }
-  .credits figure { padding: 0; gap: 14px }
-  .credits img { height: 100%; width: auto }
-  .caption { font-size: 16px; line-height: 1.33; padding: 11px 18px 14px; text-align: left; text-wrap: pretty }
-  dialog .caption { min-height: 7em }
+@media (max-width: 560px) {
+  dialog { max-height: 96dvh; border-radius: 13px; border-width: 2px; box-shadow: 4px 5px #131527 }
+  .show-title { padding: 4px 14px }
+  .show-title h2 { font-size: 18px }
+  .screen { column-gap: 10px; padding: 20px 12px 12px }
+  .screen .dialogue { font-size: clamp(13px, 3.6vw, 16px); gap: 6px; padding: 8px 9px; min-height: 5.5em }
+  .screen .reply { --tail: 16% }
+  .reply strong { padding: 3px }
+  [data-room="table"] .reply { --tail: 44% }
   .transport { padding: 6px 9px; gap: 0 }
   .counter { font-size: 12px }
   .track { gap: 3px }
   .track button::before, .track button span { height: 6px }
 }
-@media (max-height: 710px) and (max-width: 715px) {
-  .actor { width: 178px; padding-top: 60px }
-  .actor .dialogue { width: 139%; left: -15%; font-size: 13px; bottom: calc(100% - 48px) }
-  .transport { padding-block: 4px }
-  .evidence { height: 124px }
-  .screen { gap: 2px; padding-block: 8px; min-height: auto }
-  .sample { width: min(47%, 134px) }
-  .caption { font-size: 15px; padding-block: 9px }
-}
-@media (max-height: 620px) {
-  .transport { position: sticky; bottom: 0; z-index: 1 }
-  .show-title { position: sticky; top: 0; z-index: 1 }
+@media (max-height: 540px) and (min-width: 520px) {
+  .show-title, .transport { padding-block: 0 }
+  .screen {
+    grid-template-columns: 1fr min(46%, 133dvh - 176px) 1fr;
+    column-gap: 4px;
+    align-items: start;
+    padding: 12px 14px;
+  }
+  .actor { grid-area: 1 / 2; width: 100%; margin: 0 }
+  .screen .dialogue { font-size: clamp(13px, 2vw, 16px); gap: 6px; margin-top: 5%; padding: 9px 8px }
+  .screen .dialogue::before, .screen .dialogue::after {
+    left: 100%;
+    top: 40%;
+    clip-path: polygon(0 0, 100% 100%, 0 78%);
+  }
+  .screen .dialogue::after { margin: 3px 0 0 -1px }
+  .screen .reply::before, .screen .reply::after { left: auto; right: 100%; scale: -1 1 }
+  .screen .reply::after { margin-right: -1px }
 }

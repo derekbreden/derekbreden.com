@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 128" width="334" height="128">
+  <title>The folded newspaper shows the 7 a.m. sailing time. The news website cuts off at the ferry photo.</title>
+  <defs>
+    $ferry
+    <filter id="ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fffbee"/>
+      <stop offset=".93" stop-color="#f5efdd"/>
+      <stop offset=".96" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#b8ad96"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#25251a" flood-opacity=".26"/>
+    </filter>
+    <rect id="copy" width="136" height="96" rx="2" fill="url(#paper)" stroke="#9b927d" stroke-width=".65"/>
+    <clipPath id="screen"><rect width="138" height="81" y="12"/></clipPath>
+  </defs>
+  <path fill="#e1d9c9" d="M0 0h167v128H0z"/>
+  <path fill="#d3e3e4" d="M167 0h167v128H167z"/>
+  <g transform="translate(15 11) rotate(-2 68 52)" filter="url(#shadow)" fill="#2c261e" font-family="Georgia,serif" font-weight="bold">
+    <use href="#copy" transform="translate(1 9) rotate(2 68 48)"/>
+    <use href="#copy" transform="translate(-1 6) rotate(-1 68 48)"/>
+    <use href="#copy" x="1" y="3"/>
+    <use href="#copy"/>
+    <text x="68" y="17" text-anchor="middle" font-size="15" textLength="119" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
+    <path d="M6 21h124m0 2H6" fill="none" stroke="#484337" stroke-width=".8"/>
+    <use href="#hf-bay" transform="translate(6 26) scale(.3875 .36)" filter="url(#ink)"/>
+    <path d="M83 76l42-1-1 12-42 1Z" fill="#ffdb62"/>
+    <text x="12" y="86" font-size="13.5" textLength="110" lengthAdjust="spacingAndGlyphs">First ferry at 7 a.m.</text>
+  </g>
+  <g transform="translate(181.5 12)" filter="url(#shadow)">
+    <rect width="138" height="98" rx="5" fill="#f9faf9" stroke="#aabfc0" stroke-width=".7"/>
+    <g fill="#879797"><circle cx="7" cy="6" r="1.7"/><circle cx="13" cy="6" r="1.7"/><circle cx="19" cy="6" r="1.7"/></g>
+    <rect x="35" y="3" width="75" height="6" rx="2" fill="#e0e8e7"/>
+    <g clip-path="url(#screen)">
+      <path fill="#10434c" d="M0 12h138v22H0z"/>
+      <text x="6" y="27.5" fill="#fffdf2" font-family="Georgia,serif" font-weight="bold" font-size="12.5" textLength="101" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
+      <path d="M119 20h11m-11 3.5h11m-11 3.5h11" stroke="#fffeec" stroke-width="1.35"/>
+      <text x="6" y="51" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#143036" textLength="112" lengthAdjust="spacingAndGlyphs">The ferry returns</text>
+      <use href="#hf-bay" transform="translate(6 56) scale(.394 .35)"/>
+    </g>
+    <rect x="60" y="95" width="18" height="1.6" rx=".8" fill="#839899"/>
+  </g>
+</svg>

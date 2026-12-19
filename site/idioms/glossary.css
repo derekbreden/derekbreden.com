@@ -50,35 +50,93 @@ h1 {
 }
 .mast a { color: var(--muted); text-decoration: none; font-size: .875rem }
 .mast a:hover { text-decoration: underline }
-nav { display: flex; flex-wrap: wrap; gap: 1em; margin-top: 24px }
-article + article { border-top: 1px solid var(--line); margin-top: 3rem }
+article + article { border-top: 1px solid var(--line) }
 .word {
-  display: flex;
-  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: min(38%, 318px) 1fr 40px;
+  grid-template-areas: "picture term toggle" "picture meaning toggle";
+  gap: 7px clamp(16px, 3vw, 36px);
+  padding: 19px 0;
+}
+.word::-webkit-details-marker { display: none }
+.preview {
+  grid-area: picture;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  border-radius: 6px;
+}
+.word h2 {
+  grid-area: term;
+  align-self: end;
+  font: 500 clamp(28px, 3.3vw, 38px)/1.08 var(--serif);
+  letter-spacing: -.045em;
+}
+.definition {
+  grid-area: meaning;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.13rem);
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+  max-width: 48ch;
+}
+.chevron {
+  grid-area: toggle;
+  place-self: center;
+  color: var(--muted);
+}
+.word:is(:hover, :focus-visible) .chevron { color: var(--accent) }
+.word:is(:hover, :focus-visible) dfn {
+  text-decoration: underline;
+  text-underline-offset: .13em;
+  text-decoration-thickness: 1px;
+}
+details[open] .preview { display: none }
+details[open] .chevron { transform: rotate(180deg) }
+details[open] .word {
+  grid-template-columns: 1fr 1fr 40px;
+  grid-template-areas: "term meaning toggle";
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  gap: 12px 20px;
   padding: clamp(26px, 4vw, 46px) 0 clamp(22px, 3.4vw, 38px);
 }
-h2 {
+details[open] h2 {
+  align-self: center;
   font: 500 clamp(38px, 5.4vw, 65px)/1.05 var(--serif);
   letter-spacing: -.05em;
 }
-h2 a {
-  color: var(--muted);
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  vertical-align: middle;
-}
-.word p {
+details[open] .definition {
+  color: var(--ink);
   max-width: 40ch;
   font-size: clamp(1.06rem, 1.9vw, 1.27rem);
   line-height: 1.45;
   text-wrap: pretty;
   letter-spacing: -.018em;
 }
+.entry-actions {
+  display: flex;
+  justify-content: space-between;
+  font-size: .9rem;
+  color: var(--muted);
+  padding: 14px 0;
+}
+.entry-actions :is(button,a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 3px;
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.entry-actions :is(button,a):hover { color: var(--accent) }
 .reading {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -91,18 +149,30 @@ footer {
   font-size: .82rem;
   color: var(--muted);
   padding: 18px 0 28px;
-  margin-top: clamp(36px, 6vw, 72px);
   border-top: 1px solid var(--line);
 }
 @media (min-width: 1144px) { body { padding: 0 46px } }
 @media (min-width: 721px) and (max-height: 880px) {
   .mast { padding: 15px 0 }
-  .word { padding: clamp(15px, 3vh, 24px) 0 }
+  details[open] .word { padding: clamp(15px, 3vh, 24px) 0 }
 }
 @media (max-width: 800px) {
-  .word { display: block }
-  .word p { margin-top: 12px; max-width: 54ch }
+  details[open] .word {
+    grid-template-columns: 1fr 32px;
+    grid-template-areas: "term toggle" "meaning meaning";
+  }
+  details[open] .definition { max-width: 54ch }
   .reading { grid-template-columns: 1fr; gap: 12px; margin-top: 18px }
+}
+@media (max-width: 650px) {
+  .word {
+    grid-template-columns: 1fr 32px;
+    grid-template-areas: "term toggle" "meaning meaning" "picture picture";
+    gap: 7px 10px;
+    padding: 16px 0;
+  }
+  .word h2 { font-size: 27px }
+  .preview { max-width: 360px; margin-top: 5px }
 }
 @media (max-width: 530px) {
   body { padding: 0 16px }
@@ -115,5 +185,5 @@ footer {
   :root { color-scheme: light; print-color-adjust: exact }
   body { padding: 0 }
   article { break-inside: avoid }
-  h2 a, footer, nav { display: none }
+  .chevron, .entry-actions, footer { display: none }
 }

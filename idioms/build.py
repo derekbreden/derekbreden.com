@@ -4,6 +4,7 @@ import json
 from html import escape
 from pathlib import Path
 from string import Template
+from xml.etree import ElementTree
 
 SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parent / "site" / "idioms"
@@ -16,20 +17,37 @@ def render(entry):
     slug = entry["slug"]
     folder = SOURCE / slug
     a, b = entry["interfaces"]
+    assets = {file.stem: file.read_text().strip() for file in folder.glob("*.svg")}
+    preview = Template(assets.pop("preview")).substitute(assets)
+    caption = ElementTree.fromstring(preview).findtext("{*}title")
+    dest = SITE / slug
+    dest.mkdir(exist_ok=True)
+    (dest / "preview.svg").write_text(preview + "\n")
     demo = Template((folder / "demo.html").read_text()).substitute(
-        first=escape(a["name"]), second=escape(b["name"]),
-        **{file.stem: file.read_text().strip() for file in folder.glob("*.svg")}
-    )
+        first=escape(a["name"]), second=escape(b["name"]), **assets)
+    module = f' data-module="./{slug}/demo.js"' if (dest / "demo.js").exists() else ""
+    term = escape(entry["term"])
     return f'''<article id="{slug}" aria-labelledby="{slug}-name">
-  <header class="word">
-    <h2 id="{slug}-name"><dfn>{escape(entry["term"])}</dfn><a href="#{slug}" aria-label="Link to {escape(entry["term"])}"><svg width="20" height="20" aria-hidden="true"><use href="#link"/></svg></a></h2>
-    <p>{escape(entry["definition"])}</p>
-  </header>
+<details{module}>
+  <summary class="word">
+    <h2 id="{slug}-name"><dfn>{term}</dfn></h2>
+    <span class="definition">{escape(entry["definition"])}</span>
+    <img class="preview" src="{slug}/preview.svg" width="334" height="128" loading="lazy"
+         alt="{escape(caption)}">
+    <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </summary>
   {demo.strip()}
   <div class="reading">
     <p>{escape(entry["observation"])}</p>
     <p>{escape(entry["implication"])}</p>
   </div>
+  <div class="entry-actions">
+    <a href="#{slug}" aria-label="Link to {term}"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
+    <button type="button">Collapse <span aria-hidden="true">↑</span></button>
+  </div>
+</details>
 </article>'''
 
 
@@ -37,21 +55,17 @@ def build():
     entries = []
     for path in SOURCE.glob("*/entry.json"):
         slug = path.parent.name
-        entries.append(dict(json.loads(path.read_text()), slug=slug, url=URL + "#" + slug))
+        entries.append(dict(json.loads(path.read_text()), slug=slug, url=URL + "#" + slug,
+                            preview=URL + slug + "/preview.svg"))
     entries.sort(key=lambda entry: entry["term"].casefold())
-    links = "".join(f'<a href="#{e["slug"]}">{escape(e["term"])}</a>' for e in entries)
     styles = []
-    scripts = []
     for entry in entries:
         folder = SITE / entry["slug"]
         if (folder / "demo.css").exists():
             styles.append(f'<link rel="stylesheet" href="{folder.name}/demo.css">')
-        if (folder / "demo.js").exists():
-            scripts.append(f'<script type="module" src="{folder.name}/demo.js"></script>')
     html = Template((SOURCE / "glossary.html").read_text()).substitute(
         definition=escape(DEFINITION), url=URL,
-        contents=f'<nav aria-label="Terms">{links}</nav>' if len(entries) > 1 else "",
-        styles="\n".join(styles), scripts="\n".join(scripts),
+        styles="\n".join(styles),
         articles="\n".join(map(render, entries)),
     )
     data = {"definition": DEFINITION, "url": URL, "entries": entries}

@@ -10,7 +10,8 @@ Derek's definition
 
 Read the [glossary](https://derekbreden.com/idioms/) or search
 [`site/idioms/glossary.json`](../site/idioms/glossary.json) for terms, keywords,
-examples and observations. Each `url` goes directly to the working comparison.
+examples and observations. Each `url` opens the working comparison and `preview`
+links to its thumbnail.
 
 ## Writing an entry
 
@@ -24,12 +25,16 @@ an interface. The same two interfaces can illustrate several different observati
 - Write the term, definition, two interfaces, observation, implication and search words
   in [`entry.json`](above-the-fold/entry.json). Make the comparison understandable from
   the text alone. Check the glossary for an existing entry before adding a term.
+- Draw both examples together in [`preview.svg`](above-the-fold/preview.svg) at 334 × 128.
+  Keep the telling detail legible at a glance. The SVG's `<title>` supplies the alt text.
 - In [`demo.html`](above-the-fold/demo.html), `$first` and `$second` give the interface
-  names. Include a drawing such as `ferry.svg` with `$ferry`. Use `$$` for a literal dollar sign.
+  names. Both the demo and preview can include a shared drawing such as `ferry.svg`
+  with `$ferry`. Use `$$` for a literal dollar sign.
   Keep IDs and form groups distinct across entries.
 - Optional `demo.css` and `demo.js` live in `site/idioms/<term>/`. Scope the styles
-  and interactions to that entry. All assets are local.
+  and interactions to that entry. The script loads when the reader opens the entry.
+  All assets are local.
 
 From the repository root run `python3 idioms/build.py`. It writes the alphabetized
-`site/idioms/index.html` and `site/idioms/glossary.json` together. Commit both with the
-source. The machines serve `site/` from main.
+`site/idioms/index.html`, `site/idioms/glossary.json` and each `site/idioms/<term>/preview.svg`.
+Commit these with the source. The machines serve `site/` from main.

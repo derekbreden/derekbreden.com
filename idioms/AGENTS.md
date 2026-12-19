@@ -25,8 +25,9 @@ an interface. The same two interfaces can illustrate several different observati
 - Write the term, definition, two interfaces, observation, implication and search words
   in [`entry.json`](above-the-fold/entry.json). Make the comparison understandable from
   the text alone. Check the glossary for an existing entry before adding a term.
-- Draw both examples together in [`preview.svg`](above-the-fold/preview.svg) at 334 × 128.
-  Keep the telling detail legible at a glance. The SVG's `<title>` supplies the alt text.
+- Draw [`preview.svg`](above-the-fold/preview.svg) at 334 × 128, one example in each
+  167 × 128 half. Phones stack the left half above the right, so keep the telling
+  detail legible within each half. The SVG's `<title>` supplies the alt text.
 - In [`demo.html`](above-the-fold/demo.html), `$first` and `$second` give the interface
   names. Both the demo and preview can include a shared drawing such as `ferry.svg`
   with `$ferry`. Use `$$` for a literal dollar sign.

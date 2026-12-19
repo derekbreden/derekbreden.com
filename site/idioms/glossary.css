@@ -63,11 +63,20 @@ article + article { border-top: 1px solid var(--line) }
 .word::-webkit-details-marker { display: none }
 .preview {
   grid-area: picture;
-  width: 100%;
-  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: center;
+  overflow: hidden;
   border-radius: 6px;
 }
+.preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 167 / 128;
+  object-fit: cover;
+  object-position: left;
+}
+.preview img + img { object-position: right }
 .word h2 {
   grid-area: term;
   align-self: end;
@@ -164,15 +173,40 @@ footer {
   details[open] .definition { max-width: 54ch }
   .reading { grid-template-columns: 1fr; gap: 12px; margin-top: 18px }
 }
-@media (max-width: 650px) {
-  .word {
-    grid-template-columns: 1fr 32px;
-    grid-template-areas: "term toggle" "meaning meaning" "picture picture";
-    gap: 7px 10px;
-    padding: 16px 0;
+@media screen and (max-width: 720px), screen and (max-width: 960px) and (max-height: 500px) {
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
   }
-  .word h2 { font-size: 27px }
-  .preview { max-width: 360px; margin-top: 5px }
+  article + article { border-top: 0 }
+  article:has(> details[open]) { grid-column: 1 / -1 }
+  details:not([open]) .word {
+    grid-template-columns: 1fr 15px;
+    grid-template-areas: "picture picture" "term toggle";
+    gap: 8px 2px;
+    padding: 14px 0;
+    margin-inline: auto;
+  }
+  .word h2 {
+    font-size: clamp(18px, 5.3vw, 23px);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  details:not([open]) .definition { display: none }
+  details:not([open]) .chevron { width: 16px; height: 16px }
+  @media (max-aspect-ratio: 3/4) {
+    details:not([open]) .word { max-width: 21svh }
+    .word h2 { font-size: clamp(17px, min(5.3vw, 3svh), 23px) }
+    .preview { grid-template-columns: minmax(0, 1fr) }
+  }
+  @media (max-height: 620px) {
+    details:not([open]) .word { padding: 8px 0; row-gap: 5px }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    details:not([open]) .word { max-width: 78svh }
+    .word h2 { font-size: 19px }
+  }
 }
 @media (max-width: 530px) {
   body { padding: 0 16px }
@@ -180,6 +214,14 @@ footer {
   .mast a { font-size: 12px }
   h1 { gap: 7px }
   h1 svg { width: 26px; height: 22px }
+}
+@media (max-width: 345px) {
+  body { padding: 0 11px }
+  h1 { font-size: 19px; gap: 5px }
+  .mast a { font-size: 11px }
+}
+@media (max-height: 620px) {
+  .mast { padding: 7px 0 }
 }
 @media print {
   :root { color-scheme: light; print-color-adjust: exact }

@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
+CYCLE = 6
+OFF, ON, ANSWER, RESET = 42, 62, 67, 95
 INK = "211d1c"
 STEEL = "484442"
 RED = "e03c28"
@@ -83,6 +85,7 @@ def indexed(image):
 class Room:
     def __init__(self, name):
         self.name = name
+        self.is_loop = name == "loop"
         self.layers = []
 
     def cel(self, x=0, y=0, motion=None):
@@ -97,11 +100,21 @@ class Room:
             draw(image, index)
         self.layers.append((images, (key, seconds, cues)))
 
-    def share(self):
+    def idle(self, key, seconds, cues, draw):
+        """Hold incidental movement while Derek talks and Rose reacts."""
+        if self.is_loop:
+            draw(self.cel().image, 0)
+        else:
+            self.poses(key, seconds, cues, draw)
+
+    def still(self):
         still = Image.new("RGBA", SIZE)
         for poses, _ in self.layers:
             still.alpha_composite(poses[0])
-        still = still.resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
+        return still
+
+    def share(self):
+        still = self.still().resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
         social = Image.new("RGB", (1200, 630), "#f7d917")
         social.paste(still, ((1200 - still.width) // 2, (630 - still.height) // 2), still)
         target = OUT.parent / "thumbs" / "studio.png"
@@ -113,7 +126,7 @@ class Room:
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-{name}" viewBox="0 0 288 196">']
         style = []
         for poses, motion in self.layers:
-            left, top, right, bottom = zip(*(pose.getbbox() for pose in poses))
+            left, top, right, bottom = zip(*(bounds for pose in poses if (bounds := pose.getbbox())))
             x, y, r, b = min(left), min(top), max(right), max(bottom)
             w, h = r-x, b-y
             strip = len(poses) > 1
@@ -143,7 +156,6 @@ class Room:
             parts.append(f'<image{cls} x="{x}" y="{y}" width="{w}" height="{image.height}" style="image-rendering:pixelated" href="data:image/png;base64,{src}"/>')
             if strip:
                 parts.append('</svg>')
-        style.append('.is-paused .studio-art image,.studio-art.is-paused image{animation-play-state:paused}')
         style.append('@media(prefers-reduced-motion:reduce){.studio-art image{animation:none!important}}')
         parts.insert(1, '<style>' + ''.join(style) + '</style>')
         parts.append('</svg>')
@@ -251,6 +263,91 @@ def case(room):
     c.line("b58056", -15,-50, -10,-47)
 
 
+def soda_machine(room):
+    """The open bench unit, seen across the end with the loose cables."""
+    c = room.cel(31,126)
+    c.oval("965432", -23,-17, 35,2)
+    c.box(0,0,22,34,22,"d58343","ae5732","613137")
+    c.polygon("66343a", -20,-29,-2,-20,-2,-3,-20,-12,edge=INK)
+    c.line("e59047", -20,-19,-2,-10)
+    c.line("cb7340", -15,-23,-9,-20, w=2)
+    c.line("ffa94d", -14,-24,-10,-22)
+    c.line("ad5e33", 2,-16,18,-24)
+    c.box(0,-21,26,38,4,"96512f","bc6233","723936")
+    c.line("ffe8a2", -25,-36,0,-24,37,-42)
+    c.line("503239", -26,-32,0,-19,23,-30)
+
+    c = room.cel(32,98)
+    # Plinth, open end, back wall and the lip around the top.
+    c.box(0,0,23,31,3,"3e4252","353746","252432")
+    c.polygon("424456", -23,-14,-23,-45,8,-60,8,-29,edge=INK)
+    c.polygon("252639", -20,-17,-20,-43,6,-56,6,-30)
+    c.polygon("313645", 7,-59,30,-48,30,-17,7,-28,edge=INK)
+    c.polygon("161927", 9,-55,27,-46,27,-21,9,-29)
+    c.line("949ba6", -22,-45,8,-60,30,-49)
+    c.line("656976", -21,-44,6,-57)
+    c.line("7e858f", 7,-57,7,-33)
+    c.line("6e6d79", -22,-43,-22,-15)
+    c.line("141625", -20,-16,-2,-7,23,-20)
+    # Controller, headers and wiring.
+    c.polygon("091d2a", -18,-38,1,-47,1,-29,-18,-20,edge=INK)
+    c.polygon("196052", -17,-37,0,-45,0,-30,-17,-22)
+    c.line("65a575", -16,-37,0,-45)
+    c.line("d8e0d0", -15,-37,-2,-43,w=2)
+    c.rect("172633", -13,-34,-10,-30)
+    c.line("b7c58f", -13,-35,-10,-36)
+    c.oval("15262c", -8,-40,-2,-33,edge="769783")
+    c.line("539889", -3,-38,-3,-36)
+    c.line("dbbb63", -8,-32,-3,-34)
+    c.line("111628", -6,-25,-6,-17,-9,-14,-14,-14)
+    c.polygon("121723", 4,-32,11,-45,18,-42,13,-27)
+    c.line("8f9089", 11,-45,18,-42)
+    c.line("70c875", 10,-46,13,-45,w=2)
+    c.line("8c756e", 0,-35,2,-36,4,-44,7,-47,10,-47,12,-45,w=2)
+    c.line("fff1c2", 0,-36,2,-37,4,-45,7,-48,10,-48,12,-46)
+    c.line("bcac8b", -13,-34,-21,-34,-26,-30,-27,-22,-27,-17,-24,-14,-20,-14,w=2)
+    c.line("fff4d3", -14,-35,-21,-35,-26,-31,-28,-24,-28,-18,-25,-15,-21,-15)
+    c.rect("fffbe7", -17,-36,-14,-33)
+    c.line("a7b5b5", -18,-18,-16,-19,-11,-17,-9,-14,-9,-9,w=3)
+    c.line("fff7d9", -18,-19,-16,-20,-11,-18,-9,-15,-9,-10)
+    # The long cover is vertically fluted, with a notch at the top.
+    c.polygon("161b29", -1,0,-1,-34,30,-49,30,-15,edge=INK)
+    for i in range(1,30,2):
+        c.line("444856" if i < 13 else "343949", i,-33-i//2,i,-3-i//2)
+        c.line("676a74" if i < 13 else "555969", i,-33-i//2,i,-29-i//2)
+    c.line("b0aaa0", 0,-34,14,-41)
+    c.line("a19a95", 17,-42,30,-49)
+    c.line("111724", 14,-41,14,-39,16,-40,16,-42)
+    c.line("777b7b", 0,-32,0,-3)
+    c.rect("121520", 3,-11,4,-10)
+    c.line("7d7471", 9,-40,11,-44,14,-46,18,-46,21,-43,22,-36,21,-23,19,-15,15,-7,w=3)
+    c.line("fff0ca", 9,-41,11,-45,14,-47,18,-47,21,-44,22,-37,21,-24,19,-16,15,-8,w=2)
+    c.line("fffbea", 10,-43,14,-47,18,-47,21,-44)
+    c.line("d4c4a3", 15,-8,13,-4,10,1,6,1,-4,-2,-6,-10,w=2)
+    c.line("fff5d5", 15,-9,13,-5,10,0,6,0,-4,-3,-6,-11)
+    c.polygon("e4d3ab", 3,-9,12,-13,14,-12,14,-5,4,0,2,-1,edge=INK)
+    c.line("fffcef", 4,-8,12,-12,w=2)
+    c.line("948e8b", 6,-5,11,-7)
+    c.line("121928", -19,-13,-14,-7,-14,-1,-11,3,-4,6,0,5,4,2)
+
+
+def board_lights(room):
+    c = room.cel(32,98)
+    c.polygon("12614d", -17,-29,-4,-35,-4,-28,-16,-22)
+    c.line("0fae73", -16,-27,-6,-31,w=4)
+    c.line("34f690", -16,-26,-6,-30,w=2)
+    c.oval("1ef9ab", -15,-31,-10,-25)
+    c.oval("38ffdd", -10,-33,-6,-29)
+    c.rect("effffa", -13,-29,-12,-27)
+    c.rect("e7fff8", -8,-32,-7,-31)
+    c.line("257059", -19,-15,-11,-11,-4,-14,w=4)
+    c.line("31e385", -17,-16,-11,-13,-7,-15,w=2)
+    c.line("70ffab", -15,-15,-12,-14)
+    c.line("3db574", -15,-9,-10,-7,w=2)
+    c.line("27b381", 3,-26,3,-23)
+    c.line("129762", 5,-26,5,-24)
+
+
 def desk(room):
     c = room.cel()
     c.polygon("b87751", 80,103, 147,71, 241,114, 155,159)
@@ -285,6 +382,8 @@ def desk(room):
     c.line("ff9454", 180,85, 180,91)
     c.oval("72342c", 178,80, 189,85, edge=INK)
     c.line("ffde91", 179,83, 181,84, 186,84, 188,83)
+    if room.is_loop:
+        return
     c = room.cel(190,66,("steam",2.7,"0%,100%{opacity:0}20%{opacity:.7}45%{transform:translate(1px,-2px)}70%{transform:translate(-1px,-4px);opacity:.4}85%{opacity:0}"))
     c.line("fff6ca", 0,0, -1,-3, 1,-6, 0,-8)
     c.line("fff6ca", 4,-1, 5,-3, 4,-5)
@@ -340,7 +439,10 @@ def laptop(room):
     c.polygon("212537", 125,62, 130,37, 132,35, 172,51, 173,52, 167,79, edge=INK)
     c.line("526477", 131,65, 163,77)
     c.line("a9bbcc", 152,44, 153,44)
-    room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
+    if room.is_loop:
+        room.poses("apps", CYCLE, {0:0, ANSWER:1, RESET:0}, lambda image,i: laptop_app(image,2+i))
+    else:
+        room.poses("apps", 7, {0:0, 21:1, 26:2, 38:3, 65:4, 70:0}, laptop_app)
 
 
 class Display(Cel):
@@ -571,8 +673,9 @@ def face(room, x, y, talking=False):
         stamp(image, x+24, y+brow_y, BROWS)
         stamp(image, x+27, y+eye_y, eyes)
 
-    # Glance between the keys and the screen, or follow the raised print.
-    if talking:
+    if room.is_loop:
+        room.poses("eyes", CYCLE, {0:0, 18:2, 20:0, ON:3, 65:0, 82:2, 84:0}, gaze)
+    elif talking:
         room.poses("eyes", 7, {
             0:0, 13:2, 15:3, 30:0, 39:3, 52:0, 71:2, 73:1, 81:0,
         }, gaze)
@@ -591,7 +694,12 @@ def face(room, x, y, talking=False):
         )[index]
         stamp(image, x+dx, y+dy, mouth)
 
-    # Two phrases, with a beat between them. The reply enters at 2.6 s.
+    if room.is_loop:
+        room.poses("talk", CYCLE, {
+            0:0, 2:1, 4:2, 6:0, 8:3, 10:1, 13:0, 14:2, 16:3, 19:0,
+            22:2, 24:1, 26:0, 27:3, 30:0, 32:1, 34:2, 37:0,
+        }, syllable)
+        return
     room.poses("talk", 7, {
         0:0, 2:1, 4:3, 6:2, 8:0, 10:1, 12:0,
         16:1, 19:0, 21:2, 23:1, 26:0, 28:2, 31:1, 34:0,
@@ -790,9 +898,9 @@ def near_keys(image, lift):
 def typing(room):
     swivel(room)
     shoes(room)
-    room.poses("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
+    room.idle("keys", 1.6, {0:0, 12:1, 28:0, 48:1, 56:0, 78:1, 88:0}, far_keys)
     torso(room,94,63)
-    face(room,93,50)
+    face(room,93,50,talking=room.is_loop)
     c = room.cel(84,118)
     c.polygon("822414",-30,-56,-26,-62,-19,-62,-9,-56,-5,-51,-6,-37,
         -11,-26,-10,-16,-16,-10,-22,-12,-28,-19,-31,-42,edge=INK)
@@ -809,7 +917,7 @@ def typing(room):
     c.line("4c4e66", -12,-17, -1,-24, 7,-19, w=2)
     c.oval(STEEL, -19,-20, -12,-13, edge=INK)
     c.oval("a38477", -17,-18, -15,-16)
-    room.poses("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
+    room.idle("type", 1.6, {0:0, 8:1, 17:0, 35:1, 47:0, 62:1, 75:0, 88:1, 94:0}, near_keys)
 
 
 def printer(room):
@@ -896,10 +1004,13 @@ def printer(room):
     c.oval(INK, 1,-101, 4,-97)
     c.line("ffd474", -4,-105, -3,-107, 1,-110, 4,-110)
     c.line("ff682e", 1,-92, 4,-92, 8,-96)
-    c = room.cel(219,56,("extrude",3.4,
-        "0%,100%{transform:translate(-4px,-2px)}20%{transform:translate(2px,1px);animation-timing-function:steps(2)}"
-        "35%{transform:translate(-2px,-1px)}50%{transform:translate(4px,2px)}"
-        "60%{transform:translate(2px,1px)}70%{transform:translate(4px,2px)}80%{transform:translate(-2px,-1px)}"))
+    if room.is_loop:
+        c = room.cel(219,56)
+    else:
+        c = room.cel(219,56,("extrude",3.4,
+            "0%,100%{transform:translate(-4px,-2px)}20%{transform:translate(2px,1px);animation-timing-function:steps(2)}"
+            "35%{transform:translate(-2px,-1px)}50%{transform:translate(4px,2px)}"
+            "60%{transform:translate(2px,1px)}70%{transform:translate(4px,2px)}80%{transform:translate(-2px,-1px)}"))
     c.polygon("222f44", -5,-7, 4,-3, 4,4, 1,6, -4,3, edge=INK)
     c.line("b3d4c8", -4,-6, 2,-3)
     c.rect("4d5d6a", -3,-3, 1,2)
@@ -926,7 +1037,7 @@ def rose(room, x, y):
         c.line("415166", 31,-14, 38,-15, 45+dx,-23+dy, 47+dx,-28+dy, w=2)
         c.line("768897", 39,-16, 44+dx,-22+dy)
 
-    room.poses("tail", 4, {
+    room.idle("tail", 4, {
         0:0, 5:1, 8:0, 11:2, 14:0, 17:1, 20:0, 23:2, 26:0,
         65:1, 68:0, 72:2, 75:0, 78:1, 82:0,
     }, wag)
@@ -958,7 +1069,19 @@ def rose(room, x, y):
     c.rect("ffc361", 5,-28, 8,-25)
     c.oval("e7923b", 0,-25, 4,-20, edge="482c32")
     c.line("ffe589", 1,-23, 2,-24, 3,-24)
-    # Rose is sitting with her head cocked toward Derek.
+    if not room.is_loop:
+        room.poses("blink", 7, {0:0, 30:1, 32:0, 75:1, 77:0},
+                   lambda image,blink: rose_head(image, x, y, blink))
+
+
+def rose_head(image, x, y, blink=False, lift=0, dark=False):
+    # Keep the collar fixed. Her eyes lead, the muzzle lifts and the ears follow.
+    if lift:
+        c = Cel(image,x,y)
+        c.polygon("202a3d", -14,-30, -11,-42, 10,-44, 16,-32, 9,-28, 0,-27, -9,-28, edge="131725")
+        c.polygon("404d62", -12,-31, -11,-39, -4,-35, 4,-34, 9,-32, 0,-28, -6,-29)
+        c.line("657486", -10,-31, -6,-30, -3,-30)
+    c = Cel(image, x-lift//2, y-2*lift)
     c.polygon("272d41",-20,-44,-14,-50,-7,-53,4,-52,12,-48,18,-42,17,-34,
         10,-28,0,-26,-10,-28,-17,-33,edge="161a28")
     c.polygon("3c4659", -19,-44, -13,-50, -7,-52, 3,-51, 11,-48, 14,-44, 6,-45, 1,-43, -5,-40, -14,-38)
@@ -966,27 +1089,51 @@ def rose(room, x, y):
     c.line("99a7ad", -12,-49, -7,-51, -3,-51)
     c.polygon("151c2c", -20,-45, -23,-43, -24,-36, -21,-32, -17,-31, -15,-36, -15,-45, edge="171723")
     c.line("4a5565", -22,-42, -21,-37)
+    c = Cel(image, x-lift//2+lift, y-2*lift+lift//2)
     c.polygon("141a28", 5,-45, 10,-49, 15,-48, 21,-44, 24,-40, 22,-35, 18,-30, 14,-30, 9,-36, edge="141522")
     c.polygon("313748", 7,-44, 10,-48, 16,-46, 22,-41, 21,-36, 18,-33, 11,-37)
     c.polygon("566174", 8,-46, 11,-47, 16,-45, 20,-41, 15,-42, 10,-41)
-    c.line("6d7e8b", 11,-47, 14,-46, 18,-43)
+    c.line("a9c2d2" if dark else "6d7e8b", 11,-47, 14,-46, 18,-43)
     c.line("131a28", 9,-39, 12,-34, 17,-31)
+    c = Cel(image, x-lift//2, y-2*lift-lift//2)
     c.polygon("182030", -17,-41, -12,-40, -8,-37, -1,-42, 4,-41, 8,-37, 5,-30, -4,-28, -14,-34)
     c.line("77818d", -15,-44, -12,-45, -10,-44)
     c.line("768493", -4,-45, 0,-46, 3,-45)
 
-    def glance(image, blink):
-        c = Cel(image, x, y)
-        for a,b in ((-14,-41),(-2,-42)):
-            if blink:
-                c.line("10151e", a-2,b, a,b+1, a+2,b, w=2)
-            else:
-                c.oval("0a101b", a-2,b-2, a+2,b+3)
-                c.line("bf7951", a-1,b+2, a+1,b+2)
-                c.rect("ffefcb", a-1,b-1, a,b)
+    for a,b in ((-14,-41),(-2,-42)):
+        if blink:
+            c.line("10151e", a-2,b, a,b+1, a+2,b, w=2)
+        else:
+            c.oval("0a101b", a-2,b-2, a+2,b+3)
+            c.line("bf7951", a-1,b+2, a+1,b+2)
+            up = int(lift > 0)
+            c.rect("ffefcb", a-1-up,b-1-up, a-up,b-up)
+            if dark:
+                c.line("ebb88c", a-1,b+2, a,b+2)
+                c.line("ffefcb", a-up,b-1-up, a+1-up,b-1-up)
 
-    room.poses("blink", 7, {0:0, 30:1, 32:0, 75:1, 77:0}, glance)
-    c = room.cel(x,y)
+    if lift >= 2:
+        dx, dy = 2*lift, 3*lift-1
+        c.polygon("131b2b", -18-dx,-34-dy, -4,-34, 2,-31, 0,-27, -10,-26,
+                  -16,-27, -19-dx,-31-dy, edge="0e1420")
+        c.polygon("30394e", -17-dx,-30-dy, -12,-30, -6,-29, 0,-31, -5,-27, -13,-27)
+        c.line("758193", -17-dx,-30-dy, -15,-30, -10,-29)
+        c.polygon("444f63", -19-dx,-37-dy, -16-dx,-38-dy, -14,-38, -9,-38,
+                  -3,-35, -3,-32, -10,-31, -17,-32, -20-dx,-32-dy, edge="11192b")
+        c.line("697889", -17-dx,-37-dy, -15,-36, -11,-37, -8,-36, w=2)
+        c.oval("0b1322", -21-dx,-38-dy, -12-dx,-32-dy)
+        c.line("c1d6e3" if dark else "a0b1c4", -19-dx,-36-dy, -17-dx,-37-dy, -15-dx,-37-dy)
+        c.rect("0d1120", -13,-34, -13,-34)
+        c.rect("0d1120", -10,-33, -10,-33)
+    else:
+        c.x -= lift
+        c.y -= 2*lift
+        pant(c)
+    if dark:
+        moonlight(image, eyes=True)
+
+
+def pant(c):
     c.polygon("090e1d", -17,-35, 1,-35, 0,-29, -7,-26, -14,-27, -18,-31)
     c.polygon("d23c39", -15,-31, -9,-30, -8,-27, -10,-24, -14,-24, -16,-26, edge="261c2b")
     c.line("ff8674", -14,-28, -14,-26, -12,-25, -10,-26)
@@ -1378,18 +1525,80 @@ def nap(room):
     c.rect("111523", 23,-3, 23,-3)
 
 
-def build():
-    room = Room("desk")
+def moonlight(image, eyes=False):
+    # Narrow the value range of the room, leaving Rose's eyes above it.
+    tones = ["060819", "0c1229", "131f3b", "1d2e51", "2a4065", "344e77", "415e89", "527198"]
+    if eyes:
+        tones = ["040717", "0e1a35", "293e65", "3e5a86", "6484ad", "7ba3c6", "abd0ea", "fff3c8"]
+    shade = image.convert("L").point([i // 32 for i in range(256)])
+    shade.putpalette(bytes.fromhex("".join(tones)))
+    shade = shade.convert("RGBA")
+    shade.putalpha(image.getchannel("A"))
+    image.paste(shade, mask=image.getchannel("A").point([0] + [255]*255))
+
+
+def blackout(image):
+    moonlight(image)
+    c = Display(image,133,38)
+    c.polygon("060c1b", 0,0, 37,0, 37,23, 0,23)
+    c.polygon("0d172b", 0,0, 21,0, 4,23, 0,23)
+    c.line("16213a", 25,1, 10,22)
+    c = Cel(image,171,97)
+    c.polygon("080f21", -9,-6, 5,-13, 7,-13, 15,-9, -1,-1)
+    c = Cel(image,239,125)
+    c.polygon("080e1e", -39,-98, -28,-93, -28,-86, -39,-91)
+    c.polygon("080d1d", -33,-88, -5,-74, -5,-36, -33,-50, edge="060819")
+    c.line("111d34", -31,-85, -7,-73, -7,-47, w=2)
+    c.line("15213a", -31,-80, -7,-68)
+    c.polygon("12203b", -31,-56, -22,-60, -6,-52, -6,-47, -12,-44)
+    c.polygon("080f20", -28,-55, -21,-58, -12,-54, -12,-50, -19,-47, -28,-51)
+    c.line("1a2744", -27,-55, -21,-57, -13,-54)
+    c.line("0e1427", -9,-35, -6,-34, w=2)
+
+
+def studio_loop():
+    room = Room("loop")
+    workstation(room)
+    night = room.still()
+    blackout(night)
+    board_lights(room)
+
+    def power(image, off):
+        if off:
+            image.paste(night)
+
+    room.poses("power", CYCLE, {0:0, OFF:1, ON:0}, power)
+
+    def look_up(image, pose):
+        lift, dark = [(0,False), (0,True), (1,True), (2,True), (3,True), (4,True),
+                      (4,False), (3,False), (2,False), (1,False)][pose]
+        rose_head(image,170,153,lift=lift,dark=dark)
+
+    room.poses("rose", CYCLE, {
+        0:0, OFF:1, 46:2, 48:3, 50:4, 52:5, ON:6, 84:7, 86:8, 88:9, 90:0,
+    }, look_up)
+    room.write()
+
+
+def workstation(room):
     floor(room)
     case(room)
-    planter(room,31,110)
+    soda_machine(room)
+    if not room.is_loop:
+        board_lights(room)
     printer(room)
     desk(room)
     typing(room)
     rose(room,170,153)
     ball(room,145,156)
+
+
+def build():
+    room = Room("desk")
+    workstation(room)
     room.write()
     room.share()
+    studio_loop()
 
     room = Room("table")
     floor(room)

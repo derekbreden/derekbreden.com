@@ -74,7 +74,7 @@ def build():
         tabs=(HERE / "art/tabs.svg").read_text().strip(),
         desk=(SITE / "art/desk.svg").read_text().strip(),
         table=(SITE / "art/table.svg").read_text().strip(),
-        studio=(HERE / "studio.html").read_text(),
+        studio=(HERE / "studio.html").read_text().format(loop=(SITE / "art/loop.svg").read_text().strip()),
     )
     (SITE / "index.html").write_text(page)
 

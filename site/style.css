@@ -58,7 +58,6 @@ h1, h2 { font: 400 42px/1.08 var(--display) }
 svg, img { display: block }
 a, button { color: inherit; text-decoration: none; touch-action: manipulation }
 button { border: none; background: none; padding: 0; font: inherit; cursor: pointer }
-button:disabled { cursor: default; opacity: .4 }
 :focus-visible { outline: 3px solid var(--active); outline-offset: 4px }
 ::selection { color: var(--carbon); background: #ffb880 }
 .icons { position: absolute }
@@ -530,135 +529,135 @@ dialog::backdrop { background: #191813ac; backdrop-filter: blur(5px) }
 dialog[open] { animation: open .23s ease-out }
 @keyframes open { from { opacity: 0; transform: translateY(18px) scale(.98) } }
 #studio {
+  --cycle: 6s;
+  --panel: #eeeae0;
   --retro: var(--carbon);
   --poster: #fcfbf7;
   --tone: #d43520;
-  --panel: #eeeae0;
+}
+#studio, .show-title {
   color: var(--retro);
   background: var(--panel);
+  animation: lights var(--cycle) steps(1, end) infinite;
 }
-.show-title, .transport, .track {
+@keyframes lights {
+  0%, 62%, 100% { background-color: var(--panel); color: var(--retro) }
+  42% { background-color: #101629; color: #a1b4d6 }
+}
+.show-title {
+  --panel: var(--gold);
   display: flex;
   align-items: center;
+  border-bottom: 2px solid var(--retro);
+  padding: 7px 22px;
+  gap: 20px;
 }
-.show-title { background: var(--gold); border-bottom: 2px solid var(--retro); padding: 7px 22px; gap: 20px }
 .show-title h2 { font: 400 28px/1.14 var(--display) }
-.exit { margin-left: auto; margin-right: -8px }
-.exit svg, .transport svg { shape-rendering: crispEdges }
-#studio button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 6px }
-#studio .transport button:hover:enabled { color: var(--ink); background: var(--ledge) }
-#studio .exit:hover { color: var(--poster); background: var(--retro) }
+.exit {
+  margin-left: auto;
+  margin-right: -8px;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.exit svg { shape-rendering: crispEdges }
+.exit:hover { color: var(--poster); background: var(--retro) }
 #studio :focus-visible { outline-color: var(--tone); outline-offset: 2px }
-.story { list-style: none; margin: 0; padding: 0 }
-.story li { position: relative; isolation: isolate }
 .screen {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: center;
   column-gap: 18px;
   padding: 28px 5% 20px;
 }
-.screen::before { content: ""; position: absolute; z-index: -1; inset: 0; background-position: center; background-size: 16px 16px; background-image: radial-gradient(circle, #837660 .9px, transparent 1.1px); opacity: .25 }
+.screen::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, #837660 .9px, transparent 1.1px) center/16px 16px;
+  opacity: .14;
+}
 .actor {
-  grid-column: 1 / -1;
+  grid-area: 2 / 1 / 3 / -1;
   justify-self: center;
-  width: min(100%, clamp(274px, 135dvh - 410px, 576px));
+  width: min(100%, clamp(258px, 134dvh - 310px, 576px));
   margin-top: 21px;
 }
 .screen .dialogue {
-  --tail: 66%;
-  padding: 12px 16px;
+  --tail: 73%;
   --bright: var(--poster);
   --ink: var(--retro);
   position: relative;
-  justify-self: end;
   left: auto;
+  justify-self: end;
+  justify-content: center;
   width: fit-content;
   max-width: min(100%, 14.5em);
-  min-height: 4em;
-  justify-content: center;
+  padding: 12px 16px;
   text-align: center;
   font: 560 clamp(16px,2.7vw,20px)/1.28 "Plex Sans", system-ui, sans-serif;
   letter-spacing: -.018em;
   white-space: normal;
   text-wrap: balance;
+  animation: speak var(--cycle) steps(1, end) infinite;
 }
 .screen .reply {
   --bright: #d8ebff;
-  --tail: 21%;
+  --tail: 9%;
+  align-self: end;
+  top: 28px;
   justify-self: start;
   color: #103862;
   text-align: left;
+  animation-name: answer;
 }
 .reply strong { padding: 5px 6px; background: #1d63b8; color: white; font: 400 1em/1 var(--display); letter-spacing: 0; border-radius: 3px }
-[data-room="table"] .dialogue { --tail: 51% }
-[data-room="table"] .reply { --tail: 49% }
 .screen .dialogue::before, .screen .dialogue::after { left: var(--tail) }
-@keyframes answer { from { translate: -5px 9px; scale: .85; opacity: 0 } }
-dialog #studio:not(.still) .reply { transform-origin: var(--tail) bottom; animation: answer .24s 2.6s both }
-#studio .cel-talk { animation-iteration-count: 1 }
-#studio.still .studio-art image { animation: none }
-.is-paused * { animation-play-state: paused !important }
-.transport { gap: 10px; color: var(--ink); background: var(--paper); border-top: 2px solid var(--retro); padding: 12px 22px }
-.toggle { color: white; background: #e03c28; border: 2px solid var(--retro); box-shadow: inset 0 -2px #a52318, 0 2px var(--retro) }
-#studio .transport .toggle:hover:enabled { color: white; background: #b52616 }
-#studio .toggle:active:enabled { translate: 0 2px; box-shadow: none }
-.track { flex: 1; gap: 5px; margin-inline: 9px }
-.back svg { rotate: 180deg }
-#studio .track button { flex: 1; min-width: 0; position: relative }
-.track button::before, .track button span {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 9px;
-  background: var(--ledge);
-  transform-origin: left;
-  border-radius: 1px;
+@keyframes speak {
+  0%, 100% { opacity: 1 }
+  42% { opacity: 0 }
 }
-.track button span { background: var(--ink) }
-.track button[aria-current="step"]::before { background: var(--gold) }
-.counter { font: 600 16px/1 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap }
+@keyframes answer {
+  0%, 95%, 100% { opacity: 0 }
+  67% { opacity: 1 }
+}
+
 main > #studio { display: none }
 main > #studio:target { display: block; margin: 0 auto 32px; width: min(94%, 716px); border: 2px solid var(--retro) }
-main > #studio .actor { aspect-ratio: 288/196; background: url(art/desk.svg) center/contain no-repeat }
-main > #studio [data-room="table"] .actor { background-image: url(art/table.svg) }
 main > #studio .enhanced { display: none }
-main > #studio li + li { border-top: 2px solid var(--retro) }
 
 @media (prefers-color-scheme: dark) {
   #studio { --panel: #34332e; --tone: #ff735c }
   .screen::before { background-image: radial-gradient(circle, #ddd0a3 .9px, transparent 1.1px) }
   .screen .dialogue { --bright: #ece7d9 }
   .screen .reply { --bright: #bcdcff }
-  .track button[aria-current="step"]::before { background: #786922 }
-  .track button[aria-current="step"] span { background: var(--gold) }
 }
 
 @media (max-width: 560px) {
   dialog { max-height: 96dvh; border-radius: 10px; border-width: 2px; box-shadow: 4px 5px var(--carbon) }
   .show-title { padding: 4px 14px }
   .show-title h2 { font-size: 21px }
-  .screen { column-gap: 10px; padding: 20px 12px 12px }
-  .screen .dialogue { font-size: clamp(14px, 4vw, 17px); gap: 7px; padding: 8px; min-height: 5em }
-  .screen .reply { --tail: 16% }
+  .screen { column-gap: 10px; padding: 20px 12px 12px; grid-template-columns: 56fr minmax(124px, 44fr) }
+  .screen .dialogue { --tail: 61%; font-size: clamp(14px, 4vw, 17px); gap: 7px; padding: 8px }
+  .screen .reply { --tail: 5%; top: 14px; gap: 5px; padding-inline: 6px }
   .reply strong { padding: 3px }
-  [data-room="table"] .reply { --tail: 44% }
-  .transport { padding: 8px 9px 10px; gap: 0 }
-  .counter { font-size: 14px }
-  .track { gap: 3px }
-  .track button::before, .track button span { height: 6px }
 }
-@media (max-height: 540px) and (min-width: 560px) {
-  .show-title, .transport { padding-block: 2px }
+@media (max-height: 540px) and (min-width: 480px) {
+  .show-title { padding-block: 2px }
   .screen {
-    grid-template-columns: 1fr min(46%, 133dvh - 176px) 1fr;
+    grid-template-columns: 1fr min(46%, 100% - 248px, 133dvh - 176px) 1fr;
     column-gap: 4px;
     align-items: start;
     padding: 12px 14px;
   }
   .actor { grid-area: 1 / 2; width: 100%; margin: 0 }
-  .screen .dialogue { font-size: clamp(13px, 2vw, 16px); gap: 6px; margin-top: 5%; padding: 9px 8px }
+  .screen .dialogue { font-size: clamp(13px, 2vw, 16px); gap: 5px; margin-top: 5%; padding: 9px 6px }
+  .screen .reply { align-self: start; top: 0 }
   .screen .dialogue::before, .screen .dialogue::after {
     left: 100%;
     top: 40%;

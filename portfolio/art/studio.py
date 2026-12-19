@@ -7,6 +7,7 @@ Rigid objects move in whole pixels. Jointed gestures use a strip of poses.
 
 import base64
 from io import BytesIO
+from math import cos, radians, sin
 from pathlib import Path
 from random import Random
 
@@ -15,7 +16,7 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "site" / "art"
 SIZE = (288, 196)
-CYCLE = 6
+CYCLE = 8
 OFF, ON, ANSWER, RESET = 42, 62, 67, 95
 INK = "211d1c"
 STEEL = "484442"
@@ -95,10 +96,13 @@ class Room:
 
     def poses(self, key, seconds, cues, draw):
         """Each cue selects a whole pose, including the hand and anything it carries."""
-        images = [Image.new("RGBA", SIZE) for _ in range(max(cues.values()) + 1)]
-        for index, image in enumerate(images):
-            draw(image, index)
-        self.layers.append((images, (key, seconds, cues)))
+        poses = sorted(set(cues.values()))
+        frames = {pose: i for i,pose in enumerate(poses)}
+        images = [Image.new("RGBA", SIZE) for _ in poses]
+        for image, pose in zip(images, poses, strict=True):
+            draw(image, pose)
+        strip = {time: frames[pose] for time,pose in cues.items()}
+        self.layers.append((images, (key, seconds, strip)))
 
     def idle(self, key, seconds, cues, draw):
         """Hold incidental movement while Derek talks and Rose reacts."""
@@ -107,14 +111,11 @@ class Room:
         else:
             self.poses(key, seconds, cues, draw)
 
-    def still(self):
+    def share(self):
         still = Image.new("RGBA", SIZE)
         for poses, _ in self.layers:
             still.alpha_composite(poses[0])
-        return still
-
-    def share(self):
-        still = self.still().resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
+        still = still.resize((SIZE[0] * 3, SIZE[1] * 3), Image.Resampling.NEAREST)
         social = Image.new("RGB", (1200, 630), "#f7d917")
         social.paste(still, ((1200 - still.width) // 2, (630 - still.height) // 2), still)
         target = OUT.parent / "thumbs" / "studio.png"
@@ -126,7 +127,7 @@ class Room:
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-{name}" viewBox="0 0 288 196">']
         style = []
         for poses, motion in self.layers:
-            left, top, right, bottom = zip(*(bounds for pose in poses if (bounds := pose.getbbox())))
+            left, top, right, bottom = zip(*(pose.getbbox() for pose in poses))
             x, y, r, b = min(left), min(top), max(right), max(bottom)
             w, h = r-x, b-y
             strip = len(poses) > 1
@@ -331,8 +332,8 @@ def soda_machine(room):
     c.line("121928", -19,-13,-14,-7,-14,-1,-11,3,-4,6,0,5,4,2)
 
 
-def board_lights(room):
-    c = room.cel(32,98)
+def board_lights(image):
+    c = Cel(image,32,98)
     c.polygon("12614d", -17,-29,-4,-35,-4,-28,-16,-22)
     c.line("0fae73", -16,-27,-6,-31,w=4)
     c.line("34f690", -16,-26,-6,-30,w=2)
@@ -674,7 +675,7 @@ def face(room, x, y, talking=False):
         stamp(image, x+27, y+eye_y, eyes)
 
     if room.is_loop:
-        room.poses("eyes", CYCLE, {0:0, 18:2, 20:0, ON:3, 65:0, 82:2, 84:0}, gaze)
+        room.poses("eyes", CYCLE, {0:0, 15:2, 16.5:0, ON:3, 66:0, 85:2, 86.5:0}, gaze)
     elif talking:
         room.poses("eyes", 7, {
             0:0, 13:2, 15:3, 30:0, 39:3, 52:0, 71:2, 73:1, 81:0,
@@ -696,8 +697,8 @@ def face(room, x, y, talking=False):
 
     if room.is_loop:
         room.poses("talk", CYCLE, {
-            0:0, 2:1, 4:2, 6:0, 8:3, 10:1, 13:0, 14:2, 16:3, 19:0,
-            22:2, 24:1, 26:0, 27:3, 30:0, 32:1, 34:2, 37:0,
+            0:0, 3:1, 4:2, 6:0, 8:3, 10:1, 12:2, 14:0, 16:1, 18:0,
+            20:3, 23:1, 24:0, 26:2, 28:1, 29:0, 31:3, 34:1, 35:0,
         }, syllable)
         return
     room.poses("talk", 7, {
@@ -1069,19 +1070,12 @@ def rose(room, x, y):
     c.rect("ffc361", 5,-28, 8,-25)
     c.oval("e7923b", 0,-25, 4,-20, edge="482c32")
     c.line("ffe589", 1,-23, 2,-24, 3,-24)
-    if not room.is_loop:
-        room.poses("blink", 7, {0:0, 30:1, 32:0, 75:1, 77:0},
-                   lambda image,blink: rose_head(image, x, y, blink))
+    room.poses("blink", 7, {0:0, 30:1, 32:0, 75:1, 77:0},
+               lambda image,blink: rose_head(image, x, y, blink))
 
 
-def rose_head(image, x, y, blink=False, lift=0, dark=False):
-    # Keep the collar fixed. Her eyes lead, the muzzle lifts and the ears follow.
-    if lift:
-        c = Cel(image,x,y)
-        c.polygon("202a3d", -14,-30, -11,-42, 10,-44, 16,-32, 9,-28, 0,-27, -9,-28, edge="131725")
-        c.polygon("404d62", -12,-31, -11,-39, -4,-35, 4,-34, 9,-32, 0,-28, -6,-29)
-        c.line("657486", -10,-31, -6,-30, -3,-30)
-    c = Cel(image, x-lift//2, y-2*lift)
+def rose_head(image, x, y, blink):
+    c = Cel(image,x,y)
     c.polygon("272d41",-20,-44,-14,-50,-7,-53,4,-52,12,-48,18,-42,17,-34,
         10,-28,0,-26,-10,-28,-17,-33,edge="161a28")
     c.polygon("3c4659", -19,-44, -13,-50, -7,-52, 3,-51, 11,-48, 14,-44, 6,-45, 1,-43, -5,-40, -14,-38)
@@ -1089,13 +1083,11 @@ def rose_head(image, x, y, blink=False, lift=0, dark=False):
     c.line("99a7ad", -12,-49, -7,-51, -3,-51)
     c.polygon("151c2c", -20,-45, -23,-43, -24,-36, -21,-32, -17,-31, -15,-36, -15,-45, edge="171723")
     c.line("4a5565", -22,-42, -21,-37)
-    c = Cel(image, x-lift//2+lift, y-2*lift+lift//2)
     c.polygon("141a28", 5,-45, 10,-49, 15,-48, 21,-44, 24,-40, 22,-35, 18,-30, 14,-30, 9,-36, edge="141522")
     c.polygon("313748", 7,-44, 10,-48, 16,-46, 22,-41, 21,-36, 18,-33, 11,-37)
     c.polygon("566174", 8,-46, 11,-47, 16,-45, 20,-41, 15,-42, 10,-41)
-    c.line("a9c2d2" if dark else "6d7e8b", 11,-47, 14,-46, 18,-43)
+    c.line("6d7e8b", 11,-47, 14,-46, 18,-43)
     c.line("131a28", 9,-39, 12,-34, 17,-31)
-    c = Cel(image, x-lift//2, y-2*lift-lift//2)
     c.polygon("182030", -17,-41, -12,-40, -8,-37, -1,-42, 4,-41, 8,-37, 5,-30, -4,-28, -14,-34)
     c.line("77818d", -15,-44, -12,-45, -10,-44)
     c.line("768493", -4,-45, 0,-46, 3,-45)
@@ -1106,34 +1098,8 @@ def rose_head(image, x, y, blink=False, lift=0, dark=False):
         else:
             c.oval("0a101b", a-2,b-2, a+2,b+3)
             c.line("bf7951", a-1,b+2, a+1,b+2)
-            up = int(lift > 0)
-            c.rect("ffefcb", a-1-up,b-1-up, a-up,b-up)
-            if dark:
-                c.line("ebb88c", a-1,b+2, a,b+2)
-                c.line("ffefcb", a-up,b-1-up, a+1-up,b-1-up)
+            c.rect("ffefcb", a-1,b-1, a,b)
 
-    if lift >= 2:
-        dx, dy = 2*lift, 3*lift-1
-        c.polygon("131b2b", -18-dx,-34-dy, -4,-34, 2,-31, 0,-27, -10,-26,
-                  -16,-27, -19-dx,-31-dy, edge="0e1420")
-        c.polygon("30394e", -17-dx,-30-dy, -12,-30, -6,-29, 0,-31, -5,-27, -13,-27)
-        c.line("758193", -17-dx,-30-dy, -15,-30, -10,-29)
-        c.polygon("444f63", -19-dx,-37-dy, -16-dx,-38-dy, -14,-38, -9,-38,
-                  -3,-35, -3,-32, -10,-31, -17,-32, -20-dx,-32-dy, edge="11192b")
-        c.line("697889", -17-dx,-37-dy, -15,-36, -11,-37, -8,-36, w=2)
-        c.oval("0b1322", -21-dx,-38-dy, -12-dx,-32-dy)
-        c.line("c1d6e3" if dark else "a0b1c4", -19-dx,-36-dy, -17-dx,-37-dy, -15-dx,-37-dy)
-        c.rect("0d1120", -13,-34, -13,-34)
-        c.rect("0d1120", -10,-33, -10,-33)
-    else:
-        c.x -= lift
-        c.y -= 2*lift
-        pant(c)
-    if dark:
-        moonlight(image, eyes=True)
-
-
-def pant(c):
     c.polygon("090e1d", -17,-35, 1,-35, 0,-29, -7,-26, -14,-27, -18,-31)
     c.polygon("d23c39", -15,-31, -9,-30, -8,-27, -10,-24, -14,-24, -16,-26, edge="261c2b")
     c.line("ff8674", -14,-28, -14,-26, -12,-25, -10,-26)
@@ -1480,8 +1446,7 @@ def camera(room):
     c.rect("ff3622", 18,-47, 19,-46)
 
 
-def nap(room):
-    c = room.cel(90,128)
+def curled_body(c):
     c.oval("aa6849", -31,-18, 36,10)
     c.oval("774646", -23,-8, 28,9)
     c.polygon("202436",-30,-11,-27,-20,-19,-25,-10,-25,2,-20,13,-19,
@@ -1499,46 +1464,129 @@ def nap(room):
     c.line("5e6874", 16,3, 24,4, 27,6)
     c.line("111322", 23,7, 22,5)
     c.line("111322", 26,7, 25,5)
-    c = room.cel(90,128,("dream",4.6,
-        "0%,100%{transform:translateY(0)}32%{transform:translateY(-1px)}"
-        "52%{transform:translateY(-2px)}62%{transform:translateY(-1px)}77%{transform:translateY(0)}"))
+
+
+def collar(c):
     c.polygon("9e2730", -2,-14, 4,-20, 13,-21, 18,-18, 4,-6, -1,-8, edge="252435")
     c.line(RED, -1,-11, 2,-18, 10,-20, w=2)
     c.line(ORANGE, 0,-12, 2,-17, 5,-18)
+
+
+def sleepy_head(c, eyes=0, ear=0):
     c.polygon("1f2538",3,-19,9,-24,20,-25,29,-21,32,-14,31,-9,34,-6,33,-2,26,1,
         16,0,10,-2,3,-9,edge="121725")
     c.polygon("384255", 5,-18, 11,-23, 20,-24, 28,-20, 30,-15, 24,-17, 20,-14, 15,-14, 12,-10, 5,-12)
     c.polygon("636e7a", 10,-21, 17,-23, 23,-22, 27,-19, 20,-20, 15,-18)
     c.line("8d9aa1", 13,-22, 17,-23, 20,-23)
-    c.polygon("171a2c", 10,-21, 15,-19, 16,-12, 10,-4, 5,-3, 0,-8, 1,-16, edge="101421")
-    c.polygon("30374b", 12,-20, 15,-16, 13,-10, 8,-6, 3,-8, 2,-15)
-    c.polygon("50586d", 11,-20, 13,-17, 7,-14, 4,-10, 3,-15)
+    ex, ey = c.points((10,-21))[0]
+    flap = Cel(c.image, ex-10, ey+21+ear)
+    flap.polygon("171a2c", 10,-21, 15,-19, 16,-12, 10,-4, 5,-3, 0,-8, 1,-16, edge="101421")
+    flap.polygon("30374b", 12,-20, 15,-16, 13,-10, 8,-6, 3,-8, 2,-15)
+    flap.polygon("50586d", 11,-20, 13,-17, 7,-14, 4,-10, 3,-15)
     c.line("5d6d80", 17,-12, 19,-14, 22,-14)
     c.line("78818a", 27,-15, 29,-15)
-    c.line("101220", 17,-10, 19,-8, 22,-8, 23,-9, w=2)
-    c.line("0e1320", 27,-11, 28,-10, 30,-10)
+    if eyes:
+        for cx,cy in c.points((20,-9,29,-11)):
+            eye = Cel(c.image,cx,cy)
+            if eyes == 1:
+                eye.line("080e1b", -2,0, 2,0, w=2)
+                eye.line("d69b6a", -1,1, 0,1)
+            else:
+                eye.oval("080e1b", -2,-2, 2,2)
+                eye.line("c8895b", -1,2, 1,2)
+                eye.line("fff1c9", 0,-1, 1,-1)
+                eye.line("7d6352", 0,0, 0,0)
+    else:
+        c.line("101220", 17,-10, 19,-8, 22,-8, 23,-9, w=2)
+        c.line("0e1320", 27,-11, 28,-10, 30,-10)
     c.polygon("3e4659", 18,-5, 22,-7, 26,-9, 32,-8, 36,-4, 34,0, 28,1, 21,0, edge="181a29")
     c.line("607082", 24,-7, 27,-8, 32,-7)
-    c.oval("0c1220", 28,-7, 36,-2)
-    c.line("839198", 31,-6, 34,-6)
+    nose = Cel(c.image, *c.points((32,-4))[0])
+    nose.oval("0c1220", -4,-3, 4,2)
+    nose.line("839198", -1,-2, 2,-2)
     c.rect("111523", 25,-4, 25,-4)
     c.rect("111523", 23,-3, 23,-3)
 
 
-def moonlight(image, eyes=False):
-    # Narrow the value range of the room, leaving Rose's eyes above it.
-    tones = ["060819", "0c1229", "131f3b", "1d2e51", "2a4065", "344e77", "415e89", "527198"]
-    if eyes:
-        tones = ["040717", "0e1a35", "293e65", "3e5a86", "6484ad", "7ba3c6", "abd0ea", "fff3c8"]
-    shade = image.convert("L").point([i // 32 for i in range(256)])
-    shade.putpalette(bytes.fromhex("".join(tones)))
-    shade = shade.convert("RGBA")
-    shade.putalpha(image.getchannel("A"))
-    image.paste(shade, mask=image.getchannel("A").point([0] + [255]*255))
+def nap(room):
+    curled_body(room.cel(90,128))
+    c = room.cel(90,128,("dream",4.6,
+        "0%,100%{transform:translateY(0)}32%{transform:translateY(-1px)}"
+        "52%{transform:translateY(-2px)}62%{transform:translateY(-1px)}77%{transform:translateY(0)}"))
+    collar(c)
+    sleepy_head(c)
 
 
-def blackout(image):
-    moonlight(image)
+class LiftedHead(Cel):
+    """Pitch the whole skull about the base of the ear before snapping to pixels."""
+
+    def __init__(self, image, x, y, lift):
+        super().__init__(image, x-round(lift**2/32), y-lift)
+        angle = radians(lift * 1.2)
+        self.cos, self.sin = cos(angle), sin(angle)
+
+    def points(self, xy):
+        return [(self.x + 12 + round((x-12)*self.cos + (y+16)*self.sin),
+                 self.y - 16 + round((y+16)*self.cos - (x-12)*self.sin))
+                for x,y in zip(xy[::2],xy[1::2],strict=True)]
+
+
+def doze(room):
+    # Face the ball at the desk. The paws stay planted as the neck arches up.
+    body = Image.new("RGBA", (80,64))
+    c = Cel(body,39,50)
+    curled_body(c)
+    c.polygon("161d31", 4,-14, 16,-13, 24,-5, 32,-5, 36,-3, 36,0,
+              34,2, 19,2, 9,1, 4,-4, edge="101526")
+    c.line("434f67", 22,-3, 29,-4, 34,-3, 35,-1)
+    c.line("101423", 31,1, 32,-1)
+    c.polygon("282f44", 1,-16, 14,-18, 21,-11, 22,-4, 29,0, 31,3, 30,6,
+              27,8, 22,8, 18,6, 9,7, 3,5, -1,1, edge="121827")
+    c.polygon("394357", 8,-2, 14,-4, 20,-3, 25,1, 29,2, 29,4, 25,3, 20,4, 15,2)
+    c.line("687889", 15,0, 21,2, 25,1, 28,2)
+    c.line("101625", 24,7, 24,5)
+    c.line("101625", 27,7, 27,5)
+    room.cel().image.alpha_composite(body.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
+
+    def raise_head(image, pose):
+        lift, eyes, ear = pose
+        frame = Image.new("RGBA", body.size)
+        c = Cel(frame,39,50)
+        head = LiftedHead(frame,39,50,lift)
+        back = c.x - head.x
+        c.polygon("242d41", -4,-17, 1-back,-20-lift, 14-back,-22-lift,
+                  25-back,-6-lift, 22,-9, 21,-4, 17,-2, 3,-4)
+        c.polygon("3c495e", 12-back,-8-lift, 24-back,-6-lift, 21,-7, 18,-5,
+                  15,-8, 12,-4, 13,-9)
+        c.line("636f81", 24-back,-6-lift, 20,-9, 19,-6)
+        band = -9 - lift//4
+        c.polygon("962731", -2,band-6, 4,band-10, 21-back,band-6, 21-back,band-2,
+                  13-back,band+2, 8-back,band+2, 1,band-2, edge="151929")
+        c.line(RED, 1,band-5, 6,band-2, 14-back,band, 20-back,band-3, w=2)
+        c.line(ORANGE, 13-back,band-1, 18-back,band-3)
+        c.oval("fcb548", 16-back,band-2, 19-back,band+2, edge="4a3540")
+        c.line("ffec8b", 17-back,band, 18-back,band-1)
+        sleepy_head(head, eyes, ear)
+        image.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (140,94))
+
+    # Lift in pixels, eyelids (closed, half, open), ear lag.
+    room.poses("rose", CYCLE, {
+        0:(0,0,0), 44:(0,1,0), 45:(0,2,0),
+        46:(1,2,0), 46.75:(2,2,0), 47.25:(3,2,0), 47.75:(5,2,1),
+        48.25:(7,2,1), 48.75:(9,2,1), 49.25:(11,2,1), 49.75:(12,2,1),
+        50.25:(13,2,1), 51:(14,2,1), 52:(14,2,0), 53.5:(13,2,0),
+        64:(13,1,0), 64.5:(13,0,0), 65.5:(13,2,0),
+        76:(12,2,0), 77:(11,2,0), 77.75:(10,2,0), 78.5:(9,1,0),
+        79:(8,1,0), 79.5:(7,1,0), 80:(6,0,0), 80.75:(5,0,0),
+        81.5:(4,0,0), 82.25:(3,0,0), 83:(2,0,0), 84:(1,0,0), 85.5:(0,0,0),
+    }, raise_head)
+
+
+def power(image, off):
+    if not off:
+        board_lights(image)
+        return
+
     c = Display(image,133,38)
     c.polygon("060c1b", 0,0, 37,0, 37,23, 0,23)
     c.polygon("0d172b", 0,0, 21,0, 4,23, 0,23)
@@ -1556,41 +1604,21 @@ def blackout(image):
     c.line("0e1427", -9,-35, -6,-34, w=2)
 
 
-def studio_loop():
-    room = Room("loop")
-    workstation(room)
-    night = room.still()
-    blackout(night)
-    board_lights(room)
-
-    def power(image, off):
-        if off:
-            image.paste(night)
-
-    room.poses("power", CYCLE, {0:0, OFF:1, ON:0}, power)
-
-    def look_up(image, pose):
-        lift, dark = [(0,False), (0,True), (1,True), (2,True), (3,True), (4,True),
-                      (4,False), (3,False), (2,False), (1,False)][pose]
-        rose_head(image,170,153,lift=lift,dark=dark)
-
-    room.poses("rose", CYCLE, {
-        0:0, OFF:1, 46:2, 48:3, 50:4, 52:5, ON:6, 84:7, 86:8, 88:9, 90:0,
-    }, look_up)
-    room.write()
-
-
 def workstation(room):
     floor(room)
     case(room)
     soda_machine(room)
     if not room.is_loop:
-        board_lights(room)
+        board_lights(room.cel().image)
     printer(room)
     desk(room)
     typing(room)
-    rose(room,170,153)
-    ball(room,145,156)
+    if room.is_loop:
+        room.poses("power", CYCLE, {0:0, OFF:1, ON:0}, power)
+        doze(room)
+    else:
+        rose(room,170,153)
+    ball(room,136 if room.is_loop else 145,156)
 
 
 def build():
@@ -1598,7 +1626,9 @@ def build():
     workstation(room)
     room.write()
     room.share()
-    studio_loop()
+    room = Room("loop")
+    workstation(room)
+    room.write()
 
     room = Room("table")
     floor(room)

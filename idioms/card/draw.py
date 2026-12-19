@@ -33,3 +33,8 @@ def draw(side, changed):
             card += group(tag(price, birds), "translate(30 154)")
             out += group(card, f"translate({x} 28) rotate({3 if birds else -3} 69 91)")
     return out
+
+
+def thumbnail():
+    return (pair(draw(0, False), draw(1, True)),
+            "The birds move from right to left. Their pointed price tag goes with them.")

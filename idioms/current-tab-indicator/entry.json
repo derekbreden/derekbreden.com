@@ -6,6 +6,7 @@
     {"name": "Schedule that switches immediately", "example": "A gold background marks the day on display. It travels with the dotted outline."}
   ],
   "question": "When the outline reaches Sunday, are you still reading Saturday?",
+  "preview_state": "changed",
   "states": ["Start on Saturday", "Press Right Arrow"],
   "captions": [
     ["Saturday has both an underline and an outline.", "Sunday has the outline, but Saturday keeps the underline and the night market."],

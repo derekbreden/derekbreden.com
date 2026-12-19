@@ -18,15 +18,15 @@
   ],
   "captions": [
     [
-      "The rounded opening cuts through the flagpole.",
-      "A margin keeps the whole flag in view."
+      "The rounded opening cuts off the top of the flagpole.",
+      "The square opening reveals the whole flag and the knob on the pole."
     ],
     [
-      "The square opening reveals the rest of the flag.",
+      "A margin keeps the whole flag inside the rounded frame.",
       "The square corners change the frame alone."
     ]
   ],
-  "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the flag at the bottom.",
+  "observation": "The slide mount has a rounded opening and square outer corners. The editor puts the curve on the outer edge and leaves the photograph square at the corners.",
   "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
   "keywords": [
     "rounding",

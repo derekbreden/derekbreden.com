@@ -12,6 +12,7 @@
     }
   ],
   "question": "Does a filled shape always mean selected?",
+  "preview_state": "changed",
   "states": [
     "Before saving",
     "Save the café"

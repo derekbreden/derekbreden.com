@@ -15,6 +15,7 @@
           "example": "The same ferry story in a browser window that can change height. A yellow clock marks the sailing time in both editions."
         }
       ],
+      "question": "Where can you see the clock?",
       "observation": "In both media, a publisher can plan for what readers will see first. On paper, the ink stays put. A headline that includes 7 a.m. keeps the time in sight on this stack, roll and rack.",
       "implication": "The website can also adapt while you read. Leave the time out of the headline and try the responsive layout. When the window gets too short to show the time below the picture, the site moves it above the picture.",
       "keywords": [
@@ -29,7 +30,8 @@
       ],
       "slug": "above-the-fold",
       "url": "https://derekbreden.com/idioms/#above-the-fold",
-      "preview": "https://derekbreden.com/idioms/above-the-fold/preview.svg"
+      "preview": "https://derekbreden.com/idioms/above-the-fold/preview.svg",
+      "preview_alt": "The yellow clock showing 7 a.m. sits above the newspaper crease. The browser window ends partway through the ferry photo. Scroll down to reach the same clock."
     },
     {
       "term": "Accent color",
@@ -74,43 +76,31 @@
       "slug": "accent-color",
       "url": "https://derekbreden.com/idioms/#accent-color",
       "preview": "https://derekbreden.com/idioms/accent-color/preview.svg",
-      "changed": "https://derekbreden.com/idioms/accent-color/changed.svg"
+      "initial": "https://derekbreden.com/idioms/accent-color/preview.svg",
+      "changed": "https://derekbreden.com/idioms/accent-color/changed.svg",
+      "preview_alt": "The map draws Line 4 in red. A red clock flags a delay on Line 4."
     },
     {
       "term": "Add tab",
       "definition": "A button on a tab strip, often a plus sign, that opens another tab.",
       "interfaces": [
         {
-          "name": "Workbook with a trailing plus",
-          "example": "The plus sits against the last sheet tab."
+          "name": "Sketchbook with a trailing plus",
+          "example": "A blank page opens where the plus was. The plus moves one tab to the right."
         },
         {
-          "name": "Workbook with a fixed plus",
-          "example": "The plus sits at the far end of the strip."
+          "name": "Sketchbook with a fixed plus",
+          "example": "A blank page opens beside the last drawing. The plus stays at the right edge."
         }
       ],
-      "question": "After you add March, can you click the same spot to add April?",
-      "states": [
-        "Two sheets",
-        "Add March"
-      ],
-      "captions": [
-        [
-          "The plus follows Feb.",
-          "Mar occupies the old spot. The plus moves right."
-        ],
-        [
-          "The plus waits at the right edge.",
-          "Mar appears after Feb. The plus stays put."
-        ]
-      ],
-      "observation": "When the plus travels with the tabs, its position tells you where the next sheet will appear. A single glance takes in the last sheet and the button.",
-      "implication": "The fixed plus leaves a gap after the tabs. In return, you can add several sheets in a row without moving the pointer.",
+      "question": "Which plus can you click twice without moving?",
+      "observation": "In the first sketchbook, the new tab takes the place of the plus. A second click in the same spot lands on the page you just opened.",
+      "implication": "A plus that follows the last tab shows you where the next one will go. A plus at the edge lets you open several pages in a row without moving your hand.",
       "keywords": [
         "new tab",
         "plus button",
         "plus sign",
-        "add sheet",
+        "new page",
         "tab strip",
         "adjacent",
         "fixed position",
@@ -119,7 +109,7 @@
       "slug": "add-tab",
       "url": "https://derekbreden.com/idioms/#add-tab",
       "preview": "https://derekbreden.com/idioms/add-tab/preview.svg",
-      "changed": "https://derekbreden.com/idioms/add-tab/changed.svg"
+      "preview_alt": "Two picture tabs become three. The yellow plus moves one place to the right in the first sketchbook and stays at the edge in the second."
     },
     {
       "term": "Axonometric view",
@@ -166,7 +156,9 @@
       "slug": "axonometric-view",
       "url": "https://derekbreden.com/idioms/#axonometric-view",
       "preview": "https://derekbreden.com/idioms/axonometric-view/preview.svg",
-      "changed": "https://derekbreden.com/idioms/axonometric-view/changed.svg"
+      "initial": "https://derekbreden.com/idioms/axonometric-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/axonometric-view/changed.svg",
+      "preview_alt": "Two broad panels support a slatted seat. Four legs support a slatted seat."
     },
     {
       "term": "Back and forward",
@@ -211,7 +203,9 @@
       "slug": "back-and-forward",
       "url": "https://derekbreden.com/idioms/#back-and-forward",
       "preview": "https://derekbreden.com/idioms/back-and-forward/preview.svg",
-      "changed": "https://derekbreden.com/idioms/back-and-forward/changed.svg"
+      "initial": "https://derekbreden.com/idioms/back-and-forward/initial.svg",
+      "changed": "https://derekbreden.com/idioms/back-and-forward/changed.svg",
+      "preview_alt": "From the pie on page 14, Back skips over the cake and returns to rolls on page 9. Previous goes to the cake on page 13."
     },
     {
       "term": "Card",
@@ -256,7 +250,9 @@
       "slug": "card",
       "url": "https://derekbreden.com/idioms/#card",
       "preview": "https://derekbreden.com/idioms/card/preview.svg",
-      "changed": "https://derekbreden.com/idioms/card/changed.svg"
+      "initial": "https://derekbreden.com/idioms/card/initial.svg",
+      "changed": "https://derekbreden.com/idioms/card/changed.svg",
+      "preview_alt": "The birds move from right to left. Their pointed price tag goes with them."
     },
     {
       "term": "Contextual assistant",
@@ -304,7 +300,9 @@
       "slug": "contextual-assistant",
       "url": "https://derekbreden.com/idioms/#contextual-assistant",
       "preview": "https://derekbreden.com/idioms/contextual-assistant/preview.svg",
-      "changed": "https://derekbreden.com/idioms/contextual-assistant/changed.svg"
+      "initial": "https://derekbreden.com/idioms/contextual-assistant/initial.svg",
+      "changed": "https://derekbreden.com/idioms/contextual-assistant/changed.svg",
+      "preview_alt": "The gallery pairs the selected seascape with one artist. The player pairs the flower on the current track with another."
     },
     {
       "term": "Corner badge",
@@ -349,7 +347,9 @@
       "slug": "corner-badge",
       "url": "https://derekbreden.com/idioms/#corner-badge",
       "preview": "https://derekbreden.com/idioms/corner-badge/preview.svg",
-      "changed": "https://derekbreden.com/idioms/corner-badge/changed.svg"
+      "initial": "https://derekbreden.com/idioms/corner-badge/initial.svg",
+      "changed": "https://derekbreden.com/idioms/corner-badge/changed.svg",
+      "preview_alt": "A printer covers the sailboat picture’s upper right corner. A heart marks the same corner of the lighthouse."
     },
     {
       "term": "Corner radius",
@@ -371,15 +371,15 @@
       ],
       "captions": [
         [
-          "The rounded opening cuts through the flagpole.",
-          "A margin keeps the whole flag in view."
+          "The rounded opening cuts off the top of the flagpole.",
+          "The square opening reveals the whole flag and the knob on the pole."
         ],
         [
-          "The square opening reveals the rest of the flag.",
+          "A margin keeps the whole flag inside the rounded frame.",
           "The square corners change the frame alone."
         ]
       ],
-      "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the flag at the bottom.",
+      "observation": "The slide mount has a rounded opening and square outer corners. The editor puts the curve on the outer edge and leaves the photograph square at the corners.",
       "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
       "keywords": [
         "rounding",
@@ -394,7 +394,9 @@
       "slug": "corner-radius",
       "url": "https://derekbreden.com/idioms/#corner-radius",
       "preview": "https://derekbreden.com/idioms/corner-radius/preview.svg",
-      "changed": "https://derekbreden.com/idioms/corner-radius/changed.svg"
+      "initial": "https://derekbreden.com/idioms/corner-radius/preview.svg",
+      "changed": "https://derekbreden.com/idioms/corner-radius/changed.svg",
+      "preview_alt": "The rounded opening cuts off the top of the flagpole. A margin keeps the whole flag inside the rounded frame."
     },
     {
       "term": "Count badge",
@@ -439,8 +441,10 @@
       ],
       "slug": "count-badge",
       "url": "https://derekbreden.com/idioms/#count-badge",
-      "preview": "https://derekbreden.com/idioms/count-badge/preview.svg",
-      "changed": "https://derekbreden.com/idioms/count-badge/changed.svg"
+      "preview": "https://derekbreden.com/idioms/count-badge/changed.svg",
+      "initial": "https://derekbreden.com/idioms/count-badge/preview.svg",
+      "changed": "https://derekbreden.com/idioms/count-badge/changed.svg",
+      "preview_alt": "The first envelope opens. Two dots and a count of 2 remain. The poppy packet shows 50 seeds. The basket still shows 3."
     },
     {
       "term": "Current tab indicator",
@@ -486,8 +490,10 @@
       ],
       "slug": "current-tab-indicator",
       "url": "https://derekbreden.com/idioms/#current-tab-indicator",
-      "preview": "https://derekbreden.com/idioms/current-tab-indicator/preview.svg",
-      "changed": "https://derekbreden.com/idioms/current-tab-indicator/changed.svg"
+      "preview": "https://derekbreden.com/idioms/current-tab-indicator/changed.svg",
+      "initial": "https://derekbreden.com/idioms/current-tab-indicator/preview.svg",
+      "changed": "https://derekbreden.com/idioms/current-tab-indicator/changed.svg",
+      "preview_alt": "Sunday has the outline, but Saturday keeps the underline and the night market. Sunday turns gold. The kite show replaces the night market."
     },
     {
       "term": "Dark theme",
@@ -531,7 +537,9 @@
       "slug": "dark-theme",
       "url": "https://derekbreden.com/idioms/#dark-theme",
       "preview": "https://derekbreden.com/idioms/dark-theme/preview.svg",
-      "changed": "https://derekbreden.com/idioms/dark-theme/changed.svg"
+      "initial": "https://derekbreden.com/idioms/dark-theme/preview.svg",
+      "changed": "https://derekbreden.com/idioms/dark-theme/changed.svg",
+      "preview_alt": "Black dots mark the seven brightest stars. Bright points stand out against navy."
     },
     {
       "term": "Disclosure chevron",
@@ -578,7 +586,9 @@
       "slug": "disclosure-chevron",
       "url": "https://derekbreden.com/idioms/#disclosure-chevron",
       "preview": "https://derekbreden.com/idioms/disclosure-chevron/preview.svg",
-      "changed": "https://derekbreden.com/idioms/disclosure-chevron/changed.svg"
+      "initial": "https://derekbreden.com/idioms/disclosure-chevron/preview.svg",
+      "changed": "https://derekbreden.com/idioms/disclosure-chevron/changed.svg",
+      "preview_alt": "The arrow turns down to three pictures inside the folder. The arrow points up above the camera and the crossed-out flash. The café arrow below still points down."
     },
     {
       "term": "Elevation",
@@ -593,19 +603,19 @@
           "example": "The edge and shadow of a key change when a finger touches it."
         }
       ],
-      "question": "Which key looks pressed?",
+      "question": "What changes beneath the 5?",
       "states": [
-        "At rest",
-        "Press 5"
+        "Press 5",
+        "Release 5"
       ],
       "captions": [
         [
-          "The keycaps cast shadows on the case.",
-          "The middle key drops level with the case."
+          "The middle key sinks into the case. Its front edge disappears.",
+          "The key springs back up. All three front edges are visible."
         ],
         [
-          "The middle key appears as tall as its neighbors.",
-          "A darker face and a shorter shadow suggest movement."
+          "The middle key darkens and its shadow shrinks to a sliver.",
+          "The shadow grows back and the key looks raised again."
         ]
       ],
       "observation": "The desk calculator gives you a change you can feel. In the app, the screen stays flat. A few pixels of shadow tell you how far the key seems to travel.",
@@ -623,7 +633,9 @@
       "slug": "elevation",
       "url": "https://derekbreden.com/idioms/#elevation",
       "preview": "https://derekbreden.com/idioms/elevation/preview.svg",
-      "changed": "https://derekbreden.com/idioms/elevation/changed.svg"
+      "initial": "https://derekbreden.com/idioms/elevation/preview.svg",
+      "changed": "https://derekbreden.com/idioms/elevation/changed.svg",
+      "preview_alt": "The middle key sinks into the case. Its front edge disappears. The middle key darkens and its shadow shrinks to a sliver."
     },
     {
       "term": "Ellipsis",
@@ -667,7 +679,9 @@
       "slug": "ellipsis",
       "url": "https://derekbreden.com/idioms/#ellipsis",
       "preview": "https://derekbreden.com/idioms/ellipsis/preview.svg",
-      "changed": "https://derekbreden.com/idioms/ellipsis/changed.svg"
+      "initial": "https://derekbreden.com/idioms/ellipsis/initial.svg",
+      "changed": "https://derekbreden.com/idioms/ellipsis/changed.svg",
+      "preview_alt": "Three gold dots after Print lead to a choice of copies. The dots after Field stand for the rest of the file name."
     },
     {
       "term": "Empty state",
@@ -713,7 +727,9 @@
       "slug": "empty-state",
       "url": "https://derekbreden.com/idioms/#empty-state",
       "preview": "https://derekbreden.com/idioms/empty-state/preview.svg",
+      "initial": "https://derekbreden.com/idioms/empty-state/preview.svg",
       "changed": "https://derekbreden.com/idioms/empty-state/changed.svg",
+      "preview_alt": "The grid is selected. The plus invites a first photo. The heart is selected. There are no favorites.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -775,7 +791,9 @@
       "slug": "error-state",
       "url": "https://derekbreden.com/idioms/#error-state",
       "preview": "https://derekbreden.com/idioms/error-state/preview.svg",
+      "initial": "https://derekbreden.com/idioms/error-state/preview.svg",
       "changed": "https://derekbreden.com/idioms/error-state/changed.svg",
+      "preview_alt": "An X marks the cloud. A circular arrow offers another try. A warning triangle appears by a crumpled sheet.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -835,7 +853,9 @@
       "slug": "fallback",
       "url": "https://derekbreden.com/idioms/#fallback",
       "preview": "https://derekbreden.com/idioms/fallback/preview.svg",
+      "initial": "https://derekbreden.com/idioms/fallback/initial.svg",
       "changed": "https://derekbreden.com/idioms/fallback/changed.svg",
+      "preview_alt": "The camera switches off. A voice waveform replaces the caller’s picture and the microphone stays on.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -896,11 +916,13 @@
       "slug": "filter-list",
       "url": "https://derekbreden.com/idioms/#filter-list",
       "preview": "https://derekbreden.com/idioms/filter-list/preview.svg",
-      "changed": "https://derekbreden.com/idioms/filter-list/changed.svg"
+      "initial": "https://derekbreden.com/idioms/filter-list/initial.svg",
+      "changed": "https://derekbreden.com/idioms/filter-list/changed.svg",
+      "preview_alt": "Six cups fill the shelves. Select red and only two remain, one striped and one spotted."
     },
     {
       "term": "Fixed aspect ratio",
-      "definition": "A frame keeps the same relationship between its width and height across a collection.",
+      "definition": "A frame keeps its proportions when its size or the picture inside it changes.",
       "interfaces": [
         {
           "name": "Slide sorter",
@@ -908,22 +930,22 @@
         },
         {
           "name": "Photo grid",
-          "example": "The same two photos fill identical rectangular tiles."
+          "example": "The same two photos fill square tiles, cropping their edges."
         }
       ],
-      "question": "What happens to the top of the tower?",
+      "question": "Which view keeps the tip of the tower and the whole sun?",
       "states": [
-        "Matching frames",
+        "Square frames",
         "Match each photo"
       ],
       "captions": [
         [
-          "The mount leaves dark space beside the tower.",
-          "The two mounts follow the outlines of their photographs."
+          "Dark bands fill the gaps beside the tower and above and below the sunset.",
+          "Each mount fits its photograph. The dark bands disappear."
         ],
         [
-          "The tower fills the frame and loses its tip.",
-          "The taller tile shows the whole tower."
+          "The top of the tower and the right edge of the sun fall outside the squares.",
+          "A tall tile restores the roof. A wide one shows the whole sun."
         ]
       ],
       "observation": "A fixed frame makes it easy to line pictures up. The sorter keeps the whole photograph by leaving empty space. The grid fills that space by showing a smaller part of the photograph.",
@@ -931,7 +953,7 @@
       "keywords": [
         "aspect ratio",
         "consistent thumbnail",
-        "4:3",
+        "1:1",
         "picture window",
         "crop",
         "contain",
@@ -942,7 +964,9 @@
       "slug": "fixed-aspect-ratio",
       "url": "https://derekbreden.com/idioms/#fixed-aspect-ratio",
       "preview": "https://derekbreden.com/idioms/fixed-aspect-ratio/preview.svg",
-      "changed": "https://derekbreden.com/idioms/fixed-aspect-ratio/changed.svg"
+      "initial": "https://derekbreden.com/idioms/fixed-aspect-ratio/preview.svg",
+      "changed": "https://derekbreden.com/idioms/fixed-aspect-ratio/changed.svg",
+      "preview_alt": "Dark bands fill the gaps beside the tower and above and below the sunset. The top of the tower and the right edge of the sun fall outside the squares."
     },
     {
       "term": "Grouped buttons",
@@ -988,7 +1012,9 @@
       "slug": "grouped-buttons",
       "url": "https://derekbreden.com/idioms/#grouped-buttons",
       "preview": "https://derekbreden.com/idioms/grouped-buttons/preview.svg",
-      "changed": "https://derekbreden.com/idioms/grouped-buttons/changed.svg"
+      "initial": "https://derekbreden.com/idioms/grouped-buttons/preview.svg",
+      "changed": "https://derekbreden.com/idioms/grouped-buttons/changed.svg",
+      "preview_alt": "Each pair sits in its own rim. A wider gap separates tuning from volume."
     },
     {
       "term": "Icon and label",
@@ -1032,8 +1058,10 @@
       ],
       "slug": "icon-and-label",
       "url": "https://derekbreden.com/idioms/#icon-and-label",
-      "preview": "https://derekbreden.com/idioms/icon-and-label/preview.svg",
-      "changed": "https://derekbreden.com/idioms/icon-and-label/changed.svg"
+      "preview": "https://derekbreden.com/idioms/icon-and-label/changed.svg",
+      "initial": "https://derekbreden.com/idioms/icon-and-label/preview.svg",
+      "changed": "https://derekbreden.com/idioms/icon-and-label/changed.svg",
+      "preview_alt": "A heart goes back to the sender. The boat keeps both sails. The red sail disappears from the sketch."
     },
     {
       "term": "Icon-only button",
@@ -1077,8 +1105,10 @@
       ],
       "slug": "icon-only-button",
       "url": "https://derekbreden.com/idioms/#icon-only-button",
-      "preview": "https://derekbreden.com/idioms/icon-only-button/preview.svg",
-      "changed": "https://derekbreden.com/idioms/icon-only-button/changed.svg"
+      "preview": "https://derekbreden.com/idioms/icon-only-button/changed.svg",
+      "initial": "https://derekbreden.com/idioms/icon-only-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/icon-only-button/changed.svg",
+      "preview_alt": "The star fills and the cyclist joins the mountain film. One star fills and the frown lights up."
     },
     {
       "term": "Image placeholder",
@@ -1125,7 +1155,9 @@
       "slug": "image-placeholder",
       "url": "https://derekbreden.com/idioms/#image-placeholder",
       "preview": "https://derekbreden.com/idioms/image-placeholder/preview.svg",
+      "initial": "https://derekbreden.com/idioms/image-placeholder/preview.svg",
       "changed": "https://derekbreden.com/idioms/image-placeholder/changed.svg",
+      "preview_alt": "A download arrow and a partly filled ring surround the silhouette. A crossed-out picture marks the missing cover.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1191,7 +1223,9 @@
       "slug": "inspector",
       "url": "https://derekbreden.com/idioms/#inspector",
       "preview": "https://derekbreden.com/idioms/inspector/preview.svg",
-      "changed": "https://derekbreden.com/idioms/inspector/changed.svg"
+      "initial": "https://derekbreden.com/idioms/inspector/preview.svg",
+      "changed": "https://derekbreden.com/idioms/inspector/changed.svg",
+      "preview_alt": "The inspector shows the chair and its short bar. Both height bars are visible. The chair’s label is lit."
     },
     {
       "term": "Label–value pair",
@@ -1237,7 +1271,9 @@
       "slug": "label-value-pair",
       "url": "https://derekbreden.com/idioms/#label-value-pair",
       "preview": "https://derekbreden.com/idioms/label-value-pair/preview.svg",
-      "changed": "https://derekbreden.com/idioms/label-value-pair/changed.svg"
+      "initial": "https://derekbreden.com/idioms/label-value-pair/preview.svg",
+      "changed": "https://derekbreden.com/idioms/label-value-pair/changed.svg",
+      "preview_alt": "Each symbol goes with one reading. Each symbol goes with a whole column."
     },
     {
       "term": "Line wrapping",
@@ -1282,7 +1318,9 @@
       "slug": "line-wrapping",
       "url": "https://derekbreden.com/idioms/#line-wrapping",
       "preview": "https://derekbreden.com/idioms/line-wrapping/preview.svg",
-      "changed": "https://derekbreden.com/idioms/line-wrapping/changed.svg"
+      "initial": "https://derekbreden.com/idioms/line-wrapping/initial.svg",
+      "changed": "https://derekbreden.com/idioms/line-wrapping/changed.svg",
+      "preview_alt": "The trail name ends in dots on one line. A second line makes room for South and its compass arrow."
     },
     {
       "term": "Loading indicator",
@@ -1330,7 +1368,9 @@
       "slug": "loading-indicator",
       "url": "https://derekbreden.com/idioms/#loading-indicator",
       "preview": "https://derekbreden.com/idioms/loading-indicator/preview.svg",
+      "initial": "https://derekbreden.com/idioms/loading-indicator/preview.svg",
       "changed": "https://derekbreden.com/idioms/loading-indicator/changed.svg",
+      "preview_alt": "A spinner appears in place of the camera view. A bar shows 60% under the 8:15 photo of a puffin.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1398,7 +1438,9 @@
       "slug": "loading-placeholder",
       "url": "https://derekbreden.com/idioms/#loading-placeholder",
       "preview": "https://derekbreden.com/idioms/loading-placeholder/preview.svg",
+      "initial": "https://derekbreden.com/idioms/loading-placeholder/initial.svg",
       "changed": "https://derekbreden.com/idioms/loading-placeholder/changed.svg",
+      "preview_alt": "A blurred sunset sharpens into an album cover. A gray square and bar become a small cover and waveform.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1466,7 +1508,9 @@
       "slug": "loading-state",
       "url": "https://derekbreden.com/idioms/#loading-state",
       "preview": "https://derekbreden.com/idioms/loading-state/preview.svg",
+      "initial": "https://derekbreden.com/idioms/loading-state/initial.svg",
       "changed": "https://derekbreden.com/idioms/loading-state/changed.svg",
+      "preview_alt": "The gray stamp stays put. A spinner gives way to a crossed-out picture when the search finds no scan.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1533,7 +1577,9 @@
       "slug": "menu-button",
       "url": "https://derekbreden.com/idioms/#menu-button",
       "preview": "https://derekbreden.com/idioms/menu-button/preview.svg",
-      "changed": "https://derekbreden.com/idioms/menu-button/changed.svg"
+      "initial": "https://derekbreden.com/idioms/menu-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/menu-button/changed.svg",
+      "preview_alt": "The checked star matches the one on the button. Three commands appear below the dots."
     },
     {
       "term": "Middot separator",
@@ -1578,7 +1624,9 @@
       "slug": "middot-separator",
       "url": "https://derekbreden.com/idioms/#middot-separator",
       "preview": "https://derekbreden.com/idioms/middot-separator/preview.svg",
-      "changed": "https://derekbreden.com/idioms/middot-separator/changed.svg"
+      "initial": "https://derekbreden.com/idioms/middot-separator/initial.svg",
+      "changed": "https://derekbreden.com/idioms/middot-separator/changed.svg",
+      "preview_alt": "Two centered dots separate the pin, seat and clock on the ticket. The listing has no seat, so one dot separates the clock and pin."
     },
     {
       "term": "Monospaced type",
@@ -1608,7 +1656,7 @@
           "The names and codes take as much room as the letters need."
         ]
       ],
-      "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",
+      "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together take up about as much room as one W.",
       "implication": "If the position of a letter tells you something, an invisible grid can help you read a whole column of codes. For a list of names, that grid can use up room you need for longer words.",
       "keywords": [
         "fixed width",
@@ -1623,7 +1671,9 @@
       "slug": "monospaced-type",
       "url": "https://derekbreden.com/idioms/#monospaced-type",
       "preview": "https://derekbreden.com/idioms/monospaced-type/preview.svg",
-      "changed": "https://derekbreden.com/idioms/monospaced-type/changed.svg"
+      "initial": "https://derekbreden.com/idioms/monospaced-type/preview.svg",
+      "changed": "https://derekbreden.com/idioms/monospaced-type/changed.svg",
+      "preview_alt": "The three hyphens sit in one column. Three letters can push the hyphen to three different places."
     },
     {
       "term": "Navigation sidebar",
@@ -1631,11 +1681,11 @@
       "interfaces": [
         {
           "name": "Aquarium kiosk",
-          "example": "A list of habitats stays on the left as visitors explore the animals in each tank."
+          "example": "A fish, a crab and a frog mark three habitats in a column on the left."
         },
         {
           "name": "Pocket field guide",
-          "example": "Tabs along the right edge of a book lead to groups of species by habitat."
+          "example": "The same three animals mark tabs along the right edge of a book."
         }
       ],
       "observation": "Go from reef to shore and the fish gives way to a crab. In both guides you can still see the way back to the reef without returning to a contents page.",
@@ -1657,18 +1707,20 @@
       ],
       "captions": [
         [
-          "Reef lights up to the left of a fish.",
-          "Shore lights up. Reef stays within reach above it."
+          "The fish button lights up beside the reef tank.",
+          "The crab button lights up. The fish is still one button above it."
         ],
         [
-          "The Reef tab meets the page with the fish.",
-          "A crab fills the Shore page. The same three tabs show."
+          "The fish tab meets the page with the reef fish.",
+          "The crab tab meets the new page. The fish tab still sticks out above it."
         ]
       ],
       "slug": "navigation-sidebar",
       "url": "https://derekbreden.com/idioms/#navigation-sidebar",
       "preview": "https://derekbreden.com/idioms/navigation-sidebar/preview.svg",
-      "changed": "https://derekbreden.com/idioms/navigation-sidebar/changed.svg"
+      "initial": "https://derekbreden.com/idioms/navigation-sidebar/initial.svg",
+      "changed": "https://derekbreden.com/idioms/navigation-sidebar/changed.svg",
+      "preview_alt": "A fish is selected in the kiosk’s left column. A crab is selected in the field guide’s right tabs."
     },
     {
       "term": "No preview",
@@ -1717,7 +1769,9 @@
       "slug": "no-preview",
       "url": "https://derekbreden.com/idioms/#no-preview",
       "preview": "https://derekbreden.com/idioms/no-preview/preview.svg",
+      "initial": "https://derekbreden.com/idioms/no-preview/preview.svg",
       "changed": "https://derekbreden.com/idioms/no-preview/changed.svg",
+      "preview_alt": "A camera with a plus sign sits on the empty portrait frame. A padlock covers the top print.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1777,7 +1831,9 @@
       "slug": "number-formatting",
       "url": "https://derekbreden.com/idioms/#number-formatting",
       "preview": "https://derekbreden.com/idioms/number-formatting/preview.svg",
-      "changed": "https://derekbreden.com/idioms/number-formatting/changed.svg"
+      "initial": "https://derekbreden.com/idioms/number-formatting/initial.svg",
+      "changed": "https://derekbreden.com/idioms/number-formatting/changed.svg",
+      "preview_alt": "The counter goes from 999 to 1,000, gaining a comma. The crate labels go from 0999 to 1000, keeping four digits."
     },
     {
       "term": "Outline icon",
@@ -1820,8 +1876,10 @@
       ],
       "slug": "outline-icon",
       "url": "https://derekbreden.com/idioms/#outline-icon",
-      "preview": "https://derekbreden.com/idioms/outline-icon/preview.svg",
-      "changed": "https://derekbreden.com/idioms/outline-icon/changed.svg"
+      "preview": "https://derekbreden.com/idioms/outline-icon/changed.svg",
+      "initial": "https://derekbreden.com/idioms/outline-icon/preview.svg",
+      "changed": "https://derekbreden.com/idioms/outline-icon/changed.svg",
+      "preview_alt": "The bookmark fills in. The cup keeps its shape. A ring marks the saved location."
     },
     {
       "term": "Pill button",
@@ -1864,8 +1922,10 @@
       ],
       "slug": "pill-button",
       "url": "https://derekbreden.com/idioms/#pill-button",
-      "preview": "https://derekbreden.com/idioms/pill-button/preview.svg",
-      "changed": "https://derekbreden.com/idioms/pill-button/changed.svg"
+      "preview": "https://derekbreden.com/idioms/pill-button/changed.svg",
+      "initial": "https://derekbreden.com/idioms/pill-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/pill-button/changed.svg",
+      "preview_alt": "The middle grows to fit “Play North Wind”. The title appears in the remote’s display. The key stays round."
     },
     {
       "term": "Pinned actions",
@@ -1911,7 +1971,9 @@
       "slug": "pinned-actions",
       "url": "https://derekbreden.com/idioms/#pinned-actions",
       "preview": "https://derekbreden.com/idioms/pinned-actions/preview.svg",
-      "changed": "https://derekbreden.com/idioms/pinned-actions/changed.svg"
+      "initial": "https://derekbreden.com/idioms/pinned-actions/initial.svg",
+      "changed": "https://derekbreden.com/idioms/pinned-actions/changed.svg",
+      "preview_alt": "The cherries scroll from the bottom of the queue to the top. Pause and both skip buttons stay in the same place."
     },
     {
       "term": "Placeholder",
@@ -1957,7 +2019,9 @@
       "slug": "placeholder",
       "url": "https://derekbreden.com/idioms/#placeholder",
       "preview": "https://derekbreden.com/idioms/placeholder/preview.svg",
+      "initial": "https://derekbreden.com/idioms/placeholder/preview.svg",
       "changed": "https://derekbreden.com/idioms/placeholder/changed.svg",
+      "preview_alt": "The outline gives away the shape of the missing tool. One circle has a silhouette instead of a face.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -1980,26 +2044,26 @@
       "interfaces": [
         {
           "name": "Audio mixer",
-          "example": "An up arrow in a bottom strip opens a panel for the current output."
+          "example": "An up arrow on the speaker button opens a volume panel."
         },
         {
           "name": "Transit map",
-          "example": "Choosing a stop opens a departure panel above its pin."
+          "example": "Choosing a stop opens a departure panel above it."
         }
       ],
-      "question": "What tells you which thing the panel belongs to?",
+      "question": "Which stop do the departure times belong to?",
       "states": [
-        "At rest",
-        "Open panels"
+        "Panels open",
+        "Panels closed"
       ],
       "captions": [
         [
-          "A small arrow points up beside Speakers.",
-          "A volume control points back to the speaker button."
+          "The volume panel points to the speaker button.",
+          "The button’s arrow still points up toward the space the panel occupied."
         ],
         [
-          "The map shows two nearby stops.",
-          "The point of the departure panel lands on the lower stop."
+          "The panel sits above both stops. Its tip points to the one on the left.",
+          "Both stops look alike again."
         ]
       ],
       "observation": "The mixer has room above the button. Its arrow can point there even before the panel opens. The map uses the point on the panel itself to tell two nearby stops apart.",
@@ -2017,7 +2081,9 @@
       "slug": "popover",
       "url": "https://derekbreden.com/idioms/#popover",
       "preview": "https://derekbreden.com/idioms/popover/preview.svg",
-      "changed": "https://derekbreden.com/idioms/popover/changed.svg"
+      "initial": "https://derekbreden.com/idioms/popover/preview.svg",
+      "changed": "https://derekbreden.com/idioms/popover/changed.svg",
+      "preview_alt": "The volume panel points to the speaker button. The panel sits above both stops. Its tip points to the one on the left."
     },
     {
       "term": "Primary action button",
@@ -2063,7 +2129,9 @@
       "slug": "primary-action-button",
       "url": "https://derekbreden.com/idioms/#primary-action-button",
       "preview": "https://derekbreden.com/idioms/primary-action-button/preview.svg",
-      "changed": "https://derekbreden.com/idioms/primary-action-button/changed.svg"
+      "initial": "https://derekbreden.com/idioms/primary-action-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/primary-action-button/changed.svg",
+      "preview_alt": "The printer has a larger, brighter key than the camera. Only the printer gets a solid blue button."
     },
     {
       "term": "Progressive disclosure",
@@ -2109,7 +2177,9 @@
       "slug": "progressive-disclosure",
       "url": "https://derekbreden.com/idioms/#progressive-disclosure",
       "preview": "https://derekbreden.com/idioms/progressive-disclosure/preview.svg",
-      "changed": "https://derekbreden.com/idioms/progressive-disclosure/changed.svg"
+      "initial": "https://derekbreden.com/idioms/progressive-disclosure/initial.svg",
+      "changed": "https://derekbreden.com/idioms/progressive-disclosure/changed.svg",
+      "preview_alt": "Choosing the tiny sliders under the pointer reveals two full-size controls beneath the picture."
     },
     {
       "term": "Proximity",
@@ -2154,7 +2224,9 @@
       "slug": "proximity",
       "url": "https://derekbreden.com/idioms/#proximity",
       "preview": "https://derekbreden.com/idioms/proximity/preview.svg",
-      "changed": "https://derekbreden.com/idioms/proximity/changed.svg"
+      "initial": "https://derekbreden.com/idioms/proximity/preview.svg",
+      "changed": "https://derekbreden.com/idioms/proximity/changed.svg",
+      "preview_alt": "The heart sits next to the burger. The arrow sits just below the trees."
     },
     {
       "term": "Redundant cues",
@@ -2199,7 +2271,9 @@
       "slug": "redundant-cues",
       "url": "https://derekbreden.com/idioms/#redundant-cues",
       "preview": "https://derekbreden.com/idioms/redundant-cues/preview.svg",
-      "changed": "https://derekbreden.com/idioms/redundant-cues/changed.svg"
+      "initial": "https://derekbreden.com/idioms/redundant-cues/preview.svg",
+      "changed": "https://derekbreden.com/idioms/redundant-cues/changed.svg",
+      "preview_alt": "A red cross marks Birch. A green check marks Ridge. Court 1 is red and Court 2 is green."
     },
     {
       "term": "Scale to fit",
@@ -2245,7 +2319,9 @@
       "slug": "scale-to-fit",
       "url": "https://derekbreden.com/idioms/#scale-to-fit",
       "preview": "https://derekbreden.com/idioms/scale-to-fit/preview.svg",
-      "changed": "https://derekbreden.com/idioms/scale-to-fit/changed.svg"
+      "initial": "https://derekbreden.com/idioms/scale-to-fit/initial.svg",
+      "changed": "https://derekbreden.com/idioms/scale-to-fit/changed.svg",
+      "preview_alt": "The orange butterfly starts half as wide as the blue one. Fitted to separate frames, they look the same size."
     },
     {
       "term": "Scope selector",
@@ -2291,7 +2367,9 @@
       "slug": "scope-selector",
       "url": "https://derekbreden.com/idioms/#scope-selector",
       "preview": "https://derekbreden.com/idioms/scope-selector/preview.svg",
-      "changed": "https://derekbreden.com/idioms/scope-selector/changed.svg"
+      "initial": "https://derekbreden.com/idioms/scope-selector/initial.svg",
+      "changed": "https://derekbreden.com/idioms/scope-selector/changed.svg",
+      "preview_alt": "The moon stays in the search box. Switching folders changes the results from a moonlit railway to a moonlit sea."
     },
     {
       "term": "Scroll cue",
@@ -2338,7 +2416,9 @@
       "slug": "scroll-cue",
       "url": "https://derekbreden.com/idioms/#scroll-cue",
       "preview": "https://derekbreden.com/idioms/scroll-cue/preview.svg",
-      "changed": "https://derekbreden.com/idioms/scroll-cue/changed.svg"
+      "initial": "https://derekbreden.com/idioms/scroll-cue/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scroll-cue/changed.svg",
+      "preview_alt": "A red fruit peeks up from below the lemon. A red fruit appears at the right edge."
     },
     {
       "term": "Scrollbar",
@@ -2383,8 +2463,10 @@
       ],
       "slug": "scrollbar",
       "url": "https://derekbreden.com/idioms/#scrollbar",
-      "preview": "https://derekbreden.com/idioms/scrollbar/preview.svg",
-      "changed": "https://derekbreden.com/idioms/scrollbar/changed.svg"
+      "preview": "https://derekbreden.com/idioms/scrollbar/changed.svg",
+      "initial": "https://derekbreden.com/idioms/scrollbar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scrollbar/changed.svg",
+      "preview_alt": "Songs 4–6 bring the handle to the bottom. Songs 4–6 leave most of the track below the handle."
     },
     {
       "term": "Secondary identifier",
@@ -2431,7 +2513,9 @@
       "slug": "secondary-identifier",
       "url": "https://derekbreden.com/idioms/#secondary-identifier",
       "preview": "https://derekbreden.com/idioms/secondary-identifier/preview.svg",
-      "changed": "https://derekbreden.com/idioms/secondary-identifier/changed.svg"
+      "initial": "https://derekbreden.com/idioms/secondary-identifier/preview.svg",
+      "changed": "https://derekbreden.com/idioms/secondary-identifier/changed.svg",
+      "preview_alt": "The left tag has a fox and C-71. The right has an owl and C-17. The owl goes with the hill. The fox goes with the lake."
     },
     {
       "term": "Secondary text",
@@ -2476,7 +2560,9 @@
       "slug": "secondary-text",
       "url": "https://derekbreden.com/idioms/#secondary-text",
       "preview": "https://derekbreden.com/idioms/secondary-text/preview.svg",
-      "changed": "https://derekbreden.com/idioms/secondary-text/changed.svg"
+      "initial": "https://derekbreden.com/idioms/secondary-text/preview.svg",
+      "changed": "https://derekbreden.com/idioms/secondary-text/changed.svg",
+      "preview_alt": "The sailboat and whale tail covers share a title. The dates below it differ. The speaker is active. The headphones are dim."
     },
     {
       "term": "Section divider",
@@ -2522,7 +2608,9 @@
       "slug": "section-divider",
       "url": "https://derekbreden.com/idioms/#section-divider",
       "preview": "https://derekbreden.com/idioms/section-divider/preview.svg",
-      "changed": "https://derekbreden.com/idioms/section-divider/changed.svg"
+      "initial": "https://derekbreden.com/idioms/section-divider/preview.svg",
+      "changed": "https://derekbreden.com/idioms/section-divider/changed.svg",
+      "preview_alt": "The bar leaves the apple with the carrot. The apple is below the line, in the pink bag’s group."
     },
     {
       "term": "Section heading",
@@ -2567,7 +2655,9 @@
       "slug": "section-heading",
       "url": "https://derekbreden.com/idioms/#section-heading",
       "preview": "https://derekbreden.com/idioms/section-heading/preview.svg",
-      "changed": "https://derekbreden.com/idioms/section-heading/changed.svg"
+      "initial": "https://derekbreden.com/idioms/section-heading/preview.svg",
+      "changed": "https://derekbreden.com/idioms/section-heading/changed.svg",
+      "preview_alt": "Each cup above the flavors gives the temperature for its column. Both groups repeat the cup on each order button."
     },
     {
       "term": "Segmented control",
@@ -2611,24 +2701,26 @@
       ],
       "slug": "segmented-control",
       "url": "https://derekbreden.com/idioms/#segmented-control",
-      "preview": "https://derekbreden.com/idioms/segmented-control/preview.svg",
-      "changed": "https://derekbreden.com/idioms/segmented-control/changed.svg"
+      "preview": "https://derekbreden.com/idioms/segmented-control/changed.svg",
+      "initial": "https://derekbreden.com/idioms/segmented-control/preview.svg",
+      "changed": "https://derekbreden.com/idioms/segmented-control/changed.svg",
+      "preview_alt": "The grid stays selected. The cactus appears in the first tile. The slide advances to a sailboat. Both keys spring back."
     },
     {
       "term": "Selection highlight",
-      "definition": "A visible change to one choice that shows where you are in a list or map.",
+      "definition": "A visible change that singles out the current choice in a list or map.",
       "interfaces": [
         {
           "name": "Museum guide",
-          "example": "A band of color follows the current floor in a museum’s digital guide."
+          "example": "A band of color marks the gallery you’re viewing. A visitor icon marks the floor you’re standing on."
         },
         {
           "name": "Elevator display",
-          "example": "A lamp above the doors lights the number of the floor the car has reached."
+          "example": "A lamp beside the elevator shaft lights the number of the floor the car has reached."
         }
       ],
-      "observation": "The guide moves a colored band from Fossils to Space. In the elevator a different numeral lights up. In both cases the other floors keep their places.",
-      "implication": "On the guide you can look at Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.",
+      "observation": "Both displays light up 3. In the guide the visitor stays beside 2. In the elevator the visitor travels with the light.",
+      "implication": "You can preview Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.",
       "keywords": [
         "current location",
         "active row",
@@ -2646,18 +2738,20 @@
       ],
       "captions": [
         [
-          "Floor 2 is highlighted beside a fossil.",
-          "The guide previews Space on floor 3."
+          "The highlight and the visitor both sit on floor 2.",
+          "The guide previews Space on floor 3. The visitor stays on 2."
         ],
         [
-          "The elevator has reached 2.",
-          "The 3 lamp lights as the car reaches the top floor."
+          "The elevator stops beside the lit 2.",
+          "The 3 lamp lights as the elevator carries the visitor to the top floor."
         ]
       ],
       "slug": "selection-highlight",
       "url": "https://derekbreden.com/idioms/#selection-highlight",
-      "preview": "https://derekbreden.com/idioms/selection-highlight/preview.svg",
-      "changed": "https://derekbreden.com/idioms/selection-highlight/changed.svg"
+      "preview": "https://derekbreden.com/idioms/selection-highlight/changed.svg",
+      "initial": "https://derekbreden.com/idioms/selection-highlight/preview.svg",
+      "changed": "https://derekbreden.com/idioms/selection-highlight/changed.svg",
+      "preview_alt": "The guide previews Space on floor 3. The visitor stays on 2. The 3 lamp lights as the elevator carries the visitor to the top floor."
     },
     {
       "term": "Share button",
@@ -2702,8 +2796,10 @@
       ],
       "slug": "share-button",
       "url": "https://derekbreden.com/idioms/#share-button",
-      "preview": "https://derekbreden.com/idioms/share-button/preview.svg",
-      "changed": "https://derekbreden.com/idioms/share-button/changed.svg"
+      "preview": "https://derekbreden.com/idioms/share-button/changed.svg",
+      "initial": "https://derekbreden.com/idioms/share-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/share-button/changed.svg",
+      "preview_alt": "A copy of the picture goes into an envelope. A person with a plus sign appears beside the album."
     },
     {
       "term": "Sidebar toggle",
@@ -2750,7 +2846,9 @@
       "slug": "sidebar-toggle",
       "url": "https://derekbreden.com/idioms/#sidebar-toggle",
       "preview": "https://derekbreden.com/idioms/sidebar-toggle/preview.svg",
-      "changed": "https://derekbreden.com/idioms/sidebar-toggle/changed.svg"
+      "initial": "https://derekbreden.com/idioms/sidebar-toggle/initial.svg",
+      "changed": "https://derekbreden.com/idioms/sidebar-toggle/changed.svg",
+      "preview_alt": "The upper-left button hides the list and reveals the start of the trail. The same button stays above the map."
     },
     {
       "term": "Single-choice checkmark",
@@ -2795,8 +2893,10 @@
       ],
       "slug": "single-choice-checkmark",
       "url": "https://derekbreden.com/idioms/#single-choice-checkmark",
-      "preview": "https://derekbreden.com/idioms/single-choice-checkmark/preview.svg",
-      "changed": "https://derekbreden.com/idioms/single-choice-checkmark/changed.svg"
+      "preview": "https://derekbreden.com/idioms/single-choice-checkmark/changed.svg",
+      "initial": "https://derekbreden.com/idioms/single-choice-checkmark/preview.svg",
+      "changed": "https://derekbreden.com/idioms/single-choice-checkmark/changed.svg",
+      "preview_alt": "The cone gains two more scoops. Only the three-scoop option has a check. The planet fills the view. Only the largest option has a check."
     },
     {
       "term": "Split view",
@@ -2842,7 +2942,9 @@
       "slug": "split-view",
       "url": "https://derekbreden.com/idioms/#split-view",
       "preview": "https://derekbreden.com/idioms/split-view/preview.svg",
-      "changed": "https://derekbreden.com/idioms/split-view/changed.svg"
+      "initial": "https://derekbreden.com/idioms/split-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/split-view/changed.svg",
+      "preview_alt": "The yellow frame picks the boat out of three pictures. The two proofs line up across the divider."
     },
     {
       "term": "Status indicator",
@@ -2891,8 +2993,10 @@
       ],
       "slug": "status-indicator",
       "url": "https://derekbreden.com/idioms/#status-indicator",
-      "preview": "https://derekbreden.com/idioms/status-indicator/preview.svg",
+      "preview": "https://derekbreden.com/idioms/status-indicator/changed.svg",
+      "initial": "https://derekbreden.com/idioms/status-indicator/preview.svg",
       "changed": "https://derekbreden.com/idioms/status-indicator/changed.svg",
+      "preview_alt": "The other lamp lights beneath the crossed-out microphone. A slash appears across the microphone in the same spot.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -2915,11 +3019,11 @@
       "interfaces": [
         {
           "name": "Specimen file",
-          "example": "Paper dividers stick up behind the insect cards in a box."
+          "example": "Paper dividers with pictures of a moth and a bee stick up behind the insect cards in a box."
         },
         {
           "name": "Insect guide",
-          "example": "A strip of tabs sits above the specimen on screen."
+          "example": "The same small insects mark the tabs above the specimen on screen."
         }
       ],
       "question": "How can you reach Bees without putting Moths away first?",
@@ -2952,7 +3056,9 @@
       "slug": "tabs",
       "url": "https://derekbreden.com/idioms/#tabs",
       "preview": "https://derekbreden.com/idioms/tabs/preview.svg",
-      "changed": "https://derekbreden.com/idioms/tabs/changed.svg"
+      "initial": "https://derekbreden.com/idioms/tabs/initial.svg",
+      "changed": "https://derekbreden.com/idioms/tabs/changed.svg",
+      "preview_alt": "A moth card and a bee on screen each sit under two tabs. The tab with the matching insect joins the card."
     },
     {
       "term": "Tabular figures",
@@ -2997,7 +3103,9 @@
       "slug": "tabular-figures",
       "url": "https://derekbreden.com/idioms/#tabular-figures",
       "preview": "https://derekbreden.com/idioms/tabular-figures/preview.svg",
-      "changed": "https://derekbreden.com/idioms/tabular-figures/changed.svg"
+      "initial": "https://derekbreden.com/idioms/tabular-figures/preview.svg",
+      "changed": "https://derekbreden.com/idioms/tabular-figures/changed.svg",
+      "preview_alt": "The scoreboard shows 11.88 seconds. Will’s 11.88 lines up with the other times."
     },
     {
       "term": "Thumbnail",
@@ -3042,7 +3150,9 @@
       "slug": "thumbnail",
       "url": "https://derekbreden.com/idioms/#thumbnail",
       "preview": "https://derekbreden.com/idioms/thumbnail/preview.svg",
+      "initial": "https://derekbreden.com/idioms/thumbnail/preview.svg",
       "changed": "https://derekbreden.com/idioms/thumbnail/changed.svg",
+      "preview_alt": "Above the toucan poster, a red page marks the PDF. The toucan’s long orange bill fits beside the filename.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -3102,8 +3212,10 @@
       ],
       "slug": "thumbnail-grid",
       "url": "https://derekbreden.com/idioms/#thumbnail-grid",
-      "preview": "https://derekbreden.com/idioms/thumbnail-grid/preview.svg",
-      "changed": "https://derekbreden.com/idioms/thumbnail-grid/changed.svg"
+      "preview": "https://derekbreden.com/idioms/thumbnail-grid/changed.svg",
+      "initial": "https://derekbreden.com/idioms/thumbnail-grid/preview.svg",
+      "changed": "https://derekbreden.com/idioms/thumbnail-grid/changed.svg",
+      "preview_alt": "A grease pencil circles frame 05, bottom center. A check marks the top center photo."
     },
     {
       "term": "Title bar",
@@ -3147,7 +3259,9 @@
       "slug": "title-bar",
       "url": "https://derekbreden.com/idioms/#title-bar",
       "preview": "https://derekbreden.com/idioms/title-bar/preview.svg",
-      "changed": "https://derekbreden.com/idioms/title-bar/changed.svg"
+      "initial": "https://derekbreden.com/idioms/title-bar/initial.svg",
+      "changed": "https://derekbreden.com/idioms/title-bar/changed.svg",
+      "preview_alt": "The selected tab changes from a hull to sails. The first window title changes with it. The second keeps the whole boat and the name Sea Lark."
     },
     {
       "term": "Toolbar",
@@ -3191,8 +3305,10 @@
       ],
       "slug": "toolbar",
       "url": "https://derekbreden.com/idioms/#toolbar",
-      "preview": "https://derekbreden.com/idioms/toolbar/preview.svg",
-      "changed": "https://derekbreden.com/idioms/toolbar/changed.svg"
+      "preview": "https://derekbreden.com/idioms/toolbar/changed.svg",
+      "initial": "https://derekbreden.com/idioms/toolbar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/toolbar/changed.svg",
+      "preview_alt": "The tools become available in the same place. Duplicate appears over the hills beside the kite."
     },
     {
       "term": "Trailing alignment",
@@ -3236,7 +3352,9 @@
       "slug": "trailing-alignment",
       "url": "https://derekbreden.com/idioms/#trailing-alignment",
       "preview": "https://derekbreden.com/idioms/trailing-alignment/preview.svg",
-      "changed": "https://derekbreden.com/idioms/trailing-alignment/changed.svg"
+      "initial": "https://derekbreden.com/idioms/trailing-alignment/preview.svg",
+      "changed": "https://derekbreden.com/idioms/trailing-alignment/changed.svg",
+      "preview_alt": "The tips line up. The blunt ends form steps. The stroke handles form steps."
     },
     {
       "term": "Type icon",
@@ -3282,7 +3400,9 @@
       "slug": "type-icon",
       "url": "https://derekbreden.com/idioms/#type-icon",
       "preview": "https://derekbreden.com/idioms/type-icon/preview.svg",
+      "initial": "https://derekbreden.com/idioms/type-icon/initial.svg",
       "changed": "https://derekbreden.com/idioms/type-icon/changed.svg",
+      "preview_alt": "The file list marks both recordings with notes beside their covers. In the library the notes occupy a cover’s place.",
       "map": "https://derekbreden.com/idioms/previews/",
       "connections": [
         {
@@ -3349,7 +3469,9 @@
       "slug": "typographic-hierarchy",
       "url": "https://derekbreden.com/idioms/#typographic-hierarchy",
       "preview": "https://derekbreden.com/idioms/typographic-hierarchy/preview.svg",
-      "changed": "https://derekbreden.com/idioms/typographic-hierarchy/changed.svg"
+      "initial": "https://derekbreden.com/idioms/typographic-hierarchy/preview.svg",
+      "changed": "https://derekbreden.com/idioms/typographic-hierarchy/changed.svg",
+      "preview_alt": "The artist gets top billing. The seat stands out below the dotted line."
     },
     {
       "term": "Visual metaphor",
@@ -3357,30 +3479,30 @@
       "interfaces": [
         {
           "name": "Filing drawer",
-          "example": "A paper folder goes from the front of the drawer to the back."
+          "example": "Two paper maps peek out of a yellow folder."
         },
         {
           "name": "Project browser",
-          "example": "A folder icon represents a group of files that can move together."
+          "example": "Two map thumbnails sit beside a yellow folder icon."
         }
       ],
-      "question": "What goes with the folder when you move it?",
+      "question": "What goes with the yellow folder when you move it?",
       "states": [
         "At the front",
         "Move to the back"
       ],
       "captions": [
         [
-          "A tab marked Maps sticks out of the first folder.",
-          "The folder moves behind Letters. The maps go with it."
+          "The street map and the coast map stick out of the front folder.",
+          "Both maps move to the back. The envelope comes to the front."
         ],
         [
-          "The Maps folder shows two files.",
-          "The same two files travel with the Maps folder to the bottom."
+          "The first row shows a folder and two map files.",
+          "The same two maps follow the folder to the bottom row."
         ]
       ],
       "observation": "The projecting tab is enough to make a rectangle look like a folder. That small detail brings a much bigger expectation with it. Move the container and its contents come along.",
-      "implication": "The analogy has limits. A paper folder gets thicker as you add maps. A digital folder can stay the same size, so a count has to tell you how much is inside.",
+      "implication": "A paper folder gets thicker as you add maps. A folder icon can stay the same size. Showing the files beside it lets you check what you’re about to move.",
       "keywords": [
         "folder",
         "iconography",
@@ -3393,7 +3515,9 @@
       "slug": "visual-metaphor",
       "url": "https://derekbreden.com/idioms/#visual-metaphor",
       "preview": "https://derekbreden.com/idioms/visual-metaphor/preview.svg",
-      "changed": "https://derekbreden.com/idioms/visual-metaphor/changed.svg"
+      "initial": "https://derekbreden.com/idioms/visual-metaphor/preview.svg",
+      "changed": "https://derekbreden.com/idioms/visual-metaphor/changed.svg",
+      "preview_alt": "The street map and the coast map stick out of the front folder. The first row shows a folder and two map files."
     },
     {
       "term": "Window chrome",
@@ -3438,7 +3562,9 @@
       "slug": "window-chrome",
       "url": "https://derekbreden.com/idioms/#window-chrome",
       "preview": "https://derekbreden.com/idioms/window-chrome/preview.svg",
-      "changed": "https://derekbreden.com/idioms/window-chrome/changed.svg"
+      "initial": "https://derekbreden.com/idioms/window-chrome/preview.svg",
+      "changed": "https://derekbreden.com/idioms/window-chrome/changed.svg",
+      "preview_alt": "The whole photograph fits next to the tools. The arrows sit on top of the photograph."
     },
     {
       "term": "Window controls",
@@ -3484,7 +3610,9 @@
       "slug": "window-controls",
       "url": "https://derekbreden.com/idioms/#window-controls",
       "preview": "https://derekbreden.com/idioms/window-controls/preview.svg",
-      "changed": "https://derekbreden.com/idioms/window-controls/changed.svg"
+      "initial": "https://derekbreden.com/idioms/window-controls/initial.svg",
+      "changed": "https://derekbreden.com/idioms/window-controls/changed.svg",
+      "preview_alt": "Pointing at the middle yellow light reveals a dash. In the other window the dash is always visible on the leftmost of the three buttons at the right."
     },
     {
       "term": "Workspace switcher",
@@ -3529,7 +3657,9 @@
       "slug": "workspace-switcher",
       "url": "https://derekbreden.com/idioms/#workspace-switcher",
       "preview": "https://derekbreden.com/idioms/workspace-switcher/preview.svg",
-      "changed": "https://derekbreden.com/idioms/workspace-switcher/changed.svg"
+      "initial": "https://derekbreden.com/idioms/workspace-switcher/initial.svg",
+      "changed": "https://derekbreden.com/idioms/workspace-switcher/changed.svg",
+      "preview_alt": "The frame moves from the sun to the moon. Two different musicians take the stage."
     }
   ],
   "maps": [

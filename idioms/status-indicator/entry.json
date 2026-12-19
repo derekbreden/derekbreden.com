@@ -6,6 +6,7 @@
     {"name": "Video call", "example": "A microphone badge on a portrait changes as the speaker mutes and unmutes."}
   ],
   "question": "When the speaker mutes, what moves?",
+  "preview_state": "changed",
   "states": ["Mic on", "Muted"],
   "captions": [
     ["The lamp below the open microphone glows.", "The other lamp lights beneath the crossed-out microphone."],

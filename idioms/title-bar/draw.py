@@ -26,6 +26,32 @@ def emblem(kind, color):
     return sails if kind else hull
 
 
+def strips(project):
+    out = bg("#c5dcd7" if project else "#c6d4de")
+    for active, name in enumerate(("Hull", "Rigging")):
+        strip = frame(12, 0, 296, 102, "#f8f8f4")
+        for x in (31, 46, 61):
+            strip += circle(x, 27, 4.5, "#99adb3")
+        title = emblem(2, TEAL) if project else emblem(active, "#195370")
+        strip += group(title, "translate(106 29) scale(1.55)")
+        strip += text(148, 37, "Sea Lark" if project else name, 27, INK, 700)
+        strip += rect(12, 54, 296, 42, "#b3c8d2")
+        strip += rect(12, 94, 296, 8, "#195370")
+        for tab, x in enumerate((88, 232)):
+            if tab == active:
+                strip += rect(x-68, 58, 136, 44, "#195370", 7)
+            icon = emblem(tab, PAPER if tab == active else MUTED)
+            strip += group(icon, f"translate({x} {81 if tab == active else 78}) scale(1.32)")
+        out += group(strip, f"translate(0 {10 + active*116})")
+    return out
+
+
+def thumbnail():
+    return (strips(False) + group(strips(True), "translate(320 0)"),
+            "The selected tab changes from a hull to sails. The first window title changes with it. "
+            "The second keeps the whole boat and the name Sea Lark.")
+
+
 def draw(side, changed):
     pages = ["Hull", "Rigging"]
     result = bg("#c6d4de" if not side else "#c5dcd7")

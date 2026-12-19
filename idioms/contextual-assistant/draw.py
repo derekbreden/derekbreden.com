@@ -1,4 +1,4 @@
-from ink import bg, circle, group, line, path, rect, text, INK, GOLD, PAPER, TEAL
+from ink import pair, bg, circle, group, line, path, rect, text, INK, GOLD, PAPER, TEAL
 from window_art import cursor
 
 
@@ -58,3 +58,8 @@ def draw(side, changed):
     s += rect(11, 137, 169, 90, "white", 17) + path("M18 212l-9 19 22-8Z", "white")
     s += group(artist(changed), "translate(57 182)")
     return s + group(work, "translate(104 151) scale(.62)")
+
+
+def thumbnail():
+    return (pair(draw(0, False), draw(1, True)),
+            "The gallery pairs the selected seascape with one artist. The player pairs the flower on the current track with another.")

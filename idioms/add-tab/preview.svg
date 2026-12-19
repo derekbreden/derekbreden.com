@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 128" width="334" height="128">
+  <title>Two picture tabs become three. The yellow plus moves one place to the right in the first sketchbook and stays at the edge in the second.</title>
+  <defs>
+    $pages
+    <g id="plus">
+      <circle r="12" fill="#ffd05e"/>
+      <path d="M-6 0H6M0-6V6" stroke="#203337" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+    <path id="tab" d="M0 30Q3 30 3 26V11Q3 6 8 6H31Q36 6 36 11V26Q36 30 39 30Z"/>
+    <g id="strip">
+      <rect width="155" height="38" rx="5"/>
+      <path d="M0 30H155V41H0Z" fill="#fffaf0"/>
+      <use href="#tab" x="3" fill="#cfdfdf"/>
+      <use href="#sketch-mountain" transform="translate(10.5 10) scale(.75)"/>
+    </g>
+    <g id="before">
+      <use href="#strip"/>
+      <use href="#tab" x="40" fill="#fffaf0"/>
+      <use href="#sketch-boat" transform="translate(47.5 10) scale(.75)"/>
+    </g>
+    <g id="after">
+      <use href="#strip"/>
+      <use href="#tab" x="40" fill="#cfdfdf"/>
+      <use href="#sketch-boat" transform="translate(47.5 10) scale(.75)"/>
+      <use href="#tab" x="77" fill="#fffaf0"/>
+      <use href="#sketch-blank" transform="translate(84.5 9) scale(.75)"/>
+    </g>
+  </defs>
+  <path d="M0 0H167V128H0Z" fill="#bdd8d4"/>
+  <path d="M167 0H334V128H167Z" fill="#e6d9c2"/>
+  <g transform="translate(6 7)" fill="#1e4948">
+    <use href="#before"/>
+    <use href="#plus" x="96.5" y="17"/>
+    <use href="#after" y="73"/>
+    <use href="#plus" x="133.5" y="90"/>
+    <path d="M96.5 35C96.5 56 133.5 44 133.5 65M127.5 59L133.5 65 139.5 59" stroke="#1e4948" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <g transform="translate(173 7)" fill="#473a56">
+    <use href="#before"/>
+    <use href="#plus" x="137" y="17"/>
+    <use href="#after" y="73"/>
+    <use href="#plus" x="137" y="90"/>
+    <path d="M137 35V65M131 59L137 65 143 59" stroke="#473a56" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>

@@ -12,6 +12,7 @@
     }
   ],
   "question": "Where can you put the song title?",
+  "preview_state": "changed",
   "states": [
     "Play",
     "Play the song"

@@ -60,3 +60,8 @@ def navigation(mapped):
 
 def draw(side, changed):
     return navigation(changed) if side else call(changed)
+
+
+def thumbnail():
+    return (pair(call(True), call(False)),
+            "The camera switches off. A voice waveform replaces the caller’s picture and the microphone stays on.")

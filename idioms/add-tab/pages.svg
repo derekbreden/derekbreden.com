@@ -1,0 +1,19 @@
+<g id="sketch-mountain">
+  <rect width="32" height="24" rx="2" fill="#f8c387"/>
+  <circle cx="24" cy="7" r="4" fill="#fff19b"/>
+  <path d="M0 20 13 3 28 24H0Z" fill="#37586f"/>
+  <path d="M7 11 13 3 19 11 14 9 12 12Z" fill="#fffaf0"/>
+  <path d="M8 24 24 13 32 18V24Z" fill="#268677"/>
+</g>
+<g id="sketch-boat">
+  <rect width="32" height="24" rx="2" fill="#86cbd1"/>
+  <path fill="#1a6072" d="M0 17h32v7H0z"/>
+  <path fill="#fff" d="M15 2v13H4z"/>
+  <path fill="#c94120" d="M17 5v10h10z"/>
+  <path fill="#182d38" d="M3 16h26l-5 4H8z"/>
+  <path stroke="#86cbd1" d="M13 22h9M2 20h4"/>
+</g>
+<g id="sketch-blank">
+  <path d="M7 1h12l6 6v16H7Z" fill="white" stroke="#234a4c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 1v7h6" stroke="#234a4c" fill="none" stroke-width="2"/>
+</g>

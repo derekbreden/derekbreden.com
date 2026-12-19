@@ -10,6 +10,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="glossary.css">
 <link rel="stylesheet" href="above-the-fold/demo.css">
+<link rel="stylesheet" href="add-tab/demo.css">
 <script type="module" src="glossary.js"></script>
 </head>
 <body>
@@ -37,7 +38,7 @@
     <h2 id="above-the-fold-name"><dfn>Above the fold</dfn></h2>
     <span class="definition">The part of a page you can see before unfolding the paper or scrolling down.</span>
     <img class="preview" src="above-the-fold/preview.svg" width="334" height="128" loading="lazy"
-         alt="A yellow clock marks the 7 a.m. sailing time on the folded newspaper. The news website cuts off at the ferry photo.">
+         alt="The yellow clock showing 7 a.m. sits above the newspaper crease. The browser window ends partway through the ferry photo. Scroll down to reach the same clock.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -353,7 +354,7 @@
   <summary class="word">
     <h2 id="accent-color-name"><dfn>Accent color</dfn></h2>
     <span class="definition">A color used sparingly to draw the eye to particular parts of an interface.</span>
-    <img class="preview" src="accent-color/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="accent-color/preview.svg" width="640" height="240" loading="lazy"
          alt="The map draws Line 4 in red. A red clock flags a delay on Line 4.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -380,29 +381,76 @@
 </details>
 </article>
 <article id="add-tab" aria-labelledby="add-tab-name">
-<details>
+<details data-module="./add-tab/demo.js">
   <summary class="word">
     <h2 id="add-tab-name"><dfn>Add tab</dfn></h2>
     <span class="definition">A button on a tab strip, often a plus sign, that opens another tab.</span>
     <img class="preview" src="add-tab/preview.svg" width="334" height="128" loading="lazy"
-         alt="The plus follows Feb. The plus waits at the right edge.">
+         alt="Two picture tabs become three. The yellow plus moves one place to the right in the first sketchbook and stays at the edge in the second.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </summary>
-  <div class="pair">
-    <div class="experiment">
-      <h3 id="add-tab-question">After you add March, can you click the same spot to add April?</h3>
-      <div class="switch" role="radiogroup" aria-labelledby="add-tab-question">
-        <label><input type="radio" name="add-tab-state" value="initial" checked><span>Two sheets</span></label>
-        <label><input type="radio" name="add-tab-state" value="changed"><span>Add March</span></label>
-      </div>
-    </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Workbook with a trailing plus</figcaption><div class="view"><img src="add-tab/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The plus follows Feb.</p></div><div class="view"><img src="add-tab/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Mar occupies the old spot. The plus moves right.</p></div></figure><figure><figcaption>Workbook with a fixed plus</figcaption><div class="view"><img src="add-tab/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The plus waits at the right edge.</p></div><div class="view"><img src="add-tab/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Mar appears after Feb. The plus stays put.</p></div></figure></div>
+  <div class="sketchbooks">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <g id="sketch-mountain">
+  <rect width="32" height="24" rx="2" fill="#f8c387"/>
+  <circle cx="24" cy="7" r="4" fill="#fff19b"/>
+  <path d="M0 20 13 3 28 24H0Z" fill="#37586f"/>
+  <path d="M7 11 13 3 19 11 14 9 12 12Z" fill="#fffaf0"/>
+  <path d="M8 24 24 13 32 18V24Z" fill="#268677"/>
+</g>
+<g id="sketch-boat">
+  <rect width="32" height="24" rx="2" fill="#86cbd1"/>
+  <path fill="#1a6072" d="M0 17h32v7H0z"/>
+  <path fill="#fff" d="M15 2v13H4z"/>
+  <path fill="#c94120" d="M17 5v10h10z"/>
+  <path fill="#182d38" d="M3 16h26l-5 4H8z"/>
+  <path stroke="#86cbd1" d="M13 22h9M2 20h4"/>
+</g>
+<g id="sketch-blank">
+  <path d="M7 1h12l6 6v16H7Z" fill="white" stroke="#234a4c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 1v7h6" stroke="#234a4c" fill="none" stroke-width="2"/>
+</g>
+  </defs></svg>
+  <div class="experiment">
+    <h3>Which plus can you click twice without moving?</h3>
+    <button type="button" class="reset">Start over</button>
   </div>
+  <div class="examples">
+    <figure>
+      <figcaption>Sketchbook with a trailing plus</figcaption>
+      <div class="sketchbook">
+  <div class="strip">
+    <div class="sheets">
+      <button type="button" aria-label="Mountains" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-mountain"/></svg></button>
+      <button type="button" aria-label="Sailboat" aria-pressed="true"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-boat"/></svg></button>
+    </div>
+    <button type="button" class="plus" aria-label="Add tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="page"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-boat"/></svg></div>
+</div>
+<p role="status">2 tabs. Sailboat is open.</p>
+    </figure>
+    <figure>
+      <figcaption>Sketchbook with a fixed plus</figcaption>
+      <div class="sketchbook">
+  <div class="strip">
+    <div class="sheets">
+      <button type="button" aria-label="Mountains" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-mountain"/></svg></button>
+      <button type="button" aria-label="Sailboat" aria-pressed="true"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-boat"/></svg></button>
+    </div>
+    <button type="button" class="plus" aria-label="Add tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="page"><svg viewBox="0 0 32 24" aria-hidden="true"><use href="#sketch-boat"/></svg></div>
+</div>
+<p role="status">2 tabs. Sailboat is open.</p>
+    </figure>
+  </div>
+</div>
   <div class="reading">
-    <p>When the plus travels with the tabs, its position tells you where the next sheet will appear. A single glance takes in the last sheet and the button.</p>
-    <p>The fixed plus leaves a gap after the tabs. In return, you can add several sheets in a row without moving the pointer.</p>
+    <p>In the first sketchbook, the new tab takes the place of the plus. A second click in the same spot lands on the page you just opened.</p>
+    <p>A plus that follows the last tab shows you where the next one will go. A plus at the edge lets you open several pages in a row without moving your hand.</p>
   </div>
   <div class="entry-actions">
     <a href="#add-tab" aria-label="Link to Add tab"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
@@ -415,7 +463,7 @@
   <summary class="word">
     <h2 id="axonometric-view-name"><dfn>Axonometric view</dfn></h2>
     <span class="definition">An angled drawing shows several faces of an object at once. Parallel edges stay parallel as they recede.</span>
-    <img class="preview" src="axonometric-view/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="axonometric-view/preview.svg" width="640" height="240" loading="lazy"
          alt="Two broad panels support a slatted seat. Four legs support a slatted seat.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -446,8 +494,8 @@
   <summary class="word">
     <h2 id="back-and-forward-name"><dfn>Back and forward</dfn></h2>
     <span class="definition">Paired controls that retrace the places you visited and let you return along that path.</span>
-    <img class="preview" src="back-and-forward/preview.svg" width="334" height="128" loading="lazy"
-         alt="At page 14, only Back is available. At page 14, both arrows are available.">
+    <img class="preview" src="back-and-forward/preview.svg" width="640" height="240" loading="lazy"
+         alt="From the pie on page 14, Back skips over the cake and returns to rolls on page 9. Previous goes to the cake on page 13.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -460,7 +508,7 @@
         <label><input type="radio" name="back-and-forward-state" value="changed"><span>One step left</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Recipe browser</figcaption><div class="view"><img src="back-and-forward/preview.svg" alt="" loading="lazy" width="320" height="240"><p>At page 14, only Back is available.</p></div><div class="view"><img src="back-and-forward/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Back returns to rolls on page 9. Forward is ready.</p></div></figure><figure><figcaption>Cookbook reader</figcaption><div class="view"><img src="back-and-forward/preview.svg" alt="" loading="lazy" width="320" height="240"><p>At page 14, both arrows are available.</p></div><div class="view"><img src="back-and-forward/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Previous lands on cake on page 13.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Recipe browser</figcaption><div class="view"><img src="back-and-forward/initial.svg" alt="" loading="lazy" width="320" height="240"><p>At page 14, only Back is available.</p></div><div class="view"><img src="back-and-forward/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Back returns to rolls on page 9. Forward is ready.</p></div></figure><figure><figcaption>Cookbook reader</figcaption><div class="view"><img src="back-and-forward/initial.svg" alt="" loading="lazy" width="320" height="240"><p>At page 14, both arrows are available.</p></div><div class="view"><img src="back-and-forward/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Previous lands on cake on page 13.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Both left arrows start at the same pie. One takes you back to the rolls you just saw. The other turns a page to a cake you skipped.</p>
@@ -477,8 +525,8 @@
   <summary class="word">
     <h2 id="card-name"><dfn>Card</dfn></h2>
     <span class="definition">A picture, title and details grouped into a single item that can move as a unit.</span>
-    <img class="preview" src="card/preview.svg" width="334" height="128" loading="lazy"
-         alt="The harbor has a square-ended tag. The birds have a pointed one. Two different price tags sit beneath the borderless pictures.">
+    <img class="preview" src="card/preview.svg" width="640" height="240" loading="lazy"
+         alt="The birds move from right to left. Their pointed price tag goes with them.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -491,7 +539,7 @@
         <label><input type="radio" name="card-state" value="changed"><span>By price</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Print sale</figcaption><div class="view"><img src="card/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The harbor has a square-ended tag. The birds have a pointed one.</p></div><div class="view"><img src="card/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The $24 Terns card moves to the left.</p></div></figure><figure><figcaption>Print shop website</figcaption><div class="view"><img src="card/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Two different price tags sit beneath the borderless pictures.</p></div><div class="view"><img src="card/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The birds, their title and $24 move together.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Print sale</figcaption><div class="view"><img src="card/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The harbor has a square-ended tag. The birds have a pointed one.</p></div><div class="view"><img src="card/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The $24 Terns card moves to the left.</p></div></figure><figure><figcaption>Print shop website</figcaption><div class="view"><img src="card/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Two different price tags sit beneath the borderless pictures.</p></div><div class="view"><img src="card/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The birds, their title and $24 move together.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>At the sale you can pick up the birds and their price in one hand. The website gets the same grouping from spacing and alignment. Each price sits closer to its own title than to anything else.</p>
@@ -508,8 +556,8 @@
   <summary class="word">
     <h2 id="contextual-assistant-name"><dfn>Contextual assistant</dfn></h2>
     <span class="definition">A helper that uses what you have open or selected to understand a question.</span>
-    <img class="preview" src="contextual-assistant/preview.svg" width="334" height="128" loading="lazy"
-         alt="A pointer selects the seascape. The reply pairs it with the artist in glasses. The seascape on the playing track appears again in the answer.">
+    <img class="preview" src="contextual-assistant/preview.svg" width="640" height="240" loading="lazy"
+         alt="The gallery pairs the selected seascape with one artist. The player pairs the flower on the current track with another.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -522,7 +570,7 @@
         <label><input type="radio" name="contextual-assistant-state" value="changed"><span>Next work</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Gallery guide</figcaption><div class="view"><img src="contextual-assistant/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A pointer selects the seascape. The reply pairs it with the artist in glasses.</p></div><div class="view"><img src="contextual-assistant/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Select the flower and the guide shows it beside a different artist.</p></div></figure><figure><figcaption>Music player</figcaption><div class="view"><img src="contextual-assistant/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The seascape on the playing track appears again in the answer.</p></div><div class="view"><img src="contextual-assistant/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The next track has the flower on its cover. Both the picture and the portrait in the answer change.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Gallery guide</figcaption><div class="view"><img src="contextual-assistant/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A pointer selects the seascape. The reply pairs it with the artist in glasses.</p></div><div class="view"><img src="contextual-assistant/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Select the flower and the guide shows it beside a different artist.</p></div></figure><figure><figcaption>Music player</figcaption><div class="view"><img src="contextual-assistant/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The seascape on the playing track appears again in the answer.</p></div><div class="view"><img src="contextual-assistant/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The next track has the flower on its cover. Both the picture and the portrait in the answer change.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>“Who made this?” works in both places. In the gallery, you point to a painting. In the player, the track can change on its own.</p>
@@ -539,8 +587,8 @@
   <summary class="word">
     <h2 id="corner-badge-name"><dfn>Corner badge</dfn></h2>
     <span class="definition">A small mark over one corner of an image tells you something extra about that item.</span>
-    <img class="preview" src="corner-badge/preview.svg" width="334" height="128" loading="lazy"
-         alt="A printer sits on the sailboat. A heart sits on the lighthouse.">
+    <img class="preview" src="corner-badge/preview.svg" width="640" height="240" loading="lazy"
+         alt="A printer covers the sailboat picture’s upper right corner. A heart marks the same corner of the lighthouse.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -553,7 +601,7 @@
         <label><input type="radio" name="corner-badge-state" value="changed"><span>Swap choices</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Print queue</figcaption><div class="view"><img src="corner-badge/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A printer sits on the sailboat.</p></div><div class="view"><img src="corner-badge/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The printer moves to the lighthouse.</p></div></figure><figure><figcaption>Art collection</figcaption><div class="view"><img src="corner-badge/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A heart sits on the lighthouse.</p></div><div class="view"><img src="corner-badge/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The heart moves to the sailboat.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Print queue</figcaption><div class="view"><img src="corner-badge/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A printer sits on the sailboat.</p></div><div class="view"><img src="corner-badge/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The printer moves to the lighthouse.</p></div></figure><figure><figcaption>Art collection</figcaption><div class="view"><img src="corner-badge/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A heart sits on the lighthouse.</p></div><div class="view"><img src="corner-badge/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The heart moves to the sailboat.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Both badges use the same corner of every thumbnail. You can scan for the printer or the heart without reading a label, and the picture stays the same size.</p>
@@ -570,8 +618,8 @@
   <summary class="word">
     <h2 id="corner-radius-name"><dfn>Corner radius</dfn></h2>
     <span class="definition">The distance a curve reaches along each side when it replaces a square corner.</span>
-    <img class="preview" src="corner-radius/preview.svg" width="334" height="128" loading="lazy"
-         alt="The rounded opening cuts through the flagpole. The square opening reveals the rest of the flag.">
+    <img class="preview" src="corner-radius/preview.svg" width="640" height="240" loading="lazy"
+         alt="The rounded opening cuts off the top of the flagpole. A margin keeps the whole flag inside the rounded frame.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -584,10 +632,10 @@
         <label><input type="radio" name="corner-radius-state" value="changed"><span>Square</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Slide mount</figcaption><div class="view"><img src="corner-radius/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The rounded opening cuts through the flagpole.</p></div><div class="view"><img src="corner-radius/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A margin keeps the whole flag in view.</p></div></figure><figure><figcaption>Image editor</figcaption><div class="view"><img src="corner-radius/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The square opening reveals the rest of the flag.</p></div><div class="view"><img src="corner-radius/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The square corners change the frame alone.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Slide mount</figcaption><div class="view"><img src="corner-radius/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The rounded opening cuts off the top of the flagpole.</p></div><div class="view"><img src="corner-radius/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The square opening reveals the whole flag and the knob on the pole.</p></div></figure><figure><figcaption>Image editor</figcaption><div class="view"><img src="corner-radius/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A margin keeps the whole flag inside the rounded frame.</p></div><div class="view"><img src="corner-radius/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The square corners change the frame alone.</p></div></figure></div>
   </div>
   <div class="reading">
-    <p>The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the flag at the bottom.</p>
+    <p>The slide mount has a rounded opening and square outer corners. The editor puts the curve on the outer edge and leaves the photograph square at the corners.</p>
     <p>Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.</p>
   </div>
   <div class="entry-actions">
@@ -601,8 +649,8 @@
   <summary class="word">
     <h2 id="count-badge-name"><dfn>Count badge</dfn></h2>
     <span class="definition">A small number attached to a destination that tells you how much is waiting there.</span>
-    <img class="preview" src="count-badge/preview.svg" width="334" height="128" loading="lazy"
-         alt="Three sealed envelopes have red dots. The badge shows 3. Three seed packets sit under a basket marked 3.">
+    <img class="preview" src="count-badge/changed.svg" width="640" height="240" loading="lazy"
+         alt="The first envelope opens. Two dots and a count of 2 remain. The poppy packet shows 50 seeds. The basket still shows 3.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -632,8 +680,8 @@
   <summary class="word">
     <h2 id="current-tab-indicator-name"><dfn>Current tab indicator</dfn></h2>
     <span class="definition">A mark on a tab that tells you which section is on display.</span>
-    <img class="preview" src="current-tab-indicator/preview.svg" width="334" height="128" loading="lazy"
-         alt="Saturday has both an underline and an outline. Saturday is gold and outlined.">
+    <img class="preview" src="current-tab-indicator/changed.svg" width="640" height="240" loading="lazy"
+         alt="Sunday has the outline, but Saturday keeps the underline and the night market. Sunday turns gold. The kite show replaces the night market.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -663,7 +711,7 @@
   <summary class="word">
     <h2 id="dark-theme-name"><dfn>Dark theme</dfn></h2>
     <span class="definition">A palette that uses dark surfaces behind lighter text and controls.</span>
-    <img class="preview" src="dark-theme/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="dark-theme/preview.svg" width="640" height="240" loading="lazy"
          alt="Black dots mark the seven brightest stars. Bright points stand out against navy.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -694,7 +742,7 @@
   <summary class="word">
     <h2 id="disclosure-chevron-name"><dfn>Disclosure chevron</dfn></h2>
     <span class="definition">A small angle that turns when a row reveals or hides more information.</span>
-    <img class="preview" src="disclosure-chevron/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="disclosure-chevron/preview.svg" width="640" height="240" loading="lazy"
          alt="The arrow turns down to three pictures inside the folder. The arrow points up above the camera and the crossed-out flash. The café arrow below still points down.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -725,21 +773,21 @@
   <summary class="word">
     <h2 id="elevation-name"><dfn>Elevation</dfn></h2>
     <span class="definition">Edges, highlights and shadows make a surface appear to sit above another.</span>
-    <img class="preview" src="elevation/preview.svg" width="334" height="128" loading="lazy"
-         alt="The keycaps cast shadows on the case. The middle key appears as tall as its neighbors.">
+    <img class="preview" src="elevation/preview.svg" width="640" height="240" loading="lazy"
+         alt="The middle key sinks into the case. Its front edge disappears. The middle key darkens and its shadow shrinks to a sliver.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </summary>
   <div class="pair">
     <div class="experiment">
-      <h3 id="elevation-question">Which key looks pressed?</h3>
+      <h3 id="elevation-question">What changes beneath the 5?</h3>
       <div class="switch" role="radiogroup" aria-labelledby="elevation-question">
-        <label><input type="radio" name="elevation-state" value="initial" checked><span>At rest</span></label>
-        <label><input type="radio" name="elevation-state" value="changed"><span>Press 5</span></label>
+        <label><input type="radio" name="elevation-state" value="initial" checked><span>Press 5</span></label>
+        <label><input type="radio" name="elevation-state" value="changed"><span>Release 5</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Desk calculator</figcaption><div class="view"><img src="elevation/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The keycaps cast shadows on the case.</p></div><div class="view"><img src="elevation/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The middle key drops level with the case.</p></div></figure><figure><figcaption>Calculator app</figcaption><div class="view"><img src="elevation/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The middle key appears as tall as its neighbors.</p></div><div class="view"><img src="elevation/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A darker face and a shorter shadow suggest movement.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Desk calculator</figcaption><div class="view"><img src="elevation/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The middle key sinks into the case. Its front edge disappears.</p></div><div class="view"><img src="elevation/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The key springs back up. All three front edges are visible.</p></div></figure><figure><figcaption>Calculator app</figcaption><div class="view"><img src="elevation/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The middle key darkens and its shadow shrinks to a sliver.</p></div><div class="view"><img src="elevation/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The shadow grows back and the key looks raised again.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The desk calculator gives you a change you can feel. In the app, the screen stays flat. A few pixels of shadow tell you how far the key seems to travel.</p>
@@ -756,8 +804,8 @@
   <summary class="word">
     <h2 id="ellipsis-name"><dfn>Ellipsis</dfn></h2>
     <span class="definition">Three dots that stand for something left out or a step still to come.</span>
-    <img class="preview" src="ellipsis/preview.svg" width="334" height="128" loading="lazy"
-         alt="Print… appears below Save. The job name stops after “Field notes”.">
+    <img class="preview" src="ellipsis/preview.svg" width="640" height="240" loading="lazy"
+         alt="Three gold dots after Print lead to a choice of copies. The dots after Field stand for the rest of the file name.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -770,7 +818,7 @@
         <label><input type="radio" name="ellipsis-state" value="changed"><span>Reveal the rest</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Print menu</figcaption><div class="view"><img src="ellipsis/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Print… appears below Save.</p></div><div class="view"><img src="ellipsis/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The next step asks how many copies to print.</p></div></figure><figure><figcaption>Print queue</figcaption><div class="view"><img src="ellipsis/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The job name stops after “Field notes”.</p></div><div class="view"><img src="ellipsis/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The wider label reveals which edition is waiting.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Print menu</figcaption><div class="view"><img src="ellipsis/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Print… appears below Save.</p></div><div class="view"><img src="ellipsis/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The next step asks how many copies to print.</p></div></figure><figure><figcaption>Print queue</figcaption><div class="view"><img src="ellipsis/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The job name stops after “Field notes”.</p></div><div class="view"><img src="ellipsis/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The wider label reveals which edition is waiting.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>In the menu the missing piece is a decision. In the queue it’s part of a name. The same three dots invite two different questions.</p>
@@ -787,7 +835,7 @@
   <summary class="word">
     <h2 id="empty-state-name"><dfn>Empty state</dfn></h2>
     <span class="definition">What a view shows when it has finished looking and has no items to display.</span>
-    <img class="preview" src="empty-state/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="empty-state/preview.svg" width="640" height="240" loading="lazy"
          alt="The grid is selected. The plus invites a first photo. The heart is selected. There are no favorites.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -821,7 +869,7 @@
   <summary class="word">
     <h2 id="error-state-name"><dfn>Error state</dfn></h2>
     <span class="definition">The feedback and choices an interface gives you when an action fails.</span>
-    <img class="preview" src="error-state/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="error-state/preview.svg" width="640" height="240" loading="lazy"
          alt="An X marks the cloud. A circular arrow offers another try. A warning triangle appears by a crumpled sheet.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -855,8 +903,8 @@
   <summary class="word">
     <h2 id="fallback-name"><dfn>Fallback</dfn></h2>
     <span class="definition">An alternative the interface can use when its first choice is unavailable.</span>
-    <img class="preview" src="fallback/preview.svg" width="334" height="128" loading="lazy"
-         alt="The camera is off. You can still hear the call and see the voice trace. A left arrow points toward the flag even without the street map.">
+    <img class="preview" src="fallback/preview.svg" width="640" height="240" loading="lazy"
+         alt="The camera switches off. A voice waveform replaces the caller’s picture and the microphone stays on.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -869,7 +917,7 @@
         <label><input type="radio" name="fallback-state" value="changed"><span>With pictures</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Video call</figcaption><div class="view"><img src="fallback/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The camera is off. You can still hear the call and see the voice trace.</p></div><div class="view"><img src="fallback/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A face takes the place of the waveform.</p></div></figure><figure><figcaption>Navigation app</figcaption><div class="view"><img src="fallback/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A left arrow points toward the flag even without the street map.</p></div><div class="view"><img src="fallback/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The map shows which intersection to turn at.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Video call</figcaption><div class="view"><img src="fallback/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The camera is off. You can still hear the call and see the voice trace.</p></div><div class="view"><img src="fallback/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A face takes the place of the waveform.</p></div></figure><figure><figcaption>Navigation app</figcaption><div class="view"><img src="fallback/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A left arrow points toward the flag even without the street map.</p></div><div class="view"><img src="fallback/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The map shows which intersection to turn at.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The caller can keep talking. The driver can follow the next turn. Each fallback keeps part of the original experience available.</p>
@@ -889,8 +937,8 @@
   <summary class="word">
     <h2 id="filter-list-name"><dfn>Filter list</dfn></h2>
     <span class="definition">A set of choices that hides items outside the chosen group while you browse a collection.</span>
-    <img class="preview" src="filter-list/preview.svg" width="334" height="128" loading="lazy"
-         alt="Only the two red cups remain. Two trains carry the red stripe.">
+    <img class="preview" src="filter-list/preview.svg" width="640" height="240" loading="lazy"
+         alt="Six cups fill the shelves. Select red and only two remain, one striped and one spotted.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -903,7 +951,7 @@
         <label><input type="radio" name="filter-list-state" value="changed"><span>All</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Pottery shop</figcaption><div class="view"><img src="filter-list/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Only the two red cups remain.</p></div><div class="view"><img src="filter-list/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Four more cups fill the shelves. The red cups keep their stripes and spots.</p></div></figure><figure><figcaption>Station kiosk</figcaption><div class="view"><img src="filter-list/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Two trains carry the red stripe.</p></div><div class="view"><img src="filter-list/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Blue and gold departures appear between the two red ones.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Pottery shop</figcaption><div class="view"><img src="filter-list/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Only the two red cups remain.</p></div><div class="view"><img src="filter-list/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Four more cups fill the shelves. The red cups keep their stripes and spots.</p></div></figure><figure><figcaption>Station kiosk</figcaption><div class="view"><img src="filter-list/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Two trains carry the red stripe.</p></div><div class="view"><img src="filter-list/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Blue and gold departures appear between the two red ones.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Red picks out two cups and two trains. The cups share a glaze. The red stripes on the train icons identify a route.</p>
@@ -919,22 +967,22 @@
 <details>
   <summary class="word">
     <h2 id="fixed-aspect-ratio-name"><dfn>Fixed aspect ratio</dfn></h2>
-    <span class="definition">A frame keeps the same relationship between its width and height across a collection.</span>
-    <img class="preview" src="fixed-aspect-ratio/preview.svg" width="334" height="128" loading="lazy"
-         alt="The mount leaves dark space beside the tower. The tower fills the frame and loses its tip.">
+    <span class="definition">A frame keeps its proportions when its size or the picture inside it changes.</span>
+    <img class="preview" src="fixed-aspect-ratio/preview.svg" width="640" height="240" loading="lazy"
+         alt="Dark bands fill the gaps beside the tower and above and below the sunset. The top of the tower and the right edge of the sun fall outside the squares.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </summary>
   <div class="pair">
     <div class="experiment">
-      <h3 id="fixed-aspect-ratio-question">What happens to the top of the tower?</h3>
+      <h3 id="fixed-aspect-ratio-question">Which view keeps the tip of the tower and the whole sun?</h3>
       <div class="switch" role="radiogroup" aria-labelledby="fixed-aspect-ratio-question">
-        <label><input type="radio" name="fixed-aspect-ratio-state" value="initial" checked><span>Matching frames</span></label>
+        <label><input type="radio" name="fixed-aspect-ratio-state" value="initial" checked><span>Square frames</span></label>
         <label><input type="radio" name="fixed-aspect-ratio-state" value="changed"><span>Match each photo</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Slide sorter</figcaption><div class="view"><img src="fixed-aspect-ratio/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The mount leaves dark space beside the tower.</p></div><div class="view"><img src="fixed-aspect-ratio/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The two mounts follow the outlines of their photographs.</p></div></figure><figure><figcaption>Photo grid</figcaption><div class="view"><img src="fixed-aspect-ratio/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The tower fills the frame and loses its tip.</p></div><div class="view"><img src="fixed-aspect-ratio/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The taller tile shows the whole tower.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Slide sorter</figcaption><div class="view"><img src="fixed-aspect-ratio/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Dark bands fill the gaps beside the tower and above and below the sunset.</p></div><div class="view"><img src="fixed-aspect-ratio/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Each mount fits its photograph. The dark bands disappear.</p></div></figure><figure><figcaption>Photo grid</figcaption><div class="view"><img src="fixed-aspect-ratio/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The top of the tower and the right edge of the sun fall outside the squares.</p></div><div class="view"><img src="fixed-aspect-ratio/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A tall tile restores the roof. A wide one shows the whole sun.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>A fixed frame makes it easy to line pictures up. The sorter keeps the whole photograph by leaving empty space. The grid fills that space by showing a smaller part of the photograph.</p>
@@ -951,7 +999,7 @@
   <summary class="word">
     <h2 id="grouped-buttons-name"><dfn>Grouped buttons</dfn></h2>
     <span class="definition">Buttons arranged so you can see which controls belong together.</span>
-    <img class="preview" src="grouped-buttons/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="grouped-buttons/preview.svg" width="640" height="240" loading="lazy"
          alt="Each pair sits in its own rim. A wider gap separates tuning from volume.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -982,8 +1030,8 @@
   <summary class="word">
     <h2 id="icon-and-label-name"><dfn>Icon and label</dfn></h2>
     <span class="definition">A picture paired with a word or phrase that spells out what the picture means here.</span>
-    <img class="preview" src="icon-and-label/preview.svg" width="334" height="128" loading="lazy"
-         alt="The arrow under the incoming picture says Reply. The arrow under the sketch says Undo.">
+    <img class="preview" src="icon-and-label/changed.svg" width="640" height="240" loading="lazy"
+         alt="A heart goes back to the sender. The boat keeps both sails. The red sail disappears from the sketch.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1013,8 +1061,8 @@
   <summary class="word">
     <h2 id="icon-only-button-name"><dfn>Icon-only button</dfn></h2>
     <span class="definition">A button that shows a picture or symbol without a visible text label.</span>
-    <img class="preview" src="icon-only-button/preview.svg" width="334" height="128" loading="lazy"
-         alt="A single star sits above the watchlist. The mountain film is already there. The leftmost star sits above a frown.">
+    <img class="preview" src="icon-only-button/changed.svg" width="640" height="240" loading="lazy"
+         alt="The star fills and the cyclist joins the mountain film. One star fills and the frown lights up.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1044,7 +1092,7 @@
   <summary class="word">
     <h2 id="image-placeholder-name"><dfn>Image placeholder</dfn></h2>
     <span class="definition">A stand-in that marks the space set aside for a picture.</span>
-    <img class="preview" src="image-placeholder/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="image-placeholder/preview.svg" width="640" height="240" loading="lazy"
          alt="A download arrow and a partly filled ring surround the silhouette. A crossed-out picture marks the missing cover.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1078,7 +1126,7 @@
   <summary class="word">
     <h2 id="inspector-name"><dfn>Inspector</dfn></h2>
     <span class="definition">A panel that shows the properties of whatever you select.</span>
-    <img class="preview" src="inspector/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="inspector/preview.svg" width="640" height="240" loading="lazy"
          alt="The inspector shows the chair and its short bar. Both height bars are visible. The chair’s label is lit.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1109,7 +1157,7 @@
   <summary class="word">
     <h2 id="label-value-pair-name"><dfn>Label–value pair</dfn></h2>
     <span class="definition">A label tells you what a nearby value measures or describes.</span>
-    <img class="preview" src="label-value-pair/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="label-value-pair/preview.svg" width="640" height="240" loading="lazy"
          alt="Each symbol goes with one reading. Each symbol goes with a whole column.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1140,8 +1188,8 @@
   <summary class="word">
     <h2 id="line-wrapping-name"><dfn>Line wrapping</dfn></h2>
     <span class="definition">A long label continues on another line when the words won’t fit across the available width.</span>
-    <img class="preview" src="line-wrapping/preview.svg" width="334" height="128" loading="lazy"
-         alt="South and its compass arrow fit on a second line. Cedar Landing South is 4 miles away.">
+    <img class="preview" src="line-wrapping/preview.svg" width="640" height="240" loading="lazy"
+         alt="The trail name ends in dots on one line. A second line makes room for South and its compass arrow.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1154,7 +1202,7 @@
         <label><input type="radio" name="line-wrapping-state" value="changed"><span>Cut it short</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Trail signs</figcaption><div class="view"><img src="line-wrapping/preview.svg" alt="" loading="lazy" width="320" height="240"><p>South and its compass arrow fit on a second line.</p></div><div class="view"><img src="line-wrapping/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Both arrows say Cedar Landing…</p></div></figure><figure><figcaption>Hiking app</figcaption><div class="view"><img src="line-wrapping/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Cedar Landing South is 4 miles away.</p></div><div class="view"><img src="line-wrapping/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The distances remain, but the names look identical.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Trail signs</figcaption><div class="view"><img src="line-wrapping/initial.svg" alt="" loading="lazy" width="320" height="240"><p>South and its compass arrow fit on a second line.</p></div><div class="view"><img src="line-wrapping/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Both arrows say Cedar Landing…</p></div></figure><figure><figcaption>Hiking app</figcaption><div class="view"><img src="line-wrapping/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Cedar Landing South is 4 miles away.</p></div><div class="view"><img src="line-wrapping/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The distances remain, but the names look identical.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The first two words are the same in every label. The second line carries the direction and its compass arrow. An ellipsis tells you something is missing without telling you which trail to take.</p>
@@ -1171,7 +1219,7 @@
   <summary class="word">
     <h2 id="loading-indicator-name"><dfn>Loading indicator</dfn></h2>
     <span class="definition">A sign that an operation is still in progress, such as a spinner or a partly filled bar.</span>
-    <img class="preview" src="loading-indicator/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="loading-indicator/preview.svg" width="640" height="240" loading="lazy"
          alt="A spinner appears in place of the camera view. A bar shows 60% under the 8:15 photo of a puffin.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1205,8 +1253,8 @@
   <summary class="word">
     <h2 id="loading-placeholder-name"><dfn>Loading placeholder</dfn></h2>
     <span class="definition">A temporary stand-in for content the interface is trying to retrieve or produce.</span>
-    <img class="preview" src="loading-placeholder/preview.svg" width="334" height="128" loading="lazy"
-         alt="The cover is a blur of yellow, coral and violet. A square and a bar mark each of three tracks.">
+    <img class="preview" src="loading-placeholder/preview.svg" width="640" height="240" loading="lazy"
+         alt="A blurred sunset sharpens into an album cover. A gray square and bar become a small cover and waveform.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1219,7 +1267,7 @@
         <label><input type="radio" name="loading-placeholder-state" value="changed"><span>Loaded</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Album player</figcaption><div class="view"><img src="loading-placeholder/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The cover is a blur of yellow, coral and violet.</p></div><div class="view"><img src="loading-placeholder/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The sun, birds and hills come into focus.</p></div></figure><figure><figcaption>Track listing</figcaption><div class="view"><img src="loading-placeholder/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A square and a bar mark each of three tracks.</p></div><div class="view"><img src="loading-placeholder/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The same sunset fills each square. Each bar becomes a different waveform.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Album player</figcaption><div class="view"><img src="loading-placeholder/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The cover is a blur of yellow, coral and violet.</p></div><div class="view"><img src="loading-placeholder/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The sun, birds and hills come into focus.</p></div></figure><figure><figcaption>Track listing</figcaption><div class="view"><img src="loading-placeholder/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A square and a bar mark each of three tracks.</p></div><div class="view"><img src="loading-placeholder/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The same sunset fills each square. Each bar becomes a different waveform.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The player can already show the colors of the picture. The track list shows how many songs to expect and how much space each one needs.</p>
@@ -1239,8 +1287,8 @@
   <summary class="word">
     <h2 id="loading-state-name"><dfn>Loading state</dfn></h2>
     <span class="definition">What an interface shows and lets you do while it gets content ready.</span>
-    <img class="preview" src="loading-state/preview.svg" width="334" height="128" loading="lazy"
-         alt="The middle stamp is gray. A spinner sits on the stamp.">
+    <img class="preview" src="loading-state/preview.svg" width="640" height="240" loading="lazy"
+         alt="The gray stamp stays put. A spinner gives way to a crossed-out picture when the search finds no scan.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1253,7 +1301,7 @@
         <label><input type="radio" name="loading-state-state" value="changed"><span>Search finished</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Stamp album</figcaption><div class="view"><img src="loading-state/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The middle stamp is gray.</p></div><div class="view"><img src="loading-state/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The album found no scan. The gray stamp stays put.</p></div></figure><figure><figcaption>Archive viewer</figcaption><div class="view"><img src="loading-state/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A spinner sits on the stamp.</p></div><div class="view"><img src="loading-state/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A crossed-out picture replaces the spinner.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Stamp album</figcaption><div class="view"><img src="loading-state/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The middle stamp is gray.</p></div><div class="view"><img src="loading-state/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The album found no scan. The gray stamp stays put.</p></div></figure><figure><figcaption>Archive viewer</figcaption><div class="view"><img src="loading-state/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A spinner sits on the stamp.</p></div><div class="view"><img src="loading-state/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A crossed-out picture replaces the spinner.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Both views go through a loading state. Only the viewer shows a loading indicator.</p>
@@ -1273,7 +1321,7 @@
   <summary class="word">
     <h2 id="menu-button-name"><dfn>Menu button</dfn></h2>
     <span class="definition">A button that opens a list of choices beside it.</span>
-    <img class="preview" src="menu-button/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="menu-button/preview.svg" width="640" height="240" loading="lazy"
          alt="The checked star matches the one on the button. Three commands appear below the dots.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1304,8 +1352,8 @@
   <summary class="word">
     <h2 id="middot-separator-name"><dfn>Middot separator</dfn></h2>
     <span class="definition">A centered dot (·) marks the boundary between short details in a label.</span>
-    <img class="preview" src="middot-separator/preview.svg" width="334" height="128" loading="lazy"
-         alt="The chair sits between two dots. The chair comes last.">
+    <img class="preview" src="middot-separator/preview.svg" width="640" height="240" loading="lazy"
+         alt="Two centered dots separate the pin, seat and clock on the ticket. The listing has no seat, so one dot separates the clock and pin.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1318,7 +1366,7 @@
         <label><input type="radio" name="middot-separator-state" value="changed"><span>General admission</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Concert ticket</figcaption><div class="view"><img src="middot-separator/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The chair sits between two dots.</p></div><div class="view"><img src="middot-separator/changed.svg" alt="" loading="lazy" width="320" height="240"><p>One dot separates the location pin and clock.</p></div></figure><figure><figcaption>Concert listing</figcaption><div class="view"><img src="middot-separator/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The chair comes last.</p></div><div class="view"><img src="middot-separator/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The chair and the dot before it disappear.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Concert ticket</figcaption><div class="view"><img src="middot-separator/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The chair sits between two dots.</p></div><div class="view"><img src="middot-separator/changed.svg" alt="" loading="lazy" width="320" height="240"><p>One dot separates the location pin and clock.</p></div></figure><figure><figcaption>Concert listing</figcaption><div class="view"><img src="middot-separator/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The chair comes last.</p></div><div class="view"><img src="middot-separator/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The chair and the dot before it disappear.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The ticket puts the seat in the middle. The listing puts it last. In both, three pieces of information take two dots.</p>
@@ -1335,7 +1383,7 @@
   <summary class="word">
     <h2 id="monospaced-type-name"><dfn>Monospaced type</dfn></h2>
     <span class="definition">Every letter, digit and punctuation mark takes the same amount of horizontal space.</span>
-    <img class="preview" src="monospaced-type/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="monospaced-type/preview.svg" width="640" height="240" loading="lazy"
          alt="The three hyphens sit in one column. Three letters can push the hyphen to three different places.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1352,7 +1400,7 @@
     <div class="examples" aria-live="polite"><figure><figcaption>Inventory terminal</figcaption><div class="view"><img src="monospaced-type/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The three hyphens sit in one column.</p></div><div class="view"><img src="monospaced-type/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The codes line up character by character.</p></div></figure><figure><figcaption>Parts list</figcaption><div class="view"><img src="monospaced-type/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Three letters can push the hyphen to three different places.</p></div><div class="view"><img src="monospaced-type/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The names and codes take as much room as the letters need.</p></div></figure></div>
   </div>
   <div class="reading">
-    <p>Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.</p>
+    <p>Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together take up about as much room as one W.</p>
     <p>If the position of a letter tells you something, an invisible grid can help you read a whole column of codes. For a list of names, that grid can use up room you need for longer words.</p>
   </div>
   <div class="entry-actions">
@@ -1366,8 +1414,8 @@
   <summary class="word">
     <h2 id="navigation-sidebar-name"><dfn>Navigation sidebar</dfn></h2>
     <span class="definition">A column of destinations along one edge of the content.</span>
-    <img class="preview" src="navigation-sidebar/preview.svg" width="334" height="128" loading="lazy"
-         alt="Reef lights up to the left of a fish. The Reef tab meets the page with the fish.">
+    <img class="preview" src="navigation-sidebar/preview.svg" width="640" height="240" loading="lazy"
+         alt="A fish is selected in the kiosk’s left column. A crab is selected in the field guide’s right tabs.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1380,7 +1428,7 @@
         <label><input type="radio" name="navigation-sidebar-state" value="changed"><span>Shore</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Aquarium kiosk</figcaption><div class="view"><img src="navigation-sidebar/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Reef lights up to the left of a fish.</p></div><div class="view"><img src="navigation-sidebar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Shore lights up. Reef stays within reach above it.</p></div></figure><figure><figcaption>Pocket field guide</figcaption><div class="view"><img src="navigation-sidebar/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The Reef tab meets the page with the fish.</p></div><div class="view"><img src="navigation-sidebar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A crab fills the Shore page. The same three tabs show.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Aquarium kiosk</figcaption><div class="view"><img src="navigation-sidebar/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The fish button lights up beside the reef tank.</p></div><div class="view"><img src="navigation-sidebar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The crab button lights up. The fish is still one button above it.</p></div></figure><figure><figcaption>Pocket field guide</figcaption><div class="view"><img src="navigation-sidebar/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The fish tab meets the page with the reef fish.</p></div><div class="view"><img src="navigation-sidebar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The crab tab meets the new page. The fish tab still sticks out above it.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Go from reef to shore and the fish gives way to a crab. In both guides you can still see the way back to the reef without returning to a contents page.</p>
@@ -1397,7 +1445,7 @@
   <summary class="word">
     <h2 id="no-preview-name"><dfn>No preview</dfn></h2>
     <span class="definition">A sign that the viewer has no picture to show for an item, even if you wait.</span>
-    <img class="preview" src="no-preview/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="no-preview/preview.svg" width="640" height="240" loading="lazy"
          alt="A camera with a plus sign sits on the empty portrait frame. A padlock covers the top print.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1431,8 +1479,8 @@
   <summary class="word">
     <h2 id="number-formatting-name"><dfn>Number formatting</dfn></h2>
     <span class="definition">Separators and padding help you tell what a string of digits represents.</span>
-    <img class="preview" src="number-formatting/preview.svg" width="334" height="128" loading="lazy"
-         alt="The count starts at 999. The last crate carries the code 0999.">
+    <img class="preview" src="number-formatting/preview.svg" width="640" height="240" loading="lazy"
+         alt="The counter goes from 999 to 1,000, gaining a comma. The crate labels go from 0999 to 1000, keeping four digits.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1445,7 +1493,7 @@
         <label><input type="radio" name="number-formatting-state" value="changed"><span>Add one</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Warehouse counter</figcaption><div class="view"><img src="number-formatting/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The count starts at 999.</p></div><div class="view"><img src="number-formatting/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A comma separates the thousands in 1,000.</p></div></figure><figure><figcaption>Crate label</figcaption><div class="view"><img src="number-formatting/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The last crate carries the code 0999.</p></div><div class="view"><img src="number-formatting/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Its neighbor carries 1000, still four characters long.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Warehouse counter</figcaption><div class="view"><img src="number-formatting/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The count starts at 999.</p></div><div class="view"><img src="number-formatting/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A comma separates the thousands in 1,000.</p></div></figure><figure><figcaption>Crate label</figcaption><div class="view"><img src="number-formatting/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The last crate carries the code 0999.</p></div><div class="view"><img src="number-formatting/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Its neighbor carries 1000, still four characters long.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The counter gives a quantity. The label gives an identity. When the number rolls over, the counter gains two characters and the label gains none.</p>
@@ -1462,8 +1510,8 @@
   <summary class="word">
     <h2 id="outline-icon-name"><dfn>Outline icon</dfn></h2>
     <span class="definition">A symbol drawn with strokes around a shape, leaving the interior open.</span>
-    <img class="preview" src="outline-icon/preview.svg" width="334" height="128" loading="lazy"
-         alt="The café’s bookmark is an outline. A solid cup marks the café. An outlined arch marks a monument.">
+    <img class="preview" src="outline-icon/changed.svg" width="640" height="240" loading="lazy"
+         alt="The bookmark fills in. The cup keeps its shape. A ring marks the saved location.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1493,8 +1541,8 @@
   <summary class="word">
     <h2 id="pill-button-name"><dfn>Pill button</dfn></h2>
     <span class="definition">A button with semicircular ends that keep their shape as its label grows.</span>
-    <img class="preview" src="pill-button/preview.svg" width="334" height="128" loading="lazy"
-         alt="Play has a straight middle between rounded ends. The triangle fills a round key.">
+    <img class="preview" src="pill-button/changed.svg" width="640" height="240" loading="lazy"
+         alt="The middle grows to fit “Play North Wind”. The title appears in the remote’s display. The key stays round.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1524,8 +1572,8 @@
   <summary class="word">
     <h2 id="pinned-actions-name"><dfn>Pinned actions</dfn></h2>
     <span class="definition">Controls that stay in a fixed spot while you move through the content around them.</span>
-    <img class="preview" src="pinned-actions/preview.svg" width="334" height="128" loading="lazy"
-         alt="Pause sits below the sunset and the cherries. Two keys sit below the covers.">
+    <img class="preview" src="pinned-actions/preview.svg" width="640" height="240" loading="lazy"
+         alt="The cherries scroll from the bottom of the queue to the top. Pause and both skip buttons stay in the same place.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1538,7 +1586,7 @@
         <label><input type="radio" name="pinned-actions-state" value="changed"><span>Next pair</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Music player</figcaption><div class="view"><img src="pinned-actions/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Pause sits below the sunset and the cherries.</p></div><div class="view"><img src="pinned-actions/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The queue scrolls past the pause button.</p></div></figure><figure><figcaption>Diner jukebox</figcaption><div class="view"><img src="pinned-actions/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Two keys sit below the covers.</p></div><div class="view"><img src="pinned-actions/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The cards flip to a moon and a flower. The keys stay put.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Music player</figcaption><div class="view"><img src="pinned-actions/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Pause sits below the sunset and the cherries.</p></div><div class="view"><img src="pinned-actions/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The queue scrolls past the pause button.</p></div></figure><figure><figcaption>Diner jukebox</figcaption><div class="view"><img src="pinned-actions/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Two keys sit below the covers.</p></div><div class="view"><img src="pinned-actions/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The cards flip to a moon and a flower. The keys stay put.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The player pins the controls to the bottom of the screen. The jukebox bolts them to a panel beneath the moving rack.</p>
@@ -1555,7 +1603,7 @@
   <summary class="word">
     <h2 id="placeholder-name"><dfn>Placeholder</dfn></h2>
     <span class="definition">A stand-in that marks the place reserved for something else.</span>
-    <img class="preview" src="placeholder/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="placeholder/preview.svg" width="640" height="240" loading="lazy"
          alt="The outline gives away the shape of the missing tool. One circle has a silhouette instead of a face.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1589,21 +1637,21 @@
   <summary class="word">
     <h2 id="popover-name"><dfn>Popover</dfn></h2>
     <span class="definition">A temporary panel appears beside the control or object it belongs to.</span>
-    <img class="preview" src="popover/preview.svg" width="334" height="128" loading="lazy"
-         alt="A small arrow points up beside Speakers. The map shows two nearby stops.">
+    <img class="preview" src="popover/preview.svg" width="640" height="240" loading="lazy"
+         alt="The volume panel points to the speaker button. The panel sits above both stops. Its tip points to the one on the left.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </summary>
   <div class="pair">
     <div class="experiment">
-      <h3 id="popover-question">What tells you which thing the panel belongs to?</h3>
+      <h3 id="popover-question">Which stop do the departure times belong to?</h3>
       <div class="switch" role="radiogroup" aria-labelledby="popover-question">
-        <label><input type="radio" name="popover-state" value="initial" checked><span>At rest</span></label>
-        <label><input type="radio" name="popover-state" value="changed"><span>Open panels</span></label>
+        <label><input type="radio" name="popover-state" value="initial" checked><span>Panels open</span></label>
+        <label><input type="radio" name="popover-state" value="changed"><span>Panels closed</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Audio mixer</figcaption><div class="view"><img src="popover/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A small arrow points up beside Speakers.</p></div><div class="view"><img src="popover/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A volume control points back to the speaker button.</p></div></figure><figure><figcaption>Transit map</figcaption><div class="view"><img src="popover/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The map shows two nearby stops.</p></div><div class="view"><img src="popover/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The point of the departure panel lands on the lower stop.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Audio mixer</figcaption><div class="view"><img src="popover/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The volume panel points to the speaker button.</p></div><div class="view"><img src="popover/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The button’s arrow still points up toward the space the panel occupied.</p></div></figure><figure><figcaption>Transit map</figcaption><div class="view"><img src="popover/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The panel sits above both stops. Its tip points to the one on the left.</p></div><div class="view"><img src="popover/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Both stops look alike again.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The mixer has room above the button. Its arrow can point there even before the panel opens. The map uses the point on the panel itself to tell two nearby stops apart.</p>
@@ -1620,7 +1668,7 @@
   <summary class="word">
     <h2 id="primary-action-button-name"><dfn>Primary action button</dfn></h2>
     <span class="definition">The button given the most visual weight among several possible next steps.</span>
-    <img class="preview" src="primary-action-button/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="primary-action-button/preview.svg" width="640" height="240" loading="lazy"
          alt="The printer has a larger, brighter key than the camera. Only the printer gets a solid blue button.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1651,8 +1699,8 @@
   <summary class="word">
     <h2 id="progressive-disclosure-name"><dfn>Progressive disclosure</dfn></h2>
     <span class="definition">An interface reveals more choices as you need them.</span>
-    <img class="preview" src="progressive-disclosure/preview.svg" width="334" height="128" loading="lazy"
-         alt="Two full-size sliders open beneath the photo. Choosing the lockers reveals two pins on a map.">
+    <img class="preview" src="progressive-disclosure/preview.svg" width="640" height="240" loading="lazy"
+         alt="Choosing the tiny sliders under the pointer reveals two full-size controls beneath the picture.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1665,7 +1713,7 @@
         <label><input type="radio" name="progressive-disclosure-state" value="changed"><span>First choice</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Photo editor</figcaption><div class="view"><img src="progressive-disclosure/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Two full-size sliders open beneath the photo.</p></div><div class="view"><img src="progressive-disclosure/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A pair of tiny sliders marks the adjustments button.</p></div></figure><figure><figcaption>Parcel kiosk</figcaption><div class="view"><img src="progressive-disclosure/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Choosing the lockers reveals two pins on a map.</p></div><div class="view"><img src="progressive-disclosure/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A house and a bank of lockers offer two ways to get a parcel.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Photo editor</figcaption><div class="view"><img src="progressive-disclosure/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Two full-size sliders open beneath the photo.</p></div><div class="view"><img src="progressive-disclosure/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A pair of tiny sliders marks the adjustments button.</p></div></figure><figure><figcaption>Parcel kiosk</figcaption><div class="view"><img src="progressive-disclosure/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Choosing the lockers reveals two pins on a map.</p></div><div class="view"><img src="progressive-disclosure/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A house and a bank of lockers offer two ways to get a parcel.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The editor waits for you to ask for more control. The kiosk waits for an answer that makes another choice relevant.</p>
@@ -1682,7 +1730,7 @@
   <summary class="word">
     <h2 id="proximity-name"><dfn>Proximity</dfn></h2>
     <span class="definition">The distance between things can tell you which ones belong together.</span>
-    <img class="preview" src="proximity/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="proximity/preview.svg" width="640" height="240" loading="lazy"
          alt="The heart sits next to the burger. The arrow sits just below the trees.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1713,7 +1761,7 @@
   <summary class="word">
     <h2 id="redundant-cues-name"><dfn>Redundant cues</dfn></h2>
     <span class="definition">Two or more signals tell you the same thing, so one can carry the message on its own.</span>
-    <img class="preview" src="redundant-cues/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="redundant-cues/preview.svg" width="640" height="240" loading="lazy"
          alt="A red cross marks Birch. A green check marks Ridge. Court 1 is red and Court 2 is green.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1744,8 +1792,8 @@
   <summary class="word">
     <h2 id="scale-to-fit-name"><dfn>Scale to fit</dfn></h2>
     <span class="definition">Resize a picture to fill as much of its frame as possible while keeping its proportions and showing the whole subject.</span>
-    <img class="preview" src="scale-to-fit/preview.svg" width="334" height="128" loading="lazy"
-         alt="The 2 cm and 4 cm wingspans both nearly fill the frames. Two wrenches nearly fill their frames.">
+    <img class="preview" src="scale-to-fit/preview.svg" width="640" height="240" loading="lazy"
+         alt="The orange butterfly starts half as wide as the blue one. Fitted to separate frames, they look the same size.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1758,7 +1806,7 @@
         <label><input type="radio" name="scale-to-fit-state" value="changed"><span>Use one scale</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Butterfly guide</figcaption><div class="view"><img src="scale-to-fit/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The 2 cm and 4 cm wingspans both nearly fill the frames.</p></div><div class="view"><img src="scale-to-fit/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The orange butterfly spans half the width of the blue one.</p></div></figure><figure><figcaption>Tool catalog</figcaption><div class="view"><img src="scale-to-fit/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Two wrenches nearly fill their frames.</p></div><div class="view"><img src="scale-to-fit/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The 90 mm wrench takes up half the height of the 180 mm one.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Butterfly guide</figcaption><div class="view"><img src="scale-to-fit/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The 2 cm and 4 cm wingspans both nearly fill the frames.</p></div><div class="view"><img src="scale-to-fit/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The orange butterfly spans half the width of the blue one.</p></div></figure><figure><figcaption>Tool catalog</figcaption><div class="view"><img src="scale-to-fit/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Two wrenches nearly fill their frames.</p></div><div class="view"><img src="scale-to-fit/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The 90 mm wrench takes up half the height of the 180 mm one.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Fitting each subject separately gives the smaller butterfly as much room for its markings as the larger one. It also makes a pocket wrench look as long as its neighbor.</p>
@@ -1775,8 +1823,8 @@
   <summary class="word">
     <h2 id="scope-selector-name"><dfn>Scope selector</dfn></h2>
     <span class="definition">A control that sets which collection a search or other operation will use.</span>
-    <img class="preview" src="scope-selector/preview.svg" width="334" height="128" loading="lazy"
-         alt="The train folder returns a moonlit railway poster. The mountain branch has a book with snowy peaks.">
+    <img class="preview" src="scope-selector/preview.svg" width="640" height="240" loading="lazy"
+         alt="The moon stays in the search box. Switching folders changes the results from a moonlit railway to a moonlit sea.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1789,7 +1837,7 @@
         <label><input type="radio" name="scope-selector-state" value="changed"><span>Other collection</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Film archive</figcaption><div class="view"><img src="scope-selector/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The train folder returns a moonlit railway poster.</p></div><div class="view"><img src="scope-selector/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The waves folder returns a moon over the sea.</p></div></figure><figure><figcaption>Library catalog</figcaption><div class="view"><img src="scope-selector/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The mountain branch has a book with snowy peaks.</p></div><div class="view"><img src="scope-selector/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The lighthouse branch has a book with a beacon.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Film archive</figcaption><div class="view"><img src="scope-selector/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The train folder returns a moonlit railway poster.</p></div><div class="view"><img src="scope-selector/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The waves folder returns a moon over the sea.</p></div></figure><figure><figcaption>Library catalog</figcaption><div class="view"><img src="scope-selector/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The mountain branch has a book with snowy peaks.</p></div><div class="view"><img src="scope-selector/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The lighthouse branch has a book with a beacon.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The crescent shows what to look for. The neighboring picker shows where to look. Both posters and both books feature the moon.</p>
@@ -1806,7 +1854,7 @@
   <summary class="word">
     <h2 id="scroll-cue-name"><dfn>Scroll cue</dfn></h2>
     <span class="definition">Part of the next item peeks in at the edge of a view, hinting that there’s more in that direction.</span>
-    <img class="preview" src="scroll-cue/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="scroll-cue/preview.svg" width="640" height="240" loading="lazy"
          alt="A red fruit peeks up from below the lemon. A red fruit appears at the right edge.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1837,8 +1885,8 @@
   <summary class="word">
     <h2 id="scrollbar-name"><dfn>Scrollbar</dfn></h2>
     <span class="definition">A track with a movable handle shows where you are in a longer view and lets you move through it.</span>
-    <img class="preview" src="scrollbar/preview.svg" width="334" height="128" loading="lazy"
-         alt="The handle fills the top half of the track. The handle fills the top eighth of the track.">
+    <img class="preview" src="scrollbar/changed.svg" width="640" height="240" loading="lazy"
+         alt="Songs 4–6 bring the handle to the bottom. Songs 4–6 leave most of the track below the handle.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1868,7 +1916,7 @@
   <summary class="word">
     <h2 id="secondary-identifier-name"><dfn>Secondary identifier</dfn></h2>
     <span class="definition">An extra mark or code that singles out one item among others with the same name.</span>
-    <img class="preview" src="secondary-identifier/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="secondary-identifier/preview.svg" width="640" height="240" loading="lazy"
          alt="The left tag has a fox and C-71. The right has an owl and C-17. The owl goes with the hill. The fox goes with the lake.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1899,7 +1947,7 @@
   <summary class="word">
     <h2 id="secondary-text-name"><dfn>Secondary text</dfn></h2>
     <span class="definition">Supporting details use quieter type so you can read the main label first.</span>
-    <img class="preview" src="secondary-text/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="secondary-text/preview.svg" width="640" height="240" loading="lazy"
          alt="The sailboat and whale tail covers share a title. The dates below it differ. The speaker is active. The headphones are dim.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1930,7 +1978,7 @@
   <summary class="word">
     <h2 id="section-divider-name"><dfn>Section divider</dfn></h2>
     <span class="definition">A line or gap that separates neighboring groups.</span>
-    <img class="preview" src="section-divider/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="section-divider/preview.svg" width="640" height="240" loading="lazy"
          alt="The bar leaves the apple with the carrot. The apple is below the line, in the pink bag’s group.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1961,7 +2009,7 @@
   <summary class="word">
     <h2 id="section-heading-name"><dfn>Section heading</dfn></h2>
     <span class="definition">A label above a group that tells you what its items have in common.</span>
-    <img class="preview" src="section-heading/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="section-heading/preview.svg" width="640" height="240" loading="lazy"
          alt="Each cup above the flavors gives the temperature for its column. Both groups repeat the cup on each order button.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1992,8 +2040,8 @@
   <summary class="word">
     <h2 id="segmented-control-name"><dfn>Segmented control</dfn></h2>
     <span class="definition">A strip of joined choices that lets you select one setting and see its alternatives.</span>
-    <img class="preview" src="segmented-control/preview.svg" width="334" height="128" loading="lazy"
-         alt="The single frame is selected. A cactus fills the photo. The same cactus appears above two arrow keys.">
+    <img class="preview" src="segmented-control/changed.svg" width="640" height="240" loading="lazy"
+         alt="The grid stays selected. The cactus appears in the first tile. The slide advances to a sailboat. Both keys spring back.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2022,9 +2070,9 @@
 <details>
   <summary class="word">
     <h2 id="selection-highlight-name"><dfn>Selection highlight</dfn></h2>
-    <span class="definition">A visible change to one choice that shows where you are in a list or map.</span>
-    <img class="preview" src="selection-highlight/preview.svg" width="334" height="128" loading="lazy"
-         alt="Floor 2 is highlighted beside a fossil. The elevator has reached 2.">
+    <span class="definition">A visible change that singles out the current choice in a list or map.</span>
+    <img class="preview" src="selection-highlight/changed.svg" width="640" height="240" loading="lazy"
+         alt="The guide previews Space on floor 3. The visitor stays on 2. The 3 lamp lights as the elevator carries the visitor to the top floor.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2037,11 +2085,11 @@
         <label><input type="radio" name="selection-highlight-state" value="changed"><span>Floor 3</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Museum guide</figcaption><div class="view"><img src="selection-highlight/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Floor 2 is highlighted beside a fossil.</p></div><div class="view"><img src="selection-highlight/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The guide previews Space on floor 3.</p></div></figure><figure><figcaption>Elevator display</figcaption><div class="view"><img src="selection-highlight/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The elevator has reached 2.</p></div><div class="view"><img src="selection-highlight/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The 3 lamp lights as the car reaches the top floor.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Museum guide</figcaption><div class="view"><img src="selection-highlight/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The highlight and the visitor both sit on floor 2.</p></div><div class="view"><img src="selection-highlight/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The guide previews Space on floor 3. The visitor stays on 2.</p></div></figure><figure><figcaption>Elevator display</figcaption><div class="view"><img src="selection-highlight/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The elevator stops beside the lit 2.</p></div><div class="view"><img src="selection-highlight/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The 3 lamp lights as the elevator carries the visitor to the top floor.</p></div></figure></div>
   </div>
   <div class="reading">
-    <p>The guide moves a colored band from Fossils to Space. In the elevator a different numeral lights up. In both cases the other floors keep their places.</p>
-    <p>On the guide you can look at Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.</p>
+    <p>Both displays light up 3. In the guide the visitor stays beside 2. In the elevator the visitor travels with the light.</p>
+    <p>You can preview Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.</p>
   </div>
   <div class="entry-actions">
     <a href="#selection-highlight" aria-label="Link to Selection highlight"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
@@ -2054,8 +2102,8 @@
   <summary class="word">
     <h2 id="share-button-name"><dfn>Share button</dfn></h2>
     <span class="definition">A control that opens ways to pass something on to someone else.</span>
-    <img class="preview" src="share-button/preview.svg" width="334" height="128" loading="lazy"
-         alt="The arrow sits above one picture of poppies. The same arrow sits above a grid with room for another picture.">
+    <img class="preview" src="share-button/changed.svg" width="640" height="240" loading="lazy"
+         alt="A copy of the picture goes into an envelope. A person with a plus sign appears beside the album.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2085,8 +2133,8 @@
   <summary class="word">
     <h2 id="sidebar-toggle-name"><dfn>Sidebar toggle</dfn></h2>
     <span class="definition">A control that hides a side panel and brings it back.</span>
-    <img class="preview" src="sidebar-toggle/preview.svg" width="334" height="128" loading="lazy"
-         alt="A left-hand button sits over the list. A right-hand button sits over the list.">
+    <img class="preview" src="sidebar-toggle/preview.svg" width="640" height="240" loading="lazy"
+         alt="The upper-left button hides the list and reveals the start of the trail. The same button stays above the map.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2099,7 +2147,7 @@
         <label><input type="radio" name="sidebar-toggle-state" value="changed"><span>Hide stops</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Trail map with a left sidebar</figcaption><div class="view"><img src="sidebar-toggle/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A left-hand button sits over the list.</p></div><div class="view"><img src="sidebar-toggle/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The mill comes into view. The icon still has a strip on the left.</p></div></figure><figure><figcaption>Trail map with a right sidebar</figcaption><div class="view"><img src="sidebar-toggle/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A right-hand button sits over the list.</p></div><div class="view"><img src="sidebar-toggle/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The dock comes into view. The icon still has a strip on the right.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Trail map with a left sidebar</figcaption><div class="view"><img src="sidebar-toggle/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A left-hand button sits over the list.</p></div><div class="view"><img src="sidebar-toggle/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The mill comes into view. The icon still has a strip on the left.</p></div></figure><figure><figcaption>Trail map with a right sidebar</figcaption><div class="view"><img src="sidebar-toggle/initial.svg" alt="" loading="lazy" width="320" height="240"><p>A right-hand button sits over the list.</p></div><div class="view"><img src="sidebar-toggle/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The dock comes into view. The icon still has a strip on the right.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Each button is a tiny plan of its window. The narrow strip in the icon and the position of the button both tell you which edge the list belongs to.</p>
@@ -2116,8 +2164,8 @@
   <summary class="word">
     <h2 id="single-choice-checkmark-name"><dfn>Single-choice checkmark</dfn></h2>
     <span class="definition">One tick that moves to the most recent choice in a group.</span>
-    <img class="preview" src="single-choice-checkmark/preview.svg" width="334" height="128" loading="lazy"
-         alt="The check marks one scoop. The check marks the smallest view of the planet.">
+    <img class="preview" src="single-choice-checkmark/changed.svg" width="640" height="240" loading="lazy"
+         alt="The cone gains two more scoops. Only the three-scoop option has a check. The planet fills the view. Only the largest option has a check.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2147,7 +2195,7 @@
   <summary class="word">
     <h2 id="split-view-name"><dfn>Split view</dfn></h2>
     <span class="definition">One window divides its space between two views that stay visible together.</span>
-    <img class="preview" src="split-view/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="split-view/preview.svg" width="640" height="240" loading="lazy"
          alt="The yellow frame picks the boat out of three pictures. The two proofs line up across the divider.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2178,8 +2226,8 @@
   <summary class="word">
     <h2 id="status-indicator-name"><dfn>Status indicator</dfn></h2>
     <span class="definition">A small sign that tells you the current state of something.</span>
-    <img class="preview" src="status-indicator/preview.svg" width="334" height="128" loading="lazy"
-         alt="The lamp below the open microphone glows. A microphone appears on the portrait.">
+    <img class="preview" src="status-indicator/changed.svg" width="640" height="240" loading="lazy"
+         alt="The other lamp lights beneath the crossed-out microphone. A slash appears across the microphone in the same spot.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2212,8 +2260,8 @@
   <summary class="word">
     <h2 id="tabs-name"><dfn>Tabs</dfn></h2>
     <span class="definition">A row of labels that let you bring one of several sections to the front.</span>
-    <img class="preview" src="tabs/preview.svg" width="334" height="128" loading="lazy"
-         alt="The Bees tab sticks up behind the moth card. The Moths tab joins the card. Bees is beside it.">
+    <img class="preview" src="tabs/preview.svg" width="640" height="240" loading="lazy"
+         alt="A moth card and a bee on screen each sit under two tabs. The tab with the matching insect joins the card.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2226,7 +2274,7 @@
         <label><input type="radio" name="tabs-state" value="changed"><span>Bees</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Specimen file</figcaption><div class="view"><img src="tabs/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The Bees tab sticks up behind the moth card.</p></div><div class="view"><img src="tabs/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The moth card slips to the back. Its tab is still visible.</p></div></figure><figure><figcaption>Insect guide</figcaption><div class="view"><img src="tabs/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The Moths tab joins the card. Bees is beside it.</p></div><div class="view"><img src="tabs/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The bee takes the moth’s place under the same row of tabs.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Specimen file</figcaption><div class="view"><img src="tabs/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The Bees tab sticks up behind the moth card.</p></div><div class="view"><img src="tabs/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The moth card slips to the back. Its tab is still visible.</p></div></figure><figure><figcaption>Insect guide</figcaption><div class="view"><img src="tabs/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The Moths tab joins the card. Bees is beside it.</p></div><div class="view"><img src="tabs/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The bee takes the moth’s place under the same row of tabs.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>A paper tab reaches past the edge of the card in front of it. The guide keeps that useful bit of the file in view, even though it has no stack of paper to reach over.</p>
@@ -2243,7 +2291,7 @@
   <summary class="word">
     <h2 id="tabular-figures-name"><dfn>Tabular figures</dfn></h2>
     <span class="definition">Digits that each take up the same width, so a 1 fits in exactly the space of an 8.</span>
-    <img class="preview" src="tabular-figures/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="tabular-figures/preview.svg" width="640" height="240" loading="lazy"
          alt="The scoreboard shows 11.88 seconds. Will’s 11.88 lines up with the other times.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2274,7 +2322,7 @@
   <summary class="word">
     <h2 id="thumbnail-name"><dfn>Thumbnail</dfn></h2>
     <span class="definition">A miniature of a particular item that lets you recognize it at a glance.</span>
-    <img class="preview" src="thumbnail/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="thumbnail/preview.svg" width="640" height="240" loading="lazy"
          alt="Above the toucan poster, a red page marks the PDF. The toucan’s long orange bill fits beside the filename.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2308,8 +2356,8 @@
   <summary class="word">
     <h2 id="thumbnail-grid-name"><dfn>Thumbnail grid</dfn></h2>
     <span class="definition">Rows and columns of small pictures let you scan a collection by sight.</span>
-    <img class="preview" src="thumbnail-grid/preview.svg" width="334" height="128" loading="lazy"
-         alt="Two strips of three black-and-white prints. Six color photos in reverse order.">
+    <img class="preview" src="thumbnail-grid/changed.svg" width="640" height="240" loading="lazy"
+         alt="A grease pencil circles frame 05, bottom center. A check marks the top center photo.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2339,8 +2387,8 @@
   <summary class="word">
     <h2 id="title-bar-name"><dfn>Title bar</dfn></h2>
     <span class="definition">The strip at the top of a window that names what’s open.</span>
-    <img class="preview" src="title-bar/preview.svg" width="334" height="128" loading="lazy"
-         alt="The hull appears on the tab and in the title bar. The whole boat appears above the Hull tab.">
+    <img class="preview" src="title-bar/preview.svg" width="640" height="240" loading="lazy"
+         alt="The selected tab changes from a hull to sails. The first window title changes with it. The second keeps the whole boat and the name Sea Lark.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2353,7 +2401,7 @@
         <label><input type="radio" name="title-bar-state" value="changed"><span>Rigging</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Drawing viewer</figcaption><div class="view"><img src="title-bar/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The hull appears on the tab and in the title bar.</p></div><div class="view"><img src="title-bar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Sails replace both hulls when you switch to Rigging.</p></div></figure><figure><figcaption>Project viewer</figcaption><div class="view"><img src="title-bar/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The whole boat appears above the Hull tab.</p></div><div class="view"><img src="title-bar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The whole boat and its name stay put above the Rigging tab.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Drawing viewer</figcaption><div class="view"><img src="title-bar/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The hull appears on the tab and in the title bar.</p></div><div class="view"><img src="title-bar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Sails replace both hulls when you switch to Rigging.</p></div></figure><figure><figcaption>Project viewer</figcaption><div class="view"><img src="title-bar/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The whole boat appears above the Hull tab.</p></div><div class="view"><img src="title-bar/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The whole boat and its name stay put above the Rigging tab.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The first title repeats the selected tab. The second tells you which boat the drawings belong to.</p>
@@ -2370,8 +2418,8 @@
   <summary class="word">
     <h2 id="toolbar-name"><dfn>Toolbar</dfn></h2>
     <span class="definition">A strip of controls that puts several tools for a task within reach.</span>
-    <img class="preview" src="toolbar/preview.svg" width="334" height="128" loading="lazy"
-         alt="The Duplicate button is dimmed at the top. The whole poster is in view.">
+    <img class="preview" src="toolbar/changed.svg" width="640" height="240" loading="lazy"
+         alt="The tools become available in the same place. Duplicate appears over the hills beside the kite.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2401,7 +2449,7 @@
   <summary class="word">
     <h2 id="trailing-alignment-name"><dfn>Trailing alignment</dfn></h2>
     <span class="definition">Items of different lengths line up at the end of the space set aside for them.</span>
-    <img class="preview" src="trailing-alignment/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="trailing-alignment/preview.svg" width="640" height="240" loading="lazy"
          alt="The tips line up. The blunt ends form steps. The stroke handles form steps.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2432,8 +2480,8 @@
   <summary class="word">
     <h2 id="type-icon-name"><dfn>Type icon</dfn></h2>
     <span class="definition">A symbol that tells you what kind of item you’re looking at.</span>
-    <img class="preview" src="type-icon/preview.svg" width="334" height="128" loading="lazy"
-         alt="Both songs have notes. A spinner fills the first cover slot. The first song has notes where the second has a cover.">
+    <img class="preview" src="type-icon/preview.svg" width="640" height="240" loading="lazy"
+         alt="The file list marks both recordings with notes beside their covers. In the library the notes occupy a cover’s place.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2446,7 +2494,7 @@
         <label><input type="radio" name="type-icon-state" value="changed"><span>Cover ready</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>File list</figcaption><div class="view"><img src="type-icon/preview.svg" alt="" loading="lazy" width="320" height="240"><p>Both songs have notes. A spinner fills the first cover slot.</p></div><div class="view"><img src="type-icon/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The first song gains a firefly cover and keeps its notes.</p></div></figure><figure><figcaption>Music library</figcaption><div class="view"><img src="type-icon/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The first song has notes where the second has a cover.</p></div><div class="view"><img src="type-icon/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A glowing firefly takes the place of the notes.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>File list</figcaption><div class="view"><img src="type-icon/initial.svg" alt="" loading="lazy" width="320" height="240"><p>Both songs have notes. A spinner fills the first cover slot.</p></div><div class="view"><img src="type-icon/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The first song gains a firefly cover and keeps its notes.</p></div></figure><figure><figcaption>Music library</figcaption><div class="view"><img src="type-icon/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The first song has notes where the second has a cover.</p></div><div class="view"><img src="type-icon/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A glowing firefly takes the place of the notes.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The notes mean music in both places. In the library they have a second job, holding a cover’s place.</p>
@@ -2466,7 +2514,7 @@
   <summary class="word">
     <h2 id="typographic-hierarchy-name"><dfn>Typographic hierarchy</dfn></h2>
     <span class="definition">Differences in size, weight and placement suggest a reading order.</span>
-    <img class="preview" src="typographic-hierarchy/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="typographic-hierarchy/preview.svg" width="640" height="240" loading="lazy"
          alt="The artist gets top billing. The seat stands out below the dotted line.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2497,25 +2545,25 @@
   <summary class="word">
     <h2 id="visual-metaphor-name"><dfn>Visual metaphor</dfn></h2>
     <span class="definition">A familiar object lends its shape and some of its meaning to a different tool.</span>
-    <img class="preview" src="visual-metaphor/preview.svg" width="334" height="128" loading="lazy"
-         alt="A tab marked Maps sticks out of the first folder. The Maps folder shows two files.">
+    <img class="preview" src="visual-metaphor/preview.svg" width="640" height="240" loading="lazy"
+         alt="The street map and the coast map stick out of the front folder. The first row shows a folder and two map files.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </summary>
   <div class="pair">
     <div class="experiment">
-      <h3 id="visual-metaphor-question">What goes with the folder when you move it?</h3>
+      <h3 id="visual-metaphor-question">What goes with the yellow folder when you move it?</h3>
       <div class="switch" role="radiogroup" aria-labelledby="visual-metaphor-question">
         <label><input type="radio" name="visual-metaphor-state" value="initial" checked><span>At the front</span></label>
         <label><input type="radio" name="visual-metaphor-state" value="changed"><span>Move to the back</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Filing drawer</figcaption><div class="view"><img src="visual-metaphor/preview.svg" alt="" loading="lazy" width="320" height="240"><p>A tab marked Maps sticks out of the first folder.</p></div><div class="view"><img src="visual-metaphor/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The folder moves behind Letters. The maps go with it.</p></div></figure><figure><figcaption>Project browser</figcaption><div class="view"><img src="visual-metaphor/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The Maps folder shows two files.</p></div><div class="view"><img src="visual-metaphor/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The same two files travel with the Maps folder to the bottom.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Filing drawer</figcaption><div class="view"><img src="visual-metaphor/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The street map and the coast map stick out of the front folder.</p></div><div class="view"><img src="visual-metaphor/changed.svg" alt="" loading="lazy" width="320" height="240"><p>Both maps move to the back. The envelope comes to the front.</p></div></figure><figure><figcaption>Project browser</figcaption><div class="view"><img src="visual-metaphor/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The first row shows a folder and two map files.</p></div><div class="view"><img src="visual-metaphor/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The same two maps follow the folder to the bottom row.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The projecting tab is enough to make a rectangle look like a folder. That small detail brings a much bigger expectation with it. Move the container and its contents come along.</p>
-    <p>The analogy has limits. A paper folder gets thicker as you add maps. A digital folder can stay the same size, so a count has to tell you how much is inside.</p>
+    <p>A paper folder gets thicker as you add maps. A folder icon can stay the same size. Showing the files beside it lets you check what you’re about to move.</p>
   </div>
   <div class="entry-actions">
     <a href="#visual-metaphor" aria-label="Link to Visual metaphor"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
@@ -2528,7 +2576,7 @@
   <summary class="word">
     <h2 id="window-chrome-name"><dfn>Window chrome</dfn></h2>
     <span class="definition">The frame and controls around the material you’re working with.</span>
-    <img class="preview" src="window-chrome/preview.svg" width="334" height="128" loading="lazy"
+    <img class="preview" src="window-chrome/preview.svg" width="640" height="240" loading="lazy"
          alt="The whole photograph fits next to the tools. The arrows sit on top of the photograph.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2559,8 +2607,8 @@
   <summary class="word">
     <h2 id="window-controls-name"><dfn>Window controls</dfn></h2>
     <span class="definition">Buttons on a window’s frame for closing, minimizing or resizing the window.</span>
-    <img class="preview" src="window-controls/preview.svg" width="334" height="128" loading="lazy"
-         alt="The middle light is yellow. The leftmost button carries a dash.">
+    <img class="preview" src="window-controls/preview.svg" width="640" height="240" loading="lazy"
+         alt="Pointing at the middle yellow light reveals a dash. In the other window the dash is always visible on the leftmost of the three buttons at the right.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2573,7 +2621,7 @@
         <label><input type="radio" name="window-controls-state" value="changed"><span>Point to Minimize</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Photo viewer with traffic lights</figcaption><div class="view"><img src="window-controls/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The middle light is yellow.</p></div><div class="view"><img src="window-controls/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A dash appears inside the yellow light.</p></div></figure><figure><figcaption>Photo viewer with symbols</figcaption><div class="view"><img src="window-controls/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The leftmost button carries a dash.</p></div><div class="view"><img src="window-controls/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The button lights up. Its dash stays in place.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Photo viewer with traffic lights</figcaption><div class="view"><img src="window-controls/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The middle light is yellow.</p></div><div class="view"><img src="window-controls/changed.svg" alt="" loading="lazy" width="320" height="240"><p>A dash appears inside the yellow light.</p></div></figure><figure><figcaption>Photo viewer with symbols</figcaption><div class="view"><img src="window-controls/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The leftmost button carries a dash.</p></div><div class="view"><img src="window-controls/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The button lights up. Its dash stays in place.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>Both viewers use a dash for Minimize. The traffic lights reveal it when the pointer reaches the group. Until then, you have color and position to go by.</p>
@@ -2590,8 +2638,8 @@
   <summary class="word">
     <h2 id="workspace-switcher-name"><dfn>Workspace switcher</dfn></h2>
     <span class="definition">A control that takes you between separate sets of people, tools and work in the same app.</span>
-    <img class="preview" src="workspace-switcher/preview.svg" width="334" height="128" loading="lazy"
-         alt="The sun button sits above two musicians’ recordings. The sun has a white frame. The same two musicians appear on stage.">
+    <img class="preview" src="workspace-switcher/preview.svg" width="640" height="240" loading="lazy"
+         alt="The frame moves from the sun to the moon. Two different musicians take the stage.">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -2604,7 +2652,7 @@
         <label><input type="radio" name="workspace-switcher-state" value="changed"><span>Moons</span></label>
       </div>
     </div>
-    <div class="examples" aria-live="polite"><figure><figcaption>Band chat</figcaption><div class="view"><img src="workspace-switcher/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The sun button sits above two musicians’ recordings.</p></div><div class="view"><img src="workspace-switcher/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The moon replaces the sun. Two new faces appear beside the recordings.</p></div></figure><figure><figcaption>Stage planner</figcaption><div class="view"><img src="workspace-switcher/preview.svg" alt="" loading="lazy" width="320" height="240"><p>The sun has a white frame. The same two musicians appear on stage.</p></div><div class="view"><img src="workspace-switcher/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The frame moves to the moon. The performers with headphones and sunglasses take the stage.</p></div></figure></div>
+    <div class="examples" aria-live="polite"><figure><figcaption>Band chat</figcaption><div class="view"><img src="workspace-switcher/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The sun button sits above two musicians’ recordings.</p></div><div class="view"><img src="workspace-switcher/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The moon replaces the sun. Two new faces appear beside the recordings.</p></div></figure><figure><figcaption>Stage planner</figcaption><div class="view"><img src="workspace-switcher/initial.svg" alt="" loading="lazy" width="320" height="240"><p>The sun has a white frame. The same two musicians appear on stage.</p></div><div class="view"><img src="workspace-switcher/changed.svg" alt="" loading="lazy" width="320" height="240"><p>The frame moves to the moon. The performers with headphones and sunglasses take the stage.</p></div></figure></div>
   </div>
   <div class="reading">
     <p>The chat gives one band the whole button. The planner gives each band a button of its own. In both, switching from sun to moon changes the people you’re working with.</p>

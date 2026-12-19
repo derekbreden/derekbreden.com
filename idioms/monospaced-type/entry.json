@@ -26,7 +26,7 @@
       "The names and codes take as much room as the letters need."
     ]
   ],
-  "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",
+  "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together take up about as much room as one W.",
   "implication": "If the position of a letter tells you something, an invisible grid can help you read a whole column of codes. For a list of names, that grid can use up room you need for longer words.",
   "keywords": [
     "fixed width",

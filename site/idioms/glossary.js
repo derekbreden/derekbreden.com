@@ -9,6 +9,10 @@ for (const entry of document.querySelectorAll("article > details")) {
   entry.addEventListener("toggle", () => {
     if (entry.open) {
       if (entry.dataset.module) import(entry.dataset.module);
+      const { top, bottom } = summary.getBoundingClientRect();
+      if (top > 0 && top < window.innerHeight && bottom + 240 > window.innerHeight) {
+        summary.scrollIntoView({ block: "start" });
+      }
     } else if (location.hash === "#" + article.id) {
       history.replaceState(history.state, "", location.pathname + location.search);
     }

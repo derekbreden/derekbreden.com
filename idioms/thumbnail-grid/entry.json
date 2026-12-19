@@ -6,6 +6,7 @@
     {"name": "Photo picker", "example": "The same six pictures in color, newest first."}
   ],
   "question": "Can you find the lighthouse in both sets?",
+  "preview_state": "changed",
   "states": ["All six", "Mark the lighthouse"],
   "captions": [
     ["Two strips of three black-and-white prints.", "A grease pencil circles frame 05, bottom center."],

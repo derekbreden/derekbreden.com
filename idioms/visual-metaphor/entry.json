@@ -2,39 +2,16 @@
   "term": "Visual metaphor",
   "definition": "A familiar object lends its shape and some of its meaning to a different tool.",
   "interfaces": [
-    {
-      "name": "Filing drawer",
-      "example": "A paper folder goes from the front of the drawer to the back."
-    },
-    {
-      "name": "Project browser",
-      "example": "A folder icon represents a group of files that can move together."
-    }
+    {"name": "Filing drawer", "example": "Two paper maps peek out of a yellow folder."},
+    {"name": "Project browser", "example": "Two map thumbnails sit beside a yellow folder icon."}
   ],
-  "question": "What goes with the folder when you move it?",
-  "states": [
-    "At the front",
-    "Move to the back"
-  ],
+  "question": "What goes with the yellow folder when you move it?",
+  "states": ["At the front", "Move to the back"],
   "captions": [
-    [
-      "A tab marked Maps sticks out of the first folder.",
-      "The folder moves behind Letters. The maps go with it."
-    ],
-    [
-      "The Maps folder shows two files.",
-      "The same two files travel with the Maps folder to the bottom."
-    ]
+    ["The street map and the coast map stick out of the front folder.", "Both maps move to the back. The envelope comes to the front."],
+    ["The first row shows a folder and two map files.", "The same two maps follow the folder to the bottom row."]
   ],
   "observation": "The projecting tab is enough to make a rectangle look like a folder. That small detail brings a much bigger expectation with it. Move the container and its contents come along.",
-  "implication": "The analogy has limits. A paper folder gets thicker as you add maps. A digital folder can stay the same size, so a count has to tell you how much is inside.",
-  "keywords": [
-    "folder",
-    "iconography",
-    "physical analogy",
-    "real world",
-    "skeuomorphism",
-    "filing",
-    "desktop metaphor"
-  ]
+  "implication": "A paper folder gets thicker as you add maps. A folder icon can stay the same size. Showing the files beside it lets you check what you’re about to move.",
+  "keywords": ["folder", "iconography", "physical analogy", "real world", "skeuomorphism", "filing", "desktop metaphor"]
 }

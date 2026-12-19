@@ -47,10 +47,7 @@ def jukebox(first):
     return out
 
 
-def draw(side, changed):
-    first = 2*changed
-    if side:
-        return jukebox(first)
+def player(first):
     out = bg("#202034")
     for i in range(2):
         y = 45 + i*85
@@ -61,8 +58,22 @@ def draw(side, changed):
             out += line(107+j*7, y-h, 107+j*7, y+h, "#bcbbdc", 4)
         for dy in [-9, 0, 9]:
             out += circle(274, y+dy, 2.6, "#b6b0ca")
-    out += rect(300, 14 + changed*79, 6, 67, "#9d9cba", 3)
+    out += rect(299, 10, 8, 154, "#464560", 4)
+    out += rect(299, 10 + first*39, 8, 76, "#c6c5eb", 4)
     out += rect(0, 175, 320, 65, "#403d5f")
     out += circle(160, 207, 25, "#8de0c6") + rect(151, 197, 6, 20, INK, 1) + rect(163, 197, 6, 20, INK, 1)
     skip = path("M-10 -10 L6 0 -10 10 Z M6 -10 h4 v20 h-4 Z", PAPER)
     return out + group(skip, "translate(229 207)") + group(skip, "translate(91 207) scale(-1 1)")
+
+
+def thumbnail():
+    pair = player(0) + group(player(1), "translate(320 0)")
+    pair += rect(317, 0, 6, 240, "#afa9c8")
+    arrow = "M288 130Q309 118 314 90T330 55M312 56L331 53 333 73"
+    pair += path(arrow, stroke="#202034", sw=14) + path(arrow, stroke=GOLD, sw=7)
+    return pair, ("The cherries scroll from the bottom of the queue to the top. "
+                  "Pause and both skip buttons stay in the same place.")
+
+
+def draw(side, changed):
+    return jukebox(2*changed) if side else player(2*changed)

@@ -3,14 +3,16 @@ from ink import *
 
 def draw(side, changed):
     key = f"slide-{side}"
-    radius = 0 if changed else 50
+    outer = 58 if side and not changed else 0
+    aperture = 0 if changed or side else 80
     out = bg("#15343e" if side else "#b9ab99")
-    out += rect(14,12,292,216,"#f8efda" if not side else "#ecedef",radius if side else 7)
-    out += f'<clipPath id="{key}">' + rect(35,38,250,164,"white",0 if side else radius) + '</clipPath>'
+    out += rect(14,12,292,216,"#ecedef" if side else "#f8efda",outer)
+    out += f'<clipPath id="{key}">' + rect(35,38,250,164,"white",aperture) + '</clipPath>'
     out += f'<g clip-path="url(#{key})">'
-    out += rect(35,38,250,164,"#eba37b") + circle(98,102,40,"#fce79e")
-    out += path("M32 108L162 127 211 86 242 97 288 65V219H32Z","#457478")
-    out += path("M31 146L121 157 155 132 232 151 289 115V210H31Z","#183640")
-    out += path("M267 196V166M267 167L284 173 267 179Z", GOLD, GOLD, 3)
-    out += path("M221 211L249 186 264 191 269 185 285 191V210Z", "#75a49a")
+    out += rect(35,38,250,164,"#9ddbdc") + circle(109,105,40,"#fff2ae")
+    out += path("M35 116L88 132 142 96 202 142 285 134V202H35Z","#50838a")
+    out += path("M35 160L100 141 156 171 205 143 233 149 274 123 285 126V202H35Z","#183640")
+    out += path("M275 46H211L229 66 211 86H275Z", "#d33c21")
+    out += circle(260,60,11,"#fff2ae")
+    out += line(275,46,275,124,INK,5) + circle(275,46,5,INK)
     return out + '</g>'

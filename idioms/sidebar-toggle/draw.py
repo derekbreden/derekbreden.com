@@ -1,5 +1,5 @@
 from ink import *
-from window_art import frame, label
+from window_art import cursor, frame, label
 
 
 def trail():
@@ -23,11 +23,11 @@ def draw(side, changed):
     result = bg("#dec39c" if not side else "#b7cdd2")
     result += frame(14,13,292,209,"#223f46")
     result += label(160,47,"Lake loop",21,PAPER)
-    x = 252 if side else 24
-    result += rect(x,22,44,35,"#fff8df" if not changed else "#44656d",7)
+    x = 236 if side else 24
+    result += rect(x,18,60,42,"#44656d" if changed else GOLD,7)
     color = PAPER if changed else INK
-    result += rect(x+8,29,28,21,"none",3,color,2.4)
-    result += rect(x+(25 if side else 8),30,10,19,color,1.5)
+    result += rect(x+10,25,40,28,"none",3,color,3)
+    result += rect(x+(36 if side else 10),26,14,26,color,1.5)
     result += trail()
     if not changed:
         x = 196 if side else 20
@@ -38,3 +38,9 @@ def draw(side, changed):
             result += circle(x+20,y-5,11,RUST) + label(x+20,y,i+1,14,PAPER)
             result += text(x+39,y+1,name,17,INK,700)
     return result
+
+
+def thumbnail():
+    pair = draw(0, False) + cursor(63,43) + group(draw(0, True), "translate(320 0)")
+    return pair, ("The upper-left button hides the list and reveals the start of the trail. "
+                  "The same button stays above the map.")

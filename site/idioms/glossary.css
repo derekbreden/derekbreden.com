@@ -65,8 +65,6 @@ article + article { border-top: 1px solid var(--line) }
   grid-area: picture;
   width: 100%;
   height: auto;
-  aspect-ratio: 334 / 128;
-  object-fit: cover;
   align-self: center;
   border-radius: 6px;
 }

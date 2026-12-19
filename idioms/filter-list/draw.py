@@ -1,4 +1,4 @@
-from ink import bg, circle, group, line, path, rect, text, INK, PAPER, MONO
+from ink import pair, bg, circle, group, line, path, rect, text, INK, PAPER, MONO
 
 COLORS = {"Red": "#cf4731", "Blue": "#326cad", "Gold": "#e5a02a"}
 
@@ -60,3 +60,8 @@ def draw(side, changed):
     for j, i in enumerate(i for i, c in enumerate(colors) if not filtered or c == "Red"):
         s += cup(163+j%2*88, 49+j//2*73, COLORS[colors[i]], i%2)
     return s
+
+
+def thumbnail():
+    return (pair(draw(0, True), draw(0, False)),
+            "Six cups fill the shelves. Select red and only two remain, one striped and one spotted.")

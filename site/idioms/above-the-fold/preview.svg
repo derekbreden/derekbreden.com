@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 128" width="334" height="128">
-  <title>A yellow clock marks the 7 a.m. sailing time on the folded newspaper. The news website cuts off at the ferry photo.</title>
+  <title>The yellow clock showing 7 a.m. sits above the newspaper crease. The browser window ends partway through the ferry photo. Scroll down to reach the same clock.</title>
   <defs>
     <g id="hf-bay">
   <path fill="#f6deac" d="M0 0h320v125H0z"/>
@@ -44,40 +44,59 @@
       <stop stop-color="#fffbee"/>
       <stop offset=".93" stop-color="#f5efdd"/>
       <stop offset=".96" stop-color="#fffdf6"/>
-      <stop offset="1" stop-color="#b8ad96"/>
+      <stop offset="1" stop-color="#a59a83"/>
     </linearGradient>
     <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%">
       <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#25251a" flood-opacity=".26"/>
     </filter>
-    <rect id="copy" width="136" height="96" rx="2" fill="url(#paper)" stroke="#9b927d" stroke-width=".65"/>
-    <clipPath id="screen"><rect width="138" height="81" y="12"/></clipPath>
+    <rect id="copy" width="143" height="87" rx="3" fill="url(#paper)" stroke="#8b816f"/>
+    <clipPath id="photo"><rect x="6" y="22" width="131" height="30"/></clipPath>
+    <clipPath id="screen"><rect y="13" width="143" height="59"/></clipPath>
+    <g id="sailing">
+      <circle cx="31" r="12.5" fill="#ffcf42" stroke="#262a27" stroke-width="2.5"/>
+      <path d="M31-8V0L27 6" fill="none" stroke="#262a27" stroke-width="3" stroke-linecap="round"/>
+      <text x="51" y="8" fill="#262a27" font-size="23" font-weight="bold">7 a.m.</text>
+    </g>
+    <g id="story">
+      <use href="#hf-bay" transform="translate(6 43) scale(.41 .38)"/>
+      <use href="#sailing" y="105" font-family="Arial,sans-serif"/>
+    </g>
   </defs>
   <path fill="#e1d9c9" d="M0 0h167v128H0z"/>
-  <path fill="#d3e3e4" d="M167 0h167v128H167z"/>
-  <g transform="translate(15 11) rotate(-2 68 52)" filter="url(#shadow)" fill="#2c261e" font-family="Georgia,serif" font-weight="bold">
-    <use href="#copy" transform="translate(1 9) rotate(2 68 48)"/>
-    <use href="#copy" transform="translate(-1 6) rotate(-1 68 48)"/>
-    <use href="#copy" x="1" y="3"/>
+  <path fill="#c4d9db" d="M167 0h167v128H167z"/>
+  <g transform="translate(12 8) rotate(-1.5 71 44)" filter="url(#shadow)" fill="#2c261e" font-family="Georgia,serif" font-weight="bold">
+    <use href="#copy" transform="translate(-2 22) rotate(2 71 44)"/>
+    <use href="#copy" transform="translate(2 17) rotate(.5 71 44)"/>
+    <use href="#copy" transform="translate(-1 12) rotate(1.8 71 44)"/>
+    <use href="#copy" transform="translate(2 7) rotate(-.5 71 44)"/>
+    <use href="#copy" y="4"/>
     <use href="#copy"/>
-    <text x="68" y="17" text-anchor="middle" font-size="15" textLength="119" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
-    <path d="M6 21h124m0 2H6" fill="none" stroke="#484337" stroke-width=".8"/>
-    <use href="#hf-bay" transform="translate(6 26) scale(.3875 .36)" filter="url(#ink)"/>
-    <circle cx="13" cy="81" r="7" fill="#ffdb62" stroke="#2c261e" stroke-width="1.3"/>
-    <path d="M13 76V81L10 85" fill="none" stroke="#2c261e" stroke-width="1.6"/>
-    <path d="M83 76l42-1-1 12-42 1Z" fill="#ffdb62"/>
-    <text x="24" y="86" font-size="13.5" textLength="100" lengthAdjust="spacingAndGlyphs">First ferry at 7 a.m.</text>
-  </g>
-  <g transform="translate(181.5 12)" filter="url(#shadow)">
-    <rect width="138" height="98" rx="5" fill="#f9faf9" stroke="#aabfc0" stroke-width=".7"/>
-    <g fill="#879797"><circle cx="7" cy="6" r="1.7"/><circle cx="13" cy="6" r="1.7"/><circle cx="19" cy="6" r="1.7"/></g>
-    <rect x="35" y="3" width="75" height="6" rx="2" fill="#e0e8e7"/>
-    <g clip-path="url(#screen)">
-      <path fill="#10434c" d="M0 12h138v22H0z"/>
-      <text x="6" y="27.5" fill="#fffdf2" font-family="Georgia,serif" font-weight="bold" font-size="12.5" textLength="101" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
-      <path d="M119 20h11m-11 3.5h11m-11 3.5h11" stroke="#fffeec" stroke-width="1.35"/>
-      <text x="6" y="51" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#143036" textLength="112" lengthAdjust="spacingAndGlyphs">The ferry returns</text>
-      <use href="#hf-bay" transform="translate(6 56) scale(.394 .35)"/>
+    <text x="71" y="16" text-anchor="middle" font-size="15.5" textLength="122" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
+    <path d="M6 18.5h131m0 1.5H6" fill="none" stroke="#484337" stroke-width=".8"/>
+    <g clip-path="url(#photo)">
+      <use href="#hf-bay" transform="translate(6 17) scale(.41 .34)" filter="url(#ink)"/>
     </g>
-    <rect x="60" y="95" width="18" height="1.6" rx=".8" fill="#839899"/>
+    <use href="#sailing" y="68"/>
+  </g>
+  <g transform="translate(179 4)">
+    <g opacity=".46">
+      <rect y="72" width="143" height="52" fill="#fff"/>
+      <use href="#story"/>
+    </g>
+    <path d="M0 78v46M143 78v46" fill="none" stroke="#789699" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <g filter="url(#shadow)">
+      <rect width="143" height="78" rx="6" fill="#f9faf9" stroke="#7a9698"/>
+      <g fill="#789495"><circle cx="8" cy="6.5" r="2"/><circle cx="15" cy="6.5" r="2"/><circle cx="22" cy="6.5" r="2"/></g>
+      <rect x="36" y="3" width="82" height="7" rx="3" fill="#d9e5e4"/>
+      <g clip-path="url(#screen)">
+        <path fill="#10434c" d="M0 13h143v21H0z"/>
+        <text x="6" y="28.5" fill="#fffdf2" font-family="Georgia,serif" font-weight="bold" font-size="12.5" textLength="101" lengthAdjust="spacingAndGlyphs">The Harbor Post</text>
+        <path d="M120 19h14m-14 4.5h14m-14 4.5h14" stroke="#fffeec" stroke-width="1.7"/>
+        <use href="#story"/>
+      </g>
+      <path fill="#234c50" d="M0 72h143v1q0 5-5 5H5q-5 0-5-5Z"/>
+      <rect x="57" y="74" width="29" height="2" rx="1" fill="#ccdedf"/>
+    </g>
+    <path d="M129 94v20m-7-7 7 7 7-7" fill="none" stroke="#164547" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
   </g>
 </svg>

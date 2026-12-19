@@ -6,6 +6,7 @@
     {"name": "Slide viewer", "example": "Two adjoining keys move backward or forward through the pictures."}
   ],
   "question": "Which half stays selected after you lift your finger?",
+  "preview_state": "changed",
   "states": ["At rest", "Tap the right side"],
   "captions": [
     ["The single frame is selected. A cactus fills the photo.", "The grid stays selected. The cactus appears in the first tile."],

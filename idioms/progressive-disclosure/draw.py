@@ -1,4 +1,4 @@
-from ink import bg, circle, group, line, path, rect, GOLD, INK, PAPER, TEAL
+from ink import pair, bg, circle, group, line, path, rect, GOLD, INK, PAPER, TEAL
 from catalogue_art import coast
 from window_art import cursor
 
@@ -53,3 +53,8 @@ def draw(side, changed):
     else:
         s += cursor(273, 84)
     return s
+
+
+def thumbnail():
+    return (pair(draw(0, True), draw(0, False)),
+            "Choosing the tiny sliders under the pointer reveals two full-size controls beneath the picture.")

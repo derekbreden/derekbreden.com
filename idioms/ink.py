@@ -40,3 +40,8 @@ def group(content, transform):
 
 def bg(fill):
     return rect(0, 0, 320, 240, fill)
+
+
+def pair(left, right):
+    return (f'<svg x="0" width="320" height="240">{left}</svg>'
+            f'<svg x="320" width="320" height="240">{right}</svg>')

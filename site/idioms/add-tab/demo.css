@@ -1,0 +1,71 @@
+.sketchbooks button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.sketchbooks .reset {
+  font-size: .92rem;
+  background: color-mix(in srgb, var(--ink) 9%, var(--background));
+  padding: 9px 16px;
+  border-radius: 7px;
+}
+.sketchbooks .reset:hover { background: var(--ink); color: var(--background) }
+.sketchbooks figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sketchbooks figcaption { flex: auto }
+.sketchbook {
+  --edge: #1e4948;
+  container-type: inline-size;
+  background: var(--edge);
+  border-radius: 9px;
+  padding: 0 6px 6px;
+}
+.sketchbooks figure + figure .sketchbook { --edge: #473a56 }
+.sketchbook .strip, .sketchbook .sheets { display: flex; align-items: end }
+.sketchbook .strip { gap: 1cqw; padding: 9px 1cqw 0 }
+.sketchbook .sheets {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 1.5cqw;
+}
+.sketchbook .sheets button {
+  flex: none;
+  width: max(44px, 18.75cqw);
+  height: clamp(46px, 16cqw, 72px);
+  background: #cfdfdf;
+  border-radius: 9px 9px 0 0;
+  display: grid;
+  place-items: center;
+}
+.sketchbook .sheets button[aria-pressed="true"] { background: #fffaf0 }
+.sketchbook .sheets button[aria-pressed="false"]:hover { background: #e4f2f3 }
+.sketchbook .sheets svg { width: min(15cqw, 68px) }
+.sketchbook .plus {
+  flex: none;
+  width: clamp(44px, 14cqw, 62px);
+  margin: 0 1cqw 5px;
+  color: #203337;
+  border-radius: 50%;
+  background: #ffd05e;
+}
+.sketchbook .plus:hover { background: #ffdf8c }
+.sketchbook svg { display: block }
+.sketchbook .plus svg { width: 100% }
+.sketchbook button:focus-visible { outline: 3px solid #bf3621; outline-offset: -4px }
+.sketchbooks figure + figure .plus { margin-left: auto }
+.sketchbook .page {
+  height: 39cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #fffaf0 radial-gradient(#d2cdc2 1px, transparent 1px) 0 0 / 13px 13px;
+}
+.sketchbook .page svg { width: 42cqw }
+.sketchbook .page.blank svg { opacity: .22; width: 17cqw }
+.sketchbooks [role="status"] { margin-top: 8px; color: var(--muted); font-size: .95rem }

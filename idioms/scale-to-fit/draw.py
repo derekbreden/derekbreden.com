@@ -36,3 +36,16 @@ def draw(side, changed):
         measurement = (["90 mm", "180 mm"] if side else ["2 cm", "4 cm"])[i]
         out += text(x, 218, measurement, 20, PAPER if side else "#503d2b", 700, "middle", MONO if side else SERIF)
     return out
+
+
+def thumbnail():
+    out = rect(0, 0, 640, 240, "#f7efdc")
+    for offset, fit in ((0, False), (334, True)):
+        for i, x in enumerate((offset+80, offset+226)):
+            out += rect(x-69, 23, 138, 144, PAPER, 6, "#ad9978", 2)
+            scale = .96 if fit or i else .48
+            out += group(butterfly(i), f"translate({x} 96) scale({scale})")
+            out += text(x, 209, "4 cm" if i else "2 cm", 28, "#503d2b", 700, "middle", SERIF)
+    out += path("M306 95H334M321 82L334 95 321 108", stroke=INK, sw=7)
+    return out, ("The orange butterfly starts half as wide as the blue one. "
+                 "Fitted to separate frames, they look the same size.")

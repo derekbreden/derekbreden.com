@@ -7,6 +7,8 @@ from runpy import run_path
 from string import Template
 from xml.etree import ElementTree
 
+from ink import pair
+
 SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parent / "site" / "idioms"
 URL = "https://derekbreden.com/idioms/"
@@ -20,27 +22,42 @@ def custom_demo(entry, folder, dest):
     preview = Template(assets.pop("preview")).substitute(assets)
     caption = ElementTree.fromstring(preview).findtext("{*}title")
     (dest / "preview.svg").write_text(preview + "\n")
+    for file in folder.glob("*.html"):
+        if file.name != "demo.html":
+            assets[file.stem] = file.read_text().strip()
     demo = Template((folder / "demo.html").read_text()).substitute(
-        first=escape(a["name"]), second=escape(b["name"]), **assets)
+        first=escape(a["name"]), second=escape(b["name"]),
+        question=escape(entry["question"]), **assets)
     return demo, caption
+
+
+def illustration(dest, filename, panels, title):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">\n'
+           f'  <title>{escape(title)}</title>\n  {panels}\n</svg>\n')
+    (dest / filename).write_text(svg)
 
 
 def paired_demo(entry, folder, dest):
     slug = entry["slug"]
-    draw = run_path(str(folder / "draw.py"))["draw"]
+    art = run_path(str(folder / "draw.py"))
+    draw = art["draw"]
     initial, changed = entry["states"]
-    images = ("preview.svg", "changed.svg")
+    images = ("initial.svg" if "thumbnail" in art else "preview.svg", "changed.svg")
+    entry["initial"], entry["changed"] = (URL + slug + "/" + name for name in images)
     titles = []
     for state, filename in enumerate(images):
         title = " ".join(side[state] for side in entry["captions"])
         titles.append(title)
-        panels = "".join(
-            f'<svg x="{side * 320}" width="320" height="240">{draw(side, bool(state))}</svg>'
-            for side in (0, 1)
-        )
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">\n'
-               f'  <title>{escape(title)}</title>\n  {panels}\n</svg>\n')
-        (dest / filename).write_text(svg)
+        panels = pair(draw(0, bool(state)), draw(1, bool(state)))
+        illustration(dest, filename, panels, title)
+    caption = titles[0]
+    preview_state = entry.pop("preview_state", "initial")
+    if "thumbnail" in art:
+        panels, caption = art["thumbnail"]()
+        illustration(dest, "preview.svg", panels, caption)
+    elif preview_state == "changed":
+        entry["preview"] = entry["changed"]
+        caption = titles[1]
     figures = []
     for side, interface in enumerate(entry["interfaces"]):
         views = "".join(
@@ -58,7 +75,7 @@ def paired_demo(entry, folder, dest):
       </div>
     </div>
     <div class="examples" aria-live="polite">{''.join(figures)}</div>
-  </div>''', titles[0]
+  </div>''', caption
 
 
 def part_figure(part, pictures):
@@ -95,7 +112,7 @@ def preview_map(entries):
             ]
             item.update(term=entry["term"], url=entry["url"])
             links.append(f'''<li><a href="../#{item["slug"]}">
-            <img src="../{item["slug"]}/preview.svg" loading="lazy" width="640" height="240" alt="">
+            <img src="../{entry["preview"].removeprefix(URL)}" loading="lazy" width="640" height="240" alt="">
             {escape(item["term"])}</a>
             <p>{escape(item["note"])}</p></li>''')
         groups.append(f'<section><h2>{escape(section["question"])}</h2><ul>{"".join(links)}</ul></section>')
@@ -121,13 +138,10 @@ def connections(entry):
   </nav>'''
 
 
-def render(entry):
+def render(entry, demo):
     slug = entry["slug"]
-    folder = SOURCE / slug
     dest = SITE / slug
-    dest.mkdir(exist_ok=True)
-    demonstrate = paired_demo if "states" in entry else custom_demo
-    demo, caption = demonstrate(entry, folder, dest)
+    width, height = (640, 240) if "states" in entry else (334, 128)
     module = f' data-module="./{slug}/demo.js"' if (dest / "demo.js").exists() else ""
     term = escape(entry["term"])
     return f'''<article id="{slug}" aria-labelledby="{slug}-name">
@@ -135,8 +149,8 @@ def render(entry):
   <summary class="word">
     <h2 id="{slug}-name"><dfn>{term}</dfn></h2>
     <span class="definition">{escape(entry["definition"])}</span>
-    <img class="preview" src="{slug}/preview.svg" width="334" height="128" loading="lazy"
-         alt="{escape(caption)}">
+    <img class="preview" src="{entry["preview"].removeprefix(URL)}" width="{width}" height="{height}" loading="lazy"
+         alt="{escape(entry["preview_alt"])}">
     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -160,20 +174,23 @@ def build():
         slug = path.parent.name
         entry = dict(json.loads(path.read_text()), slug=slug, url=URL + "#" + slug,
                      preview=URL + slug + "/preview.svg")
-        if "states" in entry:
-            entry["changed"] = URL + slug + "/changed.svg"
         entries.append(entry)
     entries.sort(key=lambda entry: entry["term"].casefold())
-    study = preview_map(entries)
     styles = []
+    demos = {}
     for entry in entries:
-        folder = SITE / entry["slug"]
+        slug = entry["slug"]
+        folder = SITE / slug
+        folder.mkdir(exist_ok=True)
+        demonstrate = paired_demo if "states" in entry else custom_demo
+        demos[slug], entry["preview_alt"] = demonstrate(entry, SOURCE / slug, folder)
         if (folder / "demo.css").exists():
             styles.append(f'<link rel="stylesheet" href="{folder.name}/demo.css">')
+    study = preview_map(entries)
     html = Template((SOURCE / "glossary.html").read_text()).substitute(
         definition=escape(DEFINITION), url=URL,
         styles="\n".join(styles),
-        articles="\n".join(map(render, entries)),
+        articles="\n".join(render(e, demos[e["slug"]]) for e in entries),
     )
     data = {"definition": DEFINITION, "url": URL, "entries": entries, "maps": [study]}
     (SITE / "index.html").write_text(html)

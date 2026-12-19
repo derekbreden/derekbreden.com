@@ -6,6 +6,7 @@
     {"name": "Film review form", "example": "Five stars sit above five faces ranging from a frown to a smile."}
   ],
   "question": "What happens when you press the first star?",
+  "preview_state": "changed",
   "states": ["Before", "Press the star"],
   "captions": [
     ["A single star sits above the watchlist. The mountain film is already there.", "The star fills and the cyclist joins the mountain film."],

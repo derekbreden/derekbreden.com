@@ -2,23 +2,27 @@ from ink import *
 
 
 def tower():
-    return (rect(0,0,120,180,"#b7dfed") + circle(30,39,17,"#ffeeb0")
-            + rect(0,143,120,37,"#508a83") + rect(30,66,60,96,PAPER)
-            + path("M21 66L60 8 99 66Z",RUST) + rect(51,123,18,39,"#944c32")
-            + circle(60,90,18,"#fef5c7",INK,3) + path("M60 79V90L69 96",stroke=INK,sw=3))
+    return (rect(0,0,96,192,"#92d1e1")
+            + rect(0,150,96,42,"#508a83") + rect(14,76,68,96,PAPER)
+            + path("M5 76L48 10 91 76Z","#cb4425") + rect(38,135,20,37,"#944c32")
+            + circle(48,103,21,"#fef5c7",INK,4) + path("M48 89V103L59 111",stroke=INK,sw=4))
+
+
+def sunset():
+    return (rect(0,0,144,96,"#ef9962") + circle(113,29,24,"#fff1a9")
+            + path("M0 67L23 53 46 61 67 45 98 66 127 54 144 56V96H0Z",TEAL)
+            + path("M0 55L28 66 49 56 91 70 115 59 144 70V96H0Z",INK))
 
 
 def draw(side, changed):
-    out = bg("#e7eced" if side else "#303135")
-    key = f"tower-{side}"
-    if changed:
-        out += group(tower(), "translate(24 30)")
-    elif side:
-        out += f'<clipPath id="{key}">' + rect(12,66,144,108,"white") + '</clipPath>'
-        out += f'<g clip-path="url(#{key})">' + group(tower(),"translate(12 12) scale(1.2)") + "</g>"
-    else:
-        out += rect(12,66,144,108,"#18232a") + group(tower(),"translate(48 66) scale(.6)")
-    out += rect(164,66,144,108,"#f0c583") + circle(252,113,28,PAPER)
-    out += path("M164 138L192 122 217 130 254 115 274 121 308 97V174H164Z",TEAL)
-    out += path("M164 127L199 136 256 127 274 136 308 120V174H164Z",INK)
+    out = bg("#dfe9e7" if side else "#596465")
+    for center, photo, size in [(84,tower(),(96,192)), (236,sunset(),(144,96))]:
+        w,h = size if changed else (144,144)
+        x,y = center-w//2,120-h//2
+        if not side:
+            out += rect(x-3,y-12,w+6,h+24,PAPER,4)
+            out += rect(x,y,w,h,"#18232a")
+        fit = "slice" if side else "meet"
+        out += (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {size[0]} {size[1]}" '
+                f'preserveAspectRatio="xMidYMid {fit}" overflow="hidden">{photo}</svg>')
     return out

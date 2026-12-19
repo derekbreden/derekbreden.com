@@ -11,19 +11,19 @@
       "example": "The edge and shadow of a key change when a finger touches it."
     }
   ],
-  "question": "Which key looks pressed?",
+  "question": "What changes beneath the 5?",
   "states": [
-    "At rest",
-    "Press 5"
+    "Press 5",
+    "Release 5"
   ],
   "captions": [
     [
-      "The keycaps cast shadows on the case.",
-      "The middle key drops level with the case."
+      "The middle key sinks into the case. Its front edge disappears.",
+      "The key springs back up. All three front edges are visible."
     ],
     [
-      "The middle key appears as tall as its neighbors.",
-      "A darker face and a shorter shadow suggest movement."
+      "The middle key darkens and its shadow shrinks to a sliver.",
+      "The shadow grows back and the key looks raised again."
     ]
   ],
   "observation": "The desk calculator gives you a change you can feel. In the app, the screen stays flat. A few pixels of shadow tell you how far the key seems to travel.",

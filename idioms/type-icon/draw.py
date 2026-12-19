@@ -74,3 +74,8 @@ def draw(side, changed):
             out += path("M31 196H55M31 207H50", stroke=PAPER, sw=4)
             out += path("M94 183H190M94 198H222M94 213H171", stroke="#867986", sw=6)
     return out
+
+
+def thumbnail():
+    return (pair(draw(0, True), draw(1, False)),
+            "The file list marks both recordings with notes beside their covers. In the library the notes occupy a cover’s place.")

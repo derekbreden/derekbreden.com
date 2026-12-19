@@ -49,3 +49,12 @@ def draw(side, changed):
     for i in [-1, 0, 1]:
         out += group(stamp(paper, i), f"translate({160+i*146} 120)")
     return out + rect(92, 34, 136, 172, "none", 2, "#d9b975", 1.5)
+
+
+def thumbnail():
+    def scan(done):
+        art = bg("#d1c4ac") + group(stamp("#d1c4ac", 0), "translate(147 120) scale(1.33)")
+        return art + group(badge(done), "translate(228 164) scale(1.58)")
+
+    return (pair(scan(False), scan(True)) + line(320, 0, 320, 240, "#b9aa90", 4),
+            "The gray stamp stays put. A spinner gives way to a crossed-out picture when the search finds no scan.")

@@ -6,6 +6,7 @@
     {"name": "Sketchpad", "example": "The same arrow under the same boat undoes the last stroke."}
   ],
   "question": "What does the bent arrow do to the boat?",
+  "preview_state": "changed",
   "states": ["Before", "Use each button"],
   "captions": [
     ["The arrow under the incoming picture says Reply.", "A heart goes back to the sender. The boat keeps both sails."],

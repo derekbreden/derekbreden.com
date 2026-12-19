@@ -1,17 +1,18 @@
 {
   "term": "Selection highlight",
-  "definition": "A visible change to one choice that shows where you are in a list or map.",
+  "definition": "A visible change that singles out the current choice in a list or map.",
   "interfaces": [
-    {"name": "Museum guide", "example": "A band of color follows the current floor in a museum’s digital guide."},
-    {"name": "Elevator display", "example": "A lamp above the doors lights the number of the floor the car has reached."}
+    {"name": "Museum guide", "example": "A band of color marks the gallery you’re viewing. A visitor icon marks the floor you’re standing on."},
+    {"name": "Elevator display", "example": "A lamp beside the elevator shaft lights the number of the floor the car has reached."}
   ],
-  "observation": "The guide moves a colored band from Fossils to Space. In the elevator a different numeral lights up. In both cases the other floors keep their places.",
-  "implication": "On the guide you can look at Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.",
+  "observation": "Both displays light up 3. In the guide the visitor stays beside 2. In the elevator the visitor travels with the light.",
+  "implication": "You can preview Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.",
   "keywords": ["current location", "active row", "selected state", "navigation highlight", "selection indicator", "active destination", "tinted background", "you are here"],
   "question": "Does a lit 3 mean you’re on the third floor?",
   "states": ["Floor 2", "Floor 3"],
+  "preview_state": "changed",
   "captions": [
-    ["Floor 2 is highlighted beside a fossil.", "The guide previews Space on floor 3."],
-    ["The elevator has reached 2.", "The 3 lamp lights as the car reaches the top floor."]
+    ["The highlight and the visitor both sit on floor 2.", "The guide previews Space on floor 3. The visitor stays on 2."],
+    ["The elevator stops beside the lit 2.", "The 3 lamp lights as the elevator carries the visitor to the top floor."]
   ]
 }

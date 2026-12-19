@@ -38,7 +38,8 @@ def draw(side, changed):
         x = 31+133*idx
         y = 32 if side else (22 if active else 17)
         result += rect(x,y,125,49,fill,9)
-        result += label(x+62,y+25,["Moths","Bees"][idx],20,PAPER if side and not active else INK)
+        result += group(insect(idx), f"translate({x+30} {y+18}) scale(.3)")
+        result += label(x+89, y+25, ["Moths", "Bees"][idx], 19, PAPER if side and not active else INK)
         result += rect(22,y+35,276,143,fill,4)
     result += group(insect(changed),f"translate(160 {121 if side else 111})")
     result += label(160,194 if side else 184,"Bumblebee" if changed else "Luna moth",19,INK,700,SERIF)
@@ -47,3 +48,8 @@ def draw(side, changed):
         result += rect(115,200,90,19,"#edbc72",4,"#673632",1.5)
         result += rect(122,205,76,9,"#543126",2)
     return result
+
+
+def thumbnail():
+    return (draw(0, False) + group(draw(1, True), "translate(320 0)"),
+            "A moth card and a bee on screen each sit under two tabs. The tab with the matching insect joins the card.")

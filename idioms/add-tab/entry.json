@@ -2,16 +2,11 @@
   "term": "Add tab",
   "definition": "A button on a tab strip, often a plus sign, that opens another tab.",
   "interfaces": [
-    {"name": "Workbook with a trailing plus", "example": "The plus sits against the last sheet tab."},
-    {"name": "Workbook with a fixed plus", "example": "The plus sits at the far end of the strip."}
+    {"name": "Sketchbook with a trailing plus", "example": "A blank page opens where the plus was. The plus moves one tab to the right."},
+    {"name": "Sketchbook with a fixed plus", "example": "A blank page opens beside the last drawing. The plus stays at the right edge."}
   ],
-  "question": "After you add March, can you click the same spot to add April?",
-  "states": ["Two sheets", "Add March"],
-  "captions": [
-    ["The plus follows Feb.", "Mar occupies the old spot. The plus moves right."],
-    ["The plus waits at the right edge.", "Mar appears after Feb. The plus stays put."]
-  ],
-  "observation": "When the plus travels with the tabs, its position tells you where the next sheet will appear. A single glance takes in the last sheet and the button.",
-  "implication": "The fixed plus leaves a gap after the tabs. In return, you can add several sheets in a row without moving the pointer.",
-  "keywords": ["new tab", "plus button", "plus sign", "add sheet", "tab strip", "adjacent", "fixed position", "create"]
+  "question": "Which plus can you click twice without moving?",
+  "observation": "In the first sketchbook, the new tab takes the place of the plus. A second click in the same spot lands on the page you just opened.",
+  "implication": "A plus that follows the last tab shows you where the next one will go. A plus at the edge lets you open several pages in a row without moving your hand.",
+  "keywords": ["new tab", "plus button", "plus sign", "new page", "tab strip", "adjacent", "fixed position", "create"]
 }

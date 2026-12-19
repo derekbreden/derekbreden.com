@@ -35,3 +35,19 @@ def draw(side, changed):
             out += text(center-15, y+59, word, 23, PAPER, 700, "middle")
             out += compass(i==0,center+34,y+51,GOLD)
     return out
+
+
+def thumbnail():
+    def sign(wrap):
+        out = bg("#bddde3") + path("M0 94L79 6 167 100 216 39 320 157V240H0Z", "#74a59b")
+        out += rect(143, 0, 34, 240, "#846246") + rect(165, 0, 12, 240, "#5d4738")
+        out += path("M6 56H258L313 120 258 184H6Z", "#593d2f", "#38261f", 3)
+        out += path("M251 120h36m-17-17 17 17-17 17", stroke="#f9e9bf", sw=5)
+        out += text(21, 108 if wrap else 130, "Cedar Landing" if wrap else "Cedar Landing…", 28, PAPER, 700)
+        if wrap:
+            out += text(21, 154, "South", 30, GOLD, 700)
+            out += group(compass(False, 0, 0, GOLD), "translate(137 143) scale(1.5)")
+        return out
+
+    return (pair(sign(False), sign(True)),
+            "The trail name ends in dots on one line. A second line makes room for South and its compass arrow.")

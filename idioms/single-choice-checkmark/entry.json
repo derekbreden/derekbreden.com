@@ -9,6 +9,7 @@
   "implication": "A single picture of a check beside one choice could also show the first of several selections. To tell which kind of menu you have, watch that check when you make another choice.",
   "keywords": ["check mark", "tick", "checkmark", "radio group", "single select", "mutually exclusive", "checked item", "menu selection", "exclusive choice"],
   "question": "Where does the first check go when you pick the largest option?",
+  "preview_state": "changed",
   "states": ["Small", "Large"],
   "captions": [
     ["The check marks one scoop.", "The cone gains two more scoops. Only the three-scoop option has a check."],

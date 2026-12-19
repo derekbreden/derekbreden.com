@@ -93,3 +93,8 @@ def book(changed):
 def draw(side, changed):
     out = bg("#dfdccb" if side else NAVY) + selector(side, changed)
     return out + (book(changed) if side else poster(changed))
+
+
+def thumbnail():
+    return (pair(draw(0, False), draw(0, True)),
+            "The moon stays in the search box. Switching folders changes the results from a moonlit railway to a moonlit sea.")

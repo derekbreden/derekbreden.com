@@ -8,7 +8,7 @@ def draw(side, changed):
         for i,name in enumerate(["Linden Café","Old Arch"]):
             y = 87+65*i
             out += text(33,y+25,name,21)
-            out += path(f"M250 {y}h26v35l-13-9-13 9Z",TEAL if not i and changed else "none",TEAL,3)
+            out += path(f"M237 {y-5}h37v46l-18.5-12-18.5 12Z",TEAL if not i and changed else "none",TEAL,5)
         return out + line(33,137,280,137,"#d6cdbd",1)
     out = bg("#d8e3cd")
     out += path("M-20 200L290-20M20-10L310 256M219-30L336 124M-10 28L256 260",stroke=PAPER,sw=22)

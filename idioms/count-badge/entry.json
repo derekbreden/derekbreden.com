@@ -9,6 +9,7 @@
   "implication": "To get the basket down to two, you have to take something out. The essays can all stay in the reading list as the count falls to zero.",
   "keywords": ["counter", "unread", "notification badge", "sidebar count", "quantity", "tally", "trailing number", "cart", "inventory"],
   "question": "Does looking make the number go down?",
+  "preview_state": "changed",
   "states": ["Before", "Open one item"],
   "captions": [
     ["Three sealed envelopes have red dots. The badge shows 3.", "The first envelope opens. Two dots and a count of 2 remain."],

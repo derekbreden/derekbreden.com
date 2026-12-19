@@ -6,6 +6,7 @@
     {"name": "Music library", "example": "Three rows in view from a collection of 24 songs."}
   ],
   "question": "Both lists start with the same songs. Which one ends sooner?",
+  "preview_state": "changed",
   "states": ["First three", "Next three"],
   "captions": [
     ["The handle fills the top half of the track.", "Songs 4–6 bring the handle to the bottom."],

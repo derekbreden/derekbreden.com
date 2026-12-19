@@ -13,6 +13,32 @@ def dots(x, y):
     return "".join(circle(x+i*11,y,3.7,GOLD) for i in range(3))
 
 
+def thumbnail():
+    out = bg("#ccdfd8") + rect(320,0,320,240,"#e8d7c1")
+    out += rect(14,15,292,91,TEAL,11)
+    out += group(printer(0,0,PAPER,TEAL), "translate(59 60) scale(1.4)")
+    out += text(101,76,"Print",39,PAPER,700)
+    out += rect(334,15,292,91,INK,11)
+    out += path("M358 31H387L403 47V89H358ZM387 31V47H403M368 59H393M368 70H388",stroke=PAPER,sw=4)
+    out += text(421,76,"Field",39,PAPER,700)
+    for offset in (0,320):
+        out += text(offset+192,76,"…",106,GOLD,700,font=SERIF)
+        out += group(path("M160 116V140M148 128L160 140 172 128",stroke=INK,sw=6),f"translate({offset} 0)")
+    out += rect(14,151,292,74,"white",10)
+    for i in (0,1):
+        x,y = 43+i*11,161+i*10
+        out += rect(x,y,33,43,PAPER,2,INK,3)
+        out += path(f"M{x+7} {y+12}h19m-19 8h19m-19 8h14",stroke=INK,sw=3)
+    out += rect(109,160,181,56,"#e1ece8",9)
+    out += path("M130 188H156M242 188H268M255 175V201",stroke=TEAL,sw=6)
+    out += text(199,202,"2",39,INK,700,"middle")
+    out += rect(334,151,292,74,INK,10)
+    out += (f'<text x="480" y="199" font-family="{SANS}" font-size="31" font-weight="700" '
+            f'fill="{PAPER}" text-anchor="middle">Field<tspan dx="8" fill="{GOLD}">notes, vol. 3</tspan></text>')
+    return out, ("Three gold dots after Print lead to a choice of copies. "
+                 "The dots after Field stand for the rest of the file name.")
+
+
 def draw(side, changed):
     if not side:
         out = bg("#ccdfd8") + rect(25,20,270,204,"#ffffff",12)

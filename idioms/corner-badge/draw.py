@@ -21,3 +21,13 @@ def draw(side, changed):
             out += group(badge(side), f"translate({x + 119} 83)")
         out += text(x, 195, ["Regatta", "East Light"][j], 18, "#582637" if side else PAPER, 700)
     return out
+
+
+def thumbnail():
+    def proof(side):
+        out = bg("#fff7f1" if side else "#212e39")
+        out += group(coast(4 if side else 0), "translate(16 12) scale(2.88)")
+        return out + group(badge(side), "translate(256 60) scale(2)")
+
+    return (pair(proof(False), proof(True)),
+            "A printer covers the sailboat picture’s upper right corner. A heart marks the same corner of the lighthouse.")

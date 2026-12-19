@@ -6,6 +6,7 @@
     {"name": "Shared album", "example": "Share invites another person to a collection that holds the photo."}
   ],
   "question": "Which Share button lets a friend add a photo?",
+  "preview_state": "changed",
   "states": ["View pictures", "Open Share"],
   "captions": [
     ["The arrow sits above one picture of poppies.", "A copy of the picture goes into an envelope."],

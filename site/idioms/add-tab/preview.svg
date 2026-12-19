@@ -1,4 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
-  <title>The plus follows Feb. The plus waits at the right edge.</title>
-  <svg x="0" width="320" height="240"><rect x="0" y="0" width="320" height="240" rx="0" fill="#c2d8cf" stroke="none" stroke-width="1"/><g opacity=".17"><rect x="14" y="20" width="294" height="207" rx="10" fill="#203337" stroke="none" stroke-width="1"/></g><rect x="13" y="15" width="294" height="207" rx="10" fill="#224946" stroke="none" stroke-width="1"/><rect x="18" y="20" width="284" height="150" rx="5" fill="#fffdf3" stroke="none" stroke-width="1"/><text x="31" y="48" font-family="Arial, sans-serif" font-size="21" fill="#203337" font-weight="700" text-anchor="start">Loaves sold</text><path d="M33 64L287 64" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 93L287 93" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 122L287 122" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 151L287 151" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="121" width="20" height="29" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="77" y="94" width="20" height="56" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="113" y="80" width="20" height="70" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="149" y="98" width="20" height="52" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="185" y="67" width="20" height="83" rx="3" fill="#ad4325" stroke="none" stroke-width="1"/><rect x="221" y="87" width="20" height="63" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="257" y="111" width="20" height="39" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="21" y="173" width="63" height="39" rx="5" fill="#426763" stroke="none" stroke-width="1"/><text x="53" y="198" font-family="Arial, sans-serif" font-size="19" fill="#fffaf0" font-weight="700" text-anchor="middle">Jan</text><rect x="87" y="164" width="64" height="48" rx="6" fill="#fffdf3" stroke="none" stroke-width="1"/><text x="119" y="198" font-family="Arial, sans-serif" font-size="19" fill="#126966" font-weight="700" text-anchor="middle">Feb</text><circle cx="178" cy="191" r="18" fill="#f4c75d" stroke="none" stroke-width="1"/><path d="M169 191h18m-9-9v18" fill="none" stroke="#203337" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg x="320" width="320" height="240"><rect x="0" y="0" width="320" height="240" rx="0" fill="#d7d4b7" stroke="none" stroke-width="1"/><g opacity=".17"><rect x="14" y="20" width="294" height="207" rx="10" fill="#203337" stroke="none" stroke-width="1"/></g><rect x="13" y="15" width="294" height="207" rx="10" fill="#224946" stroke="none" stroke-width="1"/><rect x="18" y="20" width="284" height="150" rx="5" fill="#fffdf3" stroke="none" stroke-width="1"/><text x="31" y="48" font-family="Arial, sans-serif" font-size="21" fill="#203337" font-weight="700" text-anchor="start">Loaves sold</text><path d="M33 64L287 64" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 93L287 93" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 122L287 122" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 151L287 151" fill="none" stroke="#ccd9cd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="121" width="20" height="29" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="77" y="94" width="20" height="56" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="113" y="80" width="20" height="70" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="149" y="98" width="20" height="52" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="185" y="67" width="20" height="83" rx="3" fill="#ad4325" stroke="none" stroke-width="1"/><rect x="221" y="87" width="20" height="63" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="257" y="111" width="20" height="39" rx="3" fill="#126966" stroke="none" stroke-width="1"/><rect x="21" y="173" width="63" height="39" rx="5" fill="#426763" stroke="none" stroke-width="1"/><text x="53" y="198" font-family="Arial, sans-serif" font-size="19" fill="#fffaf0" font-weight="700" text-anchor="middle">Jan</text><rect x="87" y="164" width="64" height="48" rx="6" fill="#fffdf3" stroke="none" stroke-width="1"/><text x="119" y="198" font-family="Arial, sans-serif" font-size="19" fill="#126966" font-weight="700" text-anchor="middle">Feb</text><circle cx="278" cy="191" r="18" fill="#f4c75d" stroke="none" stroke-width="1"/><path d="M269 191h18m-9-9v18" fill="none" stroke="#203337" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 128" width="334" height="128">
+  <title>Two picture tabs become three. The yellow plus moves one place to the right in the first sketchbook and stays at the edge in the second.</title>
+  <defs>
+    <g id="sketch-mountain">
+  <rect width="32" height="24" rx="2" fill="#f8c387"/>
+  <circle cx="24" cy="7" r="4" fill="#fff19b"/>
+  <path d="M0 20 13 3 28 24H0Z" fill="#37586f"/>
+  <path d="M7 11 13 3 19 11 14 9 12 12Z" fill="#fffaf0"/>
+  <path d="M8 24 24 13 32 18V24Z" fill="#268677"/>
+</g>
+<g id="sketch-boat">
+  <rect width="32" height="24" rx="2" fill="#86cbd1"/>
+  <path fill="#1a6072" d="M0 17h32v7H0z"/>
+  <path fill="#fff" d="M15 2v13H4z"/>
+  <path fill="#c94120" d="M17 5v10h10z"/>
+  <path fill="#182d38" d="M3 16h26l-5 4H8z"/>
+  <path stroke="#86cbd1" d="M13 22h9M2 20h4"/>
+</g>
+<g id="sketch-blank">
+  <path d="M7 1h12l6 6v16H7Z" fill="white" stroke="#234a4c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 1v7h6" stroke="#234a4c" fill="none" stroke-width="2"/>
+</g>
+    <g id="plus">
+      <circle r="12" fill="#ffd05e"/>
+      <path d="M-6 0H6M0-6V6" stroke="#203337" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+    <path id="tab" d="M0 30Q3 30 3 26V11Q3 6 8 6H31Q36 6 36 11V26Q36 30 39 30Z"/>
+    <g id="strip">
+      <rect width="155" height="38" rx="5"/>
+      <path d="M0 30H155V41H0Z" fill="#fffaf0"/>
+      <use href="#tab" x="3" fill="#cfdfdf"/>
+      <use href="#sketch-mountain" transform="translate(10.5 10) scale(.75)"/>
+    </g>
+    <g id="before">
+      <use href="#strip"/>
+      <use href="#tab" x="40" fill="#fffaf0"/>
+      <use href="#sketch-boat" transform="translate(47.5 10) scale(.75)"/>
+    </g>
+    <g id="after">
+      <use href="#strip"/>
+      <use href="#tab" x="40" fill="#cfdfdf"/>
+      <use href="#sketch-boat" transform="translate(47.5 10) scale(.75)"/>
+      <use href="#tab" x="77" fill="#fffaf0"/>
+      <use href="#sketch-blank" transform="translate(84.5 9) scale(.75)"/>
+    </g>
+  </defs>
+  <path d="M0 0H167V128H0Z" fill="#bdd8d4"/>
+  <path d="M167 0H334V128H167Z" fill="#e6d9c2"/>
+  <g transform="translate(6 7)" fill="#1e4948">
+    <use href="#before"/>
+    <use href="#plus" x="96.5" y="17"/>
+    <use href="#after" y="73"/>
+    <use href="#plus" x="133.5" y="90"/>
+    <path d="M96.5 35C96.5 56 133.5 44 133.5 65M127.5 59L133.5 65 139.5 59" stroke="#1e4948" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <g transform="translate(173 7)" fill="#473a56">
+    <use href="#before"/>
+    <use href="#plus" x="137" y="17"/>
+    <use href="#after" y="73"/>
+    <use href="#plus" x="137" y="90"/>
+    <path d="M137 35V65M131 59L137 65 143 59" stroke="#473a56" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
 </svg>

@@ -1,7 +1,7 @@
 from ink import *
 
 
-def details(items, color, dot):
+def details(items, color, dot, enlarged=False):
     icons = {
         "Pier 4": path("M0 16Q-13 1 -13 -5A13 13 0 1 1 13 -5Q13 1 0 16Z",color)
                   + circle(0,-5,5,"#2b3658" if color==PAPER else "#ffe9c3"),
@@ -13,11 +13,30 @@ def details(items, color, dot):
     out = ""
     for item in items:
         if out:
-            out += circle(x-46,0,4.5,dot)
+            out += text(x-46,17,"·",63,dot,700,"middle",SERIF) if enlarged else circle(x-46,0,4.5,dot)
         out += group(icons[item],f"translate({x-14} 0)")
         out += text(x+15,9,item[-1] if item != "8 pm" else "8",25,color,700,"middle")
         x += 92
     return out
+
+
+def thumbnail():
+    out = rect(0,0,640,120,"#af4b35") + rect(12,10,616,100,"#ffe9c3",6)
+    for x in (12,628):
+        out += circle(x,60,15,"#af4b35")
+    for x in (54,586):
+        for y in range(16,104,16):
+            out += line(x,y,x,y+7,"#c38961",3)
+    ticket = details(["Pier 4", "Seat 9", "8 pm"], INK, RUST, True)
+    out += group(ticket, "translate(0 60) scale(2)")
+    out += rect(0,120,640,120,"#182241") + rect(12,130,616,100,"#2b3658",10)
+    for j,h in enumerate([6,12,21,13,30,20,9,16,7]):
+        for x in (39+11*j,601-11*j):
+            out += line(x,180-h,x,180+h,"#6499a4",6)
+    listing = details(["8 pm", "Pier 4"], PAPER, "#ffa59a", True)
+    out += group(listing, "translate(0 180) scale(2)")
+    return out, ("Two centered dots separate the pin, seat and clock on the ticket. "
+                 "The listing has no seat, so one dot separates the clock and pin.")
 
 
 def draw(side, changed):

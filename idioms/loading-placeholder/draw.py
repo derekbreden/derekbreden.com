@@ -56,3 +56,13 @@ def draw(side, changed):
             out += rect(92, y - 16, len(heights)*8, 32, "#d8ccd1", 6)
             out += group(spinner(), f"translate(280 {y})")
     return out
+
+
+def thumbnail():
+    def player(loaded):
+        art = album() if loaded else blurred_cover() + spinner()
+        return (bg("#211b30") + group(art, "translate(160 85) scale(1.15)") +
+                f'<svg y="168" width="320" height="72" viewBox="0 7 320 72">{draw(1, loaded)}</svg>')
+
+    return (pair(player(False), player(True)),
+            "A blurred sunset sharpens into an album cover. A gray square and bar become a small cover and waveform.")

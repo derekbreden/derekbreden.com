@@ -1,4 +1,4 @@
-from ink import bg, circle, group, line, path, rect, text, GOLD, INK, PAPER
+from ink import pair, bg, circle, group, line, path, rect, text, GOLD, INK, PAPER
 
 NAVY = "#1f2044"
 
@@ -78,3 +78,8 @@ def draw(side, changed):
             s += line(x, y-h, x, y+h, NAVY, 4)
     s += rect(16, 201, 288, 30, "white", 15, "#bdb9c5", 2)
     return s + path("M276 225v-18m-8 8 8-8 8 8", stroke=NAVY, sw=3)
+
+
+def thumbnail():
+    return (pair(stage(False), stage(True)),
+            "The frame moves from the sun to the moon. Two different musicians take the stage.")

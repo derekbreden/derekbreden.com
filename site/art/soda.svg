@@ -1,0 +1,489 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hsm-cove" x1=".17" y1="1" x2=".74" y2="-.11">
+      <stop stop-color="#81b7ff"/>
+      <stop offset=".52" stop-color="#3b72ef"/>
+      <stop offset="1" stop-color="#143fca"/>
+    </linearGradient>
+    <radialGradient id="hsm-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(346 390) rotate(17) scale(563 443)">
+      <stop stop-color="#b5ddff"/>
+      <stop offset=".47" stop-color="#84b9ff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#578aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hsm-counter" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#90c4ff" stop-opacity="0"/>
+      <stop offset=".53" stop-color="#badbff" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#517df8"/>
+    </linearGradient>
+    <linearGradient id="hsm-cast">
+      <stop stop-color="#0e2362"/>
+      <stop offset=".45" stop-color="#0e36af"/>
+      <stop offset="1" stop-color="#1a4bd2" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="hsm-contact">
+      <stop stop-color="#031135"/>
+      <stop offset=".63" stop-color="#081950" stop-opacity=".91"/>
+      <stop offset="1" stop-color="#1125a0" stop-opacity="0"/>
+    </radialGradient>
+    <path id="hsm-flash" d="M0-24C1-5 3-3 18 0 3 2 2 5 0 24-2 6-3 3-18 0-4-2-2-3 0-24Z" fill="#fff"/>
+  </defs>
+
+  <path fill="url(#hsm-cove)" d="M0 0H900V600H0Z"/>
+  <path fill="url(#hsm-light)" d="M0 0H900V600H0Z"/>
+  <path fill="url(#hsm-counter)" d="M0 335H900V600H0Z"/>
+  <path d="M550 484Q699 514 943 468V370L594 460Z" fill="url(#hsm-cast)" opacity=".64"/>
+  <ellipse fill="url(#hsm-contact)" cx="612" cy="481" rx="95" ry="24"/>
+  <ellipse fill="#041443" cx="607" cy="480" rx="70" ry="15"/>
+  <path d="M216 528Q249 574 462 546L922 492V429L294 498Z" fill="url(#hsm-cast)" opacity=".65"/>
+  <ellipse fill="url(#hsm-contact)" cx="310" cy="523" rx="146" ry="34"/>
+  <!-- Sculpted faucet. The curve continues into the stem at the crown's right tangent. -->
+  <defs>
+    <linearGradient id="hsm-stem" x1="600" x2="665" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43567d"/>
+      <stop offset=".046" stop-color="#212c45"/>
+      <stop offset=".22" stop-color="#334563"/>
+      <stop offset=".32" stop-color="#263651"/>
+      <stop offset=".54" stop-color="#141f37"/>
+      <stop offset=".8" stop-color="#060e21"/>
+      <stop offset=".96" stop-color="#10265b"/>
+      <stop offset="1" stop-color="#224fbc"/>
+    </linearGradient>
+    <radialGradient id="hsm-crown" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(512 187) scale(153 152)">
+      <stop offset=".55" stop-color="#1c3d77"/>
+      <stop offset=".65" stop-color="#060f22"/>
+      <stop offset=".72" stop-color="#0c182e"/>
+      <stop offset=".84" stop-color="#203351"/>
+      <stop offset=".945" stop-color="#354a72"/>
+      <stop offset="1" stop-color="#1b3268"/>
+    </radialGradient>
+    <linearGradient id="hsm-bend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".43" stop-color="#fff"/>
+      <stop offset=".9" stop-color="#000"/>
+    </linearGradient>
+    <mask id="hsm-blend">
+      <path fill="url(#hsm-bend)" d="M330 31H669V228H330Z"/>
+    </mask>
+    <mask id="hsm-base-blend">
+      <path fill="url(#hsm-bend)" d="M520 293H680V411H520Z"/>
+    </mask>
+    <linearGradient id="hsm-gloss" x1="0" y1=".1" x2=".92" y2=".08">
+      <stop stop-color="#5c7ca6" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#d1e4ff" stop-opacity=".49"/>
+      <stop offset=".58" stop-color="#91b9ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#435b9d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hsm-shell" x1="0" x2=".98" y1=".12" y2=".3">
+      <stop stop-color="#293259"/>
+      <stop offset=".19" stop-color="#424f63"/>
+      <stop offset=".42" stop-color="#22314b"/>
+      <stop offset=".68" stop-color="#101a31"/>
+      <stop offset=".87" stop-color="#050e24"/>
+      <stop offset="1" stop-color="#143477"/>
+    </linearGradient>
+    <linearGradient id="hsm-bottom" x1="0" y1="0" x2=".01" y2="1">
+      <stop stop-color="#141e35" stop-opacity="0"/>
+      <stop offset=".61" stop-color="#223969" stop-opacity=".5"/>
+      <stop offset=".87" stop-color="#101f4d" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#030a20"/>
+    </linearGradient>
+    <linearGradient id="hsm-tongue" x1="0" y1="0" x2=".4" y2=".81">
+      <stop stop-color="#030c22"/>
+      <stop offset=".41" stop-color="#243657"/>
+      <stop offset=".72" stop-color="#3b5072"/>
+      <stop offset="1" stop-color="#6583a0"/>
+    </linearGradient>
+    <path id="hsm-arch" d="M339 155C356 95 431 35 517 35C604 35 665 92 665 187V365H600V187C600 128 565 87 515 87C462 87 409 133 392 180Z"/>
+    <path id="hsm-base" d="M600 336C600 359 580 370 570 390C558 410 567 426 548 451Q538 464 539 476C541 496 675 501 679 474C681 458 676 450 677 435C679 413 678 405 672 389Q665 371 665 336Z"/>
+  </defs>
+  <use href="#hsm-arch" fill="url(#hsm-stem)"/>
+  <use href="#hsm-arch" fill="url(#hsm-crown)" mask="url(#hsm-blend)"/>
+  <path fill="url(#hsm-gloss)" d="M383 109Q445 33 524 37C589 40 625 73 651 131C629 95 590 58 522 56Q463 55 403 115Z"/>
+  <path d="M397 80C450 36 525 20 588 53C530 27 459 38 397 80Z" fill="#b7d9ff"/>
+  <path d="M665 197V324L660 336Q663 214 661 172Q658 110 607 66Q664 108 665 197Z" fill="#377af9" opacity=".52"/>
+  <path d="M398 168C422 106 501 61 557 100C499 68 426 115 398 168Z" fill="#2c5999"/>
+  <path d="M600 187C600 151 590 131 572 114Q605 142 602 195L600 334Z" fill="#b4cffb" opacity=".56"/>
+  <path d="M609 145Q617 192 612 312L608 353Z" fill="#b4cffb" opacity=".095"/>
+  <path d="M548 38Q553 66 539 91" fill="none" stroke="#040b1a" stroke-width="1.4" opacity=".62"/>
+  <path d="M549 38Q554 64 541 91" fill="none" stroke="#9ac0ff" opacity=".25"/>
+  <use href="#hsm-base" fill="url(#hsm-shell)"/>
+  <use href="#hsm-base" fill="url(#hsm-stem)" mask="url(#hsm-base-blend)"/>
+  <path d="M600 342C597 363 576 369 567 398C580 374 602 360 605 327Z" fill="#9bb7db" opacity=".45"/>
+  <path d="M615 345Q605 366 603 392T583 438Q580 455 564 471L581 474Q600 447 604 422T615 345Z" fill="#496180" opacity=".32"/>
+  <path d="M649 355C663 379 667 389 668 417S668 452 677 470Q669 474 635 482Q658 456 652 433Q645 393 649 355Z" fill="#071029" opacity=".76"/>
+  <path d="M668 373Q678 400 677 433T679 462Q672 446 673 424Q675 400 668 373Z" fill="#568cff" opacity=".55"/>
+  <path d="M598 348C592 376 562 382 562 423Q560 438 543 458C560 448 565 427 567 410Q569 395 581 383Z" fill="#c0dbff" opacity=".12"/>
+  <use href="#hsm-base" fill="url(#hsm-bottom)"/>
+  <path d="M541 470Q556 488 623 485Q553 492 541 470Z" fill="#4362a2"/>
+  <path d="M587 368L611 373Q597 395 589 419L565 414Q571 386 587 368Z" fill="#050a17"/>
+  <path d="M587 368L611 373Q597 395 589 419L565 414" fill="none" stroke="#667b98" stroke-width="1.5"/>
+  <path d="M569 414L584 416L598 397L586 395Z" fill="#172649"/>
+  <path d="M524 392L582 381L595 386L584 399L542 406L523 399Z" fill="#111e3a"/>
+  <path d="M524 392L579 382Q586 380 598 383L587 392L542 399L523 395Z" fill="url(#hsm-tongue)"/>
+  <path d="M524 392L543 396L586 391L542 399L523 395Z" fill="#a3b5c8" opacity=".6"/>
+  <path d="M542 399L587 392L584 399L542 406Z" fill="#07102a"/>
+  <defs>
+    <linearGradient id="hsm-head" x1=".09" y1="0" x2=".64" y2=".8">
+      <stop stop-color="#3e567a"/>
+      <stop offset=".28" stop-color="#2b4064"/>
+      <stop offset=".51" stop-color="#1a2a4b"/>
+      <stop offset=".72" stop-color="#0e1933"/>
+      <stop offset="1" stop-color="#040a17"/>
+    </linearGradient>
+    <linearGradient id="hsm-bezel" x1="0" y1="0" x2=".86" y2=".65">
+      <stop stop-color="#7589a7"/>
+      <stop offset=".09" stop-color="#425876"/>
+      <stop offset=".72" stop-color="#233451"/>
+      <stop offset="1" stop-color="#15213a"/>
+    </linearGradient>
+    <linearGradient id="hsm-lcd" x1=".22" y1="0" x2=".84" y2=".97">
+      <stop stop-color="#b5f845"/>
+      <stop offset=".37" stop-color="#8bdd1e"/>
+      <stop offset="1" stop-color="#27a955"/>
+    </linearGradient>
+  </defs>
+  <path d="M331 142Q331 149 340 162L392 181L438 113Q439 92 409 77L381 71Z" fill="url(#hsm-head)"/>
+  <path d="M389 144Q380 163 364 158L386 167L400 166Q388 166 389 144Z" fill="#172544"/>
+  <path d="M336 151Q362 159 373 158L401 168L392 181Q367 180 340 162Z" fill="#0b142d"/>
+  <g transform="matrix(.81 .143 -.48 .91 373 69)">
+    <rect width="57" height="89" rx="12" fill="url(#hsm-bezel)"/>
+    <path d="M0 71V13Q0 1 12 1H44Q54 1 56 10Q53 3 44 3H13Q2 3 2 13Z" fill="#b1c6e3"/>
+    <rect x="6" y="6" width="45" height="76" rx="8" fill="#0a1221" stroke="#4b6583"/>
+    <rect x="10" y="11" width="37" height="65" rx="5" fill="url(#hsm-lcd)"/>
+    <g opacity=".74" fill="none" stroke="#f4ffce" stroke-width="1">
+      <circle cx="17" cy="22" r="3"/>
+      <circle cx="40" cy="28" r="1.7"/>
+      <circle cx="16" cy="49" r="1.8"/>
+      <circle cx="26" cy="17" r="1"/>
+      <path d="M41 76A8 8 0 0 1 47 61M10 63Q15 65 17 76"/>
+    </g>
+    <path fill="#fff" d="M19 37Q19 29 29 29C40 29 41 38 34 45L28 51H38V57H18V53L28 42Q35 34 29 34Q26 34 25 37Z"/>
+    <path fill="#fff" opacity=".24" d="M10 31V17Q10 10 16 11H41Q46 11 47 15V26L10 54Z"/>
+  </g>
+  <path d="M428 94Q441 108 435 119L401 167L426 124Q434 109 428 94Z" fill="#17479e" opacity=".46"/>
+  <g transform="translate(366 169) rotate(21)">
+    <ellipse rx="28" ry="8.5" fill="#142859" stroke="#050e22" stroke-width="2"/>
+    <ellipse rx="21" ry="6" fill="#0a1027"/>
+    <ellipse rx="14" ry="4" fill="#020613"/>
+    <ellipse rx="6.4" ry="2.2" stroke="#5e749f" fill="#0c1232"/>
+    <ellipse cx="-11" rx="2.7" ry="1.2" fill="#e5b848"/>
+    <ellipse cx="11" rx="2.7" ry="1.2" fill="#294682"/>
+  </g>
+  <defs>
+    <linearGradient id="hsm-crystal">
+      <stop stop-color="#c8f8ff"/>
+      <stop offset=".016" stop-color="#375ca4"/>
+      <stop offset=".04" stop-color="#ddfbff"/>
+      <stop offset=".075" stop-color="#fff"/>
+      <stop offset=".14" stop-color="#c8f4ff" stop-opacity=".35"/>
+      <stop offset=".28" stop-color="#ddf6ff" stop-opacity=".78"/>
+      <stop offset=".49" stop-color="#eefeff" stop-opacity=".6"/>
+      <stop offset=".67" stop-color="#8bd5ff" stop-opacity=".3"/>
+      <stop offset=".85" stop-color="#4b8bdf"/>
+      <stop offset=".94" stop-color="#9de1ff"/>
+      <stop offset=".98" stop-color="#243c89"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="hsm-heel">
+      <stop stop-color="#c7ffff"/>
+      <stop offset=".04" stop-color="#2b5bac"/>
+      <stop offset=".14" stop-color="#f9ffff"/>
+      <stop offset=".24" stop-color="#8be7ff"/>
+      <stop offset=".32" stop-color="#2275ee"/>
+      <stop offset=".4" stop-color="#caf9ff"/>
+      <stop offset=".55" stop-color="#9bcffc"/>
+      <stop offset=".66" stop-color="#f1faff"/>
+      <stop offset=".77" stop-color="#538bee"/>
+      <stop offset=".88" stop-color="#12235c"/>
+      <stop offset=".94" stop-color="#a2ecff"/>
+      <stop offset=".99" stop-color="#072d7b"/>
+    </linearGradient>
+    <linearGradient id="hsm-rim">
+      <stop stop-color="white"/>
+      <stop offset=".05" stop-color="#142d67"/>
+      <stop offset=".2" stop-color="white"/>
+      <stop offset=".45" stop-color="#faffff"/>
+      <stop offset=".59" stop-color="#cde4ff"/>
+      <stop offset=".72" stop-color="#3659a2"/>
+      <stop offset=".9" stop-color="white"/>
+      <stop offset=".96" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#1346a3"/>
+    </linearGradient>
+    <linearGradient id="hsm-soda">
+      <stop stop-color="#7ebc6b"/>
+      <stop offset=".06" stop-color="#def228"/>
+      <stop offset=".19" stop-color="#f7fb50"/>
+      <stop offset=".35" stop-color="#feff8e"/>
+      <stop offset=".5" stop-color="#fdff57"/>
+      <stop offset=".8" stop-color="#c5ee17"/>
+      <stop offset=".92" stop-color="#97d729"/>
+      <stop offset="1" stop-color="#2d957c"/>
+    </linearGradient>
+    <linearGradient id="hsm-zest" x1=".25" x2=".23" y1=".16" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#feff69" stop-opacity=".05"/>
+      <stop offset=".75" stop-color="#ffe535" stop-opacity=".46"/>
+      <stop offset=".92" stop-color="#ffd20a" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#ffbd18" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="hsm-pool">
+      <stop offset=".26" stop-color="#52c4a5"/>
+      <stop offset=".63" stop-color="#bbec60"/>
+      <stop offset=".87" stop-color="#e3fc36"/>
+      <stop offset="1" stop-color="#f5ff8e"/>
+    </radialGradient>
+    <radialGradient id="hsm-caustic">
+      <stop stop-color="#eefb5a" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#c3f677" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#cdff8f" stop-opacity="0"/>
+    </radialGradient>
+    <path id="hsm-drink" d="M193 356Q216 321 309 323Q406 327 417 356L406 492C404 536 205 536 203 492Z"/>
+    <clipPath id="hsm-level">
+      <use href="#hsm-drink"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="459" cy="517" rx="176" ry="18" fill="url(#hsm-caustic)" transform="rotate(-6 459 517)"/>
+  <path d="M367 527L434 523L560 512L513 520L584 517L456 534Z" fill="#f9ffa8" opacity=".51"/>
+  <path d="M465 506L563 495L498 506L543 504L463 517L402 519Z" fill="#e8f67c" opacity=".46"/>
+  <path d="M330 543L396 532L479 532L453 536L409 538Z" fill="#ffffcb"/>
+  <path d="M184 313L196 513C201 556 405 556 413 513L426 313Q300 304 184 313Z" fill="url(#hsm-crystal)" stroke="none"/>
+  <ellipse cx="305" cy="313" rx="121" ry="28" fill="url(#hsm-crystal)" fill-opacity=".6" stroke="#fbffff" stroke-width="3"/>
+  <path d="M186 311C192 275 416 278 424 310C414 283 212 280 186 311Z" fill="#245388"/>
+  <ellipse cx="305" cy="313" rx="121" ry="28" fill="none" stroke="url(#hsm-rim)" stroke-width="2.5"/>
+  <path d="M195 489Q258 543 414 490L413 513C406 556 200 556 196 513Z" fill="url(#hsm-heel)"/>
+  <ellipse cx="305" cy="505" rx="109" ry="29" fill="#1c64b0"/>
+  <path d="M196 500Q207 533 298 534Q405 535 413 498L412 513Q396 544 305 542Q210 540 198 514Z" fill="url(#hsm-heel)"/>
+  <path d="M229 530Q300 550 386 529Q326 555 229 530Z" fill="#ebffff"/>
+  <path d="M199 503Q219 529 294 531Q233 535 208 522Z" fill="#fbffff"/>
+  <path d="M391 522Q407 516 411 505L409 519Q403 525 390 529Z" fill="#e6fffe"/>
+  <path d="M248 533Q289 541 329 536Q296 546 248 533Z" fill="#0d388a"/>
+  <use href="#hsm-drink" fill="url(#hsm-soda)"/>
+  <use href="#hsm-drink" fill="url(#hsm-zest)"/>
+  <ellipse cx="305" cy="355" rx="112" ry="31" fill="url(#hsm-pool)"/>
+  <path d="M211 486Q287 536 403 487L402 496C383 531 221 527 211 486Z" fill="#ffed32"/>
+  <path d="M204 492Q246 538 405 491C389 512 348 523 298 521T204 492Z" fill="#fffaac"/>
+  <path d="M217 494Q248 509 266 509Q240 503 245 498L305 511Q325 507 357 503L384 496Q369 514 334 515T261 512Z" fill="#fffbd4"/>
+  <defs>
+    <linearGradient id="hsm-ice" x1=".72" y1=".05" x2=".32" y2=".92">
+      <stop stop-color="#a9efff"/>
+      <stop offset=".24" stop-color="#f7ffff"/>
+      <stop offset=".41" stop-color="#8eddfd"/>
+      <stop offset=".62" stop-color="#adf9ce"/>
+      <stop offset="1" stop-color="#f1fb74"/>
+    </linearGradient>
+    <linearGradient id="hsm-ice-side" x1="0" x2=".24" y1="0" y2=".84">
+      <stop stop-color="#49a7f3"/>
+      <stop offset=".67" stop-color="#a1e8e3"/>
+      <stop offset="1" stop-color="#d1ff83"/>
+    </linearGradient>
+    <linearGradient id="hsm-ice-top" x1=".16" y1=".34" x2=".92" y2=".8">
+      <stop stop-color="white"/>
+      <stop offset=".7" stop-color="#b3f3ff"/>
+      <stop offset="1" stop-color="#f7ffff"/>
+    </linearGradient>
+    <g id="hsm-cube">
+      <path d="M3 20L27 3Q31 0 37 1L74 8Q81 10 82 15L81 56Q81 61 76 65L53 80Q49 83 41 81L6 72Q1 71 1 64L0 26Q0 22 3 20Z" fill="url(#hsm-ice)" stroke="#efffff" stroke-width="1.4"/>
+      <path d="M49 32L82 14L80 57L76 65L53 80L47 80Z" fill="url(#hsm-ice-side)"/>
+      <path d="M31 3L6 20L46 28L77 12Z" fill="url(#hsm-ice-top)"/>
+      <path d="M2 23L25 48L42 35L21 38L14 28Z" fill="#85c4f6" opacity=".81"/>
+      <path d="M4 26L6 60L24 71L11 55L12 34Z" fill="#f5ffff" opacity=".65"/>
+      <path d="M21 61L27 49L40 37L31 56L41 69Z" fill="#fff" opacity=".48"/>
+      <path d="M3 27L8 32L13 47L17 33L45 34L40 38L18 42L11 56Z" fill="#c3f8fa"/>
+      <path d="M27 7L9 20L44 26L15 17Z" fill="#cef5ff"/>
+      <path d="M7 20L48 28L73 16L52 32L49 66L44 34Z" fill="#fff"/>
+      <path d="M55 33L77 25L68 52L55 66L62 46Z" fill="#377ccc" opacity=".29"/>
+      <path d="M49 48L74 23L58 45L75 38L56 57L57 50Z" fill="#f5ffff" opacity=".4"/>
+      <path d="M3 42L11 30L25 26L17 30L9 36Z" fill="#f8fffc"/>
+      <path d="M68 24L74 20L78 21L74 31L77 63L70 48L73 24Z" fill="#f7ffff" opacity=".63"/>
+      <path d="M3 21L29 3Q31 1 41 2L76 10Q37 5 32 8L12 21L27 25L4 24Z" fill="#fff"/>
+      <path d="M6 64L14 68L40 75L47 72L53 76L76 61L74 66L48 81L10 72Z" fill="#fbffd5" opacity=".71"/>
+      <g fill="white">
+        <circle cx="19" cy="56" r="3"/>
+        <circle cx="24" cy="61" r="1.5"/>
+        <circle cx="37" cy="45" r="1.5"/>
+        <circle cx="68" cy="47" r="2.5"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M222 343Q251 323 294 334L304 332L326 337L363 320L391 334L405 363L383 383L348 398L303 405L275 395L219 381Z" fill="#75cda1" opacity=".56"/>
+  <use href="#hsm-cube" transform="translate(265 308) rotate(9) scale(.74 .72)"/>
+  <use href="#hsm-cube" transform="translate(362 296) rotate(23) scale(.86 .82)"/>
+  <use href="#hsm-cube" transform="translate(201 323) rotate(-25) scale(.95 .86)"/>
+  <path d="M197 356Q227 385 263 357Q253 383 222 378L203 368Z" fill="#ebff4c"/>
+  <path d="M304 355Q323 339 351 356T390 367Q345 371 308 379Z" fill="#8acc62"/>
+  <path d="M215 359Q252 370 268 346L281 373L255 382Z" fill="#ecfc8c" opacity=".6"/>
+  <path d="M264 353Q285 343 323 350T374 354Q350 378 319 379L278 374Z" fill="#f8ffac" opacity=".89"/>
+  <!-- The narrow flavor line runs beside the carbonated water all the way to the ice. -->
+  <defs>
+    <linearGradient id="hsm-water" x1="356" y1="195" x2="372" y2="199" gradientUnits="userSpaceOnUse" gradientTransform="skewX(-2)">
+      <stop stop-color="#efffff"/>
+      <stop offset=".32" stop-color="#94d7ff"/>
+      <stop offset=".67" stop-color="#4a9afe"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path d="M355 166Q328 246 307 357" fill="none" stroke="#e8ac29" stroke-width="3.4"/>
+  <path d="M354 166Q327 246 306 357" fill="none" stroke="#ffffaa" stroke-width="1.7"/>
+  <path d="M359 168Q328 275 313 364H325Q337 288 373 171Z" fill="url(#hsm-water)" opacity=".86"/>
+  <path d="M367 169Q331 289 319 366" fill="none" stroke="#2a82ed" stroke-width="3.5" opacity=".7"/>
+  <path d="M371 171Q336 286 324 360" fill="none" stroke="#caeeff" stroke-width="3.1"/>
+  <g class="hsm-flow" fill="none" stroke="white" stroke-linecap="round">
+    <path d="M362 169Q330 279 316 363" stroke-width="3.6" stroke-dasharray="16 5 6 1"/>
+    <path d="M370 171Q335 286 323 360" stroke-width="1.8" stroke-dasharray="7 3 3 5 2 8"/>
+    <path d="M353 167Q326 247 305 356" stroke-width="1.6" stroke-dasharray="5 9"/>
+  </g>
+  <path d="M304 362Q315 369 335 356T357 362Q323 377 298 368Q286 363 266 368Q277 348 304 362Z" fill="#fcffff"/>
+  <path d="M281 356Q295 363 304 359Q314 356 318 363Q326 366 342 354Q327 357 323 353Q319 346 314 339Q319 350 305 354Q289 354 281 356Z" fill="#dcfff6"/>
+  <path d="M266 352Q289 343 304 350Q319 351 334 344Q330 353 305 354Q284 347 266 352Z" fill="#fff"/>
+  <g opacity=".87">
+    <use href="#hsm-cube" transform="translate(257 338) rotate(15) scale(.81 .87)"/>
+    <use href="#hsm-cube" transform="translate(320 370) rotate(-24) scale(.92 .76)"/>
+  </g>
+  <g clip-path="url(#hsm-level)">
+    <path d="M188 358Q248 387 311 376Q366 380 413 357V526H184Z" fill="url(#hsm-soda)" opacity=".48"/>
+    <path d="M188 370Q305 397 419 363V514H184Z" fill="url(#hsm-zest)" opacity=".46"/>
+    <path fill="#f9ffa5" opacity=".55" d="M185 363L246 379L268 376L300 386L331 379L355 385L385 378L414 362L398 399L362 414L334 402L327 389L278 415L250 408L223 383L210 397Z"/>
+    <path d="M190 354Q209 376 251 379Q222 388 190 354ZM251 380Q287 390 312 383Q327 386 342 382Q359 380 378 375Q352 394 279 389ZM373 376Q395 374 416 355Q407 373 373 376Z" fill="#fcffbf"/>
+  </g>
+  <defs>
+    <radialGradient id="hsm-bubble" cx=".24" cy=".2" r=".85">
+      <stop stop-color="#fff"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".82" stop-color="#8a9f23" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <g id="hsm-pearl">
+      <circle r="3.8" fill="url(#hsm-bubble)" stroke="white" stroke-width="1.2"/>
+      <path d="M-3 0A3 3 0 0 1 1-3Q-2-2-3 0Z" fill="#fff"/>
+    </g>
+    <g id="hsm-fizz">
+      <use href="#hsm-pearl" transform="translate(4 12) scale(.75)"/>
+      <use href="#hsm-pearl" transform="translate(1 40) scale(.6)"/>
+      <use href="#hsm-pearl" transform="translate(-3 87) scale(.68)"/>
+      <use href="#hsm-pearl" transform="translate(8 63)"/>
+      <path stroke="#fff" stroke-linecap="round" stroke-width="3.7" d="M9 7h.2M7 33h.1M3 79h.4M4 94h.6M6 98h.2M6 50h.1M-2 20h.1M2 59h.1"/>
+      <path stroke="white" stroke-linecap="round" stroke-width="2.2" d="M0 0h.1M9 13h.1M11 29h.1M5 73h.1M0 84h.1M3 103h.1M5 110h.1M4 27h.2M3 47h.1M6 59h.1M-5 66h.1M2 77h.1"/>
+    </g>
+  </defs>
+  <g clip-path="url(#hsm-level)">
+    <g class="hsm-rise">
+      <use href="#hsm-fizz" transform="translate(249 391) scale(.8 1.1)"/>
+      <use href="#hsm-fizz" transform="translate(371 379) scale(.67 .95)"/>
+      <use href="#hsm-fizz" transform="translate(318 385) scale(-1 1.1)"/>
+      <use href="#hsm-pearl" transform="translate(286 452) scale(1.25)"/>
+      <use href="#hsm-pearl" transform="translate(353 406) scale(1.6)"/>
+    </g>
+    <g class="hsm-rise hsm-slow">
+      <use href="#hsm-fizz" transform="translate(232 371) scale(.6 .89)"/>
+      <use href="#hsm-fizz" transform="translate(268 384) scale(1.25 1.1)"/>
+      <use href="#hsm-fizz" transform="translate(350 411) scale(1.1 .83)"/>
+      <use href="#hsm-fizz" transform="translate(390 405) scale(.54 .8)"/>
+      <use href="#hsm-pearl" transform="translate(237 454) scale(1.8)"/>
+      <use href="#hsm-pearl" transform="translate(315 368) scale(1.4)"/>
+      <use href="#hsm-pearl" transform="translate(217 399) scale(1.1)"/>
+    </g>
+    <use href="#hsm-fizz" transform="translate(281 408) rotate(-8) scale(.95 .9)" opacity=".8"/>
+    <use href="#hsm-fizz" transform="translate(335 373) rotate(9) scale(.54 .62)"/>
+    <use href="#hsm-fizz" transform="translate(383 363) rotate(-8) scale(.85 .57)"/>
+    <use href="#hsm-fizz" transform="translate(211 385) scale(.7 .77)"/>
+    <path d="M211 372Q254 391 302 387Q370 387 393 372" stroke="white" fill="none" stroke-linecap="round" stroke-width="5" stroke-dasharray=".1 6 .1 11 .1 6 .1 7 .1 5 .1 15"/>
+    <path d="M223 375Q276 386 304 375Q371 381 394 366" stroke="white" fill="none" stroke-linecap="round" stroke-width="3.3" stroke-dasharray=".1 4 .1 9 .1 5 .1 11 .1 4 .1 5"/>
+  </g>
+  <defs>
+    <linearGradient id="hsm-rib">
+      <stop stop-color="#257161" stop-opacity=".42"/>
+      <stop offset=".14" stop-color="#668e94" stop-opacity=".17"/>
+      <stop offset=".36" stop-color="#ffffb1" stop-opacity=".08"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="hsm-window" x1=".44" y1="1" x2=".49" y2="0">
+      <stop stop-color="#fff" stop-opacity=".07"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".87"/>
+      <stop offset="1" stop-color="#eefaff" stop-opacity=".31"/>
+    </linearGradient>
+    <path id="hsm-flute" d="M0 20Q0 1 14 1Q28 1 28 20V156Q28 177 14 178Q0 178 0 155Z" fill="url(#hsm-rib)"/>
+  </defs>
+  <path fill="#4f7e54" opacity=".34" d="M396 378Q416 355 417 348L405 496Q398 507 381 512Q393 486 396 378Z"/>
+  <path fill="#a3c847" opacity=".51" d="M201 371Q216 378 216 388L222 505Q196 498 201 371Z"/>
+  <g opacity=".74">
+    <use href="#hsm-flute" transform="matrix(.4 .13 .064 .93 194 341)"/>
+    <use href="#hsm-flute" transform="matrix(.55 .11 .057 .94 205 348)"/>
+    <use href="#hsm-flute" transform="matrix(.73 .09 .046 .93 220 352)"/>
+    <use href="#hsm-flute" transform="matrix(.92 .06 .033 .93 241 355)"/>
+    <use href="#hsm-flute" transform="matrix(1.1 .04 .015 .91 270 361)"/>
+    <use href="#hsm-flute" transform="matrix(1.1 -.02 -.013 .91 304 360)"/>
+    <use href="#hsm-flute" transform="matrix(1 -.05 -.027 .92 338 358)"/>
+    <use href="#hsm-flute" transform="matrix(.78 -.08 -.038 .93 368 354)"/>
+    <use href="#hsm-flute" transform="matrix(.57 -.1 -.05 .94 391 348)"/>
+    <use href="#hsm-flute" transform="matrix(.39 -.14 -.06 .93 408 341)"/>
+  </g>
+  <path d="M194 332L204 339L212 487L202 472ZM219 343L236 347L238 461L227 433Z" fill="url(#hsm-window)"/>
+  <path fill="#fff" d="M213 336L214 342L220 396L219 341ZM197 357L200 399L201 357ZM216 417L222 477L221 446ZM398 345L395 373L400 391L404 337ZM342 366L338 376L336 437Z"/>
+  <path d="M360 353L382 348L374 493L366 494L367 476L359 464Z" fill="#ffffff" opacity=".17"/>
+  <path d="M407 348L414 342L402 471L404 382Z" fill="#1a6790" opacity=".54"/>
+  <path d="M421 337L413 463L414 403L409 487L406 491L417 344Z" fill="#eaffff" opacity=".74"/>
+  <path d="M184 314Q182 338 305 343Q406 341 426 315L426 320Q402 348 305 349Q185 346 184 314Z" fill="#528ba7" opacity=".6"/>
+  <path fill="none" stroke="url(#hsm-rim)" stroke-width="5" d="M184 313A121 28 0 0 0 426 313"/>
+  <path fill="#fff" d="M183 312Q199 337 286 339Q207 341 183 319ZM324 343Q360 335 384 335L404 330Q384 338 324 343Z"/>
+  <path fill="#daffff" d="M183 311L189 328L196 493ZM425 314L423 359L416 453Z"/>
+  <path d="M348 341L358 339L367 338Q353 344 338 344Z" fill="#243e6a"/>
+  <defs>
+    <g id="hsm-drop">
+      <circle r="5.5" fill="#2f77ed" opacity=".4"/>
+      <circle r="4.7" cy="-.8" fill="#98eeff" stroke="#e1ffff" stroke-width="1.4"/>
+      <circle r="1.8" cx="-1.8" cy="-2.4" fill="#fff"/>
+    </g>
+  </defs>
+  <g class="hsm-spray">
+    <use href="#hsm-drop" transform="translate(288 277) scale(.94)"/>
+    <use href="#hsm-drop" transform="translate(261 250) scale(.56)"/>
+    <use href="#hsm-drop" transform="translate(301 294) scale(.44)"/>
+    <use href="#hsm-drop" transform="translate(360 261) scale(.72)"/>
+    <use href="#hsm-drop" transform="translate(381 279) scale(.42)"/>
+    <path d="M295 313L283 296Q276 290 274 296Q271 302 279 301ZM340 324Q344 302 357 286Q362 280 364 284Q365 289 360 290Q346 296 340 324Z" fill="#f1fdff"/>
+  </g>
+  <use href="#hsm-drop" transform="translate(205 526) scale(.84 .65)"/>
+  <use href="#hsm-drop" transform="translate(186 533) scale(1.47 1)"/>
+  <use href="#hsm-drop" transform="translate(164 526) scale(.6 .4)"/>
+  <use href="#hsm-drop" transform="translate(454 538) scale(1.2 .85)"/>
+  <use href="#hsm-drop" transform="translate(435 543) scale(.77 .58)"/>
+  <use href="#hsm-drop" transform="translate(472 544) scale(.62 .39)"/>
+  <g transform="translate(211 330) rotate(12)">
+    <use href="#hsm-flash" class="hsm-glint"/>
+  </g>
+  <g transform="translate(393 305) scale(.67)">
+    <use href="#hsm-flash" class="hsm-glint hsm-echo"/>
+  </g>
+  <g transform="translate(340 538) scale(.7)">
+    <use href="#hsm-flash" class="hsm-glint"/>
+  </g>
+  <g transform="translate(479 42) rotate(-12) scale(.65)">
+    <use href="#hsm-flash" class="hsm-glint hsm-echo"/>
+  </g>
+  <style>
+    @keyframes hsm-pour { to { stroke-dashoffset: -56; } }
+    @keyframes hsm-fizzing {
+      0% { opacity: 0; transform: translateY(15px); }
+      23%, 73% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-46px); }
+    }
+    @keyframes hsm-scatter {
+      0% { opacity: 0; transform: translateY(17px); }
+      30% { opacity: 1; transform: translateY(-6px); }
+      100% { opacity: 0; transform: translateY(30px); }
+    }
+    @keyframes hsm-shine {
+      0%, 72%, 100% { transform: scale(.62); }
+      84% { transform: scale(1.4); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .project:is(:hover, :focus-visible) .hsm-flow { animation: hsm-pour .44s linear infinite; }
+      .project:is(:hover, :focus-visible) .hsm-rise { animation: hsm-fizzing 1.7s linear -.48s infinite; }
+      .project:is(:hover, :focus-visible) .hsm-slow { animation-duration: 2.1s; animation-delay: -1.5s; }
+      .project:is(:hover, :focus-visible) .hsm-spray { animation: hsm-scatter .8s ease-out -.28s infinite; }
+      .project:is(:hover, :focus-visible) .hsm-glint { animation: hsm-shine 2.7s ease-in-out infinite; }
+      .project:is(:hover, :focus-visible) .hsm-echo { animation-delay: -1.9s; }
+    }
+  </style>
+</svg>

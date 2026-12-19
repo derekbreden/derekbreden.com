@@ -1,153 +1,89 @@
 #!/usr/bin/env python3
-"""Writes ../site/, the front page of derekbreden.com, from sites.toml.
-
-    portfolio/build.py            sort the sites and write the page; photograph any site
-                                  that has no thumbnail yet
-    portfolio/build.py --shoot    photograph every site again as well
-
-A site's place in its group comes from GitHub: the latest push to any of its repositories,
-read with `gh`. Thumbnails are taken by a headless Google Chrome with a profile of its own
-and scaled with Pillow.
-"""
+"""Build the self-contained gallery from sites.toml, the two rooms and the artwork."""
 
 import argparse
-import html
-import subprocess
-import sys
-import tempfile
-import tomllib
+from html import escape
 from pathlib import Path
+import tomllib
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site"
-THUMBS = SITE / "thumbs"
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-# The window a site is photographed in, and the thumbnail kept: twice the width a card is
-# drawn at, for sharp screens.
-WINDOW = (1280, 800)
-THUMB = (960, 600)
+PROJECT = """<li data-shelves="{categories}">
+  <a class="project {id}" href="{url}" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="{alt}">
+      <span class="art" aria-hidden="true">{art}</span>
+    </span>
+    <span class="title">{name}<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">{medium}</span>
+    <span class="description">{about}</span>
+    <span class="address">{address}</span>
+  </a>
+</li>"""
 
-PAGE = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derek Bredensteiner</title>
-<meta name="description" content="Books, apps and products by Derek Bredensteiner.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap">
-<header>
-<h1>Derek Bredensteiner</h1>
-</header>
-<main>
-{groups}</main>
-<footer>
-<a href="/-/privacy">Privacy</a>
-</footer>
-</div>
-</body>
-</html>
-"""
+# Each piece is a different object. Keep the original cover, photographed model
+# or drawing separate from the paper, glass and other surfaces around it.
+def artwork(key):
+    def photo(name, style="", lazy=True):
+        load = ' loading="lazy"' if lazy else ''
+        return f'<img class="{style}" src="thumbs/{name}.webp" alt=""{load}>'
 
-GROUP = """<section aria-labelledby="{id}">
-<h2 id="{id}">{name}</h2>
-<ul class="grid">
-{cards}</ul>
-</section>
-"""
+    def book(name, lazy=True):
+        return f'<span class="book {name}">{photo(name, lazy=lazy)}</span>'
 
-CARD = """<li><a class="card" href="{url}" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy"></span>
-<span class="name">{name} <span class="host">{host}</span></span>
-<span class="about">{about}</span>
-</a></li>
-"""
-
-
-def slug_of(url: str) -> str:
-    return urlsplit(url).hostname.split(".")[0]
-
-
-def last_push(repos: list[str]) -> str:
-    """The latest push to any of the repositories, as GitHub's UTC timestamp."""
-    pushes = []
-    for repo in repos:
-        out = subprocess.run(
-            ["gh", "api", f"repos/{repo}", "--jq", ".pushed_at"],
-            check=True, capture_output=True, text=True,
-        ).stdout.strip()
-        pushes.append(out)
-    return max(pushes)
-
-
-def shoot(url: str, out: Path) -> None:
-    from PIL import Image
-
-    with tempfile.TemporaryDirectory() as work:
-        raw = Path(work) / "shot.png"
-        subprocess.run(
-            [
-                CHROME, "--headless=new", "--no-first-run", "--no-default-browser-check",
-                f"--user-data-dir={work}/profile", "--hide-scrollbars",
-                f"--window-size={WINDOW[0]},{WINDOW[1]}",
-                # Lets a page's own loading and opening animation finish before the picture.
-                "--virtual-time-budget=10000",
-                f"--screenshot={raw}", url,
-            ],
-            check=True, capture_output=True, timeout=120,
+    if key == "words":
+        return book("here", False) + book("dark", False)
+    if key in {"polite", "metaphor"}:
+        return book(key)
+    if key == "bomcad":
+        return photo(key)
+    if key == "gametable":
+        return photo("dinner") + photo("game", "change")
+    if key == "film":
+        return photo("reply") + photo("film", "change")
+    if key == "grail":
+        return ('<span class="notebook"><img loading="lazy" src="grail/pages/002.svg" alt="">'
+                '<img loading="lazy" src="grail/pages/003.svg" alt=""></span>')
+    if key == "idioms":
+        return "".join(
+            f'<img loading="lazy" src="idioms/diorama/{state}.svg" class="{state}" alt="">'
+            for state in ("changed", "preview")
         )
-        image = Image.open(raw).convert("RGB").resize(THUMB, Image.LANCZOS)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        image.save(out, "WEBP", quality=82, method=6)
+    # The faucet also appears as an image in the credits.
+    folder = SITE if key == "soda" else HERE
+    return (folder / "art" / f"{key}.svg").read_text().strip()
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--shoot", action="store_true", help="photograph every site again")
-    args = parser.parse_args()
+def card(project):
+    data = {key: escape(value) for key, value in project.items() if key != "categories"}
+    url = urlsplit(project["url"])
+    return PROJECT.format(**data, art=artwork(project["id"]),
+                          categories=escape(" ".join(project["categories"])),
+                          address=escape(url.netloc or "derekbreden.com" + url.path))
 
-    groups = tomllib.loads((HERE / "sites.toml").read_text())["group"]
-    sections = []
-    for group in groups:
-        sites = group["site"]
-        for site in sites:
-            site["slug"] = slug_of(site["url"])
-            site["updated"] = last_push(site["repos"])
-            thumb = THUMBS / f"{site['slug']}.webp"
-            if args.shoot or not thumb.exists():
-                print(f"photographing {site['url']}", file=sys.stderr)
-                shoot(site["url"], thumb)
-        sites.sort(key=lambda site: site["updated"], reverse=True)
-        cards = "".join(
-            CARD.format(
-                url=html.escape(site["url"], quote=True),
-                slug=site["slug"],
-                w=THUMB[0],
-                h=THUMB[1],
-                name=html.escape(site["name"]),
-                host=html.escape(urlsplit(site["url"]).hostname),
-                about=html.escape(site["about"]),
-            )
-            for site in sites
-        )
-        sections.append(GROUP.format(id=group["name"].lower(), name=html.escape(group["name"]), cards=cards))
-        print(group["name"])
-        for site in sites:
-            print(f"  {site['updated']}  {site['name']}")
 
-    (SITE / "index.html").write_text(PAGE.format(groups="".join(sections)))
-    # Thumbnails of sites no longer listed are removed.
-    kept = {f"{site['slug']}.webp" for group in groups for site in group["site"]}
-    for stale in THUMBS.glob("*.webp"):
-        if stale.name not in kept:
-            stale.unlink()
-    return 0
+def build():
+    projects = tomllib.loads((HERE / "sites.toml").read_text())["project"]
+    categories = sorted({category for project in projects for category in project["categories"]})
+    filters = "".join(
+        f'<button data-filter="{escape(name)}" aria-pressed="false">{escape(name)}</button>'
+        for name in categories
+    )
+    page = (HERE / "front.html").read_text().format(
+        count=len(projects), filters=filters, projects="\n".join(map(card, projects)),
+        mark=(SITE / "favicon.svg").read_text().strip(),
+        desk=(SITE / "art/desk.svg").read_text().strip(),
+        table=(SITE / "art/table.svg").read_text().strip(),
+        studio=(HERE / "studio.html").read_text(),
+    )
+    (SITE / "index.html").write_text(page)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="also reproduce thumbnails from neighboring checkouts")
+    if parser.parse_args().refresh:
+        from photograph import refresh
+        refresh()
+    build()

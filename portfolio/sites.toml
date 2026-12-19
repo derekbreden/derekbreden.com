@@ -1,48 +1,108 @@
-# The sites on the front page of derekbreden.com, in the order their groups appear.
-# Within a group, build.py puts the most recently updated site first: a site was updated
-# when any of its repositories was last pushed to.
-
-[[group]]
-name = "Books"
-
-[[group.site]]
-name = "Mere Metaphor"
-url = "https://meremetaphor.com"
-repos = ["derekbreden/meremetaphor"]
-about = "Understanding religious language as a materialist."
-
-[[group.site]]
-name = "Short Big Words"
-url = "https://shortbigwords.com"
-repos = ["derekbreden/shortbigwords"]
-about = "Picture books for young minds about the small, everyday words that shape how we understand each other."
-
-[[group.site]]
-name = "Polite Confessions"
-url = "https://politeconfessions.com"
-repos = ["derekbreden/polite-confessions"]
-about = "A human guide to AI folly: the polite, reassuring phrases AI slips in right before you see what it meant."
-
-[[group]]
-name = "Apps"
-
-[[group.site]]
-name = "Truce"
-url = "https://truce.net"
-repos = ["derekbreden/truce-web", "derekbreden/truce-ios", "derekbreden/truce-android"]
-about = "A new kind of social media, done peacefully. No escalations, no judgments, no name-calling."
-
-[[group.site]]
-name = "bomcad"
-url = "https://bomcad.com"
-repos = ["derekbreden/bomcad"]
-about = "One local-first workspace for CAD, BOM and stock, books, and sales."
-
-[[group]]
-name = "Products"
-
-[[group.site]]
+# In gallery order. A project can belong to more than one shelf.
+[[project]]
+id = "soda"
 name = "Home Soda Machine"
-url = "https://homesodamachine.com"
-repos = ["derekbreden/homesodamachine"]
-about = "A kitchen appliance in development: chilled, carbonated soda from a dedicated faucet."
+url = "https://homesodamachine.com/"
+categories = ["Hardware"]
+medium = "Kitchen appliance"
+about = "I wanted fountain soda at home. My prototype pours it from a second faucet at the kitchen sink."
+alt = "The curved black faucet I’m developing pours soda into a glass of ice."
+
+[[project]]
+id = "words"
+name = "Short Big Words"
+url = "https://shortbigwords.com/"
+categories = ["Books"]
+medium = "Picture books"
+about = "When Pip says “It’s getting dark,” does he want to go inside? Two picture books about what we mean."
+alt = "It’s Getting Dark and From Here, the first two books in the series."
+
+[[project]]
+id = "house"
+name = "Family Card House"
+url = "https://familycardhouse.com/"
+categories = ["Games", "Software"]
+medium = "Card game"
+about = "My family plays five-handed Pitch on Sundays. Try the last two tricks of a hand at my online table."
+alt = "A hand of cards fanned out over green felt."
+
+[[project]]
+id = "bomcad"
+name = "Bomcad"
+url = "https://bomcad.com/"
+categories = ["Software"]
+medium = "Design software"
+about = "I built this app to track the parts in my soda machine, from a 3D drawing to a purchase order."
+alt = "A model of a pump and its mounting bracket open in Bomcad."
+
+[[project]]
+id = "film"
+name = "In Good Hands"
+url = "https://nobody-home.derekbreden.com/"
+categories = ["Film"]
+medium = "Animated short"
+about = "A man trips over a box. They both apologize. A 72-second cartoon without a word of dialogue."
+alt = "A man with a blue pencil faces a cardboard box with a question mark."
+
+[[project]]
+id = "gametable"
+name = "Game Table"
+url = "https://gametable.derekbreden.com/"
+categories = ["Hardware", "Games"]
+medium = "Furniture design"
+about = "Dinner for six, then a game on seven hidden screens. Unfold my design for a walnut dining table in 3D."
+alt = "A walnut dining table with a game board in the middle and a private screen at every seat."
+
+[[project]]
+id = "grail"
+name = "Grail"
+url = "/grail/"
+categories = ["Books"]
+medium = "Illustrated notebook"
+about = "One sketchbook spread for each week of building the soda machine, right down to the leaks."
+alt = "The first week in the notebook, with drawings of the faucet and what goes under the sink."
+
+[[project]]
+id = "price"
+name = "How Much Should I Charge?"
+url = "https://howmuchshouldichargefor.com/"
+categories = ["Software"]
+medium = "Calculators"
+about = "How many brownies do you have to sell to raise $30? I made calculators for bake sales, odd jobs and freelance work."
+alt = "Bake sale arithmetic on a paper receipt."
+
+[[project]]
+id = "polite"
+name = "Polite Confessions"
+url = "https://politeconfessions.com/"
+categories = ["Books"]
+medium = "Picture book"
+about = "“From what I can see…” Six reassuring things an AI might say, each with a surprise on the next page."
+alt = "A little robot and a skeptical reader on the cover of Polite Confessions."
+
+[[project]]
+id = "idioms"
+name = "Design Idioms"
+url = "/idioms/"
+categories = ["Software", "Books"]
+medium = "Interactive glossary"
+about = "What makes a drawing of a kitchen look playable? I collect pairs of examples so I can point to the difference."
+alt = "Two examples of a diorama, a miniature sink and a lighthouse."
+
+[[project]]
+id = "metaphor"
+name = "Mere Metaphor"
+url = "https://meremetaphor.com/"
+categories = ["Books"]
+medium = "Book & audio"
+about = "I grew up in church. What does “God is love” mean to me as a materialist? Read along with my recording."
+alt = "The profile of a face outlined by the branches of a tree on the cover of Mere Metaphor."
+
+[[project]]
+id = "truce"
+name = "Truce"
+url = "https://truce.net/"
+categories = ["Software"]
+medium = "Social network"
+about = "A social network I built around three promises. No escalation, no judgments, no name-calling."
+alt = "Black and white speech bubbles facing each other."

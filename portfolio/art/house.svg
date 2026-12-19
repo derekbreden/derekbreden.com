@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" class="hand">
+  <defs>
+    <radialGradient id="felt" cx=".38" cy=".18" r=".94">
+      <stop stop-color="#289073"/><stop offset=".52" stop-color="#11725c"/><stop offset="1" stop-color="#014e43"/>
+    </radialGradient>
+    <linearGradient id="stock" x2=".75" y2="1">
+      <stop stop-color="#fffefa"/><stop offset=".42" stop-color="#fff8e5"/><stop offset="1" stop-color="#eee1c2"/>
+    </linearGradient>
+    <linearGradient id="tint">
+      <stop stop-color="#d5bd8a"/><stop offset=".45" stop-color="#f3eaca"/><stop offset="1" stop-color="#ad9364"/>
+    </linearGradient>
+    <linearGradient id="crimson" x2="1" y2=".85">
+      <stop stop-color="#f33834"/><stop offset="1" stop-color="#a60b16"/>
+    </linearGradient>
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="7" height="7">
+      <path d="m0 0 7 7m-7 0 7-7" fill="none" stroke="#ffeab0" stroke-width="1.5"/>
+    </pattern>
+    <filter id="cardShade" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="3" dy="12" stdDeviation="10" flood-color="#001813" flood-opacity=".48"/>
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#301602" flood-opacity=".42"/>
+    </filter>
+    <rect id="card" width="176" height="246" rx="11"/>
+    <path id="pip" d="M0-10C-7-27-30-20-25-3Q-23 5 0 23Q23 5 25-3C30-20 7-27 0-10Z"/>
+    <g id="paperCard">
+      <use href="#card" y="3" fill="url(#tint)"/>
+      <use href="#card" fill="url(#stock)" stroke="#fff9e4"/>
+    </g>
+    <g id="cardHouse">
+      <path fill="#fff5df" d="M-33-12V32H33V-12L0-40Z"/>
+      <path fill="none" stroke="#fff5df" stroke-width="6" d="M-42-12 0-48 42-12M22-29V-44H26V-26"/>
+      <path fill="#ba1724" d="M-8 32V14A8 8 0 0 1 8 14V32M-26 5h11v14h-11M15 5h11v14h-11"/>
+      <use href="#pip" fill="#bb1525" transform="translate(0 -16) scale(.43)"/>
+      <path fill="none" stroke="#fff5df" d="M-21 4V20M21 4V20M-26 12H26"/>
+    </g>
+    <g id="indexA" fill="#c62027">
+      <path fill-rule="evenodd" d="M7 32v-3h3l8-21h4l9 21h3v3H22v-3h3l-2-5h-9l-2 5h4v3Zm8-11h7l-3.7-9Z"/>
+      <use href="#pip" transform="translate(20 45) scale(.36)"/>
+    </g>
+    <g id="index4" fill="#c62027">
+      <path fill-rule="evenodd" d="M17 32v-3h4v-4H8v-3L21 8h5v14h4v3h-4v4h3v3Zm-5-10h9V12Z"/>
+      <use href="#pip" transform="translate(20 45) scale(.36)"/>
+    </g>
+    <g id="cardScroll" stroke="#ffedc1" fill="none">
+      <path d="M0 68C0-4 2 0 64 0M0 29Q30 29 30 0M3 60C6 30 42 25 53 42S44 84 29 69C16 55 41 43 42 58M60 3C30 6 25 42 42 53S84 44 69 29C55 16 43 41 58 42"/>
+      <circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="2"/>
+      <path fill="#ffedc1" d="M18 45Q13 31 32 32Q32 39 18 45M45 18Q31 13 32 32Q39 32 45 18M77 0l-6 6 6 6 6-6Z"/>
+    </g>
+  </defs>
+  <path fill="url(#felt)" d="M0 0h600v400H0z"/>
+  <g fill="none" stroke="#edd28b" opacity=".68">
+    <ellipse cx="293" cy="202" rx="402" ry="240" stroke-width="3"/>
+    <ellipse cx="293" cy="202" rx="392" ry="231"/>
+    <ellipse cx="293" cy="202" rx="381" ry="222" stroke-dasharray="2 7" stroke-width="2"/>
+  </g>
+  <g transform="translate(92 184) rotate(-17) translate(-88 -111)" filter="url(#cardShade)">
+    <use href="#card" x="3" y="22" fill="#a38c64"/>
+    <use href="#card" x="3" y="20" fill="url(#tint)"/>
+    <use href="#card" x="2" y="16" fill="url(#tint)" stroke="#ad9a76"/>
+    <use href="#card" x="2" y="13" fill="url(#tint)" stroke="#c7b48f"/>
+    <use href="#card" x="1" y="8" fill="url(#tint)" stroke="#ae976e"/>
+    <use href="#card" x="1" y="5" fill="url(#tint)" stroke="#e9d8b6"/>
+    <use href="#paperCard"/>
+    <rect x="7" y="7" rx="6" width="162" height="232" fill="url(#crimson)"/>
+    <rect x="12" y="12" rx="4" width="152" height="222" fill="url(#weave)" opacity=".52"/>
+    <rect x="11" y="11" rx="4" width="154" height="224" stroke="#fee8a9" fill="none" stroke-width="2"/>
+    <use href="#cardScroll" x="11" y="11"/>
+    <use href="#cardScroll" transform="translate(165 11) scale(-1 1)"/>
+    <use href="#cardScroll" transform="translate(11 235) scale(1 -1)"/>
+    <use href="#cardScroll" transform="translate(165 235) scale(-1 -1)"/>
+    <path fill="#b81823" stroke="#ffedc1" stroke-width="2" d="m88 41 70 82-70 82-70-82Z"/>
+    <circle cx="88" cy="123" r="52" fill="none" stroke="#ffe8b5" stroke-width="4" stroke-dasharray="1 4"/>
+    <circle cx="88" cy="123" r="47" fill="none" stroke="#ffe8b5" stroke-width="2"/>
+    <use href="#cardHouse" transform="translate(88 127) scale(.88)"/>
+  </g>
+  <g class="four" filter="url(#cardShade)">
+    <use href="#paperCard"/>
+    <use href="#index4"/><use href="#index4" transform="translate(176 246) rotate(180)"/>
+    <g fill="url(#crimson)">
+      <use href="#pip" transform="translate(57 54) scale(.86)"/>
+      <use href="#pip" transform="translate(119 54) scale(.86)"/>
+      <use href="#pip" transform="translate(57 192) scale(-.86)"/>
+      <use href="#pip" transform="translate(119 192) scale(-.86)"/>
+    </g>
+  </g>
+  <g class="ace" filter="url(#cardShade)">
+    <use href="#paperCard"/>
+    <use href="#indexA"/><use href="#indexA" transform="translate(176 246) rotate(180)"/>
+    <use href="#pip" transform="translate(88 120) scale(2.22)" fill="url(#crimson)"/>
+    <use href="#cardHouse" transform="translate(88 117) scale(.68)"/>
+  </g>
+</svg>

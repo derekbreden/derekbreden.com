@@ -3,66 +3,1024 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derek Bredensteiner</title>
-<meta name="description" content="Books, apps and products by Derek Bredensteiner.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Derek Bredensteiner — Software, books, games &amp; hardware</title>
+<meta name="description" content="I’m Derek Bredensteiner, a software engineer in Lincoln, Nebraska. Explore my projects, from picture books to a soda machine, and watch how I work with AI.">
+<meta name="author" content="Derek Bredensteiner">
+<link rel="canonical" href="https://derekbreden.com/">
+<meta property="og:title" content="Derek Bredensteiner">
+<meta property="og:description" content="Software, books, games, and a soda machine for my kitchen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://derekbreden.com/">
+<meta property="og:image" content="https://derekbreden.com/thumbs/studio.png">
+<meta property="og:image:alt" content="Derek at his desk with a model of a printed part, and Rose, his Labrador.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script defer src="portfolio.js"></script>
 </head>
-<body>
-<div class="wrap">
-<header>
-<h1>Derek Bredensteiner</h1>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M4.5 4H16v11.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="play" viewBox="0 0 14 16"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></symbol>
+  <symbol id="pause" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1h4v14H1zM9 1h4v14H9z"/></symbol>
+  <symbol id="step" viewBox="0 0 20 20"><path d="M2 10h16M10 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="mast wrap">
+  <a class="mark" href="#top" aria-label="Derek Bredensteiner, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 22" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#222420" fill-rule="evenodd" d="M1 2h10v2h3v3h2v10h-2v2h-3v2H1zm5 4v11h4v-2h1V8h-1V6zm12-4h11v2h3v6h-2v2h2v2h1v4h-2v2h-2v1H18zm5 4v4h4V6zm0 8v4h5v-4z"/>
+  <path fill="#f54b20" d="M34 17h4v4h-4z"/>
+</svg></a>
+  <div class="location">
+    <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h6v2h2v2h2v6h-2v2h-2v3H8v3H6v-3H4v-3H2v-2H0V4h2V2h2ZM5 4v4h4V4Z"/></svg>
+    Lincoln, Nebraska
+  </div>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/derekbreden" rel="me noopener" target="_blank">GitHub<svg width="15" height="15" aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
 </header>
 <main>
-<section aria-labelledby="books">
-<h2 id="books">Books</h2>
-<ul class="grid">
-<li><a class="card" href="https://meremetaphor.com" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/meremetaphor.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">Mere Metaphor <span class="host">meremetaphor.com</span></span>
-<span class="about">Understanding religious language as a materialist.</span>
-</a></li>
-<li><a class="card" href="https://politeconfessions.com" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/politeconfessions.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">Polite Confessions <span class="host">politeconfessions.com</span></span>
-<span class="about">A human guide to AI folly: the polite, reassuring phrases AI slips in right before you see what it meant.</span>
-</a></li>
-<li><a class="card" href="https://shortbigwords.com" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/shortbigwords.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">Short Big Words <span class="host">shortbigwords.com</span></span>
-<span class="about">Picture books for young minds about the small, everyday words that shape how we understand each other.</span>
-</a></li>
-</ul>
+  <div class="hero wrap">
+    <div class="introduction">
+      <h1>Derek<br>Bredensteiner<span aria-hidden="true">.</span></h1>
+      <p>I’m a software engineer. I make tools for builders, games for my family, picture books, and a soda machine for my kitchen.</p>
+    </div>
+    <a class="tour" href="#studio" aria-label="Play the illustrated story of how I work with AI">
+      <span class="dialogue"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg>How I work with AI</span>
+      <span class="room" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-desk" viewBox="0 0 288 196">
+<style>@keyframes studio-desk-extrude{0%,100%{transform:translate(-4px,-2px)}20%{transform:translate(2px,1px);animation-timing-function:steps(2)}35%{transform:translate(-2px,-1px)}50%{transform:translate(4px,2px)}60%{transform:translate(2px,1px)}70%{transform:translate(4px,2px)}80%{transform:translate(-2px,-1px)}}.studio-desk .cel-extrude{animation:studio-desk-extrude 3.4s steps(1,end) infinite}@keyframes studio-desk-steam{0%,100%{opacity:0}20%{opacity:.7}45%{transform:translate(1px,-2px)}70%{transform:translate(-1px,-4px);opacity:.4}85%{opacity:0}}.studio-desk .cel-steam{animation:studio-desk-steam 2.7s steps(1,end) infinite}@keyframes studio-desk-blink{0%{opacity:1}50%{opacity:0}}.studio-desk .cel-blink{animation:studio-desk-blink 1s steps(1,end) infinite}@keyframes studio-desk-keys{0%,28%,56%,88%{transform:translateY(0)}12%,48%,78%{transform:translateY(-1px)}}.studio-desk .cel-keys{animation:studio-desk-keys 1.6s steps(1,end) infinite}@keyframes studio-desk-type{0%,17%,47%,75%,94%{transform:translateY(0)}8%,35%,62%,88%{transform:translateY(-1px)}}.studio-desk .cel-type{animation:studio-desk-type 1.6s steps(1,end) infinite}@keyframes studio-desk-eyes{0%,51%,55%,93%,97%{opacity:1}52%,94%{opacity:0}}.studio-desk .cel-eyes{animation:studio-desk-eyes 5.7s steps(1,end) infinite}@keyframes studio-desk-tail{0%,80%{transform:translateY(0)}10%,40%,60%{transform:translateY(-2px)}20%,50%,70%{transform:translateY(2px)}30%{transform:translateY(-1px)}}.studio-desk .cel-tail{animation:studio-desk-tail 1.8s steps(1,end) infinite}.is-paused .studio-art image,.studio-art.is-paused image{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.studio-art image{animation:none!important}}</style>
+<image x="4" y="4" width="281" height="190" style="image-rendering:pixelated" href="data:image/png;base64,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"/>
+<image class="cel-extrude" x="214" y="49" width="10" height="15" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAPBAMAAAAv0UM9AAAAGFBMVEUmIzQAAAAiL0RNXWqz1Mi029j/dzXV8tyCYjUTAAAAAnRSTlP/AOW3MEoAAABQSURBVHjaBcExEYBADEXBlw8NXYKCk3AzIIACC9fjApW0KKCPAg52jQA0JqC+Jwz2LfckItcU79ULTlMRADioiErFfIYuezYggsMsSHPB6fwvCw/iKuKKdAAAAABJRU5ErkJggg=="/>
+<image x="80" y="41" width="162" height="119" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKIAAAB3CAMAAAC332u1AAAAZlBMVEUAAACya0C4d1FqOTYmIzSQWknvrWI+NkG9azskRmD84qvOdkSISTRlQESZUzf/34nnmE/wTCdUVGdOlaFjOTuLRzBULTL/9c5yNCz/r1vDNSb/1XmrgmJ+VUX/3pH/lFTGdjyqkGn6hzkpAAAAAXRSTlMAQObYZgAABGNJREFUeNrN2Nt2IiEQBdAWixhz0XTi6CSZZDL//5PT0BeB5lIFtF3n0eXDXgehkKYpDUDDOwB3d6yRCqjCFjkC2SJNIEukC2SH9AFZIUNANsgYkAUyANywQYaAKiyQMSALpB+4sbIqEgNcFYkFroakAFdBUoE3R3qBm3RuhswFusrFkEXAWyCLgUsjfcBNTpZCVgMuhawKXAJZHVgdCXBEAAFWREJnPCYKBHh7WxEJj+/vV2QIuN+viITHxwkZBqqshlTEMBLg4QFgv18VCb3Ri1RAFbZIBXx9YIwcGnxli9TAQccECc8msjsrNWyosFKTmzIkPD9PyO6Y6YzQw6o2WYRURBMJf9g1ORB3DpJTkyNxt2Pb5JW4q9Ek6KSRxyMeaRKLmwT4rZNCdscb5BLLmhyAGhlZbg18esomljQJ3wPw+xtSwCJifpMA333CP8gJWEjMbRLav/12+fiAtvUgDWAxMd5k2wsn4ojsiK3KR0cEhYwBoSklRptUFX19GcQeeSXCz88P2MRcYIwYaLLVDXZAS9gjw8R8YJw4b7LtK+yBAA7TINoL7QAzZ/QOhxyWWNHg8u9ygQCxNbaLA9xuKxNnyHGJ4XJxjXaLIeACRAsJ029wTjxB247EU5cAkEoUGKKFnCq76JjEkzoR9Ylz6oleII0ohMQRTaRlNNdZsfTJfeoTAFKIHVCiiR7kbEfvT0aCQDxRAyWhxe67syadTAXGgFjiAMQSFbD77iGKhNA5uN2SiUIHT+yBingII9FABFFMwRFHoFroIJIATBKFGQTxClTElxcvkgRMEIWTFNEEKuL9vQep38zxwChReBK/6UjpEufI8aUXC4wQhaARXeBIdJHDgxUaGGuRRJwDr0Q/EgvsiIK00qH/LlLGiB4kGqiIQhCM/n+AUsaJn/PfJBrYE8NKBDEENInnTxcJaOBExCLnrxFShomj8Xx2kYAGGsQQMkaMAfUADCIBDeyIUiSQNhHMlzEZjR6Axmqfz+bG+bXFEyUdCQjgNAAN5HV3w5ZGTCKdxQb1SjtdfmRsuzjIITlECynSmwbMC1p8R/uQeUQi0rygpQ6dOTKXmEDSjc4ANJD5xCsSf68QGKKLLG+RdvkRaeKngyz9LTa0G2TY6B2A+sOyHU34n5AyBgZg92nJuYj9O4hCBgcg0IkCL6QYowOQRCQBKcZqA5AIJCCrDUAyEG2sNgDpQKyxzgAEyAEikTUGYD4QZSwfgEVAjLF0AJYCEciyAVgDmDSWDMBKwDCydABC3jlDL3J4ASUPwLrAxGK7SMwArA5MLraNTB46iwBTu8aHDBGXAiJ29gE1ABcEphZ7jvQRFwZijvFDdAAuD0TMQxPpEm8CTC+2ibSJNwPiLhaH2QC8JRB5QTtYA/DGQMxiD8iBOLywNQ0D4wypiOsAUUb9iLoeML3Y1iNqs1YiRQqRelhf2cgGGEHyASaNDYuwB0aQDaewB3qNDb+wB9rGhmvYA0dkwzwLAf8DXWLmJETyFWEAAAAASUVORK5CYII="/>
+<image class="cel-steam" x="181" y="71" width="7" height="9" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAJAQMAAADElqTgAAAABlBMVEUAAAD/9soiqOC3AAAAAXRSTlMAQObYZgAAABpJREFUeNpjcGBiYGZgUmFiYLJjYmBmZvoDAAk3AbQvVDFjAAAAAElFTkSuQmCC"/>
+<image x="124" y="18" width="85" height="62" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAAA+CAMAAABtGKfxAAAAWlBMVEUAAAAmIzSz5+cXM0s0Nkt1ucplcopEk69BRFthZXtodYqBhZf/jjX/hTWK6+RYla0oYYP/+dkaZ3m3zt47rcLwTCfY8+8oZ4OjrL7/8K33//8jkqn8t1H/4ZRCLgDlAAAAAXRSTlMAQObYZgAAArtJREFUeNqt2Gt3gjAMBmCCmzAvKOjm5tz//5tLWtombVMumi+es4OPOS8la6kqvQCgenUBbLfbV8JEGXT7KhgR+PiACt7gVbARTQG8YT0PAydJfR7mIsDGqg08AYcmjUg1qlgr4USU6koYYpGrPz8qPKVGYlDfCdTgcsMIeOx4PAoVi8PNfNipR08K1bqhZsJG5WLXdV49n1fCPAESO9nrmeAaK4KhDHvViXEC71ZdBo9qEHU1gqEAiwQ2m+v1ytQx15pXUA+gwky9WjKfawrD3wG0KLzqxGICvgbq9Q/uRm1iOE5gtlrXcMBe73f6gEbAQf3CStRcrlKllu2nh73KRXoiJnId1c8D1AY/wP0+Zo0s71U8tloCv5rq10Ws8kFQUoeBqTCqdTPkVDYICrn+DtY0hSrdKKviz6gJpL3yXIchJEDr/5NYU0alhZxRwyCYyBXF3e5yCa5T60Tlk6C0Xom8YO2wnIv5KqqbAcX1iqQTbVlXU8MM0HO15C4qcvMqF5UE4iaFW0qgoJK5U8m2oLJJkORq7npeNKWo0SSIc8Uvx64XrVqXErDPbZqA+SqkTU6rx8wug6vWTUT6s6rySTDuX/Eyn6sHUhFOp1rvNXpizWinS8eV1bYZEEUqReW7Aa8GOHY92Pe9qka7AbODH1kH971zfYc9kfJfRH4NgNt4m7ORhNE9sRbpZ5JKVXHcALe5DzC5TqyVEipIEeSpgTVcEG+R6sFYzMKKeYvUAELpnDMFG5arMOe4MwXfyHVqNfcAtd/vBdx1hVxnHvT2puCbw9JdqjqTVPsUOLiLG56vBtSqMbxW9a5XZcbr1Na5TOU3L52v1RJXqhl40Rpwbk4V8DLVua1Q3fPI4IWqc21x093SxygvU8V926dzAx6PVWpwQZ9uq94m+RwKb9jWvqJ6/QtEdKeu+Ae2p0jABYTTSAAAAABJRU5ErkJggg=="/>
+<image class="cel-blink" x="133" y="39" width="3" height="2" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACAQMAAACnuvRZAAAAA1BMVEX/9Mz74KMVAAAADElEQVR42mNgYGAAAAAEAAHI6uv5AAAAAElFTkSuQmCC"/>
+<image x="48" y="52" width="90" height="89" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABZCAMAAACJ4sOeAAAAXVBMVEUAAACcMi0mIzS+elORXEwvSGIiM0o8UGRUd5AnNk/3dzYzTmtXV2/wTCfyeziLMS7v4cL/9MxYVGlSS2C6OSqRlaHfOCVrjJmjnptaKTL43sN1hphjhqM8WHD/hTXBZSElAAAAAXRSTlMAQObYZgAAA1JJREFUeNrt2WtzqjAQBmB9IdRWrK3Fy7HH/v+f2WwukCwJSQQ+nfNOZ1pn5GFZsqBls4kHwGaVANvtdgUcCt4qHIsXPGQ5nMGLlY4AvEjpMXc2PgmTPYPerkWn5BXp//1Yik7K/xpdsECKL1YF9MsLUOIXLGtpU7L1clrpS9gh+lviy9LF9jO0sjHXDtMv31mFI39gHDurKU/SOfY07bfUs2eWjbc3IEbPa7akXXxx2sFRRk/Zhu5xlMkTdC9bfB1a4yij47ZPEy6zDq0qN/7MC+uYticUWIKGH3+InrY1/eqF7enJ64gdmNepJPBcmqosxZGmiRU7IUrxSVqfSCF2Kj6+T+KYXiCWDeB7kyiO2I2AWM/l+H6w88sGGmGym8DT9Pg7nqy3aQL29Wp0jfdlR+njUR0+pxur+/jVwTPoo9GtT11uBtxviNEJT9LalvjlctH+QGuct1vrEk/QDFe+cOwmeEoJF2l6hDN6wN0dSDuH5m0R3A7t5ip2qdU3xvNocUUm7eJA3NbsXxlhm/2a87nEw6NlK5ZSQDM81ZFMuh3m/ugOEWUefbvdFF7hfNY4/lCAqqr8PWj1oWiVBC3f0bYtMefz+YtwWLiPSz901e8URGnaCicYXNFfEgeD5ZsG+iEc+j14L7AbnU762NrW0GTXfXjZD+HR74i4fdE6lq6dyDNBO7D0QzCa2d6h9mX7dNtHvcR4iQRsv4s1xlVrcYii/Y9PDt3bDKataFuFDb12c1J2g4OTDg6t7TFsD96vekwDh58fA9/JZnRAdo+9r9p2uDZnQtMHg9/pp8OngT9DMu+pjG2IPX+21/KP7tAXfadfwKcOpwMsi9btIkfXDe24H4jsoGaGpsaV5XJlktqe9lbXTGe0lcm2w+gvZ86qgx567OjgtJHJHq87dwaHyRvoelQ6PjoVV9Zt5tNtRrD24tG+fsOHTGd4W/QHRnNo6Lqepj0dDq5l+TJAI5d2265xNx02ARvqkpxBG51qqbmN0DUP9mLvEXrtBeyTpiuvcH4bqMbJoHUD2aqN3l5Cl8BwP2zDvQ0mbomBBGnewEk4ioOmv8pI6sNSqGp+1M+4QT5Nl/573x3RU9Se95gwSC/0yFQt3pUeTK/2zPv5p+m/d2tj2xkVSbQAAAAASUVORK5CYII="/>
+<image class="cel-keys" x="115" y="73" width="34" height="15" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAPBAMAAABzWwAZAAAAD1BMVEUAAADuhln/25smIzSaSkBvGybSAAAAAXRSTlMAQObYZgAAAIlJREFUeNpNjUEKwyAQRZ+ja0kPYBN6gCD0/kcQArmA3XVTrLtSULow0c5m+G/e8BV9tIeyoQdYI5/v/FQDPCYgO3X6NbeLVdyhRrgACb+JoeYWIekCyOhKFL/jjI7NB7lGAKXt9G7OvHsgKG2Pp1touxN5HRdzGqWTNYIshF5pkIUyMhhx/xH4AaSlJGFgXbvhAAAAAElFTkSuQmCC"/>
+<image x="75" y="58" width="42" height="48" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAwCAMAAABQUBiUAAAANlBMVEUAAAAmIzS/WkMpN03uhllDVGocJTw0SGBbbIF6iJIeK0LwTCemraxkeoxteIH/pFz/9MzYxKOMM7scAAAAAXRSTlMAQObYZgAAAW5JREFUeNrN1dmWgyAQBNCUCChMlvn/n53uZrFBiD5OvXhOvClbI+Tx6ALgcTNYFuCeJyq5oQslfJ9e2v9Er2xDv1o01GDKQCcbaobFxIy1u6ZsB8XUh91S9Aj0ybmYrr15nkBb7BRr22KCEk+chiC8rqtIiqaA334kzMkKBo+TcLUCtxrIeRxSTbBtCrJNgKeWw8sWiq2LR6qlem4+UV9Sa2FszqtMgEYy9vTomRpj2lp0kiLqoDZT8CX9+/2O0YeG/h40Wabexxg/Hx+ComZEvdAYQ8g2UXQUasQQMv5OQ8nz+RxQk61S/HKVVvUE6rAcQfSWrLIHzakgefEoZJ1zmvKhPFlkdbaZmkLRU7EuLQqRZYnJMu1tGglFzuh6rMMik5UV3NJq4S5p9ci35xRdZjTnO10VPQZws9ozJTvA/Mj09dPGNi52rpWqGDOKdsc05cesd33uVMWDDLbjWtwVTvbtlPpeX/8tl6907A9zkReZuRkOzgAAAABJRU5ErkJggg=="/>
+<image class="cel-type" x="90" y="82" width="56" height="18" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAASBAMAAAD8nwB9AAAAFVBMVEUAAAD/vIImIzTuhln/25uAqbC/WkMJzFtpAAAAAXRSTlMAQObYZgAAANdJREFUeNpt0TFvwjAQhuH3jFHVocKuOnTDeGOzxD/hf0egsqdZqqIOkCLUDpExQxIanHo7PSf7u7MwPsoBXCr0iDxiDcRvKj0iKyYWAAskuzC8ubjtqpm+o0kgFsC0mTbrbdKDFJ4SBJQj7CJ0gZRDOQoEwuY0P1pi2HGYAPjULJ82nyCnj716+Hl/PKfXr/QrYFnRhRADlIAHKAVeQtE/LKa1vmy7+1SzoXE/CsehoTF/y8kMAXvbdWZoeK4dAKku8+/xis4OuSH4amFINZeKMbYD/0NwBQHIQ6p+ahbrAAAAAElFTkSuQmCC"/>
+<image x="72" y="27" width="49" height="46" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAAuCAMAAAC2wgFgAAAAXVBMVEX/25sAAAAmIzT/vIKhh3N2Ukftnm3Yc07Yglv/7bvCrIr3oWtkODN2QTzylF/4lGepX1BoMzr74K2PUTt4PDn5u4XXupH/+Nn/zIy9VkVTQECwSj//3ZLznHFdRkSQun6LAAAAAnRSTlP/AOW3MEoAAAIRSURBVHjajdaLUoMwEAXQLSQkQoPUarX18f+f6b6SLDRU7wwtdvawCRkhcNhP1/wVtlUlfeCvx4IqHKfHAH3cM1hffcRwPQA84cEKWUvQ5cfx5YUaUHkJqWDaQAHOYT03KOXvFDGVQAFST8A0YIbGtAEFOCCagfcAG6FjK22gASBPICeTInhIdJO8EbAKT0aasFCAgm8r3AG+1zouFJ0fZRmqgGZkXMAtRm2hYi/cBHKLy39EL8KtxJ9NoPM6qIvMA4XfF6EKR0Km7l0uOGPA/EFNSPgiLjguX9bxfD5SCjnKsKpwhAiokPpi5BSHJcJpaGQK6tWP9bMItxam7u72irg5G+8fLYgIQ35Q7C8JAhXu5m43l9L/BXbxKcFEhleR0wBG+DTRb1OqAuCVk+vpXISQBCJ2Wsz6ICJx6HKLaZqINAEmP7pQdCquSKroV+Dra577/vubxUHFdbperXjGmBZi8D+EhBAMdUkGrMj8OeuohBQRGz1g/sRQj5BFJiRivJ9JHGDW5chPuM6HJCYu0aAehmEZ+NB3QxFdCAFJSlEzUE7LkHPCo4pCUghSv2RyGur3EtaCTSCy1CZUS+HTGOV5ZV5RmWgfLvvgtIQxdliatzecfAwbwca2kVIOdwj5Sb19N1dT79RSwM77vPZZZD2wPth3VGsLEFa3wbzVob2/sNlsAmB/V2LzYF/y94bmF1vjJiqn9ArXAAAAAElFTkSuQmCC"/>
+<image class="cel-eyes" x="99" y="48" width="19" height="8" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAIBAMAAADpb9mnAAAAElBMVEUAAAAmIzT/9MzTi1Z5Rjn//94I5eqqAAAAAXRSTlMAQObYZgAAAD1JREFUeNo9yEERgCAQAMDlEnANhATOUMAI9i8hCcCP4z6XAqRwJ7hqfFkobXrQ5g6/ME4wiKwQKVY/YHUvI+MIDWCSkiwAAAAASUVORK5CYII="/>
+<image x="53" y="56" width="170" height="96" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAABgBAMAAAB/K/RjAAAAMFBMVEUAAADkPiZwRkG5cUs5JjcmIzSXXkf/hTWHMzWqKCVMTmZBRFtXU2f/0Xn6cUGjhHfeFTx1AAAAAXRSTlMAQObYZgAAAohJREFUeNrtmT1oE2Ecxn+5fDSEVtsOpnSyLYLSDoGQsVAwi1ugtJRORSS4CNldsgjd3ByczkWhIfC6FgcXF8tBQBpbpM4ODtKChLy91uGuHzlx8Z4DwXuW92P43cNz/3vv3vcykG+ANSiVg9UK+EixWVh6c3cwnLtxIPWav3dni+GrmtJsho0Puy6FzbdeR5nA0hHg99eOp/o6an51EcDvrx+Py6LN5MehGXQnnsq8ZgvgeVWAksysEzQvAX7Icg2pAbYmTQDAqwojcM7bVwNZBFlnWP4GwKcKme8qrw2K26jlgCUBahHaCXgNl9YhuDrqoE0xHPhG6DUM1qUlTGA7DHaozfXineUqqZfB6sw6ORKQ002EGrYTiVBPjpKgsnDE2J6a2mNB7HXbwnIPnhh5rsu9JHI9qehixbFJ1qtyHRyhtpReJxkE3T11AgYYk+aaS+xuXRZCqaTaw/Qql6OSC+sSr90WEIJd25G8ZxzwgSJQYweDKbmyerX1OmzSwVhTkuTK/iKZJqf7DYu1WHbW43u1n2lwK8ejhjXW0KHzU5FA9/GzBisrYKwBjGBLm4WzmQfP56a/+q+DjffZl77mbo0NOL36hLGaGujS2gW3o9wdAxsVPOnBQxbgcHpmtvwCMfXs8Obsx4ME1q41UqVKlSpVqlT/qzJCVhXA01KrFx1vZB8rglLVUasj/azoI3Dm+qgs8lqJHJb/q5U1H7ZTOqpz+7rFSQ11PjIO/Prxcn0YnQj+jvTinGQ0eRedOg8erhheC3+Y9+LkWtiC0/fRkpr0IudZf3kOMKL7HvGp1FdGLlKPX1mFraC9uGV1wl96xDnNGl6jRabiPQXN0cu4snWg+RsS+AXgyaOe4pbmxgAAAABJRU5ErkJggg=="/>
+<image class="cel-tail" x="205" y="116" width="29" height="24" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAYBAMAAAD0cOuPAAAAD1BMVEUAAAAkJjcmIzRBUWZ2iJd4dlMpAAAAAXRSTlMAQObYZgAAAI1JREFUeNpdzrENwzAMRNFPRrVseQHL2n+YTGBwAiVwk05KIQcQw+7hcAfCdFp4zBY+OnsH563n2YrPpXnnv3w1MfX1OT9WZ03VWRYjTs7N9TU9EUNLHjwWAEK/Cs10TxViJdBfSOnXZohBAJDE1sZMAOAEINZ7f2TJ3D/pBFBxRCj9jaz3BAKaafarfQHKECLI5BuOngAAAABJRU5ErkJggg=="/>
+<image x="153" y="94" width="68" height="62" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAA+CAMAAACldE0nAAAAzFBMVEUAAAApKzogJTYpMEM8RlkxN0gRGScYIDDc2zknLUFDTmJododXZXgjJjY4QFETGisQFiUJDh0UFSIUGihVY3YWGSoWGihWYXQXGSmQU0MVHCwWGykKEBsmIzRBTWDwTCfSPDkmHCsXFyMWFyemrTQUFyVdaXhILDKtLCdDSFn//7ETGiiZp63//63/w2HnkjuFkZxneYr/78t2hJNtfotkdIc6SF7/hnR2hpmAkJx3gY1KVWURFyQQGCX/9o3/5Ym/eVGAKDkNESD/hTXMY4/3AAAAAXRSTlMAQObYZgAAAz9JREFUeNql1gtXokAYgGFJUbQkBcEIQfESdjHbtmzvte3//0/7XWaAMW7aezodO515+mYQrNHIzeUan8h1u60udjzluq3WHdWiuoczIJze3Z2moXMgQ1OcqhFjWdYhc+TVsnTbrum4rb0BRJal609P5Bxi0NqvEBn2GANGtyuUOdX68UP8eQbgu2UzAsxYLx1mPr/EkJDMZDKhS2zZui4V2lOhccmJhWQ8PsIP+J4DZSwr29L8Jxu0MIN0BZIq42KFkY6CYB2IR9Fl8KoCmaT7mby9vRHSoVGy5Y8CR0KKT9FBdDpiEFJuayK+P8CuwhChjpJl31YahAwG3zFgoHBfqYeAMRCx4u+Nkp5L4SW+HKRdkRL6Q0gcCpyKbdulg6CSQcLwPQz3kFQpuX3mfmoQkUX4HXdLTOkt6IehGAN7hzNRBkGFmdL72PdDvrrccKgMwgocb9UTBZZGs9nfKIqGsgziri3sovKxNERkNkuRbpI7hbTRaHRRxUSzF0SkkgouGgsNkQfzAitHZgKBj7DkA+x+ygYrD32oWCLk5SWaDqfr9T9av17fQ0CQgQgy2GjUL1SAidZTURzHU0QEIRVZP3+YCGsu1ly8fX2NF6kAmaaiFAzTOIMWXPy63caamgmMyYFiFiiINJtNXBBvc5FMI/MApJdvQMX7EYgGB9smI0H6aXURXNxut3sJIgGHqoegQoZAzqVxcnJ9fX2CSvHJJojW42AcQlhxUEDHMWtcniwCnVN9EihQyhFFIUNjJCEgp1+BMNN7TpBcoxJpKggP4pzUGSSLgLI/yOcQ7SNSbmS281w6SNETTh0kQXIHKXxK1t2NU7wZ+Yb9sBu4bc7hlsmOoTzXAki+Xq3OvkHpFZZIA9YgsduxoT4ZAwMTzKopgdTg3cAvHSZ28M1Rpw+MP5BhLElZKcQXqp0iO7kX1bi5MUSorGDxL/pqIsF3jzRolFzEMBJmQ9tJkAwhjIYj298MKExsxCiM4Prf8JU1iqJTRWUjTmUlIqTdJkSriWwMebQy2IhAqoxkOx+RRvpRU/kvSaDu5rgCcXE2y2Xged5RhucFS4GgcZwCy4JgCQVsHDsKMpLwjj4Wz/uc8B9yQpg9OFLLQAAAAABJRU5ErkJggg=="/>
+</svg></span>
+    </a>
+  </div>
+  <section id="projects" class="gallery wrap" aria-labelledby="gallery-title">
+    <div class="toolbar">
+      <h2 id="gallery-title">Projects<sup>12</sup></h2>
+      <div class="filters enhanced" role="group" aria-label="Filter projects">
+        <button data-filter="all" aria-pressed="true">All</button><button data-filter="Books" aria-pressed="false">Books</button><button data-filter="Film" aria-pressed="false">Film</button><button data-filter="Games" aria-pressed="false">Games</button><button data-filter="Hardware" aria-pressed="false">Hardware</button><button data-filter="Software" aria-pressed="false">Software</button>
+      </div>
+      <div class="layouts enhanced" role="group" aria-label="Project layout">
+        <button data-layout="gallery" aria-label="Grid view" aria-pressed="true" title="Grid view"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zm10.5 0H18v7.5h-7.5zM0 10.5h7.5V18H0zm10.5 0H18V18h-7.5z"/></svg></button>
+        <button data-layout="list" aria-label="List view" aria-pressed="false" title="List view"><svg width="19" height="18" viewBox="0 0 19 18" aria-hidden="true"><path fill="currentColor" d="M0 1h19v2.5H0zm0 6.8h19v2.5H0zm0 6.7h19V17H0z"/></svg></button>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    <ul class="works">
+<li data-shelves="Hardware">
+  <a class="project soda" href="https://homesodamachine.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="The curved black faucet I’m developing pours soda into a glass of ice.">
+      <span class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hsm-cove" x1=".17" y1="1" x2=".74" y2="-.11">
+      <stop stop-color="#81b7ff"/>
+      <stop offset=".52" stop-color="#3b72ef"/>
+      <stop offset="1" stop-color="#143fca"/>
+    </linearGradient>
+    <radialGradient id="hsm-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(346 390) rotate(17) scale(563 443)">
+      <stop stop-color="#b5ddff"/>
+      <stop offset=".47" stop-color="#84b9ff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#578aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hsm-counter" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#90c4ff" stop-opacity="0"/>
+      <stop offset=".53" stop-color="#badbff" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#517df8"/>
+    </linearGradient>
+    <linearGradient id="hsm-cast">
+      <stop stop-color="#0e2362"/>
+      <stop offset=".45" stop-color="#0e36af"/>
+      <stop offset="1" stop-color="#1a4bd2" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="hsm-contact">
+      <stop stop-color="#031135"/>
+      <stop offset=".63" stop-color="#081950" stop-opacity=".91"/>
+      <stop offset="1" stop-color="#1125a0" stop-opacity="0"/>
+    </radialGradient>
+    <path id="hsm-flash" d="M0-24C1-5 3-3 18 0 3 2 2 5 0 24-2 6-3 3-18 0-4-2-2-3 0-24Z" fill="#fff"/>
+  </defs>
+
+  <path fill="url(#hsm-cove)" d="M0 0H900V600H0Z"/>
+  <path fill="url(#hsm-light)" d="M0 0H900V600H0Z"/>
+  <path fill="url(#hsm-counter)" d="M0 335H900V600H0Z"/>
+  <path d="M550 484Q699 514 943 468V370L594 460Z" fill="url(#hsm-cast)" opacity=".64"/>
+  <ellipse fill="url(#hsm-contact)" cx="612" cy="481" rx="95" ry="24"/>
+  <ellipse fill="#041443" cx="607" cy="480" rx="70" ry="15"/>
+  <path d="M216 528Q249 574 462 546L922 492V429L294 498Z" fill="url(#hsm-cast)" opacity=".65"/>
+  <ellipse fill="url(#hsm-contact)" cx="310" cy="523" rx="146" ry="34"/>
+  <!-- Sculpted faucet. The curve continues into the stem at the crown's right tangent. -->
+  <defs>
+    <linearGradient id="hsm-stem" x1="600" x2="665" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43567d"/>
+      <stop offset=".046" stop-color="#212c45"/>
+      <stop offset=".22" stop-color="#334563"/>
+      <stop offset=".32" stop-color="#263651"/>
+      <stop offset=".54" stop-color="#141f37"/>
+      <stop offset=".8" stop-color="#060e21"/>
+      <stop offset=".96" stop-color="#10265b"/>
+      <stop offset="1" stop-color="#224fbc"/>
+    </linearGradient>
+    <radialGradient id="hsm-crown" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(512 187) scale(153 152)">
+      <stop offset=".55" stop-color="#1c3d77"/>
+      <stop offset=".65" stop-color="#060f22"/>
+      <stop offset=".72" stop-color="#0c182e"/>
+      <stop offset=".84" stop-color="#203351"/>
+      <stop offset=".945" stop-color="#354a72"/>
+      <stop offset="1" stop-color="#1b3268"/>
+    </radialGradient>
+    <linearGradient id="hsm-bend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".43" stop-color="#fff"/>
+      <stop offset=".9" stop-color="#000"/>
+    </linearGradient>
+    <mask id="hsm-blend">
+      <path fill="url(#hsm-bend)" d="M330 31H669V228H330Z"/>
+    </mask>
+    <mask id="hsm-base-blend">
+      <path fill="url(#hsm-bend)" d="M520 293H680V411H520Z"/>
+    </mask>
+    <linearGradient id="hsm-gloss" x1="0" y1=".1" x2=".92" y2=".08">
+      <stop stop-color="#5c7ca6" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#d1e4ff" stop-opacity=".49"/>
+      <stop offset=".58" stop-color="#91b9ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#435b9d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hsm-shell" x1="0" x2=".98" y1=".12" y2=".3">
+      <stop stop-color="#293259"/>
+      <stop offset=".19" stop-color="#424f63"/>
+      <stop offset=".42" stop-color="#22314b"/>
+      <stop offset=".68" stop-color="#101a31"/>
+      <stop offset=".87" stop-color="#050e24"/>
+      <stop offset="1" stop-color="#143477"/>
+    </linearGradient>
+    <linearGradient id="hsm-bottom" x1="0" y1="0" x2=".01" y2="1">
+      <stop stop-color="#141e35" stop-opacity="0"/>
+      <stop offset=".61" stop-color="#223969" stop-opacity=".5"/>
+      <stop offset=".87" stop-color="#101f4d" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#030a20"/>
+    </linearGradient>
+    <linearGradient id="hsm-tongue" x1="0" y1="0" x2=".4" y2=".81">
+      <stop stop-color="#030c22"/>
+      <stop offset=".41" stop-color="#243657"/>
+      <stop offset=".72" stop-color="#3b5072"/>
+      <stop offset="1" stop-color="#6583a0"/>
+    </linearGradient>
+    <path id="hsm-arch" d="M339 155C356 95 431 35 517 35C604 35 665 92 665 187V365H600V187C600 128 565 87 515 87C462 87 409 133 392 180Z"/>
+    <path id="hsm-base" d="M600 336C600 359 580 370 570 390C558 410 567 426 548 451Q538 464 539 476C541 496 675 501 679 474C681 458 676 450 677 435C679 413 678 405 672 389Q665 371 665 336Z"/>
+  </defs>
+  <use href="#hsm-arch" fill="url(#hsm-stem)"/>
+  <use href="#hsm-arch" fill="url(#hsm-crown)" mask="url(#hsm-blend)"/>
+  <path fill="url(#hsm-gloss)" d="M383 109Q445 33 524 37C589 40 625 73 651 131C629 95 590 58 522 56Q463 55 403 115Z"/>
+  <path d="M397 80C450 36 525 20 588 53C530 27 459 38 397 80Z" fill="#b7d9ff"/>
+  <path d="M665 197V324L660 336Q663 214 661 172Q658 110 607 66Q664 108 665 197Z" fill="#377af9" opacity=".52"/>
+  <path d="M398 168C422 106 501 61 557 100C499 68 426 115 398 168Z" fill="#2c5999"/>
+  <path d="M600 187C600 151 590 131 572 114Q605 142 602 195L600 334Z" fill="#b4cffb" opacity=".56"/>
+  <path d="M609 145Q617 192 612 312L608 353Z" fill="#b4cffb" opacity=".095"/>
+  <path d="M548 38Q553 66 539 91" fill="none" stroke="#040b1a" stroke-width="1.4" opacity=".62"/>
+  <path d="M549 38Q554 64 541 91" fill="none" stroke="#9ac0ff" opacity=".25"/>
+  <use href="#hsm-base" fill="url(#hsm-shell)"/>
+  <use href="#hsm-base" fill="url(#hsm-stem)" mask="url(#hsm-base-blend)"/>
+  <path d="M600 342C597 363 576 369 567 398C580 374 602 360 605 327Z" fill="#9bb7db" opacity=".45"/>
+  <path d="M615 345Q605 366 603 392T583 438Q580 455 564 471L581 474Q600 447 604 422T615 345Z" fill="#496180" opacity=".32"/>
+  <path d="M649 355C663 379 667 389 668 417S668 452 677 470Q669 474 635 482Q658 456 652 433Q645 393 649 355Z" fill="#071029" opacity=".76"/>
+  <path d="M668 373Q678 400 677 433T679 462Q672 446 673 424Q675 400 668 373Z" fill="#568cff" opacity=".55"/>
+  <path d="M598 348C592 376 562 382 562 423Q560 438 543 458C560 448 565 427 567 410Q569 395 581 383Z" fill="#c0dbff" opacity=".12"/>
+  <use href="#hsm-base" fill="url(#hsm-bottom)"/>
+  <path d="M541 470Q556 488 623 485Q553 492 541 470Z" fill="#4362a2"/>
+  <path d="M587 368L611 373Q597 395 589 419L565 414Q571 386 587 368Z" fill="#050a17"/>
+  <path d="M587 368L611 373Q597 395 589 419L565 414" fill="none" stroke="#667b98" stroke-width="1.5"/>
+  <path d="M569 414L584 416L598 397L586 395Z" fill="#172649"/>
+  <path d="M524 392L582 381L595 386L584 399L542 406L523 399Z" fill="#111e3a"/>
+  <path d="M524 392L579 382Q586 380 598 383L587 392L542 399L523 395Z" fill="url(#hsm-tongue)"/>
+  <path d="M524 392L543 396L586 391L542 399L523 395Z" fill="#a3b5c8" opacity=".6"/>
+  <path d="M542 399L587 392L584 399L542 406Z" fill="#07102a"/>
+  <defs>
+    <linearGradient id="hsm-head" x1=".09" y1="0" x2=".64" y2=".8">
+      <stop stop-color="#3e567a"/>
+      <stop offset=".28" stop-color="#2b4064"/>
+      <stop offset=".51" stop-color="#1a2a4b"/>
+      <stop offset=".72" stop-color="#0e1933"/>
+      <stop offset="1" stop-color="#040a17"/>
+    </linearGradient>
+    <linearGradient id="hsm-bezel" x1="0" y1="0" x2=".86" y2=".65">
+      <stop stop-color="#7589a7"/>
+      <stop offset=".09" stop-color="#425876"/>
+      <stop offset=".72" stop-color="#233451"/>
+      <stop offset="1" stop-color="#15213a"/>
+    </linearGradient>
+    <linearGradient id="hsm-lcd" x1=".22" y1="0" x2=".84" y2=".97">
+      <stop stop-color="#b5f845"/>
+      <stop offset=".37" stop-color="#8bdd1e"/>
+      <stop offset="1" stop-color="#27a955"/>
+    </linearGradient>
+  </defs>
+  <path d="M331 142Q331 149 340 162L392 181L438 113Q439 92 409 77L381 71Z" fill="url(#hsm-head)"/>
+  <path d="M389 144Q380 163 364 158L386 167L400 166Q388 166 389 144Z" fill="#172544"/>
+  <path d="M336 151Q362 159 373 158L401 168L392 181Q367 180 340 162Z" fill="#0b142d"/>
+  <g transform="matrix(.81 .143 -.48 .91 373 69)">
+    <rect width="57" height="89" rx="12" fill="url(#hsm-bezel)"/>
+    <path d="M0 71V13Q0 1 12 1H44Q54 1 56 10Q53 3 44 3H13Q2 3 2 13Z" fill="#b1c6e3"/>
+    <rect x="6" y="6" width="45" height="76" rx="8" fill="#0a1221" stroke="#4b6583"/>
+    <rect x="10" y="11" width="37" height="65" rx="5" fill="url(#hsm-lcd)"/>
+    <g opacity=".74" fill="none" stroke="#f4ffce" stroke-width="1">
+      <circle cx="17" cy="22" r="3"/>
+      <circle cx="40" cy="28" r="1.7"/>
+      <circle cx="16" cy="49" r="1.8"/>
+      <circle cx="26" cy="17" r="1"/>
+      <path d="M41 76A8 8 0 0 1 47 61M10 63Q15 65 17 76"/>
+    </g>
+    <path fill="#fff" d="M19 37Q19 29 29 29C40 29 41 38 34 45L28 51H38V57H18V53L28 42Q35 34 29 34Q26 34 25 37Z"/>
+    <path fill="#fff" opacity=".24" d="M10 31V17Q10 10 16 11H41Q46 11 47 15V26L10 54Z"/>
+  </g>
+  <path d="M428 94Q441 108 435 119L401 167L426 124Q434 109 428 94Z" fill="#17479e" opacity=".46"/>
+  <g transform="translate(366 169) rotate(21)">
+    <ellipse rx="28" ry="8.5" fill="#142859" stroke="#050e22" stroke-width="2"/>
+    <ellipse rx="21" ry="6" fill="#0a1027"/>
+    <ellipse rx="14" ry="4" fill="#020613"/>
+    <ellipse rx="6.4" ry="2.2" stroke="#5e749f" fill="#0c1232"/>
+    <ellipse cx="-11" rx="2.7" ry="1.2" fill="#e5b848"/>
+    <ellipse cx="11" rx="2.7" ry="1.2" fill="#294682"/>
+  </g>
+  <defs>
+    <linearGradient id="hsm-crystal">
+      <stop stop-color="#c8f8ff"/>
+      <stop offset=".016" stop-color="#375ca4"/>
+      <stop offset=".04" stop-color="#ddfbff"/>
+      <stop offset=".075" stop-color="#fff"/>
+      <stop offset=".14" stop-color="#c8f4ff" stop-opacity=".35"/>
+      <stop offset=".28" stop-color="#ddf6ff" stop-opacity=".78"/>
+      <stop offset=".49" stop-color="#eefeff" stop-opacity=".6"/>
+      <stop offset=".67" stop-color="#8bd5ff" stop-opacity=".3"/>
+      <stop offset=".85" stop-color="#4b8bdf"/>
+      <stop offset=".94" stop-color="#9de1ff"/>
+      <stop offset=".98" stop-color="#243c89"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="hsm-heel">
+      <stop stop-color="#c7ffff"/>
+      <stop offset=".04" stop-color="#2b5bac"/>
+      <stop offset=".14" stop-color="#f9ffff"/>
+      <stop offset=".24" stop-color="#8be7ff"/>
+      <stop offset=".32" stop-color="#2275ee"/>
+      <stop offset=".4" stop-color="#caf9ff"/>
+      <stop offset=".55" stop-color="#9bcffc"/>
+      <stop offset=".66" stop-color="#f1faff"/>
+      <stop offset=".77" stop-color="#538bee"/>
+      <stop offset=".88" stop-color="#12235c"/>
+      <stop offset=".94" stop-color="#a2ecff"/>
+      <stop offset=".99" stop-color="#072d7b"/>
+    </linearGradient>
+    <linearGradient id="hsm-rim">
+      <stop stop-color="white"/>
+      <stop offset=".05" stop-color="#142d67"/>
+      <stop offset=".2" stop-color="white"/>
+      <stop offset=".45" stop-color="#faffff"/>
+      <stop offset=".59" stop-color="#cde4ff"/>
+      <stop offset=".72" stop-color="#3659a2"/>
+      <stop offset=".9" stop-color="white"/>
+      <stop offset=".96" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#1346a3"/>
+    </linearGradient>
+    <linearGradient id="hsm-soda">
+      <stop stop-color="#7ebc6b"/>
+      <stop offset=".06" stop-color="#def228"/>
+      <stop offset=".19" stop-color="#f7fb50"/>
+      <stop offset=".35" stop-color="#feff8e"/>
+      <stop offset=".5" stop-color="#fdff57"/>
+      <stop offset=".8" stop-color="#c5ee17"/>
+      <stop offset=".92" stop-color="#97d729"/>
+      <stop offset="1" stop-color="#2d957c"/>
+    </linearGradient>
+    <linearGradient id="hsm-zest" x1=".25" x2=".23" y1=".16" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#feff69" stop-opacity=".05"/>
+      <stop offset=".75" stop-color="#ffe535" stop-opacity=".46"/>
+      <stop offset=".92" stop-color="#ffd20a" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#ffbd18" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="hsm-pool">
+      <stop offset=".26" stop-color="#52c4a5"/>
+      <stop offset=".63" stop-color="#bbec60"/>
+      <stop offset=".87" stop-color="#e3fc36"/>
+      <stop offset="1" stop-color="#f5ff8e"/>
+    </radialGradient>
+    <radialGradient id="hsm-caustic">
+      <stop stop-color="#eefb5a" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#c3f677" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#cdff8f" stop-opacity="0"/>
+    </radialGradient>
+    <path id="hsm-drink" d="M193 356Q216 321 309 323Q406 327 417 356L406 492C404 536 205 536 203 492Z"/>
+    <clipPath id="hsm-level">
+      <use href="#hsm-drink"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="459" cy="517" rx="176" ry="18" fill="url(#hsm-caustic)" transform="rotate(-6 459 517)"/>
+  <path d="M367 527L434 523L560 512L513 520L584 517L456 534Z" fill="#f9ffa8" opacity=".51"/>
+  <path d="M465 506L563 495L498 506L543 504L463 517L402 519Z" fill="#e8f67c" opacity=".46"/>
+  <path d="M330 543L396 532L479 532L453 536L409 538Z" fill="#ffffcb"/>
+  <path d="M184 313L196 513C201 556 405 556 413 513L426 313Q300 304 184 313Z" fill="url(#hsm-crystal)" stroke="none"/>
+  <ellipse cx="305" cy="313" rx="121" ry="28" fill="url(#hsm-crystal)" fill-opacity=".6" stroke="#fbffff" stroke-width="3"/>
+  <path d="M186 311C192 275 416 278 424 310C414 283 212 280 186 311Z" fill="#245388"/>
+  <ellipse cx="305" cy="313" rx="121" ry="28" fill="none" stroke="url(#hsm-rim)" stroke-width="2.5"/>
+  <path d="M195 489Q258 543 414 490L413 513C406 556 200 556 196 513Z" fill="url(#hsm-heel)"/>
+  <ellipse cx="305" cy="505" rx="109" ry="29" fill="#1c64b0"/>
+  <path d="M196 500Q207 533 298 534Q405 535 413 498L412 513Q396 544 305 542Q210 540 198 514Z" fill="url(#hsm-heel)"/>
+  <path d="M229 530Q300 550 386 529Q326 555 229 530Z" fill="#ebffff"/>
+  <path d="M199 503Q219 529 294 531Q233 535 208 522Z" fill="#fbffff"/>
+  <path d="M391 522Q407 516 411 505L409 519Q403 525 390 529Z" fill="#e6fffe"/>
+  <path d="M248 533Q289 541 329 536Q296 546 248 533Z" fill="#0d388a"/>
+  <use href="#hsm-drink" fill="url(#hsm-soda)"/>
+  <use href="#hsm-drink" fill="url(#hsm-zest)"/>
+  <ellipse cx="305" cy="355" rx="112" ry="31" fill="url(#hsm-pool)"/>
+  <path d="M211 486Q287 536 403 487L402 496C383 531 221 527 211 486Z" fill="#ffed32"/>
+  <path d="M204 492Q246 538 405 491C389 512 348 523 298 521T204 492Z" fill="#fffaac"/>
+  <path d="M217 494Q248 509 266 509Q240 503 245 498L305 511Q325 507 357 503L384 496Q369 514 334 515T261 512Z" fill="#fffbd4"/>
+  <defs>
+    <linearGradient id="hsm-ice" x1=".72" y1=".05" x2=".32" y2=".92">
+      <stop stop-color="#a9efff"/>
+      <stop offset=".24" stop-color="#f7ffff"/>
+      <stop offset=".41" stop-color="#8eddfd"/>
+      <stop offset=".62" stop-color="#adf9ce"/>
+      <stop offset="1" stop-color="#f1fb74"/>
+    </linearGradient>
+    <linearGradient id="hsm-ice-side" x1="0" x2=".24" y1="0" y2=".84">
+      <stop stop-color="#49a7f3"/>
+      <stop offset=".67" stop-color="#a1e8e3"/>
+      <stop offset="1" stop-color="#d1ff83"/>
+    </linearGradient>
+    <linearGradient id="hsm-ice-top" x1=".16" y1=".34" x2=".92" y2=".8">
+      <stop stop-color="white"/>
+      <stop offset=".7" stop-color="#b3f3ff"/>
+      <stop offset="1" stop-color="#f7ffff"/>
+    </linearGradient>
+    <g id="hsm-cube">
+      <path d="M3 20L27 3Q31 0 37 1L74 8Q81 10 82 15L81 56Q81 61 76 65L53 80Q49 83 41 81L6 72Q1 71 1 64L0 26Q0 22 3 20Z" fill="url(#hsm-ice)" stroke="#efffff" stroke-width="1.4"/>
+      <path d="M49 32L82 14L80 57L76 65L53 80L47 80Z" fill="url(#hsm-ice-side)"/>
+      <path d="M31 3L6 20L46 28L77 12Z" fill="url(#hsm-ice-top)"/>
+      <path d="M2 23L25 48L42 35L21 38L14 28Z" fill="#85c4f6" opacity=".81"/>
+      <path d="M4 26L6 60L24 71L11 55L12 34Z" fill="#f5ffff" opacity=".65"/>
+      <path d="M21 61L27 49L40 37L31 56L41 69Z" fill="#fff" opacity=".48"/>
+      <path d="M3 27L8 32L13 47L17 33L45 34L40 38L18 42L11 56Z" fill="#c3f8fa"/>
+      <path d="M27 7L9 20L44 26L15 17Z" fill="#cef5ff"/>
+      <path d="M7 20L48 28L73 16L52 32L49 66L44 34Z" fill="#fff"/>
+      <path d="M55 33L77 25L68 52L55 66L62 46Z" fill="#377ccc" opacity=".29"/>
+      <path d="M49 48L74 23L58 45L75 38L56 57L57 50Z" fill="#f5ffff" opacity=".4"/>
+      <path d="M3 42L11 30L25 26L17 30L9 36Z" fill="#f8fffc"/>
+      <path d="M68 24L74 20L78 21L74 31L77 63L70 48L73 24Z" fill="#f7ffff" opacity=".63"/>
+      <path d="M3 21L29 3Q31 1 41 2L76 10Q37 5 32 8L12 21L27 25L4 24Z" fill="#fff"/>
+      <path d="M6 64L14 68L40 75L47 72L53 76L76 61L74 66L48 81L10 72Z" fill="#fbffd5" opacity=".71"/>
+      <g fill="white">
+        <circle cx="19" cy="56" r="3"/>
+        <circle cx="24" cy="61" r="1.5"/>
+        <circle cx="37" cy="45" r="1.5"/>
+        <circle cx="68" cy="47" r="2.5"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M222 343Q251 323 294 334L304 332L326 337L363 320L391 334L405 363L383 383L348 398L303 405L275 395L219 381Z" fill="#75cda1" opacity=".56"/>
+  <use href="#hsm-cube" transform="translate(265 308) rotate(9) scale(.74 .72)"/>
+  <use href="#hsm-cube" transform="translate(362 296) rotate(23) scale(.86 .82)"/>
+  <use href="#hsm-cube" transform="translate(201 323) rotate(-25) scale(.95 .86)"/>
+  <path d="M197 356Q227 385 263 357Q253 383 222 378L203 368Z" fill="#ebff4c"/>
+  <path d="M304 355Q323 339 351 356T390 367Q345 371 308 379Z" fill="#8acc62"/>
+  <path d="M215 359Q252 370 268 346L281 373L255 382Z" fill="#ecfc8c" opacity=".6"/>
+  <path d="M264 353Q285 343 323 350T374 354Q350 378 319 379L278 374Z" fill="#f8ffac" opacity=".89"/>
+  <!-- The narrow flavor line runs beside the carbonated water all the way to the ice. -->
+  <defs>
+    <linearGradient id="hsm-water" x1="356" y1="195" x2="372" y2="199" gradientUnits="userSpaceOnUse" gradientTransform="skewX(-2)">
+      <stop stop-color="#efffff"/>
+      <stop offset=".32" stop-color="#94d7ff"/>
+      <stop offset=".67" stop-color="#4a9afe"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path d="M355 166Q328 246 307 357" fill="none" stroke="#e8ac29" stroke-width="3.4"/>
+  <path d="M354 166Q327 246 306 357" fill="none" stroke="#ffffaa" stroke-width="1.7"/>
+  <path d="M359 168Q328 275 313 364H325Q337 288 373 171Z" fill="url(#hsm-water)" opacity=".86"/>
+  <path d="M367 169Q331 289 319 366" fill="none" stroke="#2a82ed" stroke-width="3.5" opacity=".7"/>
+  <path d="M371 171Q336 286 324 360" fill="none" stroke="#caeeff" stroke-width="3.1"/>
+  <g class="hsm-flow" fill="none" stroke="white" stroke-linecap="round">
+    <path d="M362 169Q330 279 316 363" stroke-width="3.6" stroke-dasharray="16 5 6 1"/>
+    <path d="M370 171Q335 286 323 360" stroke-width="1.8" stroke-dasharray="7 3 3 5 2 8"/>
+    <path d="M353 167Q326 247 305 356" stroke-width="1.6" stroke-dasharray="5 9"/>
+  </g>
+  <path d="M304 362Q315 369 335 356T357 362Q323 377 298 368Q286 363 266 368Q277 348 304 362Z" fill="#fcffff"/>
+  <path d="M281 356Q295 363 304 359Q314 356 318 363Q326 366 342 354Q327 357 323 353Q319 346 314 339Q319 350 305 354Q289 354 281 356Z" fill="#dcfff6"/>
+  <path d="M266 352Q289 343 304 350Q319 351 334 344Q330 353 305 354Q284 347 266 352Z" fill="#fff"/>
+  <g opacity=".87">
+    <use href="#hsm-cube" transform="translate(257 338) rotate(15) scale(.81 .87)"/>
+    <use href="#hsm-cube" transform="translate(320 370) rotate(-24) scale(.92 .76)"/>
+  </g>
+  <g clip-path="url(#hsm-level)">
+    <path d="M188 358Q248 387 311 376Q366 380 413 357V526H184Z" fill="url(#hsm-soda)" opacity=".48"/>
+    <path d="M188 370Q305 397 419 363V514H184Z" fill="url(#hsm-zest)" opacity=".46"/>
+    <path fill="#f9ffa5" opacity=".55" d="M185 363L246 379L268 376L300 386L331 379L355 385L385 378L414 362L398 399L362 414L334 402L327 389L278 415L250 408L223 383L210 397Z"/>
+    <path d="M190 354Q209 376 251 379Q222 388 190 354ZM251 380Q287 390 312 383Q327 386 342 382Q359 380 378 375Q352 394 279 389ZM373 376Q395 374 416 355Q407 373 373 376Z" fill="#fcffbf"/>
+  </g>
+  <defs>
+    <radialGradient id="hsm-bubble" cx=".24" cy=".2" r=".85">
+      <stop stop-color="#fff"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".82" stop-color="#8a9f23" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <g id="hsm-pearl">
+      <circle r="3.8" fill="url(#hsm-bubble)" stroke="white" stroke-width="1.2"/>
+      <path d="M-3 0A3 3 0 0 1 1-3Q-2-2-3 0Z" fill="#fff"/>
+    </g>
+    <g id="hsm-fizz">
+      <use href="#hsm-pearl" transform="translate(4 12) scale(.75)"/>
+      <use href="#hsm-pearl" transform="translate(1 40) scale(.6)"/>
+      <use href="#hsm-pearl" transform="translate(-3 87) scale(.68)"/>
+      <use href="#hsm-pearl" transform="translate(8 63)"/>
+      <path stroke="#fff" stroke-linecap="round" stroke-width="3.7" d="M9 7h.2M7 33h.1M3 79h.4M4 94h.6M6 98h.2M6 50h.1M-2 20h.1M2 59h.1"/>
+      <path stroke="white" stroke-linecap="round" stroke-width="2.2" d="M0 0h.1M9 13h.1M11 29h.1M5 73h.1M0 84h.1M3 103h.1M5 110h.1M4 27h.2M3 47h.1M6 59h.1M-5 66h.1M2 77h.1"/>
+    </g>
+  </defs>
+  <g clip-path="url(#hsm-level)">
+    <g class="hsm-rise">
+      <use href="#hsm-fizz" transform="translate(249 391) scale(.8 1.1)"/>
+      <use href="#hsm-fizz" transform="translate(371 379) scale(.67 .95)"/>
+      <use href="#hsm-fizz" transform="translate(318 385) scale(-1 1.1)"/>
+      <use href="#hsm-pearl" transform="translate(286 452) scale(1.25)"/>
+      <use href="#hsm-pearl" transform="translate(353 406) scale(1.6)"/>
+    </g>
+    <g class="hsm-rise hsm-slow">
+      <use href="#hsm-fizz" transform="translate(232 371) scale(.6 .89)"/>
+      <use href="#hsm-fizz" transform="translate(268 384) scale(1.25 1.1)"/>
+      <use href="#hsm-fizz" transform="translate(350 411) scale(1.1 .83)"/>
+      <use href="#hsm-fizz" transform="translate(390 405) scale(.54 .8)"/>
+      <use href="#hsm-pearl" transform="translate(237 454) scale(1.8)"/>
+      <use href="#hsm-pearl" transform="translate(315 368) scale(1.4)"/>
+      <use href="#hsm-pearl" transform="translate(217 399) scale(1.1)"/>
+    </g>
+    <use href="#hsm-fizz" transform="translate(281 408) rotate(-8) scale(.95 .9)" opacity=".8"/>
+    <use href="#hsm-fizz" transform="translate(335 373) rotate(9) scale(.54 .62)"/>
+    <use href="#hsm-fizz" transform="translate(383 363) rotate(-8) scale(.85 .57)"/>
+    <use href="#hsm-fizz" transform="translate(211 385) scale(.7 .77)"/>
+    <path d="M211 372Q254 391 302 387Q370 387 393 372" stroke="white" fill="none" stroke-linecap="round" stroke-width="5" stroke-dasharray=".1 6 .1 11 .1 6 .1 7 .1 5 .1 15"/>
+    <path d="M223 375Q276 386 304 375Q371 381 394 366" stroke="white" fill="none" stroke-linecap="round" stroke-width="3.3" stroke-dasharray=".1 4 .1 9 .1 5 .1 11 .1 4 .1 5"/>
+  </g>
+  <defs>
+    <linearGradient id="hsm-rib">
+      <stop stop-color="#257161" stop-opacity=".42"/>
+      <stop offset=".14" stop-color="#668e94" stop-opacity=".17"/>
+      <stop offset=".36" stop-color="#ffffb1" stop-opacity=".08"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="hsm-window" x1=".44" y1="1" x2=".49" y2="0">
+      <stop stop-color="#fff" stop-opacity=".07"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".87"/>
+      <stop offset="1" stop-color="#eefaff" stop-opacity=".31"/>
+    </linearGradient>
+    <path id="hsm-flute" d="M0 20Q0 1 14 1Q28 1 28 20V156Q28 177 14 178Q0 178 0 155Z" fill="url(#hsm-rib)"/>
+  </defs>
+  <path fill="#4f7e54" opacity=".34" d="M396 378Q416 355 417 348L405 496Q398 507 381 512Q393 486 396 378Z"/>
+  <path fill="#a3c847" opacity=".51" d="M201 371Q216 378 216 388L222 505Q196 498 201 371Z"/>
+  <g opacity=".74">
+    <use href="#hsm-flute" transform="matrix(.4 .13 .064 .93 194 341)"/>
+    <use href="#hsm-flute" transform="matrix(.55 .11 .057 .94 205 348)"/>
+    <use href="#hsm-flute" transform="matrix(.73 .09 .046 .93 220 352)"/>
+    <use href="#hsm-flute" transform="matrix(.92 .06 .033 .93 241 355)"/>
+    <use href="#hsm-flute" transform="matrix(1.1 .04 .015 .91 270 361)"/>
+    <use href="#hsm-flute" transform="matrix(1.1 -.02 -.013 .91 304 360)"/>
+    <use href="#hsm-flute" transform="matrix(1 -.05 -.027 .92 338 358)"/>
+    <use href="#hsm-flute" transform="matrix(.78 -.08 -.038 .93 368 354)"/>
+    <use href="#hsm-flute" transform="matrix(.57 -.1 -.05 .94 391 348)"/>
+    <use href="#hsm-flute" transform="matrix(.39 -.14 -.06 .93 408 341)"/>
+  </g>
+  <path d="M194 332L204 339L212 487L202 472ZM219 343L236 347L238 461L227 433Z" fill="url(#hsm-window)"/>
+  <path fill="#fff" d="M213 336L214 342L220 396L219 341ZM197 357L200 399L201 357ZM216 417L222 477L221 446ZM398 345L395 373L400 391L404 337ZM342 366L338 376L336 437Z"/>
+  <path d="M360 353L382 348L374 493L366 494L367 476L359 464Z" fill="#ffffff" opacity=".17"/>
+  <path d="M407 348L414 342L402 471L404 382Z" fill="#1a6790" opacity=".54"/>
+  <path d="M421 337L413 463L414 403L409 487L406 491L417 344Z" fill="#eaffff" opacity=".74"/>
+  <path d="M184 314Q182 338 305 343Q406 341 426 315L426 320Q402 348 305 349Q185 346 184 314Z" fill="#528ba7" opacity=".6"/>
+  <path fill="none" stroke="url(#hsm-rim)" stroke-width="5" d="M184 313A121 28 0 0 0 426 313"/>
+  <path fill="#fff" d="M183 312Q199 337 286 339Q207 341 183 319ZM324 343Q360 335 384 335L404 330Q384 338 324 343Z"/>
+  <path fill="#daffff" d="M183 311L189 328L196 493ZM425 314L423 359L416 453Z"/>
+  <path d="M348 341L358 339L367 338Q353 344 338 344Z" fill="#243e6a"/>
+  <defs>
+    <g id="hsm-drop">
+      <circle r="5.5" fill="#2f77ed" opacity=".4"/>
+      <circle r="4.7" cy="-.8" fill="#98eeff" stroke="#e1ffff" stroke-width="1.4"/>
+      <circle r="1.8" cx="-1.8" cy="-2.4" fill="#fff"/>
+    </g>
+  </defs>
+  <g class="hsm-spray">
+    <use href="#hsm-drop" transform="translate(288 277) scale(.94)"/>
+    <use href="#hsm-drop" transform="translate(261 250) scale(.56)"/>
+    <use href="#hsm-drop" transform="translate(301 294) scale(.44)"/>
+    <use href="#hsm-drop" transform="translate(360 261) scale(.72)"/>
+    <use href="#hsm-drop" transform="translate(381 279) scale(.42)"/>
+    <path d="M295 313L283 296Q276 290 274 296Q271 302 279 301ZM340 324Q344 302 357 286Q362 280 364 284Q365 289 360 290Q346 296 340 324Z" fill="#f1fdff"/>
+  </g>
+  <use href="#hsm-drop" transform="translate(205 526) scale(.84 .65)"/>
+  <use href="#hsm-drop" transform="translate(186 533) scale(1.47 1)"/>
+  <use href="#hsm-drop" transform="translate(164 526) scale(.6 .4)"/>
+  <use href="#hsm-drop" transform="translate(454 538) scale(1.2 .85)"/>
+  <use href="#hsm-drop" transform="translate(435 543) scale(.77 .58)"/>
+  <use href="#hsm-drop" transform="translate(472 544) scale(.62 .39)"/>
+  <g transform="translate(211 330) rotate(12)">
+    <use href="#hsm-flash" class="hsm-glint"/>
+  </g>
+  <g transform="translate(393 305) scale(.67)">
+    <use href="#hsm-flash" class="hsm-glint hsm-echo"/>
+  </g>
+  <g transform="translate(340 538) scale(.7)">
+    <use href="#hsm-flash" class="hsm-glint"/>
+  </g>
+  <g transform="translate(479 42) rotate(-12) scale(.65)">
+    <use href="#hsm-flash" class="hsm-glint hsm-echo"/>
+  </g>
+  <style>
+    @keyframes hsm-pour { to { stroke-dashoffset: -56; } }
+    @keyframes hsm-fizzing {
+      0% { opacity: 0; transform: translateY(15px); }
+      23%, 73% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-46px); }
+    }
+    @keyframes hsm-scatter {
+      0% { opacity: 0; transform: translateY(17px); }
+      30% { opacity: 1; transform: translateY(-6px); }
+      100% { opacity: 0; transform: translateY(30px); }
+    }
+    @keyframes hsm-shine {
+      0%, 72%, 100% { transform: scale(.62); }
+      84% { transform: scale(1.4); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .project:is(:hover, :focus-visible) .hsm-flow { animation: hsm-pour .44s linear infinite; }
+      .project:is(:hover, :focus-visible) .hsm-rise { animation: hsm-fizzing 1.7s linear -.48s infinite; }
+      .project:is(:hover, :focus-visible) .hsm-slow { animation-duration: 2.1s; animation-delay: -1.5s; }
+      .project:is(:hover, :focus-visible) .hsm-spray { animation: hsm-scatter .8s ease-out -.28s infinite; }
+      .project:is(:hover, :focus-visible) .hsm-glint { animation: hsm-shine 2.7s ease-in-out infinite; }
+      .project:is(:hover, :focus-visible) .hsm-echo { animation-delay: -1.9s; }
+    }
+  </style>
+</svg></span>
+    </span>
+    <span class="title">Home Soda Machine<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Kitchen appliance</span>
+    <span class="description">I wanted fountain soda at home. My prototype pours it from a second faucet at the kitchen sink.</span>
+    <span class="address">homesodamachine.com</span>
+  </a>
+</li>
+<li data-shelves="Books">
+  <a class="project words" href="https://shortbigwords.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="It’s Getting Dark and From Here, the first two books in the series.">
+      <span class="art" aria-hidden="true"><span class="book here"><img class="" src="thumbs/here.webp" alt=""></span><span class="book dark"><img class="" src="thumbs/dark.webp" alt=""></span></span>
+    </span>
+    <span class="title">Short Big Words<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Picture books</span>
+    <span class="description">When Pip says “It’s getting dark,” does he want to go inside? Two picture books about what we mean.</span>
+    <span class="address">shortbigwords.com</span>
+  </a>
+</li>
+<li data-shelves="Games Software">
+  <a class="project house" href="https://familycardhouse.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="A hand of cards fanned out over green felt.">
+      <span class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" class="hand">
+  <defs>
+    <radialGradient id="felt" cx=".38" cy=".18" r=".94">
+      <stop stop-color="#289073"/><stop offset=".52" stop-color="#11725c"/><stop offset="1" stop-color="#014e43"/>
+    </radialGradient>
+    <linearGradient id="stock" x2=".75" y2="1">
+      <stop stop-color="#fffefa"/><stop offset=".42" stop-color="#fff8e5"/><stop offset="1" stop-color="#eee1c2"/>
+    </linearGradient>
+    <linearGradient id="tint">
+      <stop stop-color="#d5bd8a"/><stop offset=".45" stop-color="#f3eaca"/><stop offset="1" stop-color="#ad9364"/>
+    </linearGradient>
+    <linearGradient id="crimson" x2="1" y2=".85">
+      <stop stop-color="#f33834"/><stop offset="1" stop-color="#a60b16"/>
+    </linearGradient>
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="7" height="7">
+      <path d="m0 0 7 7m-7 0 7-7" fill="none" stroke="#ffeab0" stroke-width="1.5"/>
+    </pattern>
+    <filter id="cardShade" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="3" dy="12" stdDeviation="10" flood-color="#001813" flood-opacity=".48"/>
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#301602" flood-opacity=".42"/>
+    </filter>
+    <rect id="card" width="176" height="246" rx="11"/>
+    <path id="pip" d="M0-10C-7-27-30-20-25-3Q-23 5 0 23Q23 5 25-3C30-20 7-27 0-10Z"/>
+    <g id="paperCard">
+      <use href="#card" y="3" fill="url(#tint)"/>
+      <use href="#card" fill="url(#stock)" stroke="#fff9e4"/>
+    </g>
+    <g id="cardHouse">
+      <path fill="#fff5df" d="M-33-12V32H33V-12L0-40Z"/>
+      <path fill="none" stroke="#fff5df" stroke-width="6" d="M-42-12 0-48 42-12M22-29V-44H26V-26"/>
+      <path fill="#ba1724" d="M-8 32V14A8 8 0 0 1 8 14V32M-26 5h11v14h-11M15 5h11v14h-11"/>
+      <use href="#pip" fill="#bb1525" transform="translate(0 -16) scale(.43)"/>
+      <path fill="none" stroke="#fff5df" d="M-21 4V20M21 4V20M-26 12H26"/>
+    </g>
+    <g id="indexA" fill="#c62027">
+      <path fill-rule="evenodd" d="M7 32v-3h3l8-21h4l9 21h3v3H22v-3h3l-2-5h-9l-2 5h4v3Zm8-11h7l-3.7-9Z"/>
+      <use href="#pip" transform="translate(20 45) scale(.36)"/>
+    </g>
+    <g id="index4" fill="#c62027">
+      <path fill-rule="evenodd" d="M17 32v-3h4v-4H8v-3L21 8h5v14h4v3h-4v4h3v3Zm-5-10h9V12Z"/>
+      <use href="#pip" transform="translate(20 45) scale(.36)"/>
+    </g>
+    <g id="cardScroll" stroke="#ffedc1" fill="none">
+      <path d="M0 68C0-4 2 0 64 0M0 29Q30 29 30 0M3 60C6 30 42 25 53 42S44 84 29 69C16 55 41 43 42 58M60 3C30 6 25 42 42 53S84 44 69 29C55 16 43 41 58 42"/>
+      <circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="2"/>
+      <path fill="#ffedc1" d="M18 45Q13 31 32 32Q32 39 18 45M45 18Q31 13 32 32Q39 32 45 18M77 0l-6 6 6 6 6-6Z"/>
+    </g>
+  </defs>
+  <path fill="url(#felt)" d="M0 0h600v400H0z"/>
+  <g fill="none" stroke="#edd28b" opacity=".68">
+    <ellipse cx="293" cy="202" rx="402" ry="240" stroke-width="3"/>
+    <ellipse cx="293" cy="202" rx="392" ry="231"/>
+    <ellipse cx="293" cy="202" rx="381" ry="222" stroke-dasharray="2 7" stroke-width="2"/>
+  </g>
+  <g transform="translate(92 184) rotate(-17) translate(-88 -111)" filter="url(#cardShade)">
+    <use href="#card" x="3" y="22" fill="#a38c64"/>
+    <use href="#card" x="3" y="20" fill="url(#tint)"/>
+    <use href="#card" x="2" y="16" fill="url(#tint)" stroke="#ad9a76"/>
+    <use href="#card" x="2" y="13" fill="url(#tint)" stroke="#c7b48f"/>
+    <use href="#card" x="1" y="8" fill="url(#tint)" stroke="#ae976e"/>
+    <use href="#card" x="1" y="5" fill="url(#tint)" stroke="#e9d8b6"/>
+    <use href="#paperCard"/>
+    <rect x="7" y="7" rx="6" width="162" height="232" fill="url(#crimson)"/>
+    <rect x="12" y="12" rx="4" width="152" height="222" fill="url(#weave)" opacity=".52"/>
+    <rect x="11" y="11" rx="4" width="154" height="224" stroke="#fee8a9" fill="none" stroke-width="2"/>
+    <use href="#cardScroll" x="11" y="11"/>
+    <use href="#cardScroll" transform="translate(165 11) scale(-1 1)"/>
+    <use href="#cardScroll" transform="translate(11 235) scale(1 -1)"/>
+    <use href="#cardScroll" transform="translate(165 235) scale(-1 -1)"/>
+    <path fill="#b81823" stroke="#ffedc1" stroke-width="2" d="m88 41 70 82-70 82-70-82Z"/>
+    <circle cx="88" cy="123" r="52" fill="none" stroke="#ffe8b5" stroke-width="4" stroke-dasharray="1 4"/>
+    <circle cx="88" cy="123" r="47" fill="none" stroke="#ffe8b5" stroke-width="2"/>
+    <use href="#cardHouse" transform="translate(88 127) scale(.88)"/>
+  </g>
+  <g class="four" filter="url(#cardShade)">
+    <use href="#paperCard"/>
+    <use href="#index4"/><use href="#index4" transform="translate(176 246) rotate(180)"/>
+    <g fill="url(#crimson)">
+      <use href="#pip" transform="translate(57 54) scale(.86)"/>
+      <use href="#pip" transform="translate(119 54) scale(.86)"/>
+      <use href="#pip" transform="translate(57 192) scale(-.86)"/>
+      <use href="#pip" transform="translate(119 192) scale(-.86)"/>
+    </g>
+  </g>
+  <g class="ace" filter="url(#cardShade)">
+    <use href="#paperCard"/>
+    <use href="#indexA"/><use href="#indexA" transform="translate(176 246) rotate(180)"/>
+    <use href="#pip" transform="translate(88 120) scale(2.22)" fill="url(#crimson)"/>
+    <use href="#cardHouse" transform="translate(88 117) scale(.68)"/>
+  </g>
+</svg></span>
+    </span>
+    <span class="title">Family Card House<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Card game</span>
+    <span class="description">My family plays five-handed Pitch on Sundays. Try the last two tricks of a hand at my online table.</span>
+    <span class="address">familycardhouse.com</span>
+  </a>
+</li>
+<li data-shelves="Software">
+  <a class="project bomcad" href="https://bomcad.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="A model of a pump and its mounting bracket open in Bomcad.">
+      <span class="art" aria-hidden="true"><img class="" src="thumbs/bomcad.webp" alt="" loading="lazy"></span>
+    </span>
+    <span class="title">Bomcad<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Design software</span>
+    <span class="description">I built this app to track the parts in my soda machine, from a 3D drawing to a purchase order.</span>
+    <span class="address">bomcad.com</span>
+  </a>
+</li>
+<li data-shelves="Film">
+  <a class="project film" href="https://nobody-home.derekbreden.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="A man with a blue pencil faces a cardboard box with a question mark.">
+      <span class="art" aria-hidden="true"><img class="" src="thumbs/reply.webp" alt="" loading="lazy"><img class="change" src="thumbs/film.webp" alt="" loading="lazy"></span>
+    </span>
+    <span class="title">In Good Hands<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Animated short</span>
+    <span class="description">A man trips over a box. They both apologize. A 72-second cartoon without a word of dialogue.</span>
+    <span class="address">nobody-home.derekbreden.com</span>
+  </a>
+</li>
+<li data-shelves="Hardware Games">
+  <a class="project gametable" href="https://gametable.derekbreden.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="A walnut dining table with a game board in the middle and a private screen at every seat.">
+      <span class="art" aria-hidden="true"><img class="" src="thumbs/dinner.webp" alt="" loading="lazy"><img class="change" src="thumbs/game.webp" alt="" loading="lazy"></span>
+    </span>
+    <span class="title">Game Table<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Furniture design</span>
+    <span class="description">Dinner for six, then a game on seven hidden screens. Unfold my design for a walnut dining table in 3D.</span>
+    <span class="address">gametable.derekbreden.com</span>
+  </a>
+</li>
+<li data-shelves="Books">
+  <a class="project grail" href="/grail/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="The first week in the notebook, with drawings of the faucet and what goes under the sink.">
+      <span class="art" aria-hidden="true"><span class="notebook"><img loading="lazy" src="grail/pages/002.svg" alt=""><img loading="lazy" src="grail/pages/003.svg" alt=""></span></span>
+    </span>
+    <span class="title">Grail<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Illustrated notebook</span>
+    <span class="description">One sketchbook spread for each week of building the soda machine, right down to the leaks.</span>
+    <span class="address">derekbreden.com/grail/</span>
+  </a>
+</li>
+<li data-shelves="Software">
+  <a class="project price" href="https://howmuchshouldichargefor.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="Bake sale arithmetic on a paper receipt.">
+      <span class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="tape" x2=".6" y2="1">
+      <stop stop-color="#fffdec"/><stop offset=".42" stop-color="#fffae8"/><stop offset=".82" stop-color="#f4eecc"/><stop offset="1" stop-color="#fffbed"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".35" y2=".75">
+      <stop stop-color="#ffe78a"/><stop offset=".15" stop-color="#ffd648"/><stop offset="1" stop-color="#ffb52a"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".95" y2=".32">
+      <stop stop-color="#9aae92"/><stop offset=".4" stop-color="#b3c5ac"/><stop offset=".4" stop-color="#c7d2b7"/><stop offset=".83" stop-color="#c2ceb0"/><stop offset=".83" stop-color="#b7c4a6"/>
+    </linearGradient>
+    <filter id="calcshade" x="-40%" y="-40%" width="190%" height="200%">
+      <feDropShadow dy="17" dx="8" stdDeviation="14" flood-opacity=".36" flood-color="#550a00"/>
+      <feDropShadow dy="3" dx="2" stdDeviation="3" flood-opacity=".32" flood-color="#601400"/>
+    </filter>
+    <pattern id="tear" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 7 2 14 10" fill="#fffdec"/></pattern>
+    <g id="cap">
+      <rect rx="8" width="43" height="42" y="4" fill="#9d4900"/>
+      <rect rx="7" width="43" height="40" y="4" fill="#bf7832"/>
+      <rect rx="7" width="43" height="40" fill="currentColor" stroke="#fff" stroke-opacity=".36" stroke-width="1.8"/>
+      <path d="M6 2H37" stroke="#fff" stroke-opacity=".43" stroke-width="2"/>
+    </g>
+    <g id="calcRow">
+      <use href="#cap"/><use href="#cap" x="52"/><use href="#cap" x="104"/><use href="#cap" x="156" color="#263740"/>
+    </g>
+  </defs>
+  <g class="receipt" filter="url(#calcshade)">
+    <path fill="url(#tape)" d="M0 10H238V310H0Z"/>
+    <path fill="url(#tear)" d="M0 0H238V10H0Z"/>
+    <path stroke="#d82c28" stroke-dasharray="1 4" d="M3 17H235M3 302H235"/>
+    <g font-family="ui-monospace, 'Courier New', monospace" font-size="19" fill="#343735">
+      <text x="119" y="63" font-size="25" font-weight="bold" letter-spacing="2" text-anchor="middle">BAKE SALE</text>
+      <path stroke="#646053" stroke-width="1.5" stroke-dasharray="6 5" d="M19 84H217M19 202H217"/>
+      <text x="19" y="119">Brownies</text><text x="215" y="119" text-anchor="end">× 19</text>
+      <text x="19" y="148">$2 each</text><text x="215" y="148" text-anchor="end">$38</text>
+      <text x="19" y="178">Costs</text><text x="215" y="178" text-anchor="end">−$8</text>
+      <g font-size="24" font-weight="bold"><text x="19" y="243">RAISED</text><text x="215" y="243" text-anchor="end">$30</text></g>
+      <path d="M211 218c-17-4-67 6-62 23s90 10 75-13c-7-10-31-8-49-6" fill="none" stroke="#cf301a" stroke-width="3"/>
+    </g>
+  </g>
+  <g class="calculator" filter="url(#calcshade)">
+    <rect y="10" width="234" height="323" rx="22" fill="#b35205"/>
+    <rect y="5" width="234" height="323" rx="22" fill="#e69709"/>
+    <rect width="234" height="321" rx="22" fill="url(#body)" stroke="#ffe592" stroke-width="2"/>
+    <rect x="15" y="16" width="204" height="69" rx="9" fill="#24363b" stroke="#ffe780" stroke-width="2"/>
+    <rect x="22" y="24" width="190" height="54" rx="3" fill="url(#glass)"/>
+    <path d="M23 27H212M25 27V77" fill="none" stroke="#081c19" stroke-width="6" opacity=".38"/>
+    <g fill="none" stroke="#213837" stroke-width="5" stroke-linejoin="bevel">
+      <path d="M96 36h18v32H96M96 52h18M124 36h18v32h-18zM157 36h18v32h-18zM184 36h18v32h-18z"/>
+      <path d="M149 65v5"/>
+    </g>
+    <g color="#fffbec" transform="translate(17 98)" fill="#253133" font-family="Arial,sans-serif" font-size="24" text-anchor="middle" font-weight="bold">
+      <use href="#calcRow"/><use href="#calcRow" y="53"/><use href="#calcRow" y="106"/>
+      <use href="#cap" y="159" color="#263740"/><use href="#cap" x="52" y="159"/><use href="#cap" x="104" y="159"/>
+      <g class="equals"><use href="#cap" x="156" y="159" color="#f85224"/><text x="177" y="187" fill="#fff">=</text></g>
+      <text x="21 73 125" y="29">789</text><text x="21 73 125" y="82">456</text>
+      <text x="21 73 125" y="135">123</text><text x="73 125" y="188">0.</text>
+      <g fill="#fff"><text x="177" y="29">×</text><text x="177" y="82">−</text><text x="177" y="135">+</text><text x="21" y="187">C</text></g>
+    </g>
+  </g>
+</svg></span>
+    </span>
+    <span class="title">How Much Should I Charge?<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Calculators</span>
+    <span class="description">How many brownies do you have to sell to raise $30? I made calculators for bake sales, odd jobs and freelance work.</span>
+    <span class="address">howmuchshouldichargefor.com</span>
+  </a>
+</li>
+<li data-shelves="Books">
+  <a class="project polite" href="https://politeconfessions.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="A little robot and a skeptical reader on the cover of Polite Confessions.">
+      <span class="art" aria-hidden="true"><span class="book polite"><img class="" src="thumbs/polite.webp" alt="" loading="lazy"></span></span>
+    </span>
+    <span class="title">Polite Confessions<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Picture book</span>
+    <span class="description">“From what I can see…” Six reassuring things an AI might say, each with a surprise on the next page.</span>
+    <span class="address">politeconfessions.com</span>
+  </a>
+</li>
+<li data-shelves="Software Books">
+  <a class="project idioms" href="/idioms/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="Two examples of a diorama, a miniature sink and a lighthouse.">
+      <span class="art" aria-hidden="true"><img loading="lazy" src="idioms/diorama/changed.svg" class="changed" alt=""><img loading="lazy" src="idioms/diorama/preview.svg" class="preview" alt=""></span>
+    </span>
+    <span class="title">Design Idioms<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Interactive glossary</span>
+    <span class="description">What makes a drawing of a kitchen look playable? I collect pairs of examples so I can point to the difference.</span>
+    <span class="address">derekbreden.com/idioms/</span>
+  </a>
+</li>
+<li data-shelves="Books">
+  <a class="project metaphor" href="https://meremetaphor.com/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="The profile of a face outlined by the branches of a tree on the cover of Mere Metaphor.">
+      <span class="art" aria-hidden="true"><span class="book metaphor"><img class="" src="thumbs/metaphor.webp" alt="" loading="lazy"></span></span>
+    </span>
+    <span class="title">Mere Metaphor<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Book &amp; audio</span>
+    <span class="description">I grew up in church. What does “God is love” mean to me as a materialist? Read along with my recording.</span>
+    <span class="address">meremetaphor.com</span>
+  </a>
+</li>
+<li data-shelves="Software">
+  <a class="project truce" href="https://truce.net/" target="_blank" rel="noopener">
+    <span class="print" role="img" aria-label="Black and white speech bubbles facing each other.">
+      <span class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="truceInk" x2=".33" y2="1">
+      <stop stop-color="#626171"/><stop offset=".34" stop-color="#38394b"/><stop offset=".92" stop-color="#1b1c2a"/><stop offset="1" stop-color="#272634"/>
+    </linearGradient>
+    <linearGradient id="truceIvory" x2=".38" y2="1">
+      <stop stop-color="#fffdf2"/><stop offset=".5" stop-color="#fffdf9"/><stop offset="1" stop-color="#e7dded"/>
+    </linearGradient>
+    <filter id="wordshade" x="-40%" y="-50%" width="200%" height="235%">
+      <feDropShadow dx="7" dy="22" stdDeviation="14" flood-opacity=".36" flood-color="#291354"/>
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity=".3" flood-color="#221645"/>
+    </filter>
+    <path id="word" d="M49 0H209Q258 0 258 50V112Q258 164 207 164H123L73 205Q61 212 61 199V164H49Q0 164 0 114V50Q0 0 49 0Z"/>
+  </defs>
+  <g filter="url(#wordshade)" class="black-bubble">
+    <use href="#word" y="13" x="4" fill="#0e1023"/>
+    <use href="#word" fill="url(#truceInk)" stroke="#747485" stroke-width="2"/>
+    <path d="M56 64H204M56 99H146" stroke="#f0f0ff" fill="none" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#wordshade)" class="white-bubble">
+    <g transform="translate(258 0) scale(-1 1)">
+      <use href="#word" y="14" x="-4" fill="#afa3c1"/>
+      <use href="#word" fill="url(#truceIvory)" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g fill="#181c2b"><circle cx="80" cy="84" r="13"/><circle cx="129" cy="84" r="13"/><circle cx="178" cy="84" r="13"/></g>
+  </g>
+</svg></span>
+    </span>
+    <span class="title">Truce<svg width="19" height="19" aria-hidden="true"><use href="#out"/></svg></span>
+    <span class="medium">Social network</span>
+    <span class="description">A social network I built around three promises. No escalation, no judgments, no name-calling.</span>
+    <span class="address">truce.net</span>
+  </a>
+</li>
+    </ul>
+  </section>
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p>I started programming in QuickBasic when I was nine. Years later, working tech support, I got tired of looking up the same phone number in more than a dozen systems. I wrote a program to put the answers on one screen.</p>
+      <p>I still make things that way. I wanted a <a href="https://homesodamachine.com/" target="_blank" rel="noopener">soda fountain</a> in my kitchen. That got me into welding, 3D printing and building <a href="https://bomcad.com/" target="_blank" rel="noopener">Bomcad</a> to keep track of all the parts.</p>
+      <a href="#studio" class="watch"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg> Watch how I work with AI</a>
+    </div>
+    <a href="#studio" class="dining" aria-label="Play the story of the three printed tools"><span class="room" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="studio-art studio-table" viewBox="0 0 288 196">
+<style>@keyframes studio-table-eyes{0%,51%,55%,93%,97%{opacity:1}52%,94%{opacity:0}}.studio-table .cel-eyes{animation:studio-table-eyes 5.7s steps(1,end) infinite}@keyframes studio-table-talk{0%,7%,19%,31%,45%,64%,70%,90%,100%{opacity:0}4%,14%,26%,36%,60%,68%,72%,79%{opacity:1}}.studio-table .cel-talk{animation:studio-table-talk 3.2s steps(1,end) infinite}@keyframes studio-table-show{0%,100%{transform:translate(0,0)}14%{transform:translate(0,-2px)}23%,66%{transform:translate(1px,-4px)}44%{transform:translate(0,-3px)}76%{transform:translate(0,-1px)}85%{transform:translate(0,0)}}.studio-table .cel-show{animation:studio-table-show 5.6s steps(1,end) infinite}@keyframes studio-table-record{0%,100%{opacity:1}55%{opacity:.45}}.studio-table .cel-record{animation:studio-table-record 2.6s steps(1,end) infinite}@keyframes studio-table-dream{0%,100%{transform:translateY(0)}32%{transform:translateY(-1px)}52%{transform:translateY(-2px)}62%{transform:translateY(-1px)}77%{transform:translateY(0)}}.studio-table .cel-dream{animation:studio-table-dream 4.6s steps(1,end) infinite}.is-paused .studio-art image,.studio-art.is-paused image{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.studio-art image{animation:none!important}}</style>
+<image x="4" y="10" width="281" height="184" style="image-rendering:pixelated" href="data:image/png;base64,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"/>
+<image class="cel-eyes" x="85" y="31" width="19" height="8" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAIBAMAAADpb9mnAAAAElBMVEUAAAAmIzT/9MzTi1Z5Rjn//94I5eqqAAAAAXRSTlMAQObYZgAAAD1JREFUeNo9yEERgCAQAMDlEnANhATOUMAI9i8hCcCP4z6XAqRwJ7hqfFkobXrQ5g6/ME4wiKwQKVY/YHUvI+MIDWCSkiwAAAAASUVORK5CYII="/>
+<image class="cel-talk" x="87" y="44" width="12" height="6" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGAgMAAACKgJcSAAAADFBMVEUAAAByNTX/9Mz4clad98obAAAAAXRSTlMAQObYZgAAACFJREFUeNpjcGBgZLm26hXzr38PmBgY/rD80QpkYGBhAABsSAgIaRcQigAAAABJRU5ErkJggg=="/>
+<image x="65" y="68" width="49" height="22" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAAWBAMAAACbG2mhAAAAFVBMVEUAAAD/vIImIzTuhlm/WkP/25uSucWfq+cFAAAAAXRSTlMAQObYZgAAAQxJREFUeNpl0bFu2zAQBuCPlBYBRUJl6habBTJlCdSxQ4c+toHqBVK0L0AbWbIUkd0ChQfb6iC7jZ3byA8E7/4LLivOoKjfwG0HSngDHxfg+lLmRwgvEWI+Qa4naJNanIm3h9UEaYmHlUKVb+bJtnlGbruypfvWFMR4PawJmTvdAhXDjH9dZ1/svsL+sdsvESXwUvXqYEPX7X+sEKcn4+/7HZ/hsXyfJiswfLjv13Z9krSH9srpn1/dgrHfCfMxHAdQC54+LeBnYlBOQ9d4159O5VVO1Rjfj+spsj/Ls2yV0E6wSeepO6wi5E2qzqSmzG4SQ3uxj4qRbTPkpnkeXks4rj4rZ539r5wvr/4CnA5QSnH2V0sAAAAASUVORK5CYII="/>
+<image class="cel-show" x="112" y="26" width="55" height="43" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAArCAMAAADrEeCUAAAAOVBMVEUAAAD/vIImIzRTVmopKDUXGSjuhlm/WkNGSFj/25sVGCWZl5ittLF0eYUWFiIVEyJvcoViYXWNk5+0T8L3AAAAAXRSTlMAQObYZgAAAXlJREFUeNqd1YuSgyAMBVCMBHxU7e7/f+wSwiPaYGUzU3WqZy5YSI15UgBwf1d5gL5b1xWaFoaZ6nSbzTqO48pWYfM8UFXJaKylWWCVZQ26VKSICqMC1VBtGMp+OODjnXm9JsUB0KGBgglqEi6z8ICichCZSToQ7gNtNajhYAlh/PMXtC0LVmOt/Q2f4srsaH7ee0reIgqFtir7vrrwcDzyeYANllTJWas6YWjpFLXvaH/YHcehuJlXGp8go92Y7PAIl0peNDMnQ0YmO6u4AMsg6QKgIOEOo7hMIoZ9F8v+qxML2z10AlLkeZdhcQbfVjrapD4VxZ33NLvDaM65GnltB+Rsw8kyNy4y8V7mvECVlsUO2WFVdSM5p7q4ONnhpQcm53V3nlRhvsTp7jwpJa7lUFEyTp2e0ZBsni3X/GMorMPJUerTexD33J3ieoY5DP9zTrCeYTqXlfN9ziXW9Ta9K9URR9An1MXIeZc6S4+LHYJVF6vdpUf8AXNzFo5d39lqAAAAAElFTkSuQmCC"/>
+<image x="178" y="28" width="75" height="76" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABMCAMAAAASlbpgAAAAdVBMVEUAAAAmIzRGIyk0OEsRHC4VGiyp1MweIzY7QVBYYnJWVWc8RlkdHC5ETmAPFytIUmkdU2UcIDQwM0n/vIKSnqR0ODPwTCcbHjDM065bZ3eVVkhVU2UyN0mBhImLgYAhHitZZnV2eInuhlmV4+WDiZDJwqf/v2gKHhbSAAAAAXRSTlMAQObYZgAAAt9JREFUeNqt2Gt3ojAQBmBeFLSAIrZWcWu7dbf7/3/iZjK5clMS5kMP2uPjO5MQPSbJMwUkCxXw9raMRtLLyxIaS1SxGksAojUt7XY7xYVqjiQrUAOVnJORCAuYG/6K4hROKGMBGzxMYq6/qFwLOGtLSJtJS0Bt08A8IAqGAn6flSWlSQvH4xE/TQs9cTgdCklQ0gJRmOwRx/2esB/CoDcTW0oiS/xji80Nl4s7kD4lsaZt2wSrldUEwNKZXr7dbnG7oSwvlzEP+/2BMDSiy1ZYVhOWK21lrlI8sB461uFw0BakpTW2tLQmayOsPIfxSm8H7A9/NNY22lIabQYtrR0rz6+iet6YJTU4Els3tq6voq4yH4znWdTkauVrRpLWjS1JEUalvUeWhbxcZOEVbCmvBI9+2PIld149S2iPrPV63DI9Blve7Osc+d2x3P3VtB8PLDX7vKY9Ud/veq2hLWfffzyVq1Z1V3PPjWXux2csmldtq2Ppc0K2GGvx+fUuqQmL7+2NvLdpYsZSHFt0aIlUEFY7ZklJns+lKDXvvPb3hD3vRaoxy0jyXC1VKbBrsTfWo5UYQxdE1+J0fasjuZ+hrlj2ztmeNSx5n8ra63+8eda05IND5z/cc+KxZMHhp7X1tDT5JupYjZYczeyC2G+XbAHxlhyn3plY4jv0ktY71wJNssN/oy3ZX7BlBmRn9Y96DLJ+yYJfp1OcJa5PtmIsui4QRSXOhiqKDKwBWeQykvWt6CyLpMj61lYWSVmriLEkVZhNUVCwNILKChWHr1Kq2VJVVZri1vgyVTVL+vz8rCobyws2j6u4bCzxWj/Y855rsSSsbrCnowmJ2pJrp6oXbM78O0GyDjaL6jblP5HMjuUNyHsmKpYfLDKWGyyJjCWDiQWefR8NxUpTdUMkAVbat2QlkS26N0R4i70bIjRW9DcSvfhL/NqY0SGRLSElYSs/3GHQak0fhQv90Bso/Qe8kU2lDnID5gAAAABJRU5ErkJggg=="/>
+<image class="cel-record" x="195" y="43" width="37" height="4" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAEAgMAAAB0AB4DAAAADFBMVEUAAAD/SC7/NiL/rDUzWyIwAAAAAXRSTlMAQObYZgAAABhJREFUeNpjEGGAAaZMGKOB6QZclAGhAAAvRgHw892mVwAAAABJRU5ErkJggg=="/>
+<image x="58" y="103" width="69" height="36" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAAAkCAMAAADo+wfkAAAANlBMVEUAAACqaEk2PFAYGy8mLD0vNUggJDZ3RkZQXmsaHS4XGSoTFCVQWmsqKz5CSl16iJFeaHQREyK28HLbAAAAAXRSTlMAQObYZgAAAYxJREFUeNqd1ouSgyAMBVBBxRLX2v7/zy4hARIe2vZOZ6rTcuaKD5wmmb1k+jX77jjWuR+dYNjHSbEhPzmhhz3PRw5C3x4YFpGGgL4r8ujEcqOPSvm9axTI4WzfWN67dmBJ2Q/WGFkWb4eGClYyA+UvKNZ+gNChmZBOFVLsvREVYioIEVLiBMyfMOyYrmLtk3PDpDrFiQoxz+fMwa045tCjc2omnCEqU4zkzPOBcZ1khZ2kzHWE00pCMazgSZpHOY4eJBWTlcXfOBddJHNZ52petHJVBwAuEGRMZC4dB+sKMUnZtp7CdfqOQ4XCVlC2SklMchpJKMVSDirGK6eWXKNESTJTZLhOcBIUpTybHUUyEyupjoKy1EMiI28C2vR5sISi1FcCo+7IuL354mhoGSgr6KcMMcpBiKKVV4hi5COPmA37L03qLq9EQf0A5jokDRm8UvD7HT7BgXYtyAxVkoF02eKPCKGyvgC6i4qAdBgou8jAeKE0Q4lD5wUA7tZtvpi644357o3GNBn+9x8L9CUZHZsvngAAAABJRU5ErkJggg=="/>
+<image class="cel-dream" x="88" y="103" width="39" height="27" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAbCAMAAADIxWbRAAAARVBMVEUAAAAfJTgwN0s4QlU+RlkSFyUXGixQWG0QFCFjbnoMEiAYGinwTCcQEiCNmqFgcIJdbYAlJDWDkZgOEyB4gYr/hTURFSPUtiHKAAAAAXRSTlMAQObYZgAAAPZJREFUeNp90+mSgyAQRlEWUSJgktHJ+z/q9GI3S3Tuv1Sd+jBUYcxY4Mx9DCzm7b0E4aGN8ncyMNu2h3Qp8Tgf46PtYjOQmhc3yjAyVJDDTS/h2VXlHEARW9wcfVfrVNFg7+pgBuVEQSr4nsS9c2yVOwfpuo/jkMF3FseKPvAFWUncLzunzlZTXUbnKgPXM3X8N5q52q4MDianc8hKhfveOdfOlVLIJmjYE8WnFiyl6QmBlYsGyHSWjzvVBK1YC+fK4MTpbF1/oB6qU8Vrw2KMeiUMP9/OADLBtu7TDn6/kcuT08XTHByW7l8x3rGolP5/9Imj3389VhA2QIh2fgAAAABJRU5ErkJggg=="/>
+<image x="126" y="138" width="17" height="15" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAPBAMAAADwnzkiAAAAGFBMVEXc2zkAAACQU0MmIzSmrTT//7H//63/9o2Woka5AAAAAnRSTlP/AOW3MEoAAAB8SURBVHjaBcExTsJQGADgr39r4+Z7EkcT4gFIJdwANpYuLh7AK/RkngeCs7SbJAWe31dlsbwfKVWOX/XqqITXYbg9w0uP5j2nmL97rh2xnPF1QudBa5tTwCcEeyB+oDlj8UG7W7+leDqgTFJj3KQyoq4eL/4mxirLKFP5B9pxH8GiA/kPAAAAAElFTkSuQmCC"/>
+</svg></span></a>
+  </section>
+  <section id="studio" aria-labelledby="studio-title">
+  <header class="show-title">
+    <h2 id="studio-title">How I work with AI</h2>
+    <span>December 2026 · Reenactment</span>
+    <button class="exit enhanced" aria-label="Close story"><svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><path d="m2 2 14 14M2 16 16 2" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </header>
+
+  <ol class="story">
+    <li data-room="desk" data-time="11" aria-label="The rough edge">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">The faucet printed smooth. Why is this so rough?</p>
+        </div>
+        <figure class="filmstrip evidence">
+          <img src="thumbs/rough.webp" loading="lazy" alt="Two black forks held up to the camera. The right one has a ragged edge.">
+          <svg class="circle" viewBox="0 0 400 225" aria-hidden="true"><path d="M291 126C229 119 203 167 235 196S382 216 365 151C356 124 297 118 259 138"/></svg>
+          <figcaption>My camera <time datetime="2026-12-05">Dec 5</time></figcaption>
+        </figure>
+      </div>
+      <p class="caption">It’s just me here. I filmed the rough edge on a tool I’d printed to disconnect a soda tube and showed it to an AI.</p>
+    </li>
+    <li data-room="desk" data-time="12" aria-label="Three AI assistants">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue reply"><strong>AI 1</strong> I’ll ask two more AIs to check our work.</p>
+        </div>
+        <div class="assignments evidence">
+          <div><b>AI 2</b><span>Read faucet settings</span></div>
+          <div><b>AI 3</b><span>Compare earlier prints</span></div>
+          <div><b>AI 1</b><span>Print three versions</span></div>
+        </div>
+      </div>
+      <p class="caption">I give the AI access to my files and tools. It used both reports to write code and start my 3D printer.</p>
+    </li>
+    <li data-room="table" data-time="10" aria-label="Two misses">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">See that thread in the slot?</p>
+        </div>
+        <div class="comparisons evidence">
+          <figure class="sample"><img src="thumbs/fan.webp" loading="lazy" alt="A wispy underside on the first print."><figcaption>More cooling</figcaption></figure>
+          <figure class="sample"><img src="thumbs/thread.webp" loading="lazy" alt="A strand caught in the second fork."><figcaption>On its side</figcaption></figure>
+        </div>
+      </div>
+      <p class="caption">I filmed all three at the dining table. More cooling left a rough edge. Printing sideways left a string where the tube goes.</p>
+    </li>
+    <li data-room="table" data-time="11" aria-label="Trying the third fork">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">Oh yeah, that’s great, beautiful.</p>
+        </div>
+        <div class="comparisons kept evidence">
+          <figure class="sample"><img src="thumbs/steep.webp" loading="lazy" alt="The clean, smooth edge on the third print."><figcaption>Steeper angle</figcaption></figure>
+          <figure class="sample"><img src="thumbs/fit.webp" loading="lazy" alt="Pressing the fork onto a real elbow fitting by hand."><figcaption>It fits!</figcaption></figure>
+        </div>
+      </div>
+      <p class="caption">The fork with the steeper bend came out clean. I tried it on a real fitting, then asked the AI to watch the video on my camera.</p>
+    </li>
+    <li data-room="desk" data-time="10" aria-label="Into the kit">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">Let’s keep the third one.</p>
+        </div>
+        <div class="kit evidence">
+          <figure><img src="thumbs/fork.svg" alt="The revised kit drawing of the fork."><figcaption>Kit drawing</figcaption></figure>
+          <svg width="28" height="28" aria-hidden="true"><use href="#step"/></svg>
+          <figure>
+            <div class="plate">
+              <img src="thumbs/plate.webp" alt="The chosen fork sits in the back row on a plate with fifteen other parts.">
+              <svg viewBox="0 0 566 460" aria-hidden="true"><ellipse cx="329" cy="132" rx="72" ry="28" transform="rotate(25 329 132)"/></svg>
+            </div>
+            <figcaption>Dec 19 print</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caption">The AI updated the model, print settings and kit drawing. Two weeks later my fork went on the printer with fifteen other parts.</p>
+    </li>
+    <li data-room="desk" data-time="11" aria-label="Two projects in the same afternoon">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">How many brownies would raise $30?</p>
+        </div>
+        <div class="parallel evidence">
+          <div class="job"><b>Dec 18 · Soda machine</b><img src="thumbs/lid.webp" loading="lazy" alt="The soda machine lid on the printer plate."><span>Reprinting the lid</span></div>
+          <div class="job"><b>Dec 18 · Bake sale</b><div class="pan" role="img" aria-label="19 brownies sold from a pan of 20"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>19 × $2 − $8 = $30</span></div>
+        </div>
+      </div>
+      <p class="caption">Sometimes the work overlaps. While I got the printer ready to retry a warped lid, another AI was testing my bake sale calculator.</p>
+    </li>
+    <li data-room="desk" data-time="10" aria-label="Making this very page">
+      <div class="screen">
+        <div class="actor">
+          <p class="dialogue">Spawn all the help you need.</p>
+        </div>
+        <div class="credits evidence">
+          <figure><img src="art/table.svg" loading="lazy" alt=""><figcaption>Draw both rooms</figcaption></figure>
+          <figure><img src="art/soda.svg" loading="lazy" alt=""><figcaption>Illustrate the faucet</figcaption></figure>
+          <figure><img src="thumbs/steep.webp" loading="lazy" alt=""><figcaption>Find the print story</figcaption></figure>
+        </div>
+      </div>
+      <p class="caption">For this page I asked for a little guy at my desk and dining table. Codex split up these jobs and built the page.</p>
+    </li>
+  </ol>
+
+  <div class="transport enhanced">
+    <button class="toggle" aria-label="Play story" autofocus><svg width="15" height="17" aria-hidden="true"><use href="#play"/></svg></button>
+    <div class="track" role="group" aria-label="Choose a scene"></div>
+    <span class="counter"></span>
+    <button class="back" aria-label="Previous scene"><svg width="21" height="21" aria-hidden="true"><use href="#step"/></svg></button>
+    <button class="forward" aria-label="Next scene"><svg width="21" height="21" aria-hidden="true"><use href="#step"/></svg></button>
+  </div>
 </section>
-<section aria-labelledby="apps">
-<h2 id="apps">Apps</h2>
-<ul class="grid">
-<li><a class="card" href="https://bomcad.com" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/bomcad.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">bomcad <span class="host">bomcad.com</span></span>
-<span class="about">One local-first workspace for CAD, BOM and stock, books, and sales.</span>
-</a></li>
-<li><a class="card" href="https://truce.net" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/truce.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">Truce <span class="host">truce.net</span></span>
-<span class="about">A new kind of social media, done peacefully. No escalations, no judgments, no name-calling.</span>
-</a></li>
-</ul>
-</section>
-<section aria-labelledby="products">
-<h2 id="products">Products</h2>
-<ul class="grid">
-<li><a class="card" href="https://homesodamachine.com" target="_blank" rel="noopener">
-<span class="shot"><img src="thumbs/homesodamachine.webp" width="960" height="600" alt="" loading="lazy"></span>
-<span class="name">Home Soda Machine <span class="host">homesodamachine.com</span></span>
-<span class="about">A kitchen appliance in development: chilled, carbonated soda from a dedicated faucet.</span>
-</a></li>
-</ul>
-</section>
+
 </main>
-<footer>
-<a href="/-/privacy">Privacy</a>
+<footer class="wrap">
+  <span>© Derek Bredensteiner</span>
+  <a href="/-/privacy">Privacy</a>
+  <a href="#top">Back to top <svg width="16" height="16" aria-hidden="true"><use href="#step"/></svg></a>
 </footer>
-</div>
 </body>
 </html>

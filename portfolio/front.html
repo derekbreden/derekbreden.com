@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derek Bredensteiner — Software, books, games &amp; hardware</title>
+<meta name="description" content="I’m Derek Bredensteiner, a software engineer in Lincoln, Nebraska. Explore my projects, from picture books to a soda machine, and watch how I work with AI.">
+<meta name="author" content="Derek Bredensteiner">
+<link rel="canonical" href="https://derekbreden.com/">
+<meta property="og:title" content="Derek Bredensteiner">
+<meta property="og:description" content="Software, books, games, and a soda machine for my kitchen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://derekbreden.com/">
+<meta property="og:image" content="https://derekbreden.com/thumbs/studio.png">
+<meta property="og:image:alt" content="Derek at his desk with a model of a printed part, and Rose, his Labrador.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="portfolio.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M4.5 4H16v11.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="play" viewBox="0 0 14 16"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></symbol>
+  <symbol id="pause" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1h4v14H1zM9 1h4v14H9z"/></symbol>
+  <symbol id="step" viewBox="0 0 20 20"><path d="M2 10h16M10 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="mast wrap">
+  <a class="mark" href="#top" aria-label="Derek Bredensteiner, home">{mark}</a>
+  <div class="location">
+    <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h6v2h2v2h2v6h-2v2h-2v3H8v3H6v-3H4v-3H2v-2H0V4h2V2h2ZM5 4v4h4V4Z"/></svg>
+    Lincoln, Nebraska
+  </div>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/derekbreden" rel="me noopener" target="_blank">GitHub<svg width="15" height="15" aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div class="hero wrap">
+    <div class="introduction">
+      <h1>Derek<br>Bredensteiner<span aria-hidden="true">.</span></h1>
+      <p>I’m a software engineer. I make tools for builders, games for my family, picture books, and a soda machine for my kitchen.</p>
+    </div>
+    <a class="tour" href="#studio" aria-label="Play the illustrated story of how I work with AI">
+      <span class="dialogue"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg>How I work with AI</span>
+      <span class="room" aria-hidden="true">{desk}</span>
+    </a>
+  </div>
+  <section id="projects" class="gallery wrap" aria-labelledby="gallery-title">
+    <div class="toolbar">
+      <h2 id="gallery-title">Projects<sup>{count}</sup></h2>
+      <div class="filters enhanced" role="group" aria-label="Filter projects">
+        <button data-filter="all" aria-pressed="true">All</button>{filters}
+      </div>
+      <div class="layouts enhanced" role="group" aria-label="Project layout">
+        <button data-layout="gallery" aria-label="Grid view" aria-pressed="true" title="Grid view"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zm10.5 0H18v7.5h-7.5zM0 10.5h7.5V18H0zm10.5 0H18V18h-7.5z"/></svg></button>
+        <button data-layout="list" aria-label="List view" aria-pressed="false" title="List view"><svg width="19" height="18" viewBox="0 0 19 18" aria-hidden="true"><path fill="currentColor" d="M0 1h19v2.5H0zm0 6.8h19v2.5H0zm0 6.7h19V17H0z"/></svg></button>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    <ul class="works">
+{projects}
+    </ul>
+  </section>
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p>I started programming in QuickBasic when I was nine. Years later, working tech support, I got tired of looking up the same phone number in more than a dozen systems. I wrote a program to put the answers on one screen.</p>
+      <p>I still make things that way. I wanted a <a href="https://homesodamachine.com/" target="_blank" rel="noopener">soda fountain</a> in my kitchen. That got me into welding, 3D printing and building <a href="https://bomcad.com/" target="_blank" rel="noopener">Bomcad</a> to keep track of all the parts.</p>
+      <a href="#studio" class="watch"><svg width="13" height="15" aria-hidden="true"><use href="#play"/></svg> Watch how I work with AI</a>
+    </div>
+    <a href="#studio" class="dining" aria-label="Play the story of the three printed tools"><span class="room" aria-hidden="true">{table}</span></a>
+  </section>
+  {studio}
+</main>
+<footer class="wrap">
+  <span>© Derek Bredensteiner</span>
+  <a href="/-/privacy">Privacy</a>
+  <a href="#top">Back to top <svg width="16" height="16" aria-hidden="true"><use href="#step"/></svg></a>
+</footer>
+</body>
+</html>

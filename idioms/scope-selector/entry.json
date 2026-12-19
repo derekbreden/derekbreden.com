@@ -1,0 +1,17 @@
+{
+  "term": "Scope selector",
+  "definition": "A control that names the collection a search or other operation will use.",
+  "interfaces": [
+    {"name": "Film archive", "example": "A project folder limits a search for Moon to the artwork for one film."},
+    {"name": "Library catalog", "example": "A branch picker limits a search for Moon to the books at one location."}
+  ],
+  "observation": "The word Moon stays put. Choosing a different folder turns up a different poster. Choosing a different branch turns up a different book.",
+  "implication": "Looking for Moon Tides at the Hill branch? With the branch name right above the search, you can see where to change libraries and keep your query.",
+  "keywords": ["project folder", "project picker", "directory", "scope picker", "search scope", "folder picker", "dropdown", "location", "label and value"],
+  "question": "What can change while the search still says Moon?",
+  "states": ["First collection", "Other collection"],
+  "captions": [
+    ["The Night Train folder finds a poster with a train.", "The Sea Cave folder finds a poster with waves."],
+    ["The Hill branch has Moon Atlas.", "The Bay branch has Moon Tides."]
+  ]
+}

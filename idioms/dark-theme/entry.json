@@ -1,0 +1,40 @@
+{
+  "term": "Dark theme",
+  "definition": "A palette that uses dark surfaces behind lighter text and controls.",
+  "interfaces": [
+    {
+      "name": "Printed sky chart",
+      "example": "Dark stars on white paper mark the brightest points in a constellation."
+    },
+    {
+      "name": "Observatory display",
+      "example": "Light points on a dark screen echo the night sky."
+    }
+  ],
+  "question": "Can you still see the fainter stars?",
+  "states": [
+    "Main stars",
+    "Faint stars too"
+  ],
+  "captions": [
+    [
+      "Black dots mark the seven brightest stars.",
+      "Small gray dots fill the space between them."
+    ],
+    [
+      "Bright points stand out against navy.",
+      "Smaller, dimmer lights appear around the figure."
+    ]
+  ],
+  "observation": "Both charts use size to tell you which stars are brightest. On paper the brightest star is the blackest mark. On the screen it gives off the most light.",
+  "implication": "Look at the line joining the stars. If it shines as brightly as the stars themselves, the constellation turns into a bent strip of light. The dark palette needs its own line weights and shades.",
+  "keywords": [
+    "dark mode",
+    "night",
+    "light theme",
+    "dark appearance",
+    "contrast",
+    "color scheme",
+    "polarity"
+  ]
+}

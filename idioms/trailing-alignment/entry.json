@@ -1,0 +1,41 @@
+{
+  "term": "Trailing alignment",
+  "definition": "Items of different lengths line up at the end of the space set aside for them.",
+  "interfaces": [
+    {
+      "name": "Café menu",
+      "example": "Prices sit at the right edge of the menu."
+    },
+    {
+      "name": "Grocery list",
+      "example": "Quantities follow the names of the items."
+    }
+  ],
+  "question": "Which list is easier to scan for numbers?",
+  "states": [
+    "Short names",
+    "Longer names"
+  ],
+  "captions": [
+    [
+      "Prices share a right margin.",
+      "The prices stay put as the dishes get longer names."
+    ],
+    [
+      "Each quantity sits beside its item.",
+      "The numbers move to make room for longer labels."
+    ]
+  ],
+  "observation": "Run a finger down the menu. Each price ends under the one above it, even when one has an extra digit. The grocery list asks your eye to follow each word to its end.",
+  "implication": "A shared edge helps you compare numbers. Putting a quantity right beside a name makes it easier to take in the pair as you shop.",
+  "keywords": [
+    "right aligned",
+    "count",
+    "numbers",
+    "alignment",
+    "trailing edge",
+    "column",
+    "right justify",
+    "end alignment"
+  ]
+}

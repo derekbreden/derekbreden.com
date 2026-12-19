@@ -1,0 +1,17 @@
+{
+  "term": "Sidebar toggle",
+  "definition": "A control that hides a side panel and brings it back.",
+  "interfaces": [
+    {"name": "Trail map with a left sidebar", "example": "The list of stops covers the west end of the route."},
+    {"name": "Trail map with a right sidebar", "example": "The same list covers the east end."}
+  ],
+  "question": "Once the list is gone, how can you tell which side it opens on?",
+  "states": ["Show stops", "Hide stops"],
+  "captions": [
+    ["A left-hand button sits over the list.", "The mill comes into view. The icon still has a strip on the left."],
+    ["A right-hand button sits over the list.", "The dock comes into view. The icon still has a strip on the right."]
+  ],
+  "observation": "Each button is a tiny plan of its window. The narrow strip in the icon and the position of the button both tell you which edge the list belongs to.",
+  "implication": "The button lives in the toolbar above the list. That leaves a way to reopen the list in exactly the spot you used to hide it.",
+  "keywords": ["show sidebar", "hide sidebar", "panel toggle", "split view", "collapse", "expand", "left sidebar", "right sidebar", "mirror", "toolbar"]
+}

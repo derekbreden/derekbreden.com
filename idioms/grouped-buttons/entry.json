@@ -1,0 +1,17 @@
+{
+  "term": "Grouped buttons",
+  "definition": "Buttons arranged so you can see which controls belong together.",
+  "interfaces": [
+    {"name": "Pocket radio", "example": "Two station buttons share a rim. Two volume buttons share another."},
+    {"name": "Radio app", "example": "Four separate buttons form pairs through spacing alone."}
+  ],
+  "question": "Can you still find the pairs if the symbols wear off?",
+  "states": ["Show symbols", "Hide symbols"],
+  "captions": [
+    ["Each pair sits in its own rim.", "The rims and center seams still divide the four keys into pairs."],
+    ["A wider gap separates tuning from volume.", "The gaps still group the four circles into pairs."]
+  ],
+  "observation": "The radio gives each pair a common outline and a seam between its two buttons. The app gives every button its own outline and lets the wider middle gap do the grouping.",
+  "implication": "With the symbols gone you can still see two pairs on both radios. What you’ve lost is which pair finds a new station and which turns it up.",
+  "keywords": ["button group", "joined buttons", "button pair", "shared border", "divider", "proximity", "grouping", "spacing", "paired controls"]
+}

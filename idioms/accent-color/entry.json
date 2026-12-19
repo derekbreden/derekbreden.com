@@ -1,0 +1,41 @@
+{
+  "term": "Accent color",
+  "definition": "A color used sparingly to draw the eye to particular parts of an interface.",
+  "interfaces": [
+    {
+      "name": "Tram map",
+      "example": "A red route crosses a network of gray lines."
+    },
+    {
+      "name": "Departure board",
+      "example": "The same red marks a delayed tram."
+    }
+  ],
+  "question": "What does red mean at the station?",
+  "states": [
+    "On time",
+    "Line 4 delayed"
+  ],
+  "captions": [
+    [
+      "Red traces Line 4, even on a quiet day.",
+      "Line 4 keeps its color when a tram runs late."
+    ],
+    [
+      "All three departure times are dark.",
+      "The late tram’s new time stands out in red."
+    ]
+  ],
+  "observation": "A rider can follow the red line all the way to the station. On the board, red changes jobs. It calls attention to a delay.",
+  "implication": "Try giving every departure its route color. How would you spot the one that’s running late? A word like “Late” lets the board use color for either purpose.",
+  "keywords": [
+    "highlight",
+    "tint",
+    "emphasis",
+    "brand color",
+    "teal",
+    "color coding",
+    "hierarchy",
+    "selection"
+  ]
+}

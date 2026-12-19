@@ -1,0 +1,17 @@
+{
+  "term": "Corner badge",
+  "definition": "A small mark over one corner of an image tells you something extra about that item.",
+  "interfaces": [
+    {"name": "Print queue", "example": "A printer symbol on the proof that is going to press."},
+    {"name": "Art collection", "example": "A heart on the picture a collector saved."}
+  ],
+  "question": "Which picture goes to print? Which one is saved?",
+  "states": ["First choice", "Swap choices"],
+  "captions": [
+    ["A printer sits on the sailboat.", "The printer moves to the lighthouse."],
+    ["A heart sits on the lighthouse.", "The heart moves to the sailboat."]
+  ],
+  "observation": "Both badges use the same corner of every thumbnail. You can scan for the printer or the heart without reading a label, and the picture stays the same size.",
+  "implication": "On the boat the mark covers part of the sun. On the lighthouse it covers the sky. The corner needs enough contrast for the symbol, whatever is behind it.",
+  "keywords": ["corner icon", "overlay", "status", "indicator", "printer", "favorite", "thumbnail", "glyph"]
+}

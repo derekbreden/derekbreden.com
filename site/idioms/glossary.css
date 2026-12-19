@@ -65,11 +65,15 @@ article + article { border-top: 1px solid var(--line) }
   grid-area: picture;
   width: 100%;
   height: auto;
+  aspect-ratio: 334 / 128;
+  object-fit: cover;
   align-self: center;
   border-radius: 6px;
 }
 .word h2 {
   grid-area: term;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   align-self: end;
   font: 500 clamp(28px, 3.3vw, 38px)/1.08 var(--serif);
   letter-spacing: -.045em;
@@ -137,6 +141,68 @@ details[open] .definition {
   cursor: pointer;
 }
 .entry-actions :is(button,a):hover { color: var(--accent) }
+.experiment {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+}
+.experiment h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.switch {
+  display: flex;
+  border-radius: 8px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--ink) 9%, var(--background));
+  font-size: .92rem;
+}
+.switch label { position: relative; flex: auto; display: grid }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.switch span {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  padding: 6px 14px;
+  min-height: 38px;
+  line-height: 1.2;
+  border-radius: 6px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.switch input:checked + span { background: var(--ink); color: var(--background) }
+.switch input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px }
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+}
+.examples figcaption {
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 680;
+  padding: 6px 0 9px;
+}
+.view img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: left;
+  display: block;
+  border-radius: 7px;
+}
+.examples figure + figure img { object-position: right }
+.view p { margin-top: 8px; color: var(--muted); font-size: .95rem; text-wrap: pretty }
+.pair:has([value="initial"]:checked) .view + .view,
+.pair:has([value="changed"]:checked) .view:first-of-type { display: none }
 .reading {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -165,6 +231,17 @@ footer {
   .reading { grid-template-columns: 1fr; gap: 12px; margin-top: 18px }
 }
 @media (max-width: 650px) {
+  .examples { grid-template-columns: minmax(0, 1fr) }
+  .switch { width: 100% }
+  .switch span { padding: 6px }
+  .experiment {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--background);
+    gap: 8px;
+    padding: 10px 0;
+  }
   .word {
     grid-template-columns: 1fr 32px;
     grid-template-areas: "term toggle" "meaning meaning" "picture picture";

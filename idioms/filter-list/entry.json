@@ -1,0 +1,17 @@
+{
+  "term": "Filter list",
+  "definition": "A set of choices that hides items outside the chosen group while you browse a collection.",
+  "interfaces": [
+    {"name": "Pottery shop", "example": "A glaze list narrows the shelf to red, blue or gold cups."},
+    {"name": "Station kiosk", "example": "A list of train lines narrows a departure board to one route."}
+  ],
+  "observation": "Red picks out two cups and two trains. The cups share a glaze. The trains share a route, whatever color the cars happen to be.",
+  "implication": "Choose All and the missing entries return in their old order. Keeping All in view gives people a way to recover the full list.",
+  "keywords": ["sidebar filter", "facets", "category list", "show all", "show in catalog", "narrow results", "subset", "browse", "reset"],
+  "question": "What does choosing Red leave in view?",
+  "states": ["All", "Red only"],
+  "captions": [
+    ["Six cups have three different glazes.", "Only the two red cups remain."],
+    ["Four trains serve three lines.", "Only the two Red Line departures remain."]
+  ]
+}

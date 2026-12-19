@@ -1,0 +1,17 @@
+{
+  "term": "Toolbar",
+  "definition": "A strip of controls that puts several tools for a task within reach.",
+  "interfaces": [
+    {"name": "Poster editor with a fixed toolbar", "example": "The tools for each cutout stay across the top of the poster."},
+    {"name": "Poster editor with a floating toolbar", "example": "The tools appear beside the cutout you select."}
+  ],
+  "question": "When can you see how to make a second kite?",
+  "states": ["Nothing selected", "Select the kite"],
+  "captions": [
+    ["The Duplicate button is dimmed at the top.", "The tools become available in the same place."],
+    ["The whole poster is in view.", "Duplicate appears over the hills beside the kite."]
+  ],
+  "observation": "The fixed toolbar shows you can duplicate a cutout before you touch the kite. The floating one waits until you can actually use Duplicate, then puts the button near your selection.",
+  "implication": "Look at the hills. The floating tools borrow part of the picture while you work. The fixed tools reserve that space even when you have nothing selected.",
+  "keywords": ["tool bar", "commands", "action bar", "floating toolbar", "contextual toolbar", "fixed toolbar", "selection", "disabled"]
+}

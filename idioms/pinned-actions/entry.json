@@ -1,0 +1,17 @@
+{
+  "term": "Pinned actions",
+  "definition": "Controls that stay in a fixed spot while you move through the content around them.",
+  "interfaces": [
+    {"name": "Music player", "example": "Playback controls stay below a long queue of tracks."},
+    {"name": "Diner jukebox", "example": "A metal plate holds page buttons below a rack of song cards."}
+  ],
+  "observation": "Move to the next four songs. The queue slides past the pause button on the screen. The jukebox buttons stay put while the cards flip above them.",
+  "implication": "A bigger pause button would be easier to hit here, but it would cost the queue space. At this size the player already uses about a quarter of the screen.",
+  "keywords": ["sticky footer", "bottom bar", "pinned controls", "fixed actions", "persistent actions", "docked", "action area", "anchored button", "sidebar footer"],
+  "question": "Which controls stay under your thumb as the songs change?",
+  "states": ["First four", "Next four"],
+  "captions": [
+    ["Pause sits below tracks 1 to 4.", "Pause stays put below tracks 5 to 8."],
+    ["Two metal keys sit below four song cards.", "The cards turn. The keys stay in place."]
+  ]
+}

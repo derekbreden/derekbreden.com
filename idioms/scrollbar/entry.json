@@ -1,0 +1,17 @@
+{
+  "term": "Scrollbar",
+  "definition": "A track with a movable handle shows where you are in a longer view and lets you move through it.",
+  "interfaces": [
+    {"name": "Road trip playlist", "example": "Three rows in view from a six-song queue."},
+    {"name": "Music library", "example": "Three rows in view from a collection of 24 songs."}
+  ],
+  "question": "Both lists start with the same songs. Which one ends sooner?",
+  "states": ["First three", "Next three"],
+  "captions": [
+    ["The handle fills the top half of the track.", "Songs 4–6 bring the handle to the bottom."],
+    ["The handle fills the top eighth of the track.", "Songs 4–6 leave most of the track below the handle."]
+  ],
+  "observation": "In both lists the handle, or thumb, represents three songs. Its length shows how much of the list fits on screen. Its position shows which part you’re seeing.",
+  "implication": "Look at the track below each thumb after one page. The road trip playlist has run out. The library has six more screens of songs.",
+  "keywords": ["scroll bar", "track", "thumb", "handle", "position", "viewport", "proportional", "scrolling", "scroll indicator"]
+}

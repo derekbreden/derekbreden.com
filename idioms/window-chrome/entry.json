@@ -1,0 +1,41 @@
+{
+  "term": "Window chrome",
+  "definition": "The frame and controls around the material you’re working with.",
+  "interfaces": [
+    {
+      "name": "Photo editor",
+      "example": "A permanent tool strip takes up space beside the photograph."
+    },
+    {
+      "name": "Slideshow",
+      "example": "Controls float directly over the photograph."
+    }
+  ],
+  "question": "Which controls are covering the picture?",
+  "states": [
+    "Show controls",
+    "Hide controls"
+  ],
+  "captions": [
+    [
+      "The whole photograph fits next to the tools.",
+      "The photograph can grow into the space the tools leave."
+    ],
+    [
+      "The arrows sit on top of the photograph.",
+      "The photograph stays the same size as the arrows disappear."
+    ]
+  ],
+  "observation": "Both windows give you tools inside their edges. In one, the frame sets the size of the picture. In the other, the frame sits in front of it.",
+  "implication": "Watch the boat when the tools disappear. It gets larger in the editor. In the slideshow you get a clearer view of the same boat.",
+  "keywords": [
+    "chrome",
+    "frame",
+    "content area",
+    "interface",
+    "toolbar",
+    "overlay controls",
+    "immersive",
+    "viewport"
+  ]
+}

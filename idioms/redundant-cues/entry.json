@@ -1,0 +1,41 @@
+{
+  "term": "Redundant cues",
+  "definition": "Two or more signals tell you the same thing, so one can carry the message on its own.",
+  "interfaces": [
+    {
+      "name": "Trail closures",
+      "example": "A red cross closes a trail. A green tick opens it."
+    },
+    {
+      "name": "Court bookings",
+      "example": "Colored dots alone mark which courts are free."
+    }
+  ],
+  "question": "Which place can you still choose without color?",
+  "states": [
+    "In color",
+    "Without color"
+  ],
+  "captions": [
+    [
+      "A red cross marks Birch. A green check marks Ridge.",
+      "The cross and check still distinguish the two trails."
+    ],
+    [
+      "Court 1 is red and Court 2 is green.",
+      "Both courts now have identical gray dots."
+    ]
+  ],
+  "observation": "Take the color away and the trail signs still answer a question. The dots on the court board have lost the only distinction they had.",
+  "implication": "A second cue can fit in the space you already have. Put a check inside the dot or write “Free” beside the court number.",
+  "keywords": [
+    "color alone",
+    "accessibility",
+    "redundant encoding",
+    "checkmark",
+    "text and icon",
+    "status dot",
+    "colorblind",
+    "non-color cue"
+  ]
+}

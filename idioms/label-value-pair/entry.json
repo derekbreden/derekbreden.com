@@ -1,0 +1,41 @@
+{
+  "term": "Label–value pair",
+  "definition": "A short name tells you how to interpret the value next to it.",
+  "interfaces": [
+    {
+      "name": "Train ticket",
+      "example": "From and To sit above the two towns."
+    },
+    {
+      "name": "Station board",
+      "example": "The destination sits beside a departure time under the heading To."
+    }
+  ],
+  "question": "Which way is the train going?",
+  "states": [
+    "Show labels",
+    "Cover labels"
+  ],
+  "captions": [
+    [
+      "The ticket takes you from Westport to Linden.",
+      "You still know the towns, but the direction is less certain."
+    ],
+    [
+      "The board lists a departure for Westport.",
+      "Westport could just as easily be the origin of an incoming train."
+    ]
+  ],
+  "observation": "The ticket gives each town its own label. The board prints To once and shares it down a whole column. Westport plays a different role in each place.",
+  "implication": "Read the values without their labels. When the same word could go on either side of the journey, the smallest type on the page can carry the most important instruction.",
+  "keywords": [
+    "key value",
+    "field label",
+    "eyebrow",
+    "stacked label",
+    "value",
+    "project folder",
+    "caption",
+    "overline"
+  ]
+}

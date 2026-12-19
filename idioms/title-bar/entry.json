@@ -1,0 +1,17 @@
+{
+  "term": "Title bar",
+  "definition": "The strip at the top of a window that names what’s open.",
+  "interfaces": [
+    {"name": "Drawing viewer", "example": "The window takes its title from the current drawing tab."},
+    {"name": "Project viewer", "example": "The window keeps the name of the boat project above its tabs."}
+  ],
+  "question": "Which title tells you the name of this sheet?",
+  "states": ["Hull", "Rigging"],
+  "captions": [
+    ["Hull appears on the tab and in the title bar.", "Both labels change to Rigging."],
+    ["Sea Lark appears above the Hull tab.", "Sea Lark stays above the Rigging tab."]
+  ],
+  "observation": "The first title repeats the selected tab. The second tells you which boat the drawings belong to.",
+  "implication": "Imagine the windows stacked so only the title bars show. The first lets you pick Rigging out of a stack of drawings. The second lets you pick Sea Lark out of a fleet.",
+  "keywords": ["window title", "document title", "active tab", "project name", "window frame", "titlebar", "chrome"]
+}

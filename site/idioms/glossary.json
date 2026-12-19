@@ -30,6 +30,2824 @@
       "slug": "above-the-fold",
       "url": "https://derekbreden.com/idioms/#above-the-fold",
       "preview": "https://derekbreden.com/idioms/above-the-fold/preview.svg"
+    },
+    {
+      "term": "Accent color",
+      "definition": "A color used sparingly to draw the eye to particular parts of an interface.",
+      "interfaces": [
+        {
+          "name": "Tram map",
+          "example": "A red route crosses a network of gray lines."
+        },
+        {
+          "name": "Departure board",
+          "example": "The same red marks a delayed tram."
+        }
+      ],
+      "question": "What does red mean at the station?",
+      "states": [
+        "On time",
+        "Line 4 delayed"
+      ],
+      "captions": [
+        [
+          "Red traces Line 4, even on a quiet day.",
+          "Line 4 keeps its color when a tram runs late."
+        ],
+        [
+          "All three departure times are dark.",
+          "The late tram’s new time stands out in red."
+        ]
+      ],
+      "observation": "A rider can follow the red line all the way to the station. On the board, red changes jobs. It calls attention to a delay.",
+      "implication": "Try giving every departure its route color. How would you spot the one that’s running late? A word like “Late” lets the board use color for either purpose.",
+      "keywords": [
+        "highlight",
+        "tint",
+        "emphasis",
+        "brand color",
+        "teal",
+        "color coding",
+        "hierarchy",
+        "selection"
+      ],
+      "slug": "accent-color",
+      "url": "https://derekbreden.com/idioms/#accent-color",
+      "preview": "https://derekbreden.com/idioms/accent-color/preview.svg",
+      "changed": "https://derekbreden.com/idioms/accent-color/changed.svg"
+    },
+    {
+      "term": "Add tab",
+      "definition": "A button on a tab strip, often a plus sign, that opens another tab.",
+      "interfaces": [
+        {
+          "name": "Workbook with a trailing plus",
+          "example": "The plus sits against the last sheet tab."
+        },
+        {
+          "name": "Workbook with a fixed plus",
+          "example": "The plus sits at the far end of the strip."
+        }
+      ],
+      "question": "After you add March, can you click the same spot to add April?",
+      "states": [
+        "Two sheets",
+        "Add March"
+      ],
+      "captions": [
+        [
+          "The plus follows Feb.",
+          "Mar occupies the old spot. The plus moves right."
+        ],
+        [
+          "The plus waits at the right edge.",
+          "Mar appears after Feb. The plus stays put."
+        ]
+      ],
+      "observation": "When the plus travels with the tabs, its position tells you where the next sheet will appear. A single glance takes in the last sheet and the button.",
+      "implication": "The fixed plus leaves a gap after the tabs. In return, you can add several sheets in a row without moving the pointer.",
+      "keywords": [
+        "new tab",
+        "plus button",
+        "plus sign",
+        "add sheet",
+        "tab strip",
+        "adjacent",
+        "fixed position",
+        "create"
+      ],
+      "slug": "add-tab",
+      "url": "https://derekbreden.com/idioms/#add-tab",
+      "preview": "https://derekbreden.com/idioms/add-tab/preview.svg",
+      "changed": "https://derekbreden.com/idioms/add-tab/changed.svg"
+    },
+    {
+      "term": "Axonometric view",
+      "definition": "An angled drawing shows several faces of an object at once. Parallel edges stay parallel as they recede.",
+      "interfaces": [
+        {
+          "name": "Assembly sheet",
+          "example": "A flat-pack bench with a solid panel at each end."
+        },
+        {
+          "name": "Furniture planner",
+          "example": "A preview of a bench with four separate legs."
+        }
+      ],
+      "question": "Can you tell the two bases apart from the front?",
+      "states": [
+        "Angled view",
+        "Front view"
+      ],
+      "captions": [
+        [
+          "Two broad panels support a slatted seat.",
+          "Seen edge-on, each panel looks like a narrow post."
+        ],
+        [
+          "Four legs support a slatted seat.",
+          "The two back legs hide behind the front pair."
+        ]
+      ],
+      "observation": "Both benches have the same front outline. The angled drawings reveal how far back each support goes. You can follow each slat from end to end without the far end shrinking.",
+      "implication": "These examples use an isometric view, with equal scale along all three axes. Keep the angle and lighting consistent across previews and a dark side face means the same thing from one object to the next.",
+      "keywords": [
+        "3D",
+        "model",
+        "render",
+        "object preview",
+        "thumbnail",
+        "isometric",
+        "axonometric projection",
+        "CAD",
+        "camera angle",
+        "orthographic"
+      ],
+      "slug": "axonometric-view",
+      "url": "https://derekbreden.com/idioms/#axonometric-view",
+      "preview": "https://derekbreden.com/idioms/axonometric-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/axonometric-view/changed.svg"
+    },
+    {
+      "term": "Back and forward",
+      "definition": "Paired controls that retrace the places you visited and let you return along that path.",
+      "interfaces": [
+        {
+          "name": "Recipe browser",
+          "example": "Back and Forward follow your visits through a collection of recipes."
+        },
+        {
+          "name": "Cookbook reader",
+          "example": "Previous and Next follow the printed page numbers."
+        }
+      ],
+      "question": "You jumped from page 9 to 14. Where does the left arrow go?",
+      "states": [
+        "Page 14",
+        "One step left"
+      ],
+      "captions": [
+        [
+          "At page 14, only Back is available.",
+          "Back returns to rolls on page 9. Forward is ready."
+        ],
+        [
+          "At page 14, both arrows are available.",
+          "Previous lands on cake on page 13."
+        ]
+      ],
+      "observation": "Both left arrows start at the same pie. One takes you back to the rolls you just saw. The other turns a page to a cake you skipped.",
+      "implication": "The arrow pointing right offers a clue. On your first visit to the pie there’s no history ahead of you, even though the book has plenty of pages left.",
+      "keywords": [
+        "back button",
+        "forward button",
+        "arrows",
+        "chevrons",
+        "navigation history",
+        "previous",
+        "next",
+        "pagination"
+      ],
+      "slug": "back-and-forward",
+      "url": "https://derekbreden.com/idioms/#back-and-forward",
+      "preview": "https://derekbreden.com/idioms/back-and-forward/preview.svg",
+      "changed": "https://derekbreden.com/idioms/back-and-forward/changed.svg"
+    },
+    {
+      "term": "Card",
+      "definition": "A picture, title and details grouped into a single item that can move as a unit.",
+      "interfaces": [
+        {
+          "name": "Print sale",
+          "example": "Two paper cards on a table, each with a specimen print, a title and a price."
+        },
+        {
+          "name": "Print shop website",
+          "example": "The same two prints on a shared background, with the title and price tucked under each image."
+        }
+      ],
+      "question": "Which print costs $24? Try reversing the order.",
+      "states": [
+        "By title",
+        "By price"
+      ],
+      "captions": [
+        [
+          "Two paper cards put Harbor before Terns.",
+          "The $24 Terns card moves to the left."
+        ],
+        [
+          "The prices line up under two borderless pictures.",
+          "The birds, their title and $24 move together."
+        ]
+      ],
+      "observation": "At the sale you can pick up the birds and their price in one hand. The website gets the same grouping from spacing and alignment. Each price sits closer to its own title than to anything else.",
+      "implication": "Watch what stays together when you sort. Even without a visible edge, you can tell where one card ends and the next begins.",
+      "keywords": [
+        "tile",
+        "gallery",
+        "caption",
+        "metadata",
+        "proximity",
+        "grouping",
+        "borderless card",
+        "image card"
+      ],
+      "slug": "card",
+      "url": "https://derekbreden.com/idioms/#card",
+      "preview": "https://derekbreden.com/idioms/card/preview.svg",
+      "changed": "https://derekbreden.com/idioms/card/changed.svg"
+    },
+    {
+      "term": "Contextual assistant",
+      "definition": "A helper that uses what you have open or selected to understand a question.",
+      "interfaces": [
+        {
+          "name": "Gallery guide",
+          "example": "A visitor enters the number next to a work of art and asks the guide about it."
+        },
+        {
+          "name": "Music player",
+          "example": "A listener asks a question about the current track without typing its title."
+        }
+      ],
+      "observation": "“Who made this?” works in both places. In the gallery, the number you entered identifies the painting. In the player, the current track supplies the missing title.",
+      "implication": "If the song changes while you’re typing, the title in the answer tells you which recording the assistant identified.",
+      "keywords": [
+        "ask your agent",
+        "AI",
+        "help",
+        "chat",
+        "conversation",
+        "contextual help",
+        "assistant",
+        "copilot",
+        "selection",
+        "current item",
+        "context"
+      ],
+      "question": "Where does “this” point in each question?",
+      "states": [
+        "First work",
+        "Next work"
+      ],
+      "captions": [
+        [
+          "The guide names Emmy Park for exhibit 7.",
+          "The same question about exhibit 8 gets a new name, Leo Bell."
+        ],
+        [
+          "The player credits Ida Moss for Drift.",
+          "The answer now credits Val West for Bloom."
+        ]
+      ],
+      "slug": "contextual-assistant",
+      "url": "https://derekbreden.com/idioms/#contextual-assistant",
+      "preview": "https://derekbreden.com/idioms/contextual-assistant/preview.svg",
+      "changed": "https://derekbreden.com/idioms/contextual-assistant/changed.svg"
+    },
+    {
+      "term": "Corner badge",
+      "definition": "A small mark over one corner of an image tells you something extra about that item.",
+      "interfaces": [
+        {
+          "name": "Print queue",
+          "example": "A printer symbol on the proof that is going to press."
+        },
+        {
+          "name": "Art collection",
+          "example": "A heart on the picture a collector saved."
+        }
+      ],
+      "question": "Which picture goes to print? Which one is saved?",
+      "states": [
+        "First choice",
+        "Swap choices"
+      ],
+      "captions": [
+        [
+          "A printer sits on the sailboat.",
+          "The printer moves to the lighthouse."
+        ],
+        [
+          "A heart sits on the lighthouse.",
+          "The heart moves to the sailboat."
+        ]
+      ],
+      "observation": "Both badges use the same corner of every thumbnail. You can scan for the printer or the heart without reading a label, and the picture stays the same size.",
+      "implication": "On the boat the mark covers part of the sun. On the lighthouse it covers the sky. The corner needs enough contrast for the symbol, whatever is behind it.",
+      "keywords": [
+        "corner icon",
+        "overlay",
+        "status",
+        "indicator",
+        "printer",
+        "favorite",
+        "thumbnail",
+        "glyph"
+      ],
+      "slug": "corner-badge",
+      "url": "https://derekbreden.com/idioms/#corner-badge",
+      "preview": "https://derekbreden.com/idioms/corner-badge/preview.svg",
+      "changed": "https://derekbreden.com/idioms/corner-badge/changed.svg"
+    },
+    {
+      "term": "Corner radius",
+      "definition": "The distance a curve reaches along each side when it replaces a square corner.",
+      "interfaces": [
+        {
+          "name": "Slide mount",
+          "example": "A rounded window covers the corners of a photograph."
+        },
+        {
+          "name": "Image editor",
+          "example": "A rounded frame sits just outside the photograph."
+        }
+      ],
+      "question": "Which frame cuts the date off?",
+      "states": [
+        "Rounded",
+        "Square"
+      ],
+      "captions": [
+        [
+          "The last digit of the date is clipped.",
+          "A margin keeps the entire date inside the frame."
+        ],
+        [
+          "The square opening reveals the missing digit.",
+          "The square corners change the frame alone."
+        ]
+      ],
+      "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the date at the bottom.",
+      "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
+      "keywords": [
+        "rounding",
+        "rounded corners",
+        "rounded rectangle",
+        "clipping",
+        "inset",
+        "thumbnail",
+        "border radius",
+        "mask"
+      ],
+      "slug": "corner-radius",
+      "url": "https://derekbreden.com/idioms/#corner-radius",
+      "preview": "https://derekbreden.com/idioms/corner-radius/preview.svg",
+      "changed": "https://derekbreden.com/idioms/corner-radius/changed.svg"
+    },
+    {
+      "term": "Count badge",
+      "definition": "A small number attached to a destination that tells you how much is waiting there.",
+      "interfaces": [
+        {
+          "name": "Reading queue",
+          "example": "A red count beside New tracks the essays you have yet to open."
+        },
+        {
+          "name": "Seed shop",
+          "example": "A count above a shopping basket tracks the seed packets in it."
+        }
+      ],
+      "observation": "Both badges start at three. Open one essay and its dot disappears, bringing the count to two. Open the details for one seed packet and all three packets still count.",
+      "implication": "To get the basket down to two, you have to take something out. The essays can all stay in the reading list as the count falls to zero.",
+      "keywords": [
+        "counter",
+        "unread",
+        "notification badge",
+        "sidebar count",
+        "quantity",
+        "tally",
+        "trailing number",
+        "cart",
+        "inventory"
+      ],
+      "question": "Does looking make the number go down?",
+      "states": [
+        "Before",
+        "Open one item"
+      ],
+      "captions": [
+        [
+          "Three essays have a dot. New shows 3.",
+          "One essay opens. Two dots and a count of 2 remain."
+        ],
+        [
+          "Three seed packets sit under a basket marked 3.",
+          "The poppy packet shows 50 seeds. The basket still shows 3."
+        ]
+      ],
+      "slug": "count-badge",
+      "url": "https://derekbreden.com/idioms/#count-badge",
+      "preview": "https://derekbreden.com/idioms/count-badge/preview.svg",
+      "changed": "https://derekbreden.com/idioms/count-badge/changed.svg"
+    },
+    {
+      "term": "Current tab indicator",
+      "definition": "A mark on a tab that tells you which section is on display.",
+      "interfaces": [
+        {
+          "name": "Schedule that waits for Enter",
+          "example": "An underline marks the day on display. A dotted outline marks the tab ready for a keypress."
+        },
+        {
+          "name": "Schedule that switches immediately",
+          "example": "A gold background marks the day on display. It travels with the dotted outline."
+        }
+      ],
+      "question": "When the outline reaches Sunday, are you still reading Saturday?",
+      "states": [
+        "Start on Saturday",
+        "Press Right Arrow"
+      ],
+      "captions": [
+        [
+          "Saturday has both an underline and an outline.",
+          "Sunday has the outline, but Saturday keeps the underline and the night market."
+        ],
+        [
+          "Saturday is gold and outlined.",
+          "Sunday turns gold. The kite show replaces the night market."
+        ]
+      ],
+      "observation": "The dotted outline tells you where the keyboard is pointing. In the first schedule you can move it ahead to Sunday and still read Saturday’s hours. The underline waits for Enter.",
+      "implication": "The second schedule lets you flip through the days with one key. The first lets you cross a row of tabs without opening every one along the way.",
+      "keywords": [
+        "active tab",
+        "selected tab",
+        "selection indicator",
+        "current tab",
+        "underline",
+        "highlight",
+        "keyboard focus",
+        "manual activation",
+        "automatic activation",
+        "tab bar"
+      ],
+      "slug": "current-tab-indicator",
+      "url": "https://derekbreden.com/idioms/#current-tab-indicator",
+      "preview": "https://derekbreden.com/idioms/current-tab-indicator/preview.svg",
+      "changed": "https://derekbreden.com/idioms/current-tab-indicator/changed.svg"
+    },
+    {
+      "term": "Dark theme",
+      "definition": "A palette that uses dark surfaces behind lighter text and controls.",
+      "interfaces": [
+        {
+          "name": "Printed sky chart",
+          "example": "Dark stars on white paper mark the brightest points in a constellation."
+        },
+        {
+          "name": "Observatory display",
+          "example": "Light points on a dark screen echo the night sky."
+        }
+      ],
+      "question": "Can you still see the fainter stars?",
+      "states": [
+        "Main stars",
+        "Faint stars too"
+      ],
+      "captions": [
+        [
+          "Black dots mark the seven brightest stars.",
+          "Small gray dots fill the space between them."
+        ],
+        [
+          "Bright points stand out against navy.",
+          "Smaller, dimmer lights appear around the figure."
+        ]
+      ],
+      "observation": "Both charts use size to tell you which stars are brightest. On paper the brightest star is the blackest mark. On the screen it gives off the most light.",
+      "implication": "Look at the line joining the stars. If it shines as brightly as the stars themselves, the constellation turns into a bent strip of light. The dark palette needs its own line weights and shades.",
+      "keywords": [
+        "dark mode",
+        "night",
+        "light theme",
+        "dark appearance",
+        "contrast",
+        "color scheme",
+        "polarity"
+      ],
+      "slug": "dark-theme",
+      "url": "https://derekbreden.com/idioms/#dark-theme",
+      "preview": "https://derekbreden.com/idioms/dark-theme/preview.svg",
+      "changed": "https://derekbreden.com/idioms/dark-theme/changed.svg"
+    },
+    {
+      "term": "Disclosure chevron",
+      "definition": "A small angle that turns when a row reveals or hides more information.",
+      "interfaces": [
+        {
+          "name": "Folder tree",
+          "example": "A sideways chevron turns down when the Photos folder opens."
+        },
+        {
+          "name": "Museum questions",
+          "example": "A downward chevron turns up when the answer to “Can I take photos?” appears."
+        }
+      ],
+      "observation": "A downward chevron marks an open folder and a closed question. The shapes match even when the states are opposite.",
+      "implication": "The folder arrow points into the contents on display. The museum arrow hints at the next action. Compare each one with the row left closed beneath it.",
+      "keywords": [
+        "expand",
+        "collapse",
+        "caret",
+        "disclosure triangle",
+        "twisty",
+        "accordion",
+        "nested list",
+        "FAQ",
+        "progressive disclosure",
+        "arrow"
+      ],
+      "question": "Does a downward chevron mean open or closed?",
+      "states": [
+        "Closed",
+        "Open"
+      ],
+      "captions": [
+        [
+          "The arrow beside Photos points right.",
+          "Photos points down. Two folders appear beneath it."
+        ],
+        [
+          "The chevron points down beside the unanswered question.",
+          "The answer appears and the chevron points up."
+        ]
+      ],
+      "slug": "disclosure-chevron",
+      "url": "https://derekbreden.com/idioms/#disclosure-chevron",
+      "preview": "https://derekbreden.com/idioms/disclosure-chevron/preview.svg",
+      "changed": "https://derekbreden.com/idioms/disclosure-chevron/changed.svg"
+    },
+    {
+      "term": "Elevation",
+      "definition": "Edges, highlights and shadows make a surface appear to sit above another.",
+      "interfaces": [
+        {
+          "name": "Desk calculator",
+          "example": "A key stands proud of its case and sinks when pressed."
+        },
+        {
+          "name": "Calculator app",
+          "example": "The edge and shadow of a key change when a finger touches it."
+        }
+      ],
+      "question": "Which key looks pressed?",
+      "states": [
+        "At rest",
+        "Press 5"
+      ],
+      "captions": [
+        [
+          "The keycaps cast shadows on the case.",
+          "The middle key drops level with the case."
+        ],
+        [
+          "The middle key appears as tall as its neighbors.",
+          "A darker face and a shorter shadow suggest movement."
+        ]
+      ],
+      "observation": "The desk calculator gives you a change you can feel. In the app, the screen stays flat. A few pixels of shadow tell you how far the key seems to travel.",
+      "implication": "Watch the bottom edge of the 5. If the shadow stays behind when the face moves, the key appears to slide across the case.",
+      "keywords": [
+        "depth",
+        "drop shadow",
+        "bevel",
+        "raised button",
+        "inset",
+        "pressed",
+        "lighting",
+        "gradient"
+      ],
+      "slug": "elevation",
+      "url": "https://derekbreden.com/idioms/#elevation",
+      "preview": "https://derekbreden.com/idioms/elevation/preview.svg",
+      "changed": "https://derekbreden.com/idioms/elevation/changed.svg"
+    },
+    {
+      "term": "Ellipsis",
+      "definition": "Three dots that stand for something left out or a step still to come.",
+      "interfaces": [
+        {
+          "name": "Print menu",
+          "example": "Print… leads to a choice of printer and copies."
+        },
+        {
+          "name": "Print queue",
+          "example": "A long job name ends in dots where the column runs out."
+        }
+      ],
+      "question": "What do the dots leave out?",
+      "states": [
+        "At a glance",
+        "Reveal the rest"
+      ],
+      "captions": [
+        [
+          "Print… appears below Save.",
+          "The next step asks how many copies to print."
+        ],
+        [
+          "The job name stops after “Field notes”.",
+          "The wider label reveals which edition is waiting."
+        ]
+      ],
+      "observation": "In the menu the missing piece is a decision. In the queue it’s part of a name. The same three dots invite two different questions.",
+      "implication": "Widen the queue and its dots disappear. Widen the menu and the dots still belong there, because printing still needs an answer.",
+      "keywords": [
+        "three dots",
+        "more",
+        "dialog",
+        "truncation",
+        "overflow",
+        "command",
+        "action label"
+      ],
+      "slug": "ellipsis",
+      "url": "https://derekbreden.com/idioms/#ellipsis",
+      "preview": "https://derekbreden.com/idioms/ellipsis/preview.svg",
+      "changed": "https://derekbreden.com/idioms/ellipsis/changed.svg"
+    },
+    {
+      "term": "Filter list",
+      "definition": "A set of choices that hides items outside the chosen group while you browse a collection.",
+      "interfaces": [
+        {
+          "name": "Pottery shop",
+          "example": "A glaze list narrows the shelf to red, blue or gold cups."
+        },
+        {
+          "name": "Station kiosk",
+          "example": "A list of train lines narrows a departure board to one route."
+        }
+      ],
+      "observation": "Red picks out two cups and two trains. The cups share a glaze. The trains share a route, whatever color the cars happen to be.",
+      "implication": "Choose All and the missing entries return in their old order. Keeping All in view gives people a way to recover the full list.",
+      "keywords": [
+        "sidebar filter",
+        "facets",
+        "category list",
+        "show all",
+        "show in catalog",
+        "narrow results",
+        "subset",
+        "browse",
+        "reset"
+      ],
+      "question": "What does choosing Red leave in view?",
+      "states": [
+        "All",
+        "Red only"
+      ],
+      "captions": [
+        [
+          "Six cups have three different glazes.",
+          "Only the two red cups remain."
+        ],
+        [
+          "Four trains serve three lines.",
+          "Only the two Red Line departures remain."
+        ]
+      ],
+      "slug": "filter-list",
+      "url": "https://derekbreden.com/idioms/#filter-list",
+      "preview": "https://derekbreden.com/idioms/filter-list/preview.svg",
+      "changed": "https://derekbreden.com/idioms/filter-list/changed.svg"
+    },
+    {
+      "term": "Fixed aspect ratio",
+      "definition": "A frame keeps the same relationship between its width and height across a collection.",
+      "interfaces": [
+        {
+          "name": "Slide sorter",
+          "example": "A portrait and a landscape fit inside matching mounts."
+        },
+        {
+          "name": "Photo grid",
+          "example": "The same two photos fill identical rectangular tiles."
+        }
+      ],
+      "question": "What happens to the top of the tower?",
+      "states": [
+        "Matching frames",
+        "Match each photo"
+      ],
+      "captions": [
+        [
+          "The mount leaves dark space beside the tower.",
+          "The two mounts follow the outlines of their photographs."
+        ],
+        [
+          "The tower fills the frame and loses its tip.",
+          "The taller tile shows the whole tower."
+        ]
+      ],
+      "observation": "A fixed frame makes it easy to line pictures up. The sorter keeps the whole photograph by leaving empty space. The grid fills that space by showing a smaller part of the photograph.",
+      "implication": "If you want to find the building by its roof, the crop costs you a clue. The uncropped grid gives it back, at the expense of a straight top edge.",
+      "keywords": [
+        "aspect ratio",
+        "consistent thumbnail",
+        "4:3",
+        "picture window",
+        "crop",
+        "contain",
+        "cover",
+        "letterboxing",
+        "tile"
+      ],
+      "slug": "fixed-aspect-ratio",
+      "url": "https://derekbreden.com/idioms/#fixed-aspect-ratio",
+      "preview": "https://derekbreden.com/idioms/fixed-aspect-ratio/preview.svg",
+      "changed": "https://derekbreden.com/idioms/fixed-aspect-ratio/changed.svg"
+    },
+    {
+      "term": "Grouped buttons",
+      "definition": "Buttons arranged so you can see which controls belong together.",
+      "interfaces": [
+        {
+          "name": "Pocket radio",
+          "example": "Two station buttons share a rim. Two volume buttons share another."
+        },
+        {
+          "name": "Radio app",
+          "example": "Four separate buttons form pairs through spacing alone."
+        }
+      ],
+      "question": "Can you still find the pairs if the symbols wear off?",
+      "states": [
+        "Show symbols",
+        "Hide symbols"
+      ],
+      "captions": [
+        [
+          "Each pair sits in its own rim.",
+          "The rims and center seams still divide the four keys into pairs."
+        ],
+        [
+          "A wider gap separates tuning from volume.",
+          "The gaps still group the four circles into pairs."
+        ]
+      ],
+      "observation": "The radio gives each pair a common outline and a seam between its two buttons. The app gives every button its own outline and lets the wider middle gap do the grouping.",
+      "implication": "With the symbols gone you can still see two pairs on both radios. What you’ve lost is which pair finds a new station and which turns it up.",
+      "keywords": [
+        "button group",
+        "joined buttons",
+        "button pair",
+        "shared border",
+        "divider",
+        "proximity",
+        "grouping",
+        "spacing",
+        "paired controls"
+      ],
+      "slug": "grouped-buttons",
+      "url": "https://derekbreden.com/idioms/#grouped-buttons",
+      "preview": "https://derekbreden.com/idioms/grouped-buttons/preview.svg",
+      "changed": "https://derekbreden.com/idioms/grouped-buttons/changed.svg"
+    },
+    {
+      "term": "Icon and label",
+      "definition": "A picture paired with a word or phrase that spells out what the picture means here.",
+      "interfaces": [
+        {
+          "name": "Mail reader",
+          "example": "A bent arrow below a note starts a reply."
+        },
+        {
+          "name": "Sketchpad",
+          "example": "The same arrow below a drawing undoes the last stroke."
+        }
+      ],
+      "observation": "The arrow points back in both places. In mail, back means toward the sender. On the sketchpad, back means one step earlier.",
+      "implication": "Hide the words. How much of the meaning comes from the arrow, and how much comes from the letter or the drawing above it?",
+      "keywords": [
+        "labeled icon",
+        "text label",
+        "glyph",
+        "pictogram",
+        "text and symbol",
+        "action label",
+        "icon button",
+        "ambiguity"
+      ],
+      "question": "What does the bent arrow do?",
+      "states": [
+        "With words",
+        "Icons alone"
+      ],
+      "captions": [
+        [
+          "The arrow under a note says Reply.",
+          "The arrow sits below the note without a label."
+        ],
+        [
+          "The arrow under a sailboat sketch says Undo.",
+          "The drawing has the same bare arrow as the note."
+        ]
+      ],
+      "slug": "icon-and-label",
+      "url": "https://derekbreden.com/idioms/#icon-and-label",
+      "preview": "https://derekbreden.com/idioms/icon-and-label/preview.svg",
+      "changed": "https://derekbreden.com/idioms/icon-and-label/changed.svg"
+    },
+    {
+      "term": "Icon-only button",
+      "definition": "A button that shows a picture or symbol without a visible text label.",
+      "interfaces": [
+        {
+          "name": "Cinema listings",
+          "example": "A single star sits beside the film title."
+        },
+        {
+          "name": "Film review form",
+          "example": "Five stars sit in a row below the same title."
+        }
+      ],
+      "question": "What would clicking the first star do?",
+      "states": [
+        "At rest",
+        "Point to the star"
+      ],
+      "captions": [
+        [
+          "One outlined star sits beside Night Ride.",
+          "A tooltip reads “Save for later”."
+        ],
+        [
+          "Five outlined stars sit below Night Ride.",
+          "The first star’s tooltip reads “Give one star”."
+        ]
+      ],
+      "observation": "You can recognize a star without knowing what its button does. Four more stars turn a possible bookmark into the low end of a rating scale.",
+      "implication": "Here a tooltip settles the question before a click. A visible label on the lone star would also help someone tapping the listing without a pointer.",
+      "keywords": [
+        "icon button",
+        "symbol",
+        "unlabeled button",
+        "glyph",
+        "tooltip",
+        "hover",
+        "favorite",
+        "star",
+        "rating"
+      ],
+      "slug": "icon-only-button",
+      "url": "https://derekbreden.com/idioms/#icon-only-button",
+      "preview": "https://derekbreden.com/idioms/icon-only-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/icon-only-button/changed.svg"
+    },
+    {
+      "term": "Image placeholder",
+      "definition": "A stand-in that holds a picture’s place when the image is missing or still on its way.",
+      "interfaces": [
+        {
+          "name": "Artist directory",
+          "example": "A generic silhouette fills June River’s round portrait frame."
+        },
+        {
+          "name": "Music player",
+          "example": "A pair of notes occupies the square meant for her album cover."
+        }
+      ],
+      "question": "Watch June’s name as the two images arrive. Does it move?",
+      "states": [
+        "Missing images",
+        "Images available"
+      ],
+      "captions": [
+        [
+          "A silhouette sits above June River’s name.",
+          "June’s portrait fills the same circle."
+        ],
+        [
+          "Music notes sit above the title Afterglow.",
+          "The sunset cover fills the same square."
+        ]
+      ],
+      "observation": "The silhouette suggests a person, the notes a recording. Each stand-in tells you what belongs in the space and reserves the exact room for it.",
+      "implication": "You can start reading immediately. Even if a picture arrives halfway through a list, the name under your finger stays put.",
+      "keywords": [
+        "missing thumbnail",
+        "fallback",
+        "default avatar",
+        "empty image",
+        "icon",
+        "layout shift",
+        "placeholder",
+        "loading"
+      ],
+      "slug": "image-placeholder",
+      "url": "https://derekbreden.com/idioms/#image-placeholder",
+      "preview": "https://derekbreden.com/idioms/image-placeholder/preview.svg",
+      "changed": "https://derekbreden.com/idioms/image-placeholder/changed.svg"
+    },
+    {
+      "term": "Inspector",
+      "definition": "A panel that shows the properties of whatever you select.",
+      "interfaces": [
+        {
+          "name": "Room planner",
+          "example": "A panel on the right gives the height and price of one piece of furniture."
+        },
+        {
+          "name": "Furniture showroom",
+          "example": "A label below each piece gives the same details."
+        }
+      ],
+      "question": "How much taller is the lamp than the chair?",
+      "states": [
+        "Look at the chair",
+        "Look at the lamp"
+      ],
+      "captions": [
+        [
+          "The chair has an outline. The panel reads 80 cm.",
+          "The outline moves to the lamp. The panel reads 140 cm."
+        ],
+        [
+          "The chair’s label reads 80 cm. The lamp’s reads 140 cm.",
+          "You can still read both heights from the same spot."
+        ]
+      ],
+      "observation": "The inspector saves room for the furniture by using one label over and over. That puts the height in a predictable spot, but you have to remember 80 cm while you look up 140 cm.",
+      "implication": "The showroom spends more space on labels. With both in view you can check the 60 cm difference as often as you like without switching back and forth.",
+      "keywords": [
+        "inspector panel",
+        "properties panel",
+        "details pane",
+        "right sidebar",
+        "sidebar",
+        "selection",
+        "contextual panel",
+        "comparison"
+      ],
+      "slug": "inspector",
+      "url": "https://derekbreden.com/idioms/#inspector",
+      "preview": "https://derekbreden.com/idioms/inspector/preview.svg",
+      "changed": "https://derekbreden.com/idioms/inspector/changed.svg"
+    },
+    {
+      "term": "Label–value pair",
+      "definition": "A short name tells you how to interpret the value next to it.",
+      "interfaces": [
+        {
+          "name": "Train ticket",
+          "example": "From and To sit above the two towns."
+        },
+        {
+          "name": "Station board",
+          "example": "The destination sits beside a departure time under the heading To."
+        }
+      ],
+      "question": "Which way is the train going?",
+      "states": [
+        "Show labels",
+        "Cover labels"
+      ],
+      "captions": [
+        [
+          "The ticket takes you from Westport to Linden.",
+          "You still know the towns, but the direction is less certain."
+        ],
+        [
+          "The board lists a departure for Westport.",
+          "Westport could just as easily be the origin of an incoming train."
+        ]
+      ],
+      "observation": "The ticket gives each town its own label. The board prints To once and shares it down a whole column. Westport plays a different role in each place.",
+      "implication": "Read the values without their labels. When the same word could go on either side of the journey, the smallest type on the page can carry the most important instruction.",
+      "keywords": [
+        "key value",
+        "field label",
+        "eyebrow",
+        "stacked label",
+        "value",
+        "project folder",
+        "caption",
+        "overline"
+      ],
+      "slug": "label-value-pair",
+      "url": "https://derekbreden.com/idioms/#label-value-pair",
+      "preview": "https://derekbreden.com/idioms/label-value-pair/preview.svg",
+      "changed": "https://derekbreden.com/idioms/label-value-pair/changed.svg"
+    },
+    {
+      "term": "Line wrapping",
+      "definition": "A long label continues on another line when the words won’t fit across the available width.",
+      "interfaces": [
+        {
+          "name": "Trail signs",
+          "example": "Two arrows at a fork name the north and south trailheads at Cedar Landing."
+        },
+        {
+          "name": "Hiking app",
+          "example": "Two search results pair each trailhead’s name with its distance."
+        }
+      ],
+      "question": "Which way is Cedar Landing South? How far is it?",
+      "states": [
+        "Wrap the name",
+        "Cut it short"
+      ],
+      "captions": [
+        [
+          "South appears on the second line of the right arrow.",
+          "Both arrows say Cedar Landing…"
+        ],
+        [
+          "Cedar Landing South is 4 miles away.",
+          "The distances remain, but the names look identical."
+        ]
+      ],
+      "observation": "The first two words are the same in every label. The second line carries the one word that distinguishes the destinations. An ellipsis tells you something is missing without telling you which trail to take.",
+      "implication": "Wrapping needs vertical room. The sign maker reserves it on each board. In the app, watch the mileage move down to make room for the extra line.",
+      "keywords": [
+        "word wrap",
+        "multi-line label",
+        "text wrapping",
+        "long names",
+        "caption",
+        "truncation",
+        "ellipsis",
+        "overflow"
+      ],
+      "slug": "line-wrapping",
+      "url": "https://derekbreden.com/idioms/#line-wrapping",
+      "preview": "https://derekbreden.com/idioms/line-wrapping/preview.svg",
+      "changed": "https://derekbreden.com/idioms/line-wrapping/changed.svg"
+    },
+    {
+      "term": "Menu button",
+      "definition": "A button that opens a list of choices beside it.",
+      "interfaces": [
+        {
+          "name": "Print settings",
+          "example": "The paper size on the button names the current choice."
+        },
+        {
+          "name": "Document toolbar",
+          "example": "The Export button names the action shared by several file formats."
+        }
+      ],
+      "question": "Can you tell which choice was made last time?",
+      "states": [
+        "Closed",
+        "Open menus"
+      ],
+      "captions": [
+        [
+          "The paper button reads A4.",
+          "A checkmark confirms A4 among three sizes."
+        ],
+        [
+          "The button says Export.",
+          "You can choose a format. None has a checkmark."
+        ]
+      ],
+      "observation": "The little down arrows make the same promise. More options are waiting. Only the paper button reports a lasting choice on its face.",
+      "implication": "A button labeled PDF might look like a shortcut to create a PDF immediately. Export leaves the decision until the menu opens.",
+      "keywords": [
+        "dropdown",
+        "picker",
+        "menu indicator",
+        "pull-down",
+        "pop-up",
+        "menu trigger",
+        "chevron",
+        "project selector"
+      ],
+      "slug": "menu-button",
+      "url": "https://derekbreden.com/idioms/#menu-button",
+      "preview": "https://derekbreden.com/idioms/menu-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/menu-button/changed.svg"
+    },
+    {
+      "term": "Middot separator",
+      "definition": "A centered dot (·) marks the boundary between short details in a label.",
+      "interfaces": [
+        {
+          "name": "Concert ticket",
+          "example": "Admission details for a late show at Pier 4."
+        },
+        {
+          "name": "Concert listing",
+          "example": "A calendar result for the same show, with the time first."
+        }
+      ],
+      "question": "What happens to the dots when there’s no seat number?",
+      "states": [
+        "Assigned seats",
+        "General admission"
+      ],
+      "captions": [
+        [
+          "Pier 4 · Seat 9 · 8 pm",
+          "Pier 4 · 8 pm"
+        ],
+        [
+          "8 pm · Pier 4 · Seat 9",
+          "8 pm · Pier 4"
+        ]
+      ],
+      "observation": "The ticket puts the seat in the middle. The listing puts it last. In both, three pieces of information take two dots.",
+      "implication": "When the seat drops out, one dot goes with it. On a narrow screen, a line break can still strand a dot at the start or end of a line.",
+      "keywords": [
+        "middle dot",
+        "interpunct",
+        "inline metadata",
+        "delimiter",
+        "punctuation",
+        "bullet",
+        "·",
+        "separator"
+      ],
+      "slug": "middot-separator",
+      "url": "https://derekbreden.com/idioms/#middot-separator",
+      "preview": "https://derekbreden.com/idioms/middot-separator/preview.svg",
+      "changed": "https://derekbreden.com/idioms/middot-separator/changed.svg"
+    },
+    {
+      "term": "Monospaced type",
+      "definition": "Every letter, digit and punctuation mark takes the same amount of horizontal space.",
+      "interfaces": [
+        {
+          "name": "Inventory terminal",
+          "example": "A fixed-width display gives each character in a part number one cell."
+        },
+        {
+          "name": "Parts list",
+          "example": "The names and codes use the same proportional typeface."
+        }
+      ],
+      "question": "Where does the second half of each code begin?",
+      "states": [
+        "Compare codes",
+        "Mark the hyphens"
+      ],
+      "captions": [
+        [
+          "The codes line up character by character.",
+          "The three hyphens sit in one column."
+        ],
+        [
+          "The names and codes take as much room as the letters need.",
+          "Three letters can push the hyphen to three different places."
+        ]
+      ],
+      "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",
+      "implication": "If the position of a letter tells you something, an invisible grid can help you read a whole column of codes. For a list of names, that grid can use up room you need for longer words.",
+      "keywords": [
+        "fixed width",
+        "monospace",
+        "part number",
+        "code",
+        "SKU",
+        "identifier",
+        "tabular figures",
+        "typography"
+      ],
+      "slug": "monospaced-type",
+      "url": "https://derekbreden.com/idioms/#monospaced-type",
+      "preview": "https://derekbreden.com/idioms/monospaced-type/preview.svg",
+      "changed": "https://derekbreden.com/idioms/monospaced-type/changed.svg"
+    },
+    {
+      "term": "Navigation sidebar",
+      "definition": "A column of destinations along one edge of the content.",
+      "interfaces": [
+        {
+          "name": "Aquarium kiosk",
+          "example": "A list of habitats stays on the left as visitors explore the animals in each tank."
+        },
+        {
+          "name": "Pocket field guide",
+          "example": "Tabs along the right edge of a book lead to groups of species by habitat."
+        }
+      ],
+      "observation": "Go from reef to shore and the fish gives way to a crab. In both guides you can still see the way back to the reef without returning to a contents page.",
+      "implication": "The kiosk gives up part of every screen for its list. The book uses a strip of every page, and the tabs give your thumb a place to catch.",
+      "keywords": [
+        "side navigation",
+        "sidenav",
+        "sidebar menu",
+        "navigation rail",
+        "destinations",
+        "thumb index",
+        "tabs",
+        "persistent navigation"
+      ],
+      "question": "Once you find the crab, how do you get back to the fish?",
+      "states": [
+        "Reef",
+        "Shore"
+      ],
+      "captions": [
+        [
+          "Reef lights up to the left of a fish.",
+          "Shore lights up. Reef stays within reach above it."
+        ],
+        [
+          "The Reef tab meets the page with the fish.",
+          "A crab fills the Shore page. The same three tabs show."
+        ]
+      ],
+      "slug": "navigation-sidebar",
+      "url": "https://derekbreden.com/idioms/#navigation-sidebar",
+      "preview": "https://derekbreden.com/idioms/navigation-sidebar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/navigation-sidebar/changed.svg"
+    },
+    {
+      "term": "Number formatting",
+      "definition": "Separators and padding help you tell what a string of digits represents.",
+      "interfaces": [
+        {
+          "name": "Warehouse counter",
+          "example": "The stockroom reports how many crates it holds."
+        },
+        {
+          "name": "Crate label",
+          "example": "The printer gives each crate a four-digit serial number."
+        }
+      ],
+      "question": "What happens when one more crate arrives?",
+      "states": [
+        "999 crates",
+        "Add one"
+      ],
+      "captions": [
+        [
+          "The count starts at 999.",
+          "A comma separates the thousands in 1,000."
+        ],
+        [
+          "The last crate carries the code 0999.",
+          "Its neighbor carries 1000, still four characters long."
+        ]
+      ],
+      "observation": "The counter gives a quantity. The label gives an identity. When the number rolls over, the counter gains two characters and the label gains none.",
+      "implication": "Give the count room to grow. Keep the leading zero when copying a code, or the person looking for 0999 may never find it.",
+      "keywords": [
+        "thousands separator",
+        "comma",
+        "grouping",
+        "leading zero",
+        "zero padding",
+        "fixed width",
+        "serial",
+        "count"
+      ],
+      "slug": "number-formatting",
+      "url": "https://derekbreden.com/idioms/#number-formatting",
+      "preview": "https://derekbreden.com/idioms/number-formatting/preview.svg",
+      "changed": "https://derekbreden.com/idioms/number-formatting/changed.svg"
+    },
+    {
+      "term": "Outline icon",
+      "definition": "A symbol drawn with strokes around a shape, leaving the interior open.",
+      "interfaces": [
+        {
+          "name": "Saved places",
+          "example": "A bookmark fills in when you save a place."
+        },
+        {
+          "name": "Walking map",
+          "example": "A solid marker and an outline both identify kinds of landmarks."
+        }
+      ],
+      "question": "Does a filled shape always mean selected?",
+      "states": [
+        "Before saving",
+        "Save the café"
+      ],
+      "captions": [
+        [
+          "The café’s bookmark is an outline.",
+          "The bookmark fills in."
+        ],
+        [
+          "A solid cup marks the café. An outlined arch marks a monument.",
+          "The cup keeps its shape. A ring marks the saved location."
+        ]
+      ],
+      "observation": "The bookmark gets two meanings out of one silhouette. On the map the inside of the cup is already doing a job, helping you tell the café from the monument.",
+      "implication": "Try reading a filled icon by itself. A nearby outline of the same shape makes a change of state much easier to recognize.",
+      "keywords": [
+        "line icon",
+        "stroke",
+        "filled icon",
+        "icon style",
+        "status",
+        "symbol",
+        "glyph"
+      ],
+      "slug": "outline-icon",
+      "url": "https://derekbreden.com/idioms/#outline-icon",
+      "preview": "https://derekbreden.com/idioms/outline-icon/preview.svg",
+      "changed": "https://derekbreden.com/idioms/outline-icon/changed.svg"
+    },
+    {
+      "term": "Pill button",
+      "definition": "A button with semicircular ends that keep their shape as its label grows.",
+      "interfaces": [
+        {
+          "name": "Audio player",
+          "example": "A long play button can fit a track’s title."
+        },
+        {
+          "name": "Media remote",
+          "example": "The play key has a fixed circular face."
+        }
+      ],
+      "question": "Where can you put the song title?",
+      "states": [
+        "Play",
+        "Play the song"
+      ],
+      "captions": [
+        [
+          "Play has a straight middle between rounded ends.",
+          "The middle grows to fit “Play North Wind”."
+        ],
+        [
+          "The triangle fills a round key.",
+          "The title appears in the remote’s display. The key stays round."
+        ]
+      ],
+      "observation": "Shrink the straight part of a pill to zero and you have a circle. Keep its height and stretch only the middle and you have room for words.",
+      "implication": "The remote can put context on a separate display. When several songs each have a Play button, keeping the title with the action helps you see which song you’ll hear.",
+      "keywords": [
+        "capsule",
+        "rounded button",
+        "lozenge",
+        "circular button",
+        "label",
+        "icon",
+        "corner radius"
+      ],
+      "slug": "pill-button",
+      "url": "https://derekbreden.com/idioms/#pill-button",
+      "preview": "https://derekbreden.com/idioms/pill-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/pill-button/changed.svg"
+    },
+    {
+      "term": "Pinned actions",
+      "definition": "Controls that stay in a fixed spot while you move through the content around them.",
+      "interfaces": [
+        {
+          "name": "Music player",
+          "example": "Playback controls stay below a long queue of tracks."
+        },
+        {
+          "name": "Diner jukebox",
+          "example": "A metal plate holds page buttons below a rack of song cards."
+        }
+      ],
+      "observation": "Move to the next four songs. The queue slides past the pause button on the screen. The jukebox buttons stay put while the cards flip above them.",
+      "implication": "A bigger pause button would be easier to hit here, but it would cost the queue space. At this size the player already uses about a quarter of the screen.",
+      "keywords": [
+        "sticky footer",
+        "bottom bar",
+        "pinned controls",
+        "fixed actions",
+        "persistent actions",
+        "docked",
+        "action area",
+        "anchored button",
+        "sidebar footer"
+      ],
+      "question": "Which controls stay under your thumb as the songs change?",
+      "states": [
+        "First four",
+        "Next four"
+      ],
+      "captions": [
+        [
+          "Pause sits below tracks 1 to 4.",
+          "Pause stays put below tracks 5 to 8."
+        ],
+        [
+          "Two metal keys sit below four song cards.",
+          "The cards turn. The keys stay in place."
+        ]
+      ],
+      "slug": "pinned-actions",
+      "url": "https://derekbreden.com/idioms/#pinned-actions",
+      "preview": "https://derekbreden.com/idioms/pinned-actions/preview.svg",
+      "changed": "https://derekbreden.com/idioms/pinned-actions/changed.svg"
+    },
+    {
+      "term": "Popover",
+      "definition": "A temporary panel appears beside the control or object it belongs to.",
+      "interfaces": [
+        {
+          "name": "Audio mixer",
+          "example": "An up arrow in a bottom strip opens a panel for the current output."
+        },
+        {
+          "name": "Transit map",
+          "example": "Choosing a stop opens a departure panel above its pin."
+        }
+      ],
+      "question": "What tells you which thing the panel belongs to?",
+      "states": [
+        "At rest",
+        "Open panels"
+      ],
+      "captions": [
+        [
+          "A small arrow points up beside Speakers.",
+          "A volume control points back to the speaker button."
+        ],
+        [
+          "The map shows two nearby stops.",
+          "The point of the departure panel lands on the lower stop."
+        ]
+      ],
+      "observation": "The mixer has room above the button. Its arrow can point there even before the panel opens. The map uses the point on the panel itself to tell two nearby stops apart.",
+      "implication": "Cover the little point on the map. The times still look right, but it’s much harder to tell where to wait.",
+      "keywords": [
+        "popover trigger",
+        "up chevron",
+        "callout",
+        "anchor",
+        "pop-up",
+        "status",
+        "overlay",
+        "floating panel"
+      ],
+      "slug": "popover",
+      "url": "https://derekbreden.com/idioms/#popover",
+      "preview": "https://derekbreden.com/idioms/popover/preview.svg",
+      "changed": "https://derekbreden.com/idioms/popover/changed.svg"
+    },
+    {
+      "term": "Primary action button",
+      "definition": "The button given the most visual weight among several possible next steps.",
+      "interfaces": [
+        {
+          "name": "Photo booth",
+          "example": "The Print key takes up more space than the Retake key and has its own color."
+        },
+        {
+          "name": "Photo app",
+          "example": "Two equally sized buttons use different fills to make Print stand out."
+        }
+      ],
+      "observation": "At first both designs steer you toward Print. Give each pair matching fills and the booth still has one much larger key. In the app, Print and Retake now compete on equal terms.",
+      "implication": "Equal buttons might suit a booth where people often try again. To favor Print even when the colors match, the app could borrow the size difference from the booth.",
+      "keywords": [
+        "primary button",
+        "primary action",
+        "call to action",
+        "CTA",
+        "prominence",
+        "emphasis",
+        "button hierarchy",
+        "secondary action",
+        "filled button"
+      ],
+      "question": "Which Print button still stands out when the colors match?",
+      "states": [
+        "Distinct fills",
+        "Matching fills"
+      ],
+      "captions": [
+        [
+          "Print is larger and brighter than Retake.",
+          "The booth still has a larger Print key."
+        ],
+        [
+          "Print is the only filled button.",
+          "The two actions look equally prominent."
+        ]
+      ],
+      "slug": "primary-action-button",
+      "url": "https://derekbreden.com/idioms/#primary-action-button",
+      "preview": "https://derekbreden.com/idioms/primary-action-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/primary-action-button/changed.svg"
+    },
+    {
+      "term": "Progressive disclosure",
+      "definition": "An interface shows the first decision up front and reveals more choices as you need them.",
+      "interfaces": [
+        {
+          "name": "Camera settings",
+          "example": "An Advanced section holds manual exposure controls."
+        },
+        {
+          "name": "Parcel kiosk",
+          "example": "Selecting a locker reveals the list of locations."
+        }
+      ],
+      "question": "What makes the next choice appear?",
+      "states": [
+        "First choice",
+        "Show more"
+      ],
+      "captions": [
+        [
+          "The camera starts in Auto with Advanced closed.",
+          "Opening Advanced reveals shutter speed and aperture."
+        ],
+        [
+          "Home and Locker are the two delivery options.",
+          "Choosing Locker brings up two places to collect the parcel."
+        ]
+      ],
+      "observation": "The camera waits for you to ask for more control. The kiosk waits for an answer that makes a new question relevant.",
+      "implication": "A photographer has to know that Advanced might contain the setting they want. The parcel customer can follow a sequence of ordinary questions without knowing what comes next.",
+      "keywords": [
+        "advanced",
+        "show more",
+        "reveal",
+        "hide",
+        "expandable",
+        "conditional form",
+        "accordion",
+        "settings",
+        "details"
+      ],
+      "slug": "progressive-disclosure",
+      "url": "https://derekbreden.com/idioms/#progressive-disclosure",
+      "preview": "https://derekbreden.com/idioms/progressive-disclosure/preview.svg",
+      "changed": "https://derekbreden.com/idioms/progressive-disclosure/changed.svg"
+    },
+    {
+      "term": "Proximity",
+      "definition": "The distance between things can tell you which ones belong together.",
+      "interfaces": [
+        {
+          "name": "Rail timetable",
+          "example": "Each time sits close to the station it serves."
+        },
+        {
+          "name": "Trail sign",
+          "example": "The arrow between two trails sits closer to one name than the other."
+        }
+      ],
+      "question": "Which name does the middle symbol go with?",
+      "states": [
+        "More space below",
+        "More space above"
+      ],
+      "captions": [
+        [
+          "The 9:10 sits just under Hill.",
+          "The 9:10 sits just above Lake."
+        ],
+        [
+          "The right arrow sits under Pines.",
+          "The same arrow now sits over Mill."
+        ]
+      ],
+      "observation": "Only the space changes. On the board, a time can read like the last line of one stop or the first line of the next. On the sign, that difference can send a walker down a different path.",
+      "implication": "Try covering one of the names. If the gap was doing all the work, a missing label can undo the grouping. Putting the arrow and name on one line gives them a second connection.",
+      "keywords": [
+        "grouping",
+        "spacing",
+        "negative space",
+        "white space",
+        "gestalt",
+        "gutters",
+        "margin",
+        "padding"
+      ],
+      "slug": "proximity",
+      "url": "https://derekbreden.com/idioms/#proximity",
+      "preview": "https://derekbreden.com/idioms/proximity/preview.svg",
+      "changed": "https://derekbreden.com/idioms/proximity/changed.svg"
+    },
+    {
+      "term": "Redundant cues",
+      "definition": "Two or more signals tell you the same thing, so one can carry the message on its own.",
+      "interfaces": [
+        {
+          "name": "Trail closures",
+          "example": "A red cross closes a trail. A green tick opens it."
+        },
+        {
+          "name": "Court bookings",
+          "example": "Colored dots alone mark which courts are free."
+        }
+      ],
+      "question": "Which place can you still choose without color?",
+      "states": [
+        "In color",
+        "Without color"
+      ],
+      "captions": [
+        [
+          "A red cross marks Birch. A green check marks Ridge.",
+          "The cross and check still distinguish the two trails."
+        ],
+        [
+          "Court 1 is red and Court 2 is green.",
+          "Both courts now have identical gray dots."
+        ]
+      ],
+      "observation": "Take the color away and the trail signs still answer a question. The dots on the court board have lost the only distinction they had.",
+      "implication": "A second cue can fit in the space you already have. Put a check inside the dot or write “Free” beside the court number.",
+      "keywords": [
+        "color alone",
+        "accessibility",
+        "redundant encoding",
+        "checkmark",
+        "text and icon",
+        "status dot",
+        "colorblind",
+        "non-color cue"
+      ],
+      "slug": "redundant-cues",
+      "url": "https://derekbreden.com/idioms/#redundant-cues",
+      "preview": "https://derekbreden.com/idioms/redundant-cues/preview.svg",
+      "changed": "https://derekbreden.com/idioms/redundant-cues/changed.svg"
+    },
+    {
+      "term": "Scale to fit",
+      "definition": "Resize a picture to fill as much of its frame as possible while keeping its proportions and showing the whole subject.",
+      "interfaces": [
+        {
+          "name": "Butterfly guide",
+          "example": "Two specimens, one with twice the wingspan of the other."
+        },
+        {
+          "name": "Tool catalog",
+          "example": "Two wrenches measuring 90 and 180 millimeters from end to end."
+        }
+      ],
+      "question": "Can you spot the smaller tool or butterfly without reading the numbers?",
+      "states": [
+        "Fit each frame",
+        "Use one scale"
+      ],
+      "captions": [
+        [
+          "The 2 cm and 4 cm wingspans both nearly fill the frames.",
+          "The orange butterfly spans half the width of the blue one."
+        ],
+        [
+          "Two wrenches nearly fill their frames.",
+          "The 90 mm wrench takes up half the height of the 180 mm one."
+        ]
+      ],
+      "observation": "Fitting each subject separately gives the smaller butterfly as much room for its markings as the larger one. It also makes a pocket wrench look as long as its neighbor.",
+      "implication": "One shared scale makes the two-to-one difference visible. If you need both fine detail and a sense of size, keep a measurement beside every magnified view.",
+      "keywords": [
+        "fit to frame",
+        "zoom to fit",
+        "relative size",
+        "consistent framing",
+        "object fit",
+        "contain",
+        "thumbnail",
+        "aspect ratio",
+        "magnification"
+      ],
+      "slug": "scale-to-fit",
+      "url": "https://derekbreden.com/idioms/#scale-to-fit",
+      "preview": "https://derekbreden.com/idioms/scale-to-fit/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scale-to-fit/changed.svg"
+    },
+    {
+      "term": "Scope selector",
+      "definition": "A control that names the collection a search or other operation will use.",
+      "interfaces": [
+        {
+          "name": "Film archive",
+          "example": "A project folder limits a search for Moon to the artwork for one film."
+        },
+        {
+          "name": "Library catalog",
+          "example": "A branch picker limits a search for Moon to the books at one location."
+        }
+      ],
+      "observation": "The word Moon stays put. Choosing a different folder turns up a different poster. Choosing a different branch turns up a different book.",
+      "implication": "Looking for Moon Tides at the Hill branch? With the branch name right above the search, you can see where to change libraries and keep your query.",
+      "keywords": [
+        "project folder",
+        "project picker",
+        "directory",
+        "scope picker",
+        "search scope",
+        "folder picker",
+        "dropdown",
+        "location",
+        "label and value"
+      ],
+      "question": "What can change while the search still says Moon?",
+      "states": [
+        "First collection",
+        "Other collection"
+      ],
+      "captions": [
+        [
+          "The Night Train folder finds a poster with a train.",
+          "The Sea Cave folder finds a poster with waves."
+        ],
+        [
+          "The Hill branch has Moon Atlas.",
+          "The Bay branch has Moon Tides."
+        ]
+      ],
+      "slug": "scope-selector",
+      "url": "https://derekbreden.com/idioms/#scope-selector",
+      "preview": "https://derekbreden.com/idioms/scope-selector/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scope-selector/changed.svg"
+    },
+    {
+      "term": "Scroll cue",
+      "definition": "Part of the next item peeks in at the edge of a view, hinting that there’s more in that direction.",
+      "interfaces": [
+        {
+          "name": "Produce list",
+          "example": "The top of a third row appears at the bottom of a grocery list."
+        },
+        {
+          "name": "Fruit picker",
+          "example": "A slice of a third tile appears at the right edge of a horizontal strip."
+        }
+      ],
+      "question": "What comes after the lemon? Which way would you scroll?",
+      "states": [
+        "At the start",
+        "One item farther"
+      ],
+      "captions": [
+        [
+          "A red fruit peeks up from below the lemon.",
+          "Scrolling down reveals the apple and the top of a lime."
+        ],
+        [
+          "A red fruit appears at the right edge.",
+          "Scrolling right reveals the apple and part of a lime."
+        ]
+      ],
+      "observation": "Two whole items establish the pattern. A cut-off third one breaks it in the direction you can travel. Even without a scrollbar, you can predict where the rest of the apple is.",
+      "implication": "A sliver of blank margin is easy to miss. Show enough of the next item to recognize it as another choice.",
+      "keywords": [
+        "partial item",
+        "peek",
+        "clipping",
+        "cut off",
+        "scroll hint",
+        "carousel",
+        "overflow",
+        "continuation",
+        "discovery",
+        "below the fold"
+      ],
+      "slug": "scroll-cue",
+      "url": "https://derekbreden.com/idioms/#scroll-cue",
+      "preview": "https://derekbreden.com/idioms/scroll-cue/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scroll-cue/changed.svg"
+    },
+    {
+      "term": "Scrollbar",
+      "definition": "A track with a movable handle shows where you are in a longer view and lets you move through it.",
+      "interfaces": [
+        {
+          "name": "Road trip playlist",
+          "example": "Three rows in view from a six-song queue."
+        },
+        {
+          "name": "Music library",
+          "example": "Three rows in view from a collection of 24 songs."
+        }
+      ],
+      "question": "Both lists start with the same songs. Which one ends sooner?",
+      "states": [
+        "First three",
+        "Next three"
+      ],
+      "captions": [
+        [
+          "The handle fills the top half of the track.",
+          "Songs 4–6 bring the handle to the bottom."
+        ],
+        [
+          "The handle fills the top eighth of the track.",
+          "Songs 4–6 leave most of the track below the handle."
+        ]
+      ],
+      "observation": "In both lists the handle, or thumb, represents three songs. Its length shows how much of the list fits on screen. Its position shows which part you’re seeing.",
+      "implication": "Look at the track below each thumb after one page. The road trip playlist has run out. The library has six more screens of songs.",
+      "keywords": [
+        "scroll bar",
+        "track",
+        "thumb",
+        "handle",
+        "position",
+        "viewport",
+        "proportional",
+        "scrolling",
+        "scroll indicator"
+      ],
+      "slug": "scrollbar",
+      "url": "https://derekbreden.com/idioms/#scrollbar",
+      "preview": "https://derekbreden.com/idioms/scrollbar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/scrollbar/changed.svg"
+    },
+    {
+      "term": "Secondary identifier",
+      "definition": "A short code alongside a familiar name singles out one item, even when several items share the name.",
+      "interfaces": [
+        {
+          "name": "Cabin key tags",
+          "example": "Two brass tags marked Cabin, each with a smaller stamped number."
+        },
+        {
+          "name": "Campground register",
+          "example": "A list matching each cabin’s key code to its location."
+        }
+      ],
+      "question": "Which key opens the cabin by the lake?",
+      "states": [
+        "Show codes",
+        "Hide codes"
+      ],
+      "captions": [
+        [
+          "The left tag reads C-71. The right tag reads C-17.",
+          "Both tags say only Cabin."
+        ],
+        [
+          "Hill is C-17. Lake is C-71.",
+          "The list still has both locations but no key codes."
+        ]
+      ],
+      "observation": "The key on the left belongs to the second row. Matching C-71 works even though the two displays put the cabins in opposite orders.",
+      "implication": "The large name helps you find the right kind of thing. The small code is what lets you pick up the right one.",
+      "keywords": [
+        "part number",
+        "short code",
+        "ID",
+        "catalog number",
+        "SKU",
+        "identifier",
+        "serial number",
+        "metadata",
+        "secondary text"
+      ],
+      "slug": "secondary-identifier",
+      "url": "https://derekbreden.com/idioms/#secondary-identifier",
+      "preview": "https://derekbreden.com/idioms/secondary-identifier/preview.svg",
+      "changed": "https://derekbreden.com/idioms/secondary-identifier/changed.svg"
+    },
+    {
+      "term": "Secondary text",
+      "definition": "Supporting details use quieter type so you can read the main label first.",
+      "interfaces": [
+        {
+          "name": "Library search",
+          "example": "A lighter line identifies the edition of each book."
+        },
+        {
+          "name": "Playback menu",
+          "example": "A lighter command is unavailable until headphones connect."
+        }
+      ],
+      "question": "Does gray mean you can’t use it?",
+      "states": [
+        "Before choosing",
+        "Choose the second"
+      ],
+      "captions": [
+        [
+          "Two books have the same title and different dates.",
+          "The 2019 edition is selected, gray date and all."
+        ],
+        [
+          "The speaker is active. The headphones are offline.",
+          "The speaker stays active and a connection prompt appears."
+        ]
+      ],
+      "observation": "In the catalog, the quieter line is the only way to tell the editions apart. In the audio menu, gray belongs to an unavailable choice. The shade alone can’t tell you what a tap will do.",
+      "implication": "Look at where the gray lives. Text under a title reads as more information about it. A dimmed row among other choices needs a reason like “Offline.”",
+      "keywords": [
+        "muted",
+        "gray",
+        "grey",
+        "metadata",
+        "subtitle",
+        "dimmed",
+        "disabled",
+        "secondary label"
+      ],
+      "slug": "secondary-text",
+      "url": "https://derekbreden.com/idioms/#secondary-text",
+      "preview": "https://derekbreden.com/idioms/secondary-text/preview.svg",
+      "changed": "https://derekbreden.com/idioms/secondary-text/changed.svg"
+    },
+    {
+      "term": "Section divider",
+      "definition": "A line or gap that separates neighboring groups.",
+      "interfaces": [
+        {
+          "name": "Cassette insert",
+          "example": "A rule across the track list marks where to flip the tape."
+        },
+        {
+          "name": "Concert set list",
+          "example": "A strip of tape across a paper set list marks the band’s break."
+        }
+      ],
+      "observation": "Move the line past Blue Sky. The song keeps its place between Dust and Honey, yet it changes sides on the cassette and moves into the first set at the show.",
+      "implication": "A boundary can carry information all by itself. If the line disappears on a faint photocopy, the band can still read every title and miss the break.",
+      "keywords": [
+        "separator",
+        "horizontal rule",
+        "hairline",
+        "border",
+        "grouping",
+        "section break",
+        "whitespace",
+        "spacing",
+        "side A"
+      ],
+      "question": "Will you hear Blue Sky before the break?",
+      "states": [
+        "Break before it",
+        "Break after it"
+      ],
+      "captions": [
+        [
+          "Blue Sky opens side B.",
+          "Blue Sky closes side A."
+        ],
+        [
+          "The band plays Blue Sky after the break.",
+          "The band plays Blue Sky before the break."
+        ]
+      ],
+      "slug": "section-divider",
+      "url": "https://derekbreden.com/idioms/#section-divider",
+      "preview": "https://derekbreden.com/idioms/section-divider/preview.svg",
+      "changed": "https://derekbreden.com/idioms/section-divider/changed.svg"
+    },
+    {
+      "term": "Section heading",
+      "definition": "A label above a group tells you what all the items beneath it have in common.",
+      "interfaces": [
+        {
+          "name": "Café chalkboard",
+          "example": "Two prices for each coffee, grouped under Hot and Iced."
+        },
+        {
+          "name": "Ordering app",
+          "example": "The same menu, with a picture of the cup beside each choice."
+        }
+      ],
+      "question": "Which latte is iced? Cover the headings and try again.",
+      "states": [
+        "Show headings",
+        "Cover headings"
+      ],
+      "captions": [
+        [
+          "The $4 latte sits under Iced.",
+          "The chalkboard lists two lattes with no clue to the difference."
+        ],
+        [
+          "The Iced section begins with a $4 latte.",
+          "A tall cup with ice still identifies the $4 latte."
+        ]
+      ],
+      "observation": "Each heading does the work of naming the temperature for two drinks. A gap still separates the groups when you cover the headings, but the gap can’t tell you what the groups mean.",
+      "implication": "A heading can scroll out of view. The app repeats the clue in the cups so you can still tell what you’re ordering in the middle of a long list.",
+      "keywords": [
+        "grouped results",
+        "category",
+        "group heading",
+        "section header",
+        "subheading",
+        "list",
+        "typography",
+        "hierarchy"
+      ],
+      "slug": "section-heading",
+      "url": "https://derekbreden.com/idioms/#section-heading",
+      "preview": "https://derekbreden.com/idioms/section-heading/preview.svg",
+      "changed": "https://derekbreden.com/idioms/section-heading/changed.svg"
+    },
+    {
+      "term": "Segmented control",
+      "definition": "A strip of joined choices lets you select one setting and see the alternatives alongside it.",
+      "interfaces": [
+        {
+          "name": "Calendar",
+          "example": "A single strip switches between a day and the week containing it."
+        },
+        {
+          "name": "Desk planner",
+          "example": "Two adjoining buttons step the paper roll backward or forward."
+        }
+      ],
+      "question": "What stays pressed after you lift your finger?",
+      "states": [
+        "At rest",
+        "Tap the right side"
+      ],
+      "captions": [
+        [
+          "Day is selected. The page shows Monday.",
+          "Week stays selected, with Monday marked in the row."
+        ],
+        [
+          "Neither key is down. The roll reads Monday.",
+          "The roll advances to Tuesday. Both buttons spring back."
+        ]
+      ],
+      "observation": "The outline and the seam look much the same. In the calendar the two halves name modes that last. On the planner they give you two things to do.",
+      "implication": "If you glance back a minute later, the calendar’s control can still tell you which view you’re in. To find out what the planner did you have to look at the date.",
+      "keywords": [
+        "segment",
+        "toggle group",
+        "mode switch",
+        "tabs",
+        "joined controls",
+        "mutual exclusion",
+        "choice",
+        "button group"
+      ],
+      "slug": "segmented-control",
+      "url": "https://derekbreden.com/idioms/#segmented-control",
+      "preview": "https://derekbreden.com/idioms/segmented-control/preview.svg",
+      "changed": "https://derekbreden.com/idioms/segmented-control/changed.svg"
+    },
+    {
+      "term": "Selection highlight",
+      "definition": "A visible change to one choice that shows where you are in a list or map.",
+      "interfaces": [
+        {
+          "name": "Museum guide",
+          "example": "A band of color follows the current floor in a museum’s digital guide."
+        },
+        {
+          "name": "Elevator display",
+          "example": "A lamp above the doors lights the number of the floor the car has reached."
+        }
+      ],
+      "observation": "The guide moves a colored band from Fossils to Space. In the elevator a different numeral lights up. In both cases the other floors keep their places.",
+      "implication": "On the guide you can look at Space while you’re still downstairs. The elevator display tells you where your feet are. A highlight needs context to say which kind of “here” it means.",
+      "keywords": [
+        "current location",
+        "active row",
+        "selected state",
+        "navigation highlight",
+        "selection indicator",
+        "active destination",
+        "tinted background",
+        "you are here"
+      ],
+      "question": "Does a lit 3 mean you’re on the third floor?",
+      "states": [
+        "Floor 2",
+        "Floor 3"
+      ],
+      "captions": [
+        [
+          "Floor 2 is highlighted beside a fossil.",
+          "The guide previews Space on floor 3."
+        ],
+        [
+          "The elevator has reached 2.",
+          "The 3 lamp lights as the car reaches the top floor."
+        ]
+      ],
+      "slug": "selection-highlight",
+      "url": "https://derekbreden.com/idioms/#selection-highlight",
+      "preview": "https://derekbreden.com/idioms/selection-highlight/preview.svg",
+      "changed": "https://derekbreden.com/idioms/selection-highlight/changed.svg"
+    },
+    {
+      "term": "Share button",
+      "definition": "A control that opens ways to pass something on to someone else.",
+      "interfaces": [
+        {
+          "name": "Photo viewer",
+          "example": "Share prepares a copy of one photo for a message."
+        },
+        {
+          "name": "Shared album",
+          "example": "Share invites another person to the collection that holds the photo."
+        }
+      ],
+      "question": "Which Share button lets a friend add a photo?",
+      "states": [
+        "View the photo",
+        "Open Share"
+      ],
+      "captions": [
+        [
+          "A box with an upward arrow sits beside Poppies.jpg.",
+          "The message will carry a copy of Poppies.jpg."
+        ],
+        [
+          "The same arrow sits beside Garden album.",
+          "The invitation lets a friend add photos to the album."
+        ]
+      ],
+      "observation": "The same arrow leads to two different exchanges. A friend can keep the picture you send. A friend who joins the album can put a picture of their own beside it.",
+      "implication": "The titles give a first clue about what you’re sharing. The next step makes the difference explicit before you send a message or an invitation.",
+      "keywords": [
+        "share sheet",
+        "share icon",
+        "arrow",
+        "export",
+        "send a copy",
+        "invite",
+        "collaborate",
+        "sharing",
+        "toolbar"
+      ],
+      "slug": "share-button",
+      "url": "https://derekbreden.com/idioms/#share-button",
+      "preview": "https://derekbreden.com/idioms/share-button/preview.svg",
+      "changed": "https://derekbreden.com/idioms/share-button/changed.svg"
+    },
+    {
+      "term": "Sidebar toggle",
+      "definition": "A control that hides a side panel and brings it back.",
+      "interfaces": [
+        {
+          "name": "Trail map with a left sidebar",
+          "example": "The list of stops covers the west end of the route."
+        },
+        {
+          "name": "Trail map with a right sidebar",
+          "example": "The same list covers the east end."
+        }
+      ],
+      "question": "Once the list is gone, how can you tell which side it opens on?",
+      "states": [
+        "Show stops",
+        "Hide stops"
+      ],
+      "captions": [
+        [
+          "A left-hand button sits over the list.",
+          "The mill comes into view. The icon still has a strip on the left."
+        ],
+        [
+          "A right-hand button sits over the list.",
+          "The dock comes into view. The icon still has a strip on the right."
+        ]
+      ],
+      "observation": "Each button is a tiny plan of its window. The narrow strip in the icon and the position of the button both tell you which edge the list belongs to.",
+      "implication": "The button lives in the toolbar above the list. That leaves a way to reopen the list in exactly the spot you used to hide it.",
+      "keywords": [
+        "show sidebar",
+        "hide sidebar",
+        "panel toggle",
+        "split view",
+        "collapse",
+        "expand",
+        "left sidebar",
+        "right sidebar",
+        "mirror",
+        "toolbar"
+      ],
+      "slug": "sidebar-toggle",
+      "url": "https://derekbreden.com/idioms/#sidebar-toggle",
+      "preview": "https://derekbreden.com/idioms/sidebar-toggle/preview.svg",
+      "changed": "https://derekbreden.com/idioms/sidebar-toggle/changed.svg"
+    },
+    {
+      "term": "Single-choice checkmark",
+      "definition": "One tick that moves to the most recent choice in a group.",
+      "interfaces": [
+        {
+          "name": "Ice cream order",
+          "example": "A size menu beside a cone marks the portion you picked."
+        },
+        {
+          "name": "Book reader",
+          "example": "A check beside a type size marks how the book will appear."
+        }
+      ],
+      "observation": "Pick Large and the check leaves Small. In both menus the old choice stays available, even though it no longer applies.",
+      "implication": "One still picture of a tick beside Small could also show the first of several choices. Watch what happens to that tick when you pick a second size.",
+      "keywords": [
+        "check mark",
+        "tick",
+        "checkmark",
+        "radio group",
+        "single select",
+        "mutually exclusive",
+        "checked item",
+        "menu selection",
+        "exclusive choice"
+      ],
+      "question": "Where does the first check go when you choose Large?",
+      "states": [
+        "Small",
+        "Large"
+      ],
+      "captions": [
+        [
+          "Small has the check. The cone has one scoop.",
+          "Large has the only check. The cone has three scoops."
+        ],
+        [
+          "A check beside Small matches the small type.",
+          "The same passage grows. Only Large has a check."
+        ]
+      ],
+      "slug": "single-choice-checkmark",
+      "url": "https://derekbreden.com/idioms/#single-choice-checkmark",
+      "preview": "https://derekbreden.com/idioms/single-choice-checkmark/preview.svg",
+      "changed": "https://derekbreden.com/idioms/single-choice-checkmark/changed.svg"
+    },
+    {
+      "term": "Split view",
+      "definition": "One window divides its space between two views that stay visible together.",
+      "interfaces": [
+        {
+          "name": "Mail reader",
+          "example": "The message list sits beside the selected letter."
+        },
+        {
+          "name": "Parallel text",
+          "example": "A poem sits beside its translation."
+        }
+      ],
+      "question": "What would you lose by hiding the left side?",
+      "states": [
+        "Both panes",
+        "Right pane only"
+      ],
+      "captions": [
+        [
+          "The selected row tells you where this letter sits in the inbox.",
+          "Only the letter remains."
+        ],
+        [
+          "Each line of the translation faces the original.",
+          "The translation still reads as a poem. The line pairs are gone."
+        ]
+      ],
+      "observation": "In mail, the pane on the left acts as a way into the pane on the right. The poem gives equal space to two versions of the same thought.",
+      "implication": "Hide the list and you can still finish the letter. Hide the original and the reader who came to compare two words has lost the reason for opening the book.",
+      "keywords": [
+        "split pane",
+        "divider",
+        "master detail",
+        "source list",
+        "navigation",
+        "paired view",
+        "side by side"
+      ],
+      "slug": "split-view",
+      "url": "https://derekbreden.com/idioms/#split-view",
+      "preview": "https://derekbreden.com/idioms/split-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/split-view/changed.svg"
+    },
+    {
+      "term": "Status indicator",
+      "definition": "A small sign, often a colored dot with a label, that tells you what a system is doing right now.",
+      "interfaces": [
+        {
+          "name": "Studio console",
+          "example": "Two lamps have permanent labels for live and recorded programming."
+        },
+        {
+          "name": "Radio stream",
+          "example": "A dot below the station name changes color as the label switches between Live and Replay."
+        }
+      ],
+      "observation": "Both displays can tell you whether the host is live. The console lights a different lamp. The stream keeps its dot in one place and swaps the label.",
+      "implication": "Cover the dot on the stream and the words still tell you what’s playing. On the console you need to see which label has the light beside it.",
+      "keywords": [
+        "status light",
+        "dot",
+        "indicator light",
+        "LED",
+        "connection status",
+        "online",
+        "offline",
+        "on",
+        "off",
+        "availability",
+        "live",
+        "label"
+      ],
+      "question": "Can you tell if the show is live from the words alone?",
+      "states": [
+        "Live",
+        "Replay"
+      ],
+      "captions": [
+        [
+          "The lamp beside LIVE glows.",
+          "The lamp beside REPLAY glows."
+        ],
+        [
+          "A red dot sits beside Live.",
+          "A blue dot and the word Replay take its place."
+        ]
+      ],
+      "slug": "status-indicator",
+      "url": "https://derekbreden.com/idioms/#status-indicator",
+      "preview": "https://derekbreden.com/idioms/status-indicator/preview.svg",
+      "changed": "https://derekbreden.com/idioms/status-indicator/changed.svg"
+    },
+    {
+      "term": "Tabs",
+      "definition": "A row of labels that let you bring one of several sections to the front.",
+      "interfaces": [
+        {
+          "name": "Specimen file",
+          "example": "Paper dividers stick up behind the insect cards in a box."
+        },
+        {
+          "name": "Insect guide",
+          "example": "A strip of tabs sits above the specimen on screen."
+        }
+      ],
+      "question": "How can you reach Bees without putting Moths away first?",
+      "states": [
+        "Moths",
+        "Bees"
+      ],
+      "captions": [
+        [
+          "The Bees tab sticks up behind the moth card.",
+          "The moth card slips to the back. Its tab is still visible."
+        ],
+        [
+          "The Moths tab joins the card. Bees is beside it.",
+          "The bee takes the moth’s place under the same row of tabs."
+        ]
+      ],
+      "observation": "A paper tab reaches past the edge of the card in front of it. The guide keeps that useful bit of the file in view, even though it has no stack of paper to reach over.",
+      "implication": "Watch where Moths ends up when you choose Bees. Keeping its label in the same spot gives you a direct way back.",
+      "keywords": [
+        "tab bar",
+        "tab strip",
+        "tabbed interface",
+        "tabbed navigation",
+        "dividers",
+        "index cards",
+        "sections",
+        "tabs"
+      ],
+      "slug": "tabs",
+      "url": "https://derekbreden.com/idioms/#tabs",
+      "preview": "https://derekbreden.com/idioms/tabs/preview.svg",
+      "changed": "https://derekbreden.com/idioms/tabs/changed.svg"
+    },
+    {
+      "term": "Tabular figures",
+      "definition": "Digits that each take up the same width, so a 1 fits in exactly the space of an 8.",
+      "interfaces": [
+        {
+          "name": "Pool scoreboard",
+          "example": "A digital timer with one fixed slot for every character."
+        },
+        {
+          "name": "Meet results",
+          "example": "A printed table with proportional names and equal-width digits."
+        }
+      ],
+      "question": "Which characters stay put when the time changes?",
+      "states": [
+        "First lap",
+        "Second lap"
+      ],
+      "captions": [
+        [
+          "The scoreboard shows 11.88 seconds.",
+          "18.08 fits the same five slots."
+        ],
+        [
+          "Will’s 11.88 lines up with the other times.",
+          "Will’s 18.08 keeps the decimal point in place."
+        ]
+      ],
+      "observation": "On the board every character, even the decimal point, gets a full slot. The table gives the point less room and lets the I in Iris take less space than the W in Will. Only the digits need equal widths.",
+      "implication": "Use tabular figures to compare numbers down a column. A monospaced font goes further, keeping letters and punctuation aligned too, as in a column of part codes.",
+      "keywords": [
+        "monospaced numerals",
+        "monospaced type",
+        "fixed width",
+        "tabular numbers",
+        "tnum",
+        "aligned digits",
+        "columns",
+        "typography"
+      ],
+      "slug": "tabular-figures",
+      "url": "https://derekbreden.com/idioms/#tabular-figures",
+      "preview": "https://derekbreden.com/idioms/tabular-figures/preview.svg",
+      "changed": "https://derekbreden.com/idioms/tabular-figures/changed.svg"
+    },
+    {
+      "term": "Thumbnail grid",
+      "definition": "Rows and columns of small pictures let you scan a collection by sight.",
+      "interfaces": [
+        {
+          "name": "Photographer’s contact sheet",
+          "example": "Six film frames printed in exposure order, each with a number."
+        },
+        {
+          "name": "Photo picker",
+          "example": "The same six pictures in color, newest first."
+        }
+      ],
+      "question": "Can you find the lighthouse in both sets?",
+      "states": [
+        "All six",
+        "Mark the lighthouse"
+      ],
+      "captions": [
+        [
+          "Two strips of three black-and-white prints.",
+          "A grease pencil circles frame 05, bottom center."
+        ],
+        [
+          "Six color photos in reverse order.",
+          "A check marks the top center photo."
+        ]
+      ],
+      "observation": "Both grids give every picture the same 4∶3 frame. Even the slivers of space between pictures line up. Those gutters let your eye move straight down a column.",
+      "implication": "The lighthouse changes rows when the order reverses. The photographer can still ask for frame 05. In the picker, the check has to travel with the picture.",
+      "keywords": [
+        "gallery",
+        "catalog",
+        "tiles",
+        "image grid",
+        "gutter",
+        "aspect ratio",
+        "contact sheet",
+        "thumbnail",
+        "columns"
+      ],
+      "slug": "thumbnail-grid",
+      "url": "https://derekbreden.com/idioms/#thumbnail-grid",
+      "preview": "https://derekbreden.com/idioms/thumbnail-grid/preview.svg",
+      "changed": "https://derekbreden.com/idioms/thumbnail-grid/changed.svg"
+    },
+    {
+      "term": "Title bar",
+      "definition": "The strip at the top of a window that names what’s open.",
+      "interfaces": [
+        {
+          "name": "Drawing viewer",
+          "example": "The window takes its title from the current drawing tab."
+        },
+        {
+          "name": "Project viewer",
+          "example": "The window keeps the name of the boat project above its tabs."
+        }
+      ],
+      "question": "Which title tells you the name of this sheet?",
+      "states": [
+        "Hull",
+        "Rigging"
+      ],
+      "captions": [
+        [
+          "Hull appears on the tab and in the title bar.",
+          "Both labels change to Rigging."
+        ],
+        [
+          "Sea Lark appears above the Hull tab.",
+          "Sea Lark stays above the Rigging tab."
+        ]
+      ],
+      "observation": "The first title repeats the selected tab. The second tells you which boat the drawings belong to.",
+      "implication": "Imagine the windows stacked so only the title bars show. The first lets you pick Rigging out of a stack of drawings. The second lets you pick Sea Lark out of a fleet.",
+      "keywords": [
+        "window title",
+        "document title",
+        "active tab",
+        "project name",
+        "window frame",
+        "titlebar",
+        "chrome"
+      ],
+      "slug": "title-bar",
+      "url": "https://derekbreden.com/idioms/#title-bar",
+      "preview": "https://derekbreden.com/idioms/title-bar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/title-bar/changed.svg"
+    },
+    {
+      "term": "Toolbar",
+      "definition": "A strip of controls that puts several tools for a task within reach.",
+      "interfaces": [
+        {
+          "name": "Poster editor with a fixed toolbar",
+          "example": "The tools for each cutout stay across the top of the poster."
+        },
+        {
+          "name": "Poster editor with a floating toolbar",
+          "example": "The tools appear beside the cutout you select."
+        }
+      ],
+      "question": "When can you see how to make a second kite?",
+      "states": [
+        "Nothing selected",
+        "Select the kite"
+      ],
+      "captions": [
+        [
+          "The Duplicate button is dimmed at the top.",
+          "The tools become available in the same place."
+        ],
+        [
+          "The whole poster is in view.",
+          "Duplicate appears over the hills beside the kite."
+        ]
+      ],
+      "observation": "The fixed toolbar shows you can duplicate a cutout before you touch the kite. The floating one waits until you can actually use Duplicate, then puts the button near your selection.",
+      "implication": "Look at the hills. The floating tools borrow part of the picture while you work. The fixed tools reserve that space even when you have nothing selected.",
+      "keywords": [
+        "tool bar",
+        "commands",
+        "action bar",
+        "floating toolbar",
+        "contextual toolbar",
+        "fixed toolbar",
+        "selection",
+        "disabled"
+      ],
+      "slug": "toolbar",
+      "url": "https://derekbreden.com/idioms/#toolbar",
+      "preview": "https://derekbreden.com/idioms/toolbar/preview.svg",
+      "changed": "https://derekbreden.com/idioms/toolbar/changed.svg"
+    },
+    {
+      "term": "Trailing alignment",
+      "definition": "Items of different lengths line up at the end of the space set aside for them.",
+      "interfaces": [
+        {
+          "name": "Café menu",
+          "example": "Prices sit at the right edge of the menu."
+        },
+        {
+          "name": "Grocery list",
+          "example": "Quantities follow the names of the items."
+        }
+      ],
+      "question": "Which list is easier to scan for numbers?",
+      "states": [
+        "Short names",
+        "Longer names"
+      ],
+      "captions": [
+        [
+          "Prices share a right margin.",
+          "The prices stay put as the dishes get longer names."
+        ],
+        [
+          "Each quantity sits beside its item.",
+          "The numbers move to make room for longer labels."
+        ]
+      ],
+      "observation": "Run a finger down the menu. Each price ends under the one above it, even when one has an extra digit. The grocery list asks your eye to follow each word to its end.",
+      "implication": "A shared edge helps you compare numbers. Putting a quantity right beside a name makes it easier to take in the pair as you shop.",
+      "keywords": [
+        "right aligned",
+        "count",
+        "numbers",
+        "alignment",
+        "trailing edge",
+        "column",
+        "right justify",
+        "end alignment"
+      ],
+      "slug": "trailing-alignment",
+      "url": "https://derekbreden.com/idioms/#trailing-alignment",
+      "preview": "https://derekbreden.com/idioms/trailing-alignment/preview.svg",
+      "changed": "https://derekbreden.com/idioms/trailing-alignment/changed.svg"
+    },
+    {
+      "term": "Typographic hierarchy",
+      "definition": "Differences in size, weight and placement suggest a reading order.",
+      "interfaces": [
+        {
+          "name": "Concert poster",
+          "example": "The artist’s name is the biggest thing on the bill."
+        },
+        {
+          "name": "Box office ticket",
+          "example": "The seat number gets the strongest type on the ticket."
+        }
+      ],
+      "question": "What do you need to know at the door?",
+      "states": [
+        "Set the type",
+        "Equal sizes"
+      ],
+      "captions": [
+        [
+          "The artist gets top billing.",
+          "All three lines carry the same weight."
+        ],
+        [
+          "The seat stands out below the dotted line.",
+          "The seat loses its larger type."
+        ]
+      ],
+      "observation": "The same show has two reading orders. Across the street you want to know who’s playing. In the aisle you already know that, and the usher needs a seat number.",
+      "implication": "Give every line the same size and the layout still has a first line. On the ticket, the seat now has to compete with the show’s name.",
+      "keywords": [
+        "text hierarchy",
+        "type size",
+        "weight",
+        "bold",
+        "headings",
+        "font",
+        "title",
+        "hierarchy",
+        "label"
+      ],
+      "slug": "typographic-hierarchy",
+      "url": "https://derekbreden.com/idioms/#typographic-hierarchy",
+      "preview": "https://derekbreden.com/idioms/typographic-hierarchy/preview.svg",
+      "changed": "https://derekbreden.com/idioms/typographic-hierarchy/changed.svg"
+    },
+    {
+      "term": "Visual metaphor",
+      "definition": "A familiar object lends its shape and some of its meaning to a different tool.",
+      "interfaces": [
+        {
+          "name": "Filing drawer",
+          "example": "A paper folder goes from the front of the drawer to the back."
+        },
+        {
+          "name": "Project browser",
+          "example": "A folder icon represents a group of files that can move together."
+        }
+      ],
+      "question": "What goes with the folder when you move it?",
+      "states": [
+        "At the front",
+        "Move to the back"
+      ],
+      "captions": [
+        [
+          "A tab marked Maps sticks out of the first folder.",
+          "The folder moves behind Letters. The maps go with it."
+        ],
+        [
+          "The Maps folder shows two files.",
+          "The same two files travel with the Maps folder to the bottom."
+        ]
+      ],
+      "observation": "The projecting tab is enough to make a rectangle look like a folder. That small detail brings a much bigger expectation with it. Move the container and its contents come along.",
+      "implication": "The analogy has limits. A paper folder gets thicker as you add maps. A digital folder can stay the same size, so a count has to tell you how much is inside.",
+      "keywords": [
+        "folder",
+        "iconography",
+        "physical analogy",
+        "real world",
+        "skeuomorphism",
+        "filing",
+        "desktop metaphor"
+      ],
+      "slug": "visual-metaphor",
+      "url": "https://derekbreden.com/idioms/#visual-metaphor",
+      "preview": "https://derekbreden.com/idioms/visual-metaphor/preview.svg",
+      "changed": "https://derekbreden.com/idioms/visual-metaphor/changed.svg"
+    },
+    {
+      "term": "Window chrome",
+      "definition": "The frame and controls around the material you’re working with.",
+      "interfaces": [
+        {
+          "name": "Photo editor",
+          "example": "A permanent tool strip takes up space beside the photograph."
+        },
+        {
+          "name": "Slideshow",
+          "example": "Controls float directly over the photograph."
+        }
+      ],
+      "question": "Which controls are covering the picture?",
+      "states": [
+        "Show controls",
+        "Hide controls"
+      ],
+      "captions": [
+        [
+          "The whole photograph fits next to the tools.",
+          "The photograph can grow into the space the tools leave."
+        ],
+        [
+          "The arrows sit on top of the photograph.",
+          "The photograph stays the same size as the arrows disappear."
+        ]
+      ],
+      "observation": "Both windows give you tools inside their edges. In one, the frame sets the size of the picture. In the other, the frame sits in front of it.",
+      "implication": "Watch the boat when the tools disappear. It gets larger in the editor. In the slideshow you get a clearer view of the same boat.",
+      "keywords": [
+        "chrome",
+        "frame",
+        "content area",
+        "interface",
+        "toolbar",
+        "overlay controls",
+        "immersive",
+        "viewport"
+      ],
+      "slug": "window-chrome",
+      "url": "https://derekbreden.com/idioms/#window-chrome",
+      "preview": "https://derekbreden.com/idioms/window-chrome/preview.svg",
+      "changed": "https://derekbreden.com/idioms/window-chrome/changed.svg"
+    },
+    {
+      "term": "Window controls",
+      "definition": "Buttons on a window’s frame for closing, minimizing or resizing the window.",
+      "interfaces": [
+        {
+          "name": "Photo viewer with traffic lights",
+          "example": "Three colored dots sit at the top left of the photo."
+        },
+        {
+          "name": "Photo viewer with symbols",
+          "example": "A dash, a square and a cross sit at the top right."
+        }
+      ],
+      "question": "Which button minimizes the photo?",
+      "states": [
+        "At rest",
+        "Point to Minimize"
+      ],
+      "captions": [
+        [
+          "The middle light is yellow.",
+          "A dash appears inside the yellow light."
+        ],
+        [
+          "The leftmost button carries a dash.",
+          "The button lights up. Its dash stays in place."
+        ]
+      ],
+      "observation": "Both viewers use a dash for Minimize. The traffic lights reveal it when the pointer reaches the group. Until then, you have color and position to go by.",
+      "implication": "Knowing the symbol helps you move between these two viewers. Knowing only that Minimize sits in the middle would lead you to the square in the second viewer.",
+      "keywords": [
+        "traffic lights",
+        "title bar",
+        "window buttons",
+        "close",
+        "minimize",
+        "maximize",
+        "resize",
+        "hover",
+        "full screen"
+      ],
+      "slug": "window-controls",
+      "url": "https://derekbreden.com/idioms/#window-controls",
+      "preview": "https://derekbreden.com/idioms/window-controls/preview.svg",
+      "changed": "https://derekbreden.com/idioms/window-controls/changed.svg"
+    },
+    {
+      "term": "Workspace switcher",
+      "definition": "A control that takes you between separate sets of people, tools and work in the same app.",
+      "interfaces": [
+        {
+          "name": "Band chat",
+          "example": "A menu beside the band name switches between two bands you play in."
+        },
+        {
+          "name": "Stage planner",
+          "example": "Two band emblems stay in a narrow strip beside the stage plan."
+        }
+      ],
+      "observation": "In chat, the band name shares a button with two little arrows. In the planner you can see both bands all the time. Switch bands and you get a different conversation and a different stage plan.",
+      "implication": "Look at the band name before you send the rehearsal time. The same message box can reach two different groups.",
+      "keywords": [
+        "team switcher",
+        "workspace menu",
+        "account picker",
+        "organization",
+        "tenant",
+        "paired chevrons",
+        "up down arrows",
+        "context switch"
+      ],
+      "question": "Who will hear about the next rehearsal?",
+      "states": [
+        "Suns",
+        "Moons"
+      ],
+      "captions": [
+        [
+          "Suns chat shows Ira and Bo planning a rehearsal.",
+          "Moons chat shows Luz and Kit planning a different one."
+        ],
+        [
+          "The sun emblem opens a plan for Ira and Bo.",
+          "The moon emblem opens a plan for Luz and Kit."
+        ]
+      ],
+      "slug": "workspace-switcher",
+      "url": "https://derekbreden.com/idioms/#workspace-switcher",
+      "preview": "https://derekbreden.com/idioms/workspace-switcher/preview.svg",
+      "changed": "https://derekbreden.com/idioms/workspace-switcher/changed.svg"
     }
   ]
 }

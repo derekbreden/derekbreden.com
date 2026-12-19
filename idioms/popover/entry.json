@@ -1,0 +1,41 @@
+{
+  "term": "Popover",
+  "definition": "A temporary panel appears beside the control or object it belongs to.",
+  "interfaces": [
+    {
+      "name": "Audio mixer",
+      "example": "An up arrow in a bottom strip opens a panel for the current output."
+    },
+    {
+      "name": "Transit map",
+      "example": "Choosing a stop opens a departure panel above its pin."
+    }
+  ],
+  "question": "What tells you which thing the panel belongs to?",
+  "states": [
+    "At rest",
+    "Open panels"
+  ],
+  "captions": [
+    [
+      "A small arrow points up beside Speakers.",
+      "A volume control points back to the speaker button."
+    ],
+    [
+      "The map shows two nearby stops.",
+      "The point of the departure panel lands on the lower stop."
+    ]
+  ],
+  "observation": "The mixer has room above the button. Its arrow can point there even before the panel opens. The map uses the point on the panel itself to tell two nearby stops apart.",
+  "implication": "Cover the little point on the map. The times still look right, but it’s much harder to tell where to wait.",
+  "keywords": [
+    "popover trigger",
+    "up chevron",
+    "callout",
+    "anchor",
+    "pop-up",
+    "status",
+    "overlay",
+    "floating panel"
+  ]
+}

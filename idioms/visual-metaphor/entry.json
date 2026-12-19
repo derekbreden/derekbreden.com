@@ -1,0 +1,40 @@
+{
+  "term": "Visual metaphor",
+  "definition": "A familiar object lends its shape and some of its meaning to a different tool.",
+  "interfaces": [
+    {
+      "name": "Filing drawer",
+      "example": "A paper folder goes from the front of the drawer to the back."
+    },
+    {
+      "name": "Project browser",
+      "example": "A folder icon represents a group of files that can move together."
+    }
+  ],
+  "question": "What goes with the folder when you move it?",
+  "states": [
+    "At the front",
+    "Move to the back"
+  ],
+  "captions": [
+    [
+      "A tab marked Maps sticks out of the first folder.",
+      "The folder moves behind Letters. The maps go with it."
+    ],
+    [
+      "The Maps folder shows two files.",
+      "The same two files travel with the Maps folder to the bottom."
+    ]
+  ],
+  "observation": "The projecting tab is enough to make a rectangle look like a folder. That small detail brings a much bigger expectation with it. Move the container and its contents come along.",
+  "implication": "The analogy has limits. A paper folder gets thicker as you add maps. A digital folder can stay the same size, so a count has to tell you how much is inside.",
+  "keywords": [
+    "folder",
+    "iconography",
+    "physical analogy",
+    "real world",
+    "skeuomorphism",
+    "filing",
+    "desktop metaphor"
+  ]
+}

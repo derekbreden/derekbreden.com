@@ -1,0 +1,17 @@
+{
+  "term": "Icon-only button",
+  "definition": "A button that shows a picture or symbol without a visible text label.",
+  "interfaces": [
+    {"name": "Cinema listings", "example": "A single star sits beside the film title."},
+    {"name": "Film review form", "example": "Five stars sit in a row below the same title."}
+  ],
+  "question": "What would clicking the first star do?",
+  "states": ["At rest", "Point to the star"],
+  "captions": [
+    ["One outlined star sits beside Night Ride.", "A tooltip reads “Save for later”."],
+    ["Five outlined stars sit below Night Ride.", "The first star’s tooltip reads “Give one star”."]
+  ],
+  "observation": "You can recognize a star without knowing what its button does. Four more stars turn a possible bookmark into the low end of a rating scale.",
+  "implication": "Here a tooltip settles the question before a click. A visible label on the lone star would also help someone tapping the listing without a pointer.",
+  "keywords": ["icon button", "symbol", "unlabeled button", "glyph", "tooltip", "hover", "favorite", "star", "rating"]
+}

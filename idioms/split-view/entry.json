@@ -1,0 +1,40 @@
+{
+  "term": "Split view",
+  "definition": "One window divides its space between two views that stay visible together.",
+  "interfaces": [
+    {
+      "name": "Mail reader",
+      "example": "The message list sits beside the selected letter."
+    },
+    {
+      "name": "Parallel text",
+      "example": "A poem sits beside its translation."
+    }
+  ],
+  "question": "What would you lose by hiding the left side?",
+  "states": [
+    "Both panes",
+    "Right pane only"
+  ],
+  "captions": [
+    [
+      "The selected row tells you where this letter sits in the inbox.",
+      "Only the letter remains."
+    ],
+    [
+      "Each line of the translation faces the original.",
+      "The translation still reads as a poem. The line pairs are gone."
+    ]
+  ],
+  "observation": "In mail, the pane on the left acts as a way into the pane on the right. The poem gives equal space to two versions of the same thought.",
+  "implication": "Hide the list and you can still finish the letter. Hide the original and the reader who came to compare two words has lost the reason for opening the book.",
+  "keywords": [
+    "split pane",
+    "divider",
+    "master detail",
+    "source list",
+    "navigation",
+    "paired view",
+    "side by side"
+  ]
+}

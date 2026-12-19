@@ -1,0 +1,40 @@
+{
+  "term": "Outline icon",
+  "definition": "A symbol drawn with strokes around a shape, leaving the interior open.",
+  "interfaces": [
+    {
+      "name": "Saved places",
+      "example": "A bookmark fills in when you save a place."
+    },
+    {
+      "name": "Walking map",
+      "example": "A solid marker and an outline both identify kinds of landmarks."
+    }
+  ],
+  "question": "Does a filled shape always mean selected?",
+  "states": [
+    "Before saving",
+    "Save the café"
+  ],
+  "captions": [
+    [
+      "The café’s bookmark is an outline.",
+      "The bookmark fills in."
+    ],
+    [
+      "A solid cup marks the café. An outlined arch marks a monument.",
+      "The cup keeps its shape. A ring marks the saved location."
+    ]
+  ],
+  "observation": "The bookmark gets two meanings out of one silhouette. On the map the inside of the cup is already doing a job, helping you tell the café from the monument.",
+  "implication": "Try reading a filled icon by itself. A nearby outline of the same shape makes a change of state much easier to recognize.",
+  "keywords": [
+    "line icon",
+    "stroke",
+    "filled icon",
+    "icon style",
+    "status",
+    "symbol",
+    "glyph"
+  ]
+}

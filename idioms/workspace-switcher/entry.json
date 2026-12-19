@@ -1,0 +1,17 @@
+{
+  "term": "Workspace switcher",
+  "definition": "A control that takes you between separate sets of people, tools and work in the same app.",
+  "interfaces": [
+    {"name": "Band chat", "example": "A menu beside the band name switches between two bands you play in."},
+    {"name": "Stage planner", "example": "Two band emblems stay in a narrow strip beside the stage plan."}
+  ],
+  "observation": "In chat, the band name shares a button with two little arrows. In the planner you can see both bands all the time. Switch bands and you get a different conversation and a different stage plan.",
+  "implication": "Look at the band name before you send the rehearsal time. The same message box can reach two different groups.",
+  "keywords": ["team switcher", "workspace menu", "account picker", "organization", "tenant", "paired chevrons", "up down arrows", "context switch"],
+  "question": "Who will hear about the next rehearsal?",
+  "states": ["Suns", "Moons"],
+  "captions": [
+    ["Suns chat shows Ira and Bo planning a rehearsal.", "Moons chat shows Luz and Kit planning a different one."],
+    ["The sun emblem opens a plan for Ira and Bo.", "The moon emblem opens a plan for Luz and Kit."]
+  ]
+}

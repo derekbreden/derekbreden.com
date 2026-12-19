@@ -1,0 +1,17 @@
+{
+  "term": "Axonometric view",
+  "definition": "An angled drawing shows several faces of an object at once. Parallel edges stay parallel as they recede.",
+  "interfaces": [
+    {"name": "Assembly sheet", "example": "A flat-pack bench with a solid panel at each end."},
+    {"name": "Furniture planner", "example": "A preview of a bench with four separate legs."}
+  ],
+  "question": "Can you tell the two bases apart from the front?",
+  "states": ["Angled view", "Front view"],
+  "captions": [
+    ["Two broad panels support a slatted seat.", "Seen edge-on, each panel looks like a narrow post."],
+    ["Four legs support a slatted seat.", "The two back legs hide behind the front pair."]
+  ],
+  "observation": "Both benches have the same front outline. The angled drawings reveal how far back each support goes. You can follow each slat from end to end without the far end shrinking.",
+  "implication": "These examples use an isometric view, with equal scale along all three axes. Keep the angle and lighting consistent across previews and a dark side face means the same thing from one object to the next.",
+  "keywords": ["3D", "model", "render", "object preview", "thumbnail", "isometric", "axonometric projection", "CAD", "camera angle", "orthographic"]
+}

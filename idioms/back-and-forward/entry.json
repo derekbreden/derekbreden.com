@@ -1,0 +1,17 @@
+{
+  "term": "Back and forward",
+  "definition": "Paired controls that retrace the places you visited and let you return along that path.",
+  "interfaces": [
+    {"name": "Recipe browser", "example": "Back and Forward follow your visits through a collection of recipes."},
+    {"name": "Cookbook reader", "example": "Previous and Next follow the printed page numbers."}
+  ],
+  "question": "You jumped from page 9 to 14. Where does the left arrow go?",
+  "states": ["Page 14", "One step left"],
+  "captions": [
+    ["At page 14, only Back is available.", "Back returns to rolls on page 9. Forward is ready."],
+    ["At page 14, both arrows are available.", "Previous lands on cake on page 13."]
+  ],
+  "observation": "Both left arrows start at the same pie. One takes you back to the rolls you just saw. The other turns a page to a cake you skipped.",
+  "implication": "The arrow pointing right offers a clue. On your first visit to the pie there’s no history ahead of you, even though the book has plenty of pages left.",
+  "keywords": ["back button", "forward button", "arrows", "chevrons", "navigation history", "previous", "next", "pagination"]
+}

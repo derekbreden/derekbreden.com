@@ -1,0 +1,17 @@
+{
+  "term": "Share button",
+  "definition": "A control that opens ways to pass something on to someone else.",
+  "interfaces": [
+    {"name": "Photo viewer", "example": "Share prepares a copy of one photo for a message."},
+    {"name": "Shared album", "example": "Share invites another person to the collection that holds the photo."}
+  ],
+  "question": "Which Share button lets a friend add a photo?",
+  "states": ["View the photo", "Open Share"],
+  "captions": [
+    ["A box with an upward arrow sits beside Poppies.jpg.", "The message will carry a copy of Poppies.jpg."],
+    ["The same arrow sits beside Garden album.", "The invitation lets a friend add photos to the album."]
+  ],
+  "observation": "The same arrow leads to two different exchanges. A friend can keep the picture you send. A friend who joins the album can put a picture of their own beside it.",
+  "implication": "The titles give a first clue about what you’re sharing. The next step makes the difference explicit before you send a message or an invitation.",
+  "keywords": ["share sheet", "share icon", "arrow", "export", "send a copy", "invite", "collaborate", "sharing", "toolbar"]
+}

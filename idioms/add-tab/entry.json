@@ -1,0 +1,17 @@
+{
+  "term": "Add tab",
+  "definition": "A button on a tab strip, often a plus sign, that opens another tab.",
+  "interfaces": [
+    {"name": "Workbook with a trailing plus", "example": "The plus sits against the last sheet tab."},
+    {"name": "Workbook with a fixed plus", "example": "The plus sits at the far end of the strip."}
+  ],
+  "question": "After you add March, can you click the same spot to add April?",
+  "states": ["Two sheets", "Add March"],
+  "captions": [
+    ["The plus follows Feb.", "Mar occupies the old spot. The plus moves right."],
+    ["The plus waits at the right edge.", "Mar appears after Feb. The plus stays put."]
+  ],
+  "observation": "When the plus travels with the tabs, its position tells you where the next sheet will appear. A single glance takes in the last sheet and the button.",
+  "implication": "The fixed plus leaves a gap after the tabs. In return, you can add several sheets in a row without moving the pointer.",
+  "keywords": ["new tab", "plus button", "plus sign", "add sheet", "tab strip", "adjacent", "fixed position", "create"]
+}

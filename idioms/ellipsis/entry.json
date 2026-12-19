@@ -1,0 +1,40 @@
+{
+  "term": "Ellipsis",
+  "definition": "Three dots that stand for something left out or a step still to come.",
+  "interfaces": [
+    {
+      "name": "Print menu",
+      "example": "Print… leads to a choice of printer and copies."
+    },
+    {
+      "name": "Print queue",
+      "example": "A long job name ends in dots where the column runs out."
+    }
+  ],
+  "question": "What do the dots leave out?",
+  "states": [
+    "At a glance",
+    "Reveal the rest"
+  ],
+  "captions": [
+    [
+      "Print… appears below Save.",
+      "The next step asks how many copies to print."
+    ],
+    [
+      "The job name stops after “Field notes”.",
+      "The wider label reveals which edition is waiting."
+    ]
+  ],
+  "observation": "In the menu the missing piece is a decision. In the queue it’s part of a name. The same three dots invite two different questions.",
+  "implication": "Widen the queue and its dots disappear. Widen the menu and the dots still belong there, because printing still needs an answer.",
+  "keywords": [
+    "three dots",
+    "more",
+    "dialog",
+    "truncation",
+    "overflow",
+    "command",
+    "action label"
+  ]
+}

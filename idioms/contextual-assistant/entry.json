@@ -1,0 +1,17 @@
+{
+  "term": "Contextual assistant",
+  "definition": "A helper that uses what you have open or selected to understand a question.",
+  "interfaces": [
+    {"name": "Gallery guide", "example": "A visitor enters the number next to a work of art and asks the guide about it."},
+    {"name": "Music player", "example": "A listener asks a question about the current track without typing its title."}
+  ],
+  "observation": "“Who made this?” works in both places. In the gallery, the number you entered identifies the painting. In the player, the current track supplies the missing title.",
+  "implication": "If the song changes while you’re typing, the title in the answer tells you which recording the assistant identified.",
+  "keywords": ["ask your agent", "AI", "help", "chat", "conversation", "contextual help", "assistant", "copilot", "selection", "current item", "context"],
+  "question": "Where does “this” point in each question?",
+  "states": ["First work", "Next work"],
+  "captions": [
+    ["The guide names Emmy Park for exhibit 7.", "The same question about exhibit 8 gets a new name, Leo Bell."],
+    ["The player credits Ida Moss for Drift.", "The answer now credits Val West for Bloom."]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "term": "Thumbnail grid",
+  "definition": "Rows and columns of small pictures let you scan a collection by sight.",
+  "interfaces": [
+    {"name": "Photographer’s contact sheet", "example": "Six film frames printed in exposure order, each with a number."},
+    {"name": "Photo picker", "example": "The same six pictures in color, newest first."}
+  ],
+  "question": "Can you find the lighthouse in both sets?",
+  "states": ["All six", "Mark the lighthouse"],
+  "captions": [
+    ["Two strips of three black-and-white prints.", "A grease pencil circles frame 05, bottom center."],
+    ["Six color photos in reverse order.", "A check marks the top center photo."]
+  ],
+  "observation": "Both grids give every picture the same 4∶3 frame. Even the slivers of space between pictures line up. Those gutters let your eye move straight down a column.",
+  "implication": "The lighthouse changes rows when the order reverses. The photographer can still ask for frame 05. In the picker, the check has to travel with the picture.",
+  "keywords": ["gallery", "catalog", "tiles", "image grid", "gutter", "aspect ratio", "contact sheet", "thumbnail", "columns"]
+}

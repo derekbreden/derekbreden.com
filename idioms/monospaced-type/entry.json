@@ -1,0 +1,41 @@
+{
+  "term": "Monospaced type",
+  "definition": "Every letter, digit and punctuation mark takes the same amount of horizontal space.",
+  "interfaces": [
+    {
+      "name": "Inventory terminal",
+      "example": "A fixed-width display gives each character in a part number one cell."
+    },
+    {
+      "name": "Parts list",
+      "example": "The names and codes use the same proportional typeface."
+    }
+  ],
+  "question": "Where does the second half of each code begin?",
+  "states": [
+    "Compare codes",
+    "Mark the hyphens"
+  ],
+  "captions": [
+    [
+      "The codes line up character by character.",
+      "The three hyphens sit in one column."
+    ],
+    [
+      "The names and codes take as much room as the letters need.",
+      "Three letters can push the hyphen to three different places."
+    ]
+  ],
+  "observation": "Read down the first three letters. III takes exactly as much room as WWW on the terminal. In the list, the three I’s together are barely wider than a single W.",
+  "implication": "If the position of a letter tells you something, an invisible grid can help you read a whole column of codes. For a list of names, that grid can use up room you need for longer words.",
+  "keywords": [
+    "fixed width",
+    "monospace",
+    "part number",
+    "code",
+    "SKU",
+    "identifier",
+    "tabular figures",
+    "typography"
+  ]
+}

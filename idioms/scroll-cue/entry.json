@@ -1,0 +1,17 @@
+{
+  "term": "Scroll cue",
+  "definition": "Part of the next item peeks in at the edge of a view, hinting that there’s more in that direction.",
+  "interfaces": [
+    {"name": "Produce list", "example": "The top of a third row appears at the bottom of a grocery list."},
+    {"name": "Fruit picker", "example": "A slice of a third tile appears at the right edge of a horizontal strip."}
+  ],
+  "question": "What comes after the lemon? Which way would you scroll?",
+  "states": ["At the start", "One item farther"],
+  "captions": [
+    ["A red fruit peeks up from below the lemon.", "Scrolling down reveals the apple and the top of a lime."],
+    ["A red fruit appears at the right edge.", "Scrolling right reveals the apple and part of a lime."]
+  ],
+  "observation": "Two whole items establish the pattern. A cut-off third one breaks it in the direction you can travel. Even without a scrollbar, you can predict where the rest of the apple is.",
+  "implication": "A sliver of blank margin is easy to miss. Show enough of the next item to recognize it as another choice.",
+  "keywords": ["partial item", "peek", "clipping", "cut off", "scroll hint", "carousel", "overflow", "continuation", "discovery", "below the fold"]
+}

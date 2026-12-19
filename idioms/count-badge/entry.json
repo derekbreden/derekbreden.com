@@ -1,0 +1,17 @@
+{
+  "term": "Count badge",
+  "definition": "A small number attached to a destination that tells you how much is waiting there.",
+  "interfaces": [
+    {"name": "Reading queue", "example": "A red count beside New tracks the essays you have yet to open."},
+    {"name": "Seed shop", "example": "A count above a shopping basket tracks the seed packets in it."}
+  ],
+  "observation": "Both badges start at three. Open one essay and its dot disappears, bringing the count to two. Open the details for one seed packet and all three packets still count.",
+  "implication": "To get the basket down to two, you have to take something out. The essays can all stay in the reading list as the count falls to zero.",
+  "keywords": ["counter", "unread", "notification badge", "sidebar count", "quantity", "tally", "trailing number", "cart", "inventory"],
+  "question": "Does looking make the number go down?",
+  "states": ["Before", "Open one item"],
+  "captions": [
+    ["Three essays have a dot. New shows 3.", "One essay opens. Two dots and a count of 2 remain."],
+    ["Three seed packets sit under a basket marked 3.", "The poppy packet shows 50 seeds. The basket still shows 3."]
+  ]
+}

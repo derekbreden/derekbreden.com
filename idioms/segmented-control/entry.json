@@ -1,0 +1,41 @@
+{
+  "term": "Segmented control",
+  "definition": "A strip of joined choices lets you select one setting and see the alternatives alongside it.",
+  "interfaces": [
+    {
+      "name": "Calendar",
+      "example": "A single strip switches between a day and the week containing it."
+    },
+    {
+      "name": "Desk planner",
+      "example": "Two adjoining buttons step the paper roll backward or forward."
+    }
+  ],
+  "question": "What stays pressed after you lift your finger?",
+  "states": [
+    "At rest",
+    "Tap the right side"
+  ],
+  "captions": [
+    [
+      "Day is selected. The page shows Monday.",
+      "Week stays selected, with Monday marked in the row."
+    ],
+    [
+      "Neither key is down. The roll reads Monday.",
+      "The roll advances to Tuesday. Both buttons spring back."
+    ]
+  ],
+  "observation": "The outline and the seam look much the same. In the calendar the two halves name modes that last. On the planner they give you two things to do.",
+  "implication": "If you glance back a minute later, the calendar’s control can still tell you which view you’re in. To find out what the planner did you have to look at the date.",
+  "keywords": [
+    "segment",
+    "toggle group",
+    "mode switch",
+    "tabs",
+    "joined controls",
+    "mutual exclusion",
+    "choice",
+    "button group"
+  ]
+}

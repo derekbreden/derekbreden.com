@@ -1,0 +1,41 @@
+{
+  "term": "Secondary text",
+  "definition": "Supporting details use quieter type so you can read the main label first.",
+  "interfaces": [
+    {
+      "name": "Library search",
+      "example": "A lighter line identifies the edition of each book."
+    },
+    {
+      "name": "Playback menu",
+      "example": "A lighter command is unavailable until headphones connect."
+    }
+  ],
+  "question": "Does gray mean you can’t use it?",
+  "states": [
+    "Before choosing",
+    "Choose the second"
+  ],
+  "captions": [
+    [
+      "Two books have the same title and different dates.",
+      "The 2019 edition is selected, gray date and all."
+    ],
+    [
+      "The speaker is active. The headphones are offline.",
+      "The speaker stays active and a connection prompt appears."
+    ]
+  ],
+  "observation": "In the catalog, the quieter line is the only way to tell the editions apart. In the audio menu, gray belongs to an unavailable choice. The shade alone can’t tell you what a tap will do.",
+  "implication": "Look at where the gray lives. Text under a title reads as more information about it. A dimmed row among other choices needs a reason like “Offline.”",
+  "keywords": [
+    "muted",
+    "gray",
+    "grey",
+    "metadata",
+    "subtitle",
+    "dimmed",
+    "disabled",
+    "secondary label"
+  ]
+}

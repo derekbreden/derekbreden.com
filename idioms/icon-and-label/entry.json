@@ -1,0 +1,17 @@
+{
+  "term": "Icon and label",
+  "definition": "A picture paired with a word or phrase that spells out what the picture means here.",
+  "interfaces": [
+    {"name": "Mail reader", "example": "A bent arrow below a note starts a reply."},
+    {"name": "Sketchpad", "example": "The same arrow below a drawing undoes the last stroke."}
+  ],
+  "observation": "The arrow points back in both places. In mail, back means toward the sender. On the sketchpad, back means one step earlier.",
+  "implication": "Hide the words. How much of the meaning comes from the arrow, and how much comes from the letter or the drawing above it?",
+  "keywords": ["labeled icon", "text label", "glyph", "pictogram", "text and symbol", "action label", "icon button", "ambiguity"],
+  "question": "What does the bent arrow do?",
+  "states": ["With words", "Icons alone"],
+  "captions": [
+    ["The arrow under a note says Reply.", "The arrow sits below the note without a label."],
+    ["The arrow under a sailboat sketch says Undo.", "The drawing has the same bare arrow as the note."]
+  ]
+}

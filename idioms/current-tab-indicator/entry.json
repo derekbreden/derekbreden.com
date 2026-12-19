@@ -1,0 +1,17 @@
+{
+  "term": "Current tab indicator",
+  "definition": "A mark on a tab that tells you which section is on display.",
+  "interfaces": [
+    {"name": "Schedule that waits for Enter", "example": "An underline marks the day on display. A dotted outline marks the tab ready for a keypress."},
+    {"name": "Schedule that switches immediately", "example": "A gold background marks the day on display. It travels with the dotted outline."}
+  ],
+  "question": "When the outline reaches Sunday, are you still reading Saturday?",
+  "states": ["Start on Saturday", "Press Right Arrow"],
+  "captions": [
+    ["Saturday has both an underline and an outline.", "Sunday has the outline, but Saturday keeps the underline and the night market."],
+    ["Saturday is gold and outlined.", "Sunday turns gold. The kite show replaces the night market."]
+  ],
+  "observation": "The dotted outline tells you where the keyboard is pointing. In the first schedule you can move it ahead to Sunday and still read Saturday’s hours. The underline waits for Enter.",
+  "implication": "The second schedule lets you flip through the days with one key. The first lets you cross a row of tabs without opening every one along the way.",
+  "keywords": ["active tab", "selected tab", "selection indicator", "current tab", "underline", "highlight", "keyboard focus", "manual activation", "automatic activation", "tab bar"]
+}

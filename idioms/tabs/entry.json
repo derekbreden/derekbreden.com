@@ -1,0 +1,17 @@
+{
+  "term": "Tabs",
+  "definition": "A row of labels that let you bring one of several sections to the front.",
+  "interfaces": [
+    {"name": "Specimen file", "example": "Paper dividers stick up behind the insect cards in a box."},
+    {"name": "Insect guide", "example": "A strip of tabs sits above the specimen on screen."}
+  ],
+  "question": "How can you reach Bees without putting Moths away first?",
+  "states": ["Moths", "Bees"],
+  "captions": [
+    ["The Bees tab sticks up behind the moth card.", "The moth card slips to the back. Its tab is still visible."],
+    ["The Moths tab joins the card. Bees is beside it.", "The bee takes the moth’s place under the same row of tabs."]
+  ],
+  "observation": "A paper tab reaches past the edge of the card in front of it. The guide keeps that useful bit of the file in view, even though it has no stack of paper to reach over.",
+  "implication": "Watch where Moths ends up when you choose Bees. Keeping its label in the same spot gives you a direct way back.",
+  "keywords": ["tab bar", "tab strip", "tabbed interface", "tabbed navigation", "dividers", "index cards", "sections", "tabs"]
+}

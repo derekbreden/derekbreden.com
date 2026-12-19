@@ -1,0 +1,41 @@
+{
+  "term": "Number formatting",
+  "definition": "Separators and padding help you tell what a string of digits represents.",
+  "interfaces": [
+    {
+      "name": "Warehouse counter",
+      "example": "The stockroom reports how many crates it holds."
+    },
+    {
+      "name": "Crate label",
+      "example": "The printer gives each crate a four-digit serial number."
+    }
+  ],
+  "question": "What happens when one more crate arrives?",
+  "states": [
+    "999 crates",
+    "Add one"
+  ],
+  "captions": [
+    [
+      "The count starts at 999.",
+      "A comma separates the thousands in 1,000."
+    ],
+    [
+      "The last crate carries the code 0999.",
+      "Its neighbor carries 1000, still four characters long."
+    ]
+  ],
+  "observation": "The counter gives a quantity. The label gives an identity. When the number rolls over, the counter gains two characters and the label gains none.",
+  "implication": "Give the count room to grow. Keep the leading zero when copying a code, or the person looking for 0999 may never find it.",
+  "keywords": [
+    "thousands separator",
+    "comma",
+    "grouping",
+    "leading zero",
+    "zero padding",
+    "fixed width",
+    "serial",
+    "count"
+  ]
+}

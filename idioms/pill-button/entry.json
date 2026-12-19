@@ -1,0 +1,40 @@
+{
+  "term": "Pill button",
+  "definition": "A button with semicircular ends that keep their shape as its label grows.",
+  "interfaces": [
+    {
+      "name": "Audio player",
+      "example": "A long play button can fit a track’s title."
+    },
+    {
+      "name": "Media remote",
+      "example": "The play key has a fixed circular face."
+    }
+  ],
+  "question": "Where can you put the song title?",
+  "states": [
+    "Play",
+    "Play the song"
+  ],
+  "captions": [
+    [
+      "Play has a straight middle between rounded ends.",
+      "The middle grows to fit “Play North Wind”."
+    ],
+    [
+      "The triangle fills a round key.",
+      "The title appears in the remote’s display. The key stays round."
+    ]
+  ],
+  "observation": "Shrink the straight part of a pill to zero and you have a circle. Keep its height and stretch only the middle and you have room for words.",
+  "implication": "The remote can put context on a separate display. When several songs each have a Play button, keeping the title with the action helps you see which song you’ll hear.",
+  "keywords": [
+    "capsule",
+    "rounded button",
+    "lozenge",
+    "circular button",
+    "label",
+    "icon",
+    "corner radius"
+  ]
+}

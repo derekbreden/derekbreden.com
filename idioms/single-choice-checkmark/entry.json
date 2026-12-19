@@ -1,0 +1,17 @@
+{
+  "term": "Single-choice checkmark",
+  "definition": "One tick that moves to the most recent choice in a group.",
+  "interfaces": [
+    {"name": "Ice cream order", "example": "A size menu beside a cone marks the portion you picked."},
+    {"name": "Book reader", "example": "A check beside a type size marks how the book will appear."}
+  ],
+  "observation": "Pick Large and the check leaves Small. In both menus the old choice stays available, even though it no longer applies.",
+  "implication": "One still picture of a tick beside Small could also show the first of several choices. Watch what happens to that tick when you pick a second size.",
+  "keywords": ["check mark", "tick", "checkmark", "radio group", "single select", "mutually exclusive", "checked item", "menu selection", "exclusive choice"],
+  "question": "Where does the first check go when you choose Large?",
+  "states": ["Small", "Large"],
+  "captions": [
+    ["Small has the check. The cone has one scoop.", "Large has the only check. The cone has three scoops."],
+    ["A check beside Small matches the small type.", "The same passage grows. Only Large has a check."]
+  ]
+}

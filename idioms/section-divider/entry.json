@@ -1,0 +1,17 @@
+{
+  "term": "Section divider",
+  "definition": "A line or gap that separates neighboring groups.",
+  "interfaces": [
+    {"name": "Cassette insert", "example": "A rule across the track list marks where to flip the tape."},
+    {"name": "Concert set list", "example": "A strip of tape across a paper set list marks the band’s break."}
+  ],
+  "observation": "Move the line past Blue Sky. The song keeps its place between Dust and Honey, yet it changes sides on the cassette and moves into the first set at the show.",
+  "implication": "A boundary can carry information all by itself. If the line disappears on a faint photocopy, the band can still read every title and miss the break.",
+  "keywords": ["separator", "horizontal rule", "hairline", "border", "grouping", "section break", "whitespace", "spacing", "side A"],
+  "question": "Will you hear Blue Sky before the break?",
+  "states": ["Break before it", "Break after it"],
+  "captions": [
+    ["Blue Sky opens side B.", "Blue Sky closes side A."],
+    ["The band plays Blue Sky after the break.", "The band plays Blue Sky before the break."]
+  ]
+}

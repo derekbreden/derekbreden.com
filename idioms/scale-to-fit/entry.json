@@ -1,0 +1,17 @@
+{
+  "term": "Scale to fit",
+  "definition": "Resize a picture to fill as much of its frame as possible while keeping its proportions and showing the whole subject.",
+  "interfaces": [
+    {"name": "Butterfly guide", "example": "Two specimens, one with twice the wingspan of the other."},
+    {"name": "Tool catalog", "example": "Two wrenches measuring 90 and 180 millimeters from end to end."}
+  ],
+  "question": "Can you spot the smaller tool or butterfly without reading the numbers?",
+  "states": ["Fit each frame", "Use one scale"],
+  "captions": [
+    ["The 2 cm and 4 cm wingspans both nearly fill the frames.", "The orange butterfly spans half the width of the blue one."],
+    ["Two wrenches nearly fill their frames.", "The 90 mm wrench takes up half the height of the 180 mm one."]
+  ],
+  "observation": "Fitting each subject separately gives the smaller butterfly as much room for its markings as the larger one. It also makes a pocket wrench look as long as its neighbor.",
+  "implication": "One shared scale makes the two-to-one difference visible. If you need both fine detail and a sense of size, keep a measurement beside every magnified view.",
+  "keywords": ["fit to frame", "zoom to fit", "relative size", "consistent framing", "object fit", "contain", "thumbnail", "aspect ratio", "magnification"]
+}

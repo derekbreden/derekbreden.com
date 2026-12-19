@@ -1,0 +1,42 @@
+{
+  "term": "Fixed aspect ratio",
+  "definition": "A frame keeps the same relationship between its width and height across a collection.",
+  "interfaces": [
+    {
+      "name": "Slide sorter",
+      "example": "A portrait and a landscape fit inside matching mounts."
+    },
+    {
+      "name": "Photo grid",
+      "example": "The same two photos fill identical rectangular tiles."
+    }
+  ],
+  "question": "What happens to the top of the tower?",
+  "states": [
+    "Matching frames",
+    "Match each photo"
+  ],
+  "captions": [
+    [
+      "The mount leaves dark space beside the tower.",
+      "The two mounts follow the outlines of their photographs."
+    ],
+    [
+      "The tower fills the frame and loses its tip.",
+      "The taller tile shows the whole tower."
+    ]
+  ],
+  "observation": "A fixed frame makes it easy to line pictures up. The sorter keeps the whole photograph by leaving empty space. The grid fills that space by showing a smaller part of the photograph.",
+  "implication": "If you want to find the building by its roof, the crop costs you a clue. The uncropped grid gives it back, at the expense of a straight top edge.",
+  "keywords": [
+    "aspect ratio",
+    "consistent thumbnail",
+    "4:3",
+    "picture window",
+    "crop",
+    "contain",
+    "cover",
+    "letterboxing",
+    "tile"
+  ]
+}

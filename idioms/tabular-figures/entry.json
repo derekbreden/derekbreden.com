@@ -1,0 +1,17 @@
+{
+  "term": "Tabular figures",
+  "definition": "Digits that each take up the same width, so a 1 fits in exactly the space of an 8.",
+  "interfaces": [
+    {"name": "Pool scoreboard", "example": "A digital timer with one fixed slot for every character."},
+    {"name": "Meet results", "example": "A printed table with proportional names and equal-width digits."}
+  ],
+  "question": "Which characters stay put when the time changes?",
+  "states": ["First lap", "Second lap"],
+  "captions": [
+    ["The scoreboard shows 11.88 seconds.", "18.08 fits the same five slots."],
+    ["Will’s 11.88 lines up with the other times.", "Will’s 18.08 keeps the decimal point in place."]
+  ],
+  "observation": "On the board every character, even the decimal point, gets a full slot. The table gives the point less room and lets the I in Iris take less space than the W in Will. Only the digits need equal widths.",
+  "implication": "Use tabular figures to compare numbers down a column. A monospaced font goes further, keeping letters and punctuation aligned too, as in a column of part codes.",
+  "keywords": ["monospaced numerals", "monospaced type", "fixed width", "tabular numbers", "tnum", "aligned digits", "columns", "typography"]
+}

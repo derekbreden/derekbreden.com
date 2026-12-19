@@ -1,0 +1,41 @@
+{
+  "term": "Corner radius",
+  "definition": "The distance a curve reaches along each side when it replaces a square corner.",
+  "interfaces": [
+    {
+      "name": "Slide mount",
+      "example": "A rounded window covers the corners of a photograph."
+    },
+    {
+      "name": "Image editor",
+      "example": "A rounded frame sits just outside the photograph."
+    }
+  ],
+  "question": "Which frame cuts the date off?",
+  "states": [
+    "Rounded",
+    "Square"
+  ],
+  "captions": [
+    [
+      "The last digit of the date is clipped.",
+      "A margin keeps the entire date inside the frame."
+    ],
+    [
+      "The square opening reveals the missing digit.",
+      "The square corners change the frame alone."
+    ]
+  ],
+  "observation": "The outer shape of a slide mount tells you little about the shape of the hole in it. Look at the sky in the upper corners and the date at the bottom.",
+  "implication": "Round the opening and you have to allow for lost picture area. Round a frame outside the photograph and even the corner pixels can stay.",
+  "keywords": [
+    "rounding",
+    "rounded corners",
+    "rounded rectangle",
+    "clipping",
+    "inset",
+    "thumbnail",
+    "border radius",
+    "mask"
+  ]
+}

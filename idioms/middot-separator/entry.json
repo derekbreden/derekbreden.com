@@ -1,0 +1,17 @@
+{
+  "term": "Middot separator",
+  "definition": "A centered dot (·) marks the boundary between short details in a label.",
+  "interfaces": [
+    {"name": "Concert ticket", "example": "Admission details for a late show at Pier 4."},
+    {"name": "Concert listing", "example": "A calendar result for the same show, with the time first."}
+  ],
+  "question": "What happens to the dots when there’s no seat number?",
+  "states": ["Assigned seats", "General admission"],
+  "captions": [
+    ["Pier 4 · Seat 9 · 8 pm", "Pier 4 · 8 pm"],
+    ["8 pm · Pier 4 · Seat 9", "8 pm · Pier 4"]
+  ],
+  "observation": "The ticket puts the seat in the middle. The listing puts it last. In both, three pieces of information take two dots.",
+  "implication": "When the seat drops out, one dot goes with it. On a narrow screen, a line break can still strand a dot at the start or end of a line.",
+  "keywords": ["middle dot", "interpunct", "inline metadata", "delimiter", "punctuation", "bullet", "·", "separator"]
+}

@@ -1,0 +1,41 @@
+{
+  "term": "Elevation",
+  "definition": "Edges, highlights and shadows make a surface appear to sit above another.",
+  "interfaces": [
+    {
+      "name": "Desk calculator",
+      "example": "A key stands proud of its case and sinks when pressed."
+    },
+    {
+      "name": "Calculator app",
+      "example": "The edge and shadow of a key change when a finger touches it."
+    }
+  ],
+  "question": "Which key looks pressed?",
+  "states": [
+    "At rest",
+    "Press 5"
+  ],
+  "captions": [
+    [
+      "The keycaps cast shadows on the case.",
+      "The middle key drops level with the case."
+    ],
+    [
+      "The middle key appears as tall as its neighbors.",
+      "A darker face and a shorter shadow suggest movement."
+    ]
+  ],
+  "observation": "The desk calculator gives you a change you can feel. In the app, the screen stays flat. A few pixels of shadow tell you how far the key seems to travel.",
+  "implication": "Watch the bottom edge of the 5. If the shadow stays behind when the face moves, the key appears to slide across the case.",
+  "keywords": [
+    "depth",
+    "drop shadow",
+    "bevel",
+    "raised button",
+    "inset",
+    "pressed",
+    "lighting",
+    "gradient"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "term": "Disclosure chevron",
+  "definition": "A small angle that turns when a row reveals or hides more information.",
+  "interfaces": [
+    {"name": "Folder tree", "example": "A sideways chevron turns down when the Photos folder opens."},
+    {"name": "Museum questions", "example": "A downward chevron turns up when the answer to “Can I take photos?” appears."}
+  ],
+  "observation": "A downward chevron marks an open folder and a closed question. The shapes match even when the states are opposite.",
+  "implication": "The folder arrow points into the contents on display. The museum arrow hints at the next action. Compare each one with the row left closed beneath it.",
+  "keywords": ["expand", "collapse", "caret", "disclosure triangle", "twisty", "accordion", "nested list", "FAQ", "progressive disclosure", "arrow"],
+  "question": "Does a downward chevron mean open or closed?",
+  "states": ["Closed", "Open"],
+  "captions": [
+    ["The arrow beside Photos points right.", "Photos points down. Two folders appear beneath it."],
+    ["The chevron points down beside the unanswered question.", "The answer appears and the chevron points up."]
+  ]
+}

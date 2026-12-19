@@ -1,0 +1,39 @@
+from ink import *
+from window_art import frame, label
+
+
+def plan(rigging):
+    ink = "#d9f6fe"
+    shape = path("M0 0Q110 10 212-4L193 14Q136 23 17 16Z", "#2f7184", ink)
+    shape += path("M7 5Q109 14 204 2M94 19l6 10h24l9-11M16 16l4 10h8l-1-9", stroke=ink, sw=1.4)
+    if rigging:
+        shape += path("M105 3V-74M13 0l92-74L198-4", stroke=ink, sw=1.4)
+        shape += path("M99-68L35-7H99ZM112-63Q150-44 178-11L112-7Z", "#5295a4", ink, 1.5)
+        shape += path("M105-74l23 5-23 5", GOLD)
+        return group(shape, "translate(54 177)")
+    shape += path("M45 3l14-17h49l21 8h15l6 10M70-13l-4 16M103-13l4 16", stroke=ink)
+    shape += path("M0-10v-34M212-14v-30M1-37h210M6-42l-6 5 6 5M206-42l6 5-6 5", stroke=GOLD, sw=1.5)
+    shape += rect(77,-47,58,19,"#195370") + label(106,-32,"6.4 m",16,GOLD,700,MONO)
+    return group(shape, "translate(54 166)")
+
+
+def draw(side, changed):
+    pages = ["Hull", "Rigging"]
+    result = bg("#c6d4de" if not side else "#c5dcd7")
+    result += frame(14,13,292,209,"#f8f8f4")
+    for x in [32, 48, 64]:
+        result += circle(x,33,4.4,"#a4b5b9")
+    result += label(160,40,"Sea Lark" if side else pages[changed],21)
+    result += rect(14,54,292,34,"#bfd1da")
+    for index, page in enumerate(pages):
+        active = index == changed
+        x = 20+144*index
+        if active:
+            result += rect(x,57,136,38,"#195370",6)
+        result += label(x+68,79,page,16,PAPER if active else INK,700 if active else 400)
+    result += rect(14,86,292,127,"#195370")
+    for x in range(20,306,14):
+        result += line(x,86,x,213,"#28647f",.8)
+    for y in range(94,213,14):
+        result += line(14,y,306,y,"#28647f",.8)
+    return result + plan(changed)

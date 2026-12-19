@@ -10,8 +10,8 @@ Derek's definition
 
 Read the [glossary](https://derekbreden.com/idioms/) or search
 [`site/idioms/glossary.json`](../site/idioms/glossary.json) for terms, keywords,
-examples and observations. Each `url` opens the working comparison and `preview`
-links to its thumbnail.
+examples and observations. Each `url` opens the working comparison. `preview`
+links to its thumbnail. When present, `changed` shows the second state.
 
 ## Writing an entry
 
@@ -25,16 +25,29 @@ an interface. The same two interfaces can illustrate several different observati
 - Write the term, definition, two interfaces, observation, implication and search words
   in [`entry.json`](above-the-fold/entry.json). Make the comparison understandable from
   the text alone. Check the glossary for an existing entry before adding a term.
-- Draw both examples together in [`preview.svg`](above-the-fold/preview.svg) at 334 × 128.
-  Keep the telling detail legible at a glance. The SVG's `<title>` supplies the alt text.
-- In [`demo.html`](above-the-fold/demo.html), `$first` and `$second` give the interface
-  names. Both the demo and preview can include a shared drawing such as `ferry.svg`
-  with `$ferry`. Use `$$` for a literal dollar sign.
-  Keep IDs and form groups distinct across entries.
-- Optional `demo.css` and `demo.js` live in `site/idioms/<term>/`. Scope the styles
-  and interactions to that entry. The script loads when the reader opens the entry.
-  All assets are local.
+- Keep the telling detail legible at thumbnail size. All assets are local.
+
+### When one choice changes both pictures
+
+See [Thumbnail grid](https://derekbreden.com/idioms/#thumbnail-grid). Its
+[`entry.json`](thumbnail-grid/entry.json) includes a question, two short state
+labels, and captions for each side in each state. In [`draw.py`](thumbnail-grid/draw.py),
+`draw(side, changed)` returns an SVG fragment in a 320 × 240 frame. Side 0 is on
+the left. The two initial drawings form the preview. Give any SVG IDs distinct
+names across the pair. [`ink.py`](ink.py) provides drawing primitives.
+
+### When the reader needs other controls
+
+See [Above the fold](https://derekbreden.com/idioms/#above-the-fold). Draw both
+interfaces together in [`preview.svg`](above-the-fold/preview.svg) at 334 × 128.
+Its `<title>` supplies the alt text. In [`demo.html`](above-the-fold/demo.html),
+`$first` and `$second` give the interface names. Both files can include a shared
+drawing such as `ferry.svg` with `$ferry`. Use `$$` for a literal dollar sign.
+Keep IDs and form groups distinct across entries. Scope optional `demo.css` and
+`demo.js` in `site/idioms/<term>/` to that entry. The script loads on expansion.
+
+## Publishing
 
 From the repository root run `python3 idioms/build.py`. It writes the alphabetized
-`site/idioms/index.html`, `site/idioms/glossary.json` and each `site/idioms/<term>/preview.svg`.
-Commit these with the source. The machines serve `site/` from main.
+`site/idioms/index.html`, `site/idioms/glossary.json` and each entry's illustrations
+in `site/idioms/<term>/`. Commit these with the source. The machines serve `site/` from main.

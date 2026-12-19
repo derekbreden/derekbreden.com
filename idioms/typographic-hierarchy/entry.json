@@ -1,0 +1,42 @@
+{
+  "term": "Typographic hierarchy",
+  "definition": "Differences in size, weight and placement suggest a reading order.",
+  "interfaces": [
+    {
+      "name": "Concert poster",
+      "example": "The artist’s name is the biggest thing on the bill."
+    },
+    {
+      "name": "Box office ticket",
+      "example": "The seat number gets the strongest type on the ticket."
+    }
+  ],
+  "question": "What do you need to know at the door?",
+  "states": [
+    "Set the type",
+    "Equal sizes"
+  ],
+  "captions": [
+    [
+      "The artist gets top billing.",
+      "All three lines carry the same weight."
+    ],
+    [
+      "The seat stands out below the dotted line.",
+      "The seat loses its larger type."
+    ]
+  ],
+  "observation": "The same show has two reading orders. Across the street you want to know who’s playing. In the aisle you already know that, and the usher needs a seat number.",
+  "implication": "Give every line the same size and the layout still has a first line. On the ticket, the seat now has to compete with the show’s name.",
+  "keywords": [
+    "text hierarchy",
+    "type size",
+    "weight",
+    "bold",
+    "headings",
+    "font",
+    "title",
+    "hierarchy",
+    "label"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "term": "Menu button",
+  "definition": "A button that opens a list of choices beside it.",
+  "interfaces": [
+    {
+      "name": "Print settings",
+      "example": "The paper size on the button names the current choice."
+    },
+    {
+      "name": "Document toolbar",
+      "example": "The Export button names the action shared by several file formats."
+    }
+  ],
+  "question": "Can you tell which choice was made last time?",
+  "states": [
+    "Closed",
+    "Open menus"
+  ],
+  "captions": [
+    [
+      "The paper button reads A4.",
+      "A checkmark confirms A4 among three sizes."
+    ],
+    [
+      "The button says Export.",
+      "You can choose a format. None has a checkmark."
+    ]
+  ],
+  "observation": "The little down arrows make the same promise. More options are waiting. Only the paper button reports a lasting choice on its face.",
+  "implication": "A button labeled PDF might look like a shortcut to create a PDF immediately. Export leaves the decision until the menu opens.",
+  "keywords": [
+    "dropdown",
+    "picker",
+    "menu indicator",
+    "pull-down",
+    "pop-up",
+    "menu trigger",
+    "chevron",
+    "project selector"
+  ]
+}

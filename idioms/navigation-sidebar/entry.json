@@ -1,0 +1,17 @@
+{
+  "term": "Navigation sidebar",
+  "definition": "A column of destinations along one edge of the content.",
+  "interfaces": [
+    {"name": "Aquarium kiosk", "example": "A list of habitats stays on the left as visitors explore the animals in each tank."},
+    {"name": "Pocket field guide", "example": "Tabs along the right edge of a book lead to groups of species by habitat."}
+  ],
+  "observation": "Go from reef to shore and the fish gives way to a crab. In both guides you can still see the way back to the reef without returning to a contents page.",
+  "implication": "The kiosk gives up part of every screen for its list. The book uses a strip of every page, and the tabs give your thumb a place to catch.",
+  "keywords": ["side navigation", "sidenav", "sidebar menu", "navigation rail", "destinations", "thumb index", "tabs", "persistent navigation"],
+  "question": "Once you find the crab, how do you get back to the fish?",
+  "states": ["Reef", "Shore"],
+  "captions": [
+    ["Reef lights up to the left of a fish.", "Shore lights up. Reef stays within reach above it."],
+    ["The Reef tab meets the page with the fish.", "A crab fills the Shore page. The same three tabs show."]
+  ]
+}

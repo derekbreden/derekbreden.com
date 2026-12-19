@@ -1,0 +1,17 @@
+{
+  "term": "Secondary identifier",
+  "definition": "A short code alongside a familiar name singles out one item, even when several items share the name.",
+  "interfaces": [
+    {"name": "Cabin key tags", "example": "Two brass tags marked Cabin, each with a smaller stamped number."},
+    {"name": "Campground register", "example": "A list matching each cabin’s key code to its location."}
+  ],
+  "question": "Which key opens the cabin by the lake?",
+  "states": ["Show codes", "Hide codes"],
+  "captions": [
+    ["The left tag reads C-71. The right tag reads C-17.", "Both tags say only Cabin."],
+    ["Hill is C-17. Lake is C-71.", "The list still has both locations but no key codes."]
+  ],
+  "observation": "The key on the left belongs to the second row. Matching C-71 works even though the two displays put the cabins in opposite orders.",
+  "implication": "The large name helps you find the right kind of thing. The small code is what lets you pick up the right one.",
+  "keywords": ["part number", "short code", "ID", "catalog number", "SKU", "identifier", "serial number", "metadata", "secondary text"]
+}

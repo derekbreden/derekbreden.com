@@ -1,0 +1,17 @@
+{
+  "term": "Window controls",
+  "definition": "Buttons on a window’s frame for closing, minimizing or resizing the window.",
+  "interfaces": [
+    {"name": "Photo viewer with traffic lights", "example": "Three colored dots sit at the top left of the photo."},
+    {"name": "Photo viewer with symbols", "example": "A dash, a square and a cross sit at the top right."}
+  ],
+  "question": "Which button minimizes the photo?",
+  "states": ["At rest", "Point to Minimize"],
+  "captions": [
+    ["The middle light is yellow.", "A dash appears inside the yellow light."],
+    ["The leftmost button carries a dash.", "The button lights up. Its dash stays in place."]
+  ],
+  "observation": "Both viewers use a dash for Minimize. The traffic lights reveal it when the pointer reaches the group. Until then, you have color and position to go by.",
+  "implication": "Knowing the symbol helps you move between these two viewers. Knowing only that Minimize sits in the middle would lead you to the square in the second viewer.",
+  "keywords": ["traffic lights", "title bar", "window buttons", "close", "minimize", "maximize", "resize", "hover", "full screen"]
+}

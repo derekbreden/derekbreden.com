@@ -1,0 +1,17 @@
+{
+  "term": "Card",
+  "definition": "A picture, title and details grouped into a single item that can move as a unit.",
+  "interfaces": [
+    {"name": "Print sale", "example": "Two paper cards on a table, each with a specimen print, a title and a price."},
+    {"name": "Print shop website", "example": "The same two prints on a shared background, with the title and price tucked under each image."}
+  ],
+  "question": "Which print costs $24? Try reversing the order.",
+  "states": ["By title", "By price"],
+  "captions": [
+    ["Two paper cards put Harbor before Terns.", "The $24 Terns card moves to the left."],
+    ["The prices line up under two borderless pictures.", "The birds, their title and $24 move together."]
+  ],
+  "observation": "At the sale you can pick up the birds and their price in one hand. The website gets the same grouping from spacing and alignment. Each price sits closer to its own title than to anything else.",
+  "implication": "Watch what stays together when you sort. Even without a visible edge, you can tell where one card ends and the next begins.",
+  "keywords": ["tile", "gallery", "caption", "metadata", "proximity", "grouping", "borderless card", "image card"]
+}

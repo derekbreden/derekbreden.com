@@ -1,0 +1,42 @@
+{
+  "term": "Progressive disclosure",
+  "definition": "An interface shows the first decision up front and reveals more choices as you need them.",
+  "interfaces": [
+    {
+      "name": "Camera settings",
+      "example": "An Advanced section holds manual exposure controls."
+    },
+    {
+      "name": "Parcel kiosk",
+      "example": "Selecting a locker reveals the list of locations."
+    }
+  ],
+  "question": "What makes the next choice appear?",
+  "states": [
+    "First choice",
+    "Show more"
+  ],
+  "captions": [
+    [
+      "The camera starts in Auto with Advanced closed.",
+      "Opening Advanced reveals shutter speed and aperture."
+    ],
+    [
+      "Home and Locker are the two delivery options.",
+      "Choosing Locker brings up two places to collect the parcel."
+    ]
+  ],
+  "observation": "The camera waits for you to ask for more control. The kiosk waits for an answer that makes a new question relevant.",
+  "implication": "A photographer has to know that Advanced might contain the setting they want. The parcel customer can follow a sequence of ordinary questions without knowing what comes next.",
+  "keywords": [
+    "advanced",
+    "show more",
+    "reveal",
+    "hide",
+    "expandable",
+    "conditional form",
+    "accordion",
+    "settings",
+    "details"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "term": "Section heading",
+  "definition": "A label above a group tells you what all the items beneath it have in common.",
+  "interfaces": [
+    {"name": "Café chalkboard", "example": "Two prices for each coffee, grouped under Hot and Iced."},
+    {"name": "Ordering app", "example": "The same menu, with a picture of the cup beside each choice."}
+  ],
+  "question": "Which latte is iced? Cover the headings and try again.",
+  "states": ["Show headings", "Cover headings"],
+  "captions": [
+    ["The $4 latte sits under Iced.", "The chalkboard lists two lattes with no clue to the difference."],
+    ["The Iced section begins with a $4 latte.", "A tall cup with ice still identifies the $4 latte."]
+  ],
+  "observation": "Each heading does the work of naming the temperature for two drinks. A gap still separates the groups when you cover the headings, but the gap can’t tell you what the groups mean.",
+  "implication": "A heading can scroll out of view. The app repeats the clue in the cups so you can still tell what you’re ordering in the middle of a long list.",
+  "keywords": ["grouped results", "category", "group heading", "section header", "subheading", "list", "typography", "hierarchy"]
+}

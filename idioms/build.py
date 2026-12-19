@@ -61,6 +61,65 @@ def paired_demo(entry, folder, dest):
   </div>''', titles[0]
 
 
+def part_figure(part):
+    picture = '<img src="cube.svg" alt="Cube outline">'
+    if "thumbnail" in part:
+        picture = f'''<img class="initial" src="cube.svg" alt="Cube outline">
+            <img class="later" src="{escape(part["thumbnail"])}" alt="{escape(part["alt"])}">'''
+    if part["status"] == part["later"]:
+        style = "known failed" if part.get("error") else "known"
+        status = f'<p class="{style}">{escape(part["status"])}</p>'
+    else:
+        style = "later ready" if "thumbnail" in part else "later"
+        status = f'''<p class="status pending">{escape(part["status"])}</p>
+          <p class="{style}">{escape(part["later"])}</p>'''
+    return f'''<figure>
+          <div class="tile">{picture}</div>
+          <figcaption>{escape(part["name"])}</figcaption>
+          {status}
+        </figure>'''
+
+
+def preview_map(entries):
+    by_slug = {entry["slug"]: entry for entry in entries}
+    study = json.loads((SOURCE / "previews.json").read_text())
+    study["url"] = URL + "previews/"
+    groups = []
+    for section in study["groups"]:
+        links = []
+        for item in section["terms"]:
+            entry = by_slug[item["slug"]]
+            entry["map"] = study["url"]
+            entry["connections"] = [
+                dict(question=question, slug=slug, term=by_slug[slug]["term"], url=by_slug[slug]["url"])
+                for slug, question in item.pop("links").items()
+            ]
+            item.update(term=entry["term"], url=entry["url"])
+            links.append(f'''<li><a href="../#{item["slug"]}">{escape(item["term"])}</a>
+            <p>{escape(item["note"])}</p></li>''')
+        groups.append(f'<section><h2>{escape(section["question"])}</h2><ul>{"".join(links)}</ul></section>')
+    example = study["example"]
+    page = Template((SOURCE / "previews.html").read_text()).substitute(
+        title=escape(study["title"]), groups="\n".join(groups), url=study["url"],
+        parts="\n        ".join(map(part_figure, example["parts"])),
+        first=escape(example["first"]), status=escape(example["status"]), later=escape(example["later"]))
+    (SITE / "previews" / "index.html").write_text(page)
+    return study
+
+
+def connections(entry):
+    if "connections" not in entry:
+        return ""
+    links = "".join(
+        f'<a href="#{link["slug"]}">{escape(link["question"])} <b>{escape(link["term"])}</b></a>'
+        for link in entry["connections"]
+    )
+    return f'''
+  <nav class="connections" aria-label="Related terms">
+    <a href="previews/">Preview map</a><div>{links}</div>
+  </nav>'''
+
+
 def render(entry):
     slug = entry["slug"]
     folder = SOURCE / slug
@@ -85,7 +144,7 @@ def render(entry):
   <div class="reading">
     <p>{escape(entry["observation"])}</p>
     <p>{escape(entry["implication"])}</p>
-  </div>
+  </div>{connections(entry)}
   <div class="entry-actions">
     <a href="#{slug}" aria-label="Link to {term}"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
     <button type="button">Collapse <span aria-hidden="true">↑</span></button>
@@ -104,6 +163,7 @@ def build():
             entry["changed"] = URL + slug + "/changed.svg"
         entries.append(entry)
     entries.sort(key=lambda entry: entry["term"].casefold())
+    study = preview_map(entries)
     styles = []
     for entry in entries:
         folder = SITE / entry["slug"]
@@ -114,7 +174,7 @@ def build():
         styles="\n".join(styles),
         articles="\n".join(map(render, entries)),
     )
-    data = {"definition": DEFINITION, "url": URL, "entries": entries}
+    data = {"definition": DEFINITION, "url": URL, "entries": entries, "maps": [study]}
     (SITE / "index.html").write_text(html)
     (SITE / "glossary.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 

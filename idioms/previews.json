@@ -1,0 +1,91 @@
+{
+  "title": "Is a picture coming?",
+  "example": {
+    "first": "Each cube marks a part made in the shop. Which of these cubes would you wait for?",
+    "status": "Waiting can answer two questions. Does the cap have a model? Can the catalog draw the bracket?",
+    "later": "Only the bracket got a picture. The cap and knob need models. The block has one, but the catalog couldn’t draw it.",
+    "parts": [
+      {"name": "End cap", "status": "Checking for a model…", "later": "No model attached"},
+      {"name": "Angle bracket", "status": "Drawing preview…", "later": "Preview ready", "thumbnail": "bracket.svg", "alt": "An angle bracket with two mounting holes"},
+      {"name": "Pull knob", "status": "No model attached", "later": "No model attached"},
+      {"name": "Stop block", "status": "Preview failed", "later": "Preview failed", "error": true}
+    ]
+  },
+  "groups": [
+    {
+      "question": "What does it show?",
+      "terms": [
+        {
+          "slug": "type-icon",
+          "note": "All four cubes tell you the part was made in the shop. None tells you whether it has a model.",
+          "links": {"thumbnail": "What identifies the particular item?", "image-placeholder": "Can an icon also hold a place?", "status-indicator": "What tells you what’s happening?"}
+        },
+        {
+          "slug": "thumbnail",
+          "note": "A small drawing shows the holes in this particular bracket.",
+          "links": {"type-icon": "What stays the same across a whole category?", "thumbnail-grid": "How do you scan many pictures at once?"}
+        },
+        {
+          "slug": "status-indicator",
+          "note": "“Checking for a model” tells you what the catalog is doing. It still doesn’t know whether there’s a model.",
+          "links": {"loading-indicator": "Is work still going on?", "type-icon": "Which marks tell you what it is?"}
+        },
+        {
+          "slug": "loading-indicator",
+          "note": "“Drawing preview” tells you work is underway. Waiting will tell you how it turns out.",
+          "links": {"loading-state": "Can work be invisible?", "loading-placeholder": "What occupies the space while you wait?", "error-state": "What if the attempt fails?"}
+        }
+      ]
+    },
+    {
+      "question": "What job is it doing?",
+      "terms": [
+        {
+          "slug": "placeholder",
+          "note": "A stand-in marks a reserved spot. What belongs in that spot?",
+          "links": {"image-placeholder": "What if the missing thing is a picture?", "fallback": "What can do the job instead?"}
+        },
+        {
+          "slug": "image-placeholder",
+          "note": "The cube sits where a picture of the part would go.",
+          "links": {"placeholder": "What else can a mark stand in for?", "type-icon": "What can the same mark mean?", "loading-placeholder": "When is a replacement expected?"}
+        },
+        {
+          "slug": "loading-placeholder",
+          "note": "The bracket’s cube holds the spot while the catalog draws the bracket.",
+          "links": {"loading-indicator": "How do you know it’s working?", "loading-state": "What if the mark never changes?", "fallback": "What can stay after the attempt ends?"}
+        },
+        {
+          "slug": "fallback",
+          "note": "Even after the preview fails, the block’s cube still tells you what kind of part it is.",
+          "links": {"type-icon": "What can you show instead of a thumbnail?", "placeholder": "Does the alternative have to hold a place?"}
+        }
+      ]
+    },
+    {
+      "question": "What can change it?",
+      "terms": [
+        {
+          "slug": "loading-state",
+          "note": "The catalog learns the cap has no model. The cube looks the same before and after that discovery.",
+          "links": {"loading-indicator": "How can you tell the search is in progress?", "no-preview": "What if the search finds nothing to show?", "fallback": "What could the same mark become?"}
+        },
+        {
+          "slug": "no-preview",
+          "note": "The knob has no model. Someone has to supply one before the catalog can draw it.",
+          "links": {"empty-state": "What if the item itself is missing?", "error-state": "Was a picture attempted?"}
+        },
+        {
+          "slug": "error-state",
+          "note": "The catalog tried to draw the block and failed. A retry or a repair might help.",
+          "links": {"no-preview": "What if there was no source to begin with?", "fallback": "What can still be useful?"}
+        },
+        {
+          "slug": "empty-state",
+          "note": "If a filter hid all four parts, the catalog would have no items to show. Here, every item is present.",
+          "links": {"no-preview": "Is the item there without its picture?", "filter-list": "What can hide existing items?"}
+        }
+      ]
+    }
+  ]
+}

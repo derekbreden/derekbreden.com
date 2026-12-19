@@ -1,17 +1,17 @@
 {
   "term": "Image placeholder",
-  "definition": "A stand-in that holds a picture’s place when the image is missing or still on its way.",
+  "definition": "A stand-in that marks the space set aside for a picture.",
   "interfaces": [
-    {"name": "Artist directory", "example": "A generic silhouette fills June River’s round portrait frame."},
-    {"name": "Music player", "example": "A pair of notes occupies the square meant for her album cover."}
+    {"name": "Artist directory", "example": "A silhouette occupies the portrait frame while June River’s photo loads."},
+    {"name": "Music player", "example": "A pair of notes fills the cover slot on a recording supplied without artwork."}
   ],
-  "question": "Watch June’s name as the two images arrive. Does it move?",
-  "states": ["Missing images", "Images available"],
+  "question": "Which picture will appear if you wait?",
+  "states": ["At first", "A moment later"],
   "captions": [
-    ["A silhouette sits above June River’s name.", "June’s portrait fills the same circle."],
-    ["Music notes sit above the title Afterglow.", "The sunset cover fills the same square."]
+    ["The directory is fetching June’s portrait.", "The portrait replaces the silhouette. June’s name stays put."],
+    ["The recording came without a cover.", "The notes stay. Someone would have to supply artwork."]
   ],
-  "observation": "The silhouette suggests a person, the notes a recording. Each stand-in tells you what belongs in the space and reserves the exact room for it.",
-  "implication": "You can start reading immediately. Even if a picture arrives halfway through a list, the name under your finger stays put.",
-  "keywords": ["missing thumbnail", "fallback", "default avatar", "empty image", "icon", "layout shift", "placeholder", "loading"]
+  "observation": "Both marks hold a picture’s place. Only the silhouette is a loading placeholder. The notes are the player’s fallback for a recording with no cover.",
+  "implication": "The notes also identify the kind of file. Put them beside a real cover and they’re still a type icon. They stop being a placeholder the moment they stop occupying the cover’s place.",
+  "keywords": ["missing thumbnail", "fallback", "default avatar", "empty image", "type icon", "layout shift", "placeholder", "loading", "no picture", "absent"]
 }

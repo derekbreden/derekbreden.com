@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#e0f7f6"/><stop offset="1" stop-color="#8aaeb1"/>
+    </linearGradient>
+    <linearGradient id="inside" x2=".4" y2="1">
+      <stop stop-color="#82aaa9"/><stop offset="1" stop-color="#517376"/>
+    </linearGradient>
+  </defs>
+  <path d="M44 97 136 145 207 109 115 62Z" fill="#111b21" opacity=".7"/>
+  <path d="M45 43 107 12 117 17 55 48Z" fill="#e5faf7"/>
+  <path d="M55 48 117 17V72L55 103Z" fill="url(#inside)"/>
+  <ellipse cx="86" cy="59" rx="11" ry="13" transform="skewY(-26.565) translate(0 43)" fill="#c6e5e1"/>
+  <ellipse cx="84" cy="57" rx="9.5" ry="12" transform="skewY(-26.565) translate(0 42)" fill="#1b2c30"/>
+  <path d="M55 95 117 64 197 104 135 135Z" fill="url(#steel)"/>
+  <ellipse cx="134" cy="103" rx="18" ry="9" fill="#456369"/>
+  <path d="M118 107Q134 97 150 107A18 9 0 0 1 118 107Z" fill="#17282e"/>
+  <path d="M45 43 55 48V95L135 135V144L45 99Z" fill="#709297"/>
+  <path d="M135 135 197 104V113L135 144Z" fill="#436065"/>
+  <path d="M55 48V95L135 135 197 104M55 95 117 64" fill="none" stroke="#cde6e3" stroke-width="1.2"/>
+</svg>

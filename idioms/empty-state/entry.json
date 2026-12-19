@@ -1,0 +1,40 @@
+{
+  "term": "Empty state",
+  "definition": "What a view shows when it has finished looking and has no items to display.",
+  "interfaces": [
+    {
+      "name": "New photo library",
+      "example": "A new collection has no photos in it."
+    },
+    {
+      "name": "Filtered library",
+      "example": "An existing collection has photos, but none are marked as favorites."
+    }
+  ],
+  "question": "Which library needs an import?",
+  "states": [
+    "No photos in view",
+    "Show all photos"
+  ],
+  "captions": [
+    [
+      "There are no pictures in this library yet.",
+      "All photos is still empty. Importing a picture would change that."
+    ],
+    [
+      "Favorites has no matches.",
+      "Removing the filter reveals two photos already in the library."
+    ]
+  ],
+  "observation": "An empty view can describe the collection or just the current selection. Clearing a filter helps only in the second case.",
+  "implication": "Count what is missing. An empty photo library has no items to draw. A library with one item and no preview still has a title, a date and a place in the list.",
+  "keywords": [
+    "zero state",
+    "no records",
+    "no results",
+    "blank slate",
+    "missing content",
+    "nothing here",
+    "empty list"
+  ]
+}

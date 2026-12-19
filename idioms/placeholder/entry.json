@@ -1,0 +1,40 @@
+{
+  "term": "Placeholder",
+  "definition": "A stand-in that marks the place reserved for something else.",
+  "interfaces": [
+    {
+      "name": "Tournament bracket",
+      "example": "A box marked TBD reserves a place for the winner of a semifinal."
+    },
+    {
+      "name": "Dinner place card",
+      "example": "A penciled Guest keeps a seat for a companion whose name the host doesn’t know."
+    }
+  ],
+  "question": "Which name can you learn just by waiting for the match to end?",
+  "states": [
+    "Before the final whistle",
+    "After the whistle"
+  ],
+  "captions": [
+    [
+      "TBD faces the Owls in the final.",
+      "The Foxes win the semifinal and take the open spot."
+    ],
+    [
+      "The host has set a place for a guest.",
+      "The card still says Guest. Someone has to supply a name."
+    ]
+  ],
+  "observation": "TBD and Guest both tell you what belongs in a particular place. They also let you do something now. You can read the draw or set the table without knowing every name.",
+  "implication": "To recognize a placeholder, ask what would replace it. To decide whether to wait, ask what would cause that replacement.",
+  "keywords": [
+    "stand-in",
+    "reserved space",
+    "TBD",
+    "pending",
+    "slot",
+    "substitution",
+    "awaiting input"
+  ]
+}

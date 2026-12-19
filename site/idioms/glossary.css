@@ -141,6 +141,22 @@ details[open] .definition {
   cursor: pointer;
 }
 .entry-actions :is(button,a):hover { color: var(--accent) }
+.connections {
+  margin-top: 24px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  font-size: .94rem;
+}
+.connections > a { color: var(--accent); font-weight: 600 }
+.connections div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px 24px;
+  margin-top: 14px;
+}
+.connections div a { color: var(--muted); text-decoration: none }
+.connections b { display: block; color: var(--ink); font-weight: 600; text-decoration: underline }
+.connections a:hover b { color: var(--accent) }
 .experiment {
   border-top: 1px solid var(--line);
   display: flex;

@@ -1,0 +1,40 @@
+{
+  "term": "Fallback",
+  "definition": "An alternative the interface can use when its first choice is unavailable.",
+  "interfaces": [
+    {
+      "name": "Address book",
+      "example": "A contact with no portrait gets a monogram."
+    },
+    {
+      "name": "Route planner",
+      "example": "If the map fails to load, the planner gives written directions."
+    }
+  ],
+  "question": "What can you still do without the picture?",
+  "states": [
+    "Pictures unavailable",
+    "Pictures available"
+  ],
+  "captions": [
+    [
+      "The circle shows Mina Shah’s initials.",
+      "Mina’s portrait takes the place of MS."
+    ],
+    [
+      "The map request failed. Two steps still get you to the pier.",
+      "The same turn appears on a map."
+    ]
+  ],
+  "observation": "Mina’s contact never had a photo. The map existed, but this request failed. Both interfaces have a second way to do the job.",
+  "implication": "Initials can fill the very same circle as a photo. Directions can replace a whole map with a few words. A fallback needn’t keep the shape of what it replaces.",
+  "keywords": [
+    "alternative",
+    "substitute",
+    "missing",
+    "default avatar",
+    "graceful degradation",
+    "monogram",
+    "recovery"
+  ]
+}

@@ -670,6 +670,186 @@
       "changed": "https://derekbreden.com/idioms/ellipsis/changed.svg"
     },
     {
+      "term": "Empty state",
+      "definition": "What a view shows when it has finished looking and has no items to display.",
+      "interfaces": [
+        {
+          "name": "New photo library",
+          "example": "A new collection has no photos in it."
+        },
+        {
+          "name": "Filtered library",
+          "example": "An existing collection has photos, but none are marked as favorites."
+        }
+      ],
+      "question": "Which library needs an import?",
+      "states": [
+        "No photos in view",
+        "Show all photos"
+      ],
+      "captions": [
+        [
+          "There are no pictures in this library yet.",
+          "All photos is still empty. Importing a picture would change that."
+        ],
+        [
+          "Favorites has no matches.",
+          "Removing the filter reveals two photos already in the library."
+        ]
+      ],
+      "observation": "An empty view can describe the collection or just the current selection. Clearing a filter helps only in the second case.",
+      "implication": "Count what is missing. An empty photo library has no items to draw. A library with one item and no preview still has a title, a date and a place in the list.",
+      "keywords": [
+        "zero state",
+        "no records",
+        "no results",
+        "blank slate",
+        "missing content",
+        "nothing here",
+        "empty list"
+      ],
+      "slug": "empty-state",
+      "url": "https://derekbreden.com/idioms/#empty-state",
+      "preview": "https://derekbreden.com/idioms/empty-state/preview.svg",
+      "changed": "https://derekbreden.com/idioms/empty-state/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "Is the item there without its picture?",
+          "slug": "no-preview",
+          "term": "No preview",
+          "url": "https://derekbreden.com/idioms/#no-preview"
+        },
+        {
+          "question": "What can hide existing items?",
+          "slug": "filter-list",
+          "term": "Filter list",
+          "url": "https://derekbreden.com/idioms/#filter-list"
+        }
+      ]
+    },
+    {
+      "term": "Error state",
+      "definition": "The feedback and choices an interface gives you when an action fails.",
+      "interfaces": [
+        {
+          "name": "Photo backup",
+          "example": "An upload stops when the connection drops. The photo stays in the queue with a retry button."
+        },
+        {
+          "name": "Print kiosk",
+          "example": "The kiosk can’t open the same photo in HEIC format. It asks for a JPEG."
+        }
+      ],
+      "question": "Where can you try the same file again?",
+      "states": [
+        "First attempt",
+        "After the fix"
+      ],
+      "captions": [
+        [
+          "The connection dropped mid-upload. “Try again” sits below the photo.",
+          "When the connection returns, the same file uploads on the next try."
+        ],
+        [
+          "The kiosk rejects HEIC and offers a file picker.",
+          "A JPEG copy of the photo is ready to print."
+        ]
+      ],
+      "observation": "The backup keeps Dahlia.heic in place and offers another try. The kiosk asks you to choose a different file.",
+      "implication": "A “Try again” button on the kiosk could leave you sending the same file over and over. “Choose a JPEG” tells you what needs to change.",
+      "keywords": [
+        "error message",
+        "failure",
+        "failed to load",
+        "retry",
+        "try again",
+        "recovery",
+        "invalid file",
+        "unsupported format",
+        "upload failed",
+        "connection lost"
+      ],
+      "slug": "error-state",
+      "url": "https://derekbreden.com/idioms/#error-state",
+      "preview": "https://derekbreden.com/idioms/error-state/preview.svg",
+      "changed": "https://derekbreden.com/idioms/error-state/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What if there was no source to begin with?",
+          "slug": "no-preview",
+          "term": "No preview",
+          "url": "https://derekbreden.com/idioms/#no-preview"
+        },
+        {
+          "question": "What can still be useful?",
+          "slug": "fallback",
+          "term": "Fallback",
+          "url": "https://derekbreden.com/idioms/#fallback"
+        }
+      ]
+    },
+    {
+      "term": "Fallback",
+      "definition": "An alternative the interface can use when its first choice is unavailable.",
+      "interfaces": [
+        {
+          "name": "Address book",
+          "example": "A contact with no portrait gets a monogram."
+        },
+        {
+          "name": "Route planner",
+          "example": "If the map fails to load, the planner gives written directions."
+        }
+      ],
+      "question": "What can you still do without the picture?",
+      "states": [
+        "Pictures unavailable",
+        "Pictures available"
+      ],
+      "captions": [
+        [
+          "The circle shows Mina Shah’s initials.",
+          "Mina’s portrait takes the place of MS."
+        ],
+        [
+          "The map request failed. Two steps still get you to the pier.",
+          "The same turn appears on a map."
+        ]
+      ],
+      "observation": "Mina’s contact never had a photo. The map existed, but this request failed. Both interfaces have a second way to do the job.",
+      "implication": "Initials can fill the very same circle as a photo. Directions can replace a whole map with a few words. A fallback needn’t keep the shape of what it replaces.",
+      "keywords": [
+        "alternative",
+        "substitute",
+        "missing",
+        "default avatar",
+        "graceful degradation",
+        "monogram",
+        "recovery"
+      ],
+      "slug": "fallback",
+      "url": "https://derekbreden.com/idioms/#fallback",
+      "preview": "https://derekbreden.com/idioms/fallback/preview.svg",
+      "changed": "https://derekbreden.com/idioms/fallback/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What can you show instead of a thumbnail?",
+          "slug": "type-icon",
+          "term": "Type icon",
+          "url": "https://derekbreden.com/idioms/#type-icon"
+        },
+        {
+          "question": "Does the alternative have to hold a place?",
+          "slug": "placeholder",
+          "term": "Placeholder",
+          "url": "https://derekbreden.com/idioms/#placeholder"
+        }
+      ]
+    },
+    {
       "term": "Filter list",
       "definition": "A set of choices that hides items outside the chosen group while you browse a collection.",
       "interfaces": [
@@ -900,48 +1080,71 @@
     },
     {
       "term": "Image placeholder",
-      "definition": "A stand-in that holds a picture’s place when the image is missing or still on its way.",
+      "definition": "A stand-in that marks the space set aside for a picture.",
       "interfaces": [
         {
           "name": "Artist directory",
-          "example": "A generic silhouette fills June River’s round portrait frame."
+          "example": "A silhouette occupies the portrait frame while June River’s photo loads."
         },
         {
           "name": "Music player",
-          "example": "A pair of notes occupies the square meant for her album cover."
+          "example": "A pair of notes fills the cover slot on a recording supplied without artwork."
         }
       ],
-      "question": "Watch June’s name as the two images arrive. Does it move?",
+      "question": "Which picture will appear if you wait?",
       "states": [
-        "Missing images",
-        "Images available"
+        "At first",
+        "A moment later"
       ],
       "captions": [
         [
-          "A silhouette sits above June River’s name.",
-          "June’s portrait fills the same circle."
+          "The directory is fetching June’s portrait.",
+          "The portrait replaces the silhouette. June’s name stays put."
         ],
         [
-          "Music notes sit above the title Afterglow.",
-          "The sunset cover fills the same square."
+          "The recording came without a cover.",
+          "The notes stay. Someone would have to supply artwork."
         ]
       ],
-      "observation": "The silhouette suggests a person, the notes a recording. Each stand-in tells you what belongs in the space and reserves the exact room for it.",
-      "implication": "You can start reading immediately. Even if a picture arrives halfway through a list, the name under your finger stays put.",
+      "observation": "Both marks hold a picture’s place. Only the silhouette is a loading placeholder. The notes are the player’s fallback for a recording with no cover.",
+      "implication": "The notes also identify the kind of file. Put them beside a real cover and they’re still a type icon. They stop being a placeholder the moment they stop occupying the cover’s place.",
       "keywords": [
         "missing thumbnail",
         "fallback",
         "default avatar",
         "empty image",
-        "icon",
+        "type icon",
         "layout shift",
         "placeholder",
-        "loading"
+        "loading",
+        "no picture",
+        "absent"
       ],
       "slug": "image-placeholder",
       "url": "https://derekbreden.com/idioms/#image-placeholder",
       "preview": "https://derekbreden.com/idioms/image-placeholder/preview.svg",
-      "changed": "https://derekbreden.com/idioms/image-placeholder/changed.svg"
+      "changed": "https://derekbreden.com/idioms/image-placeholder/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What else can a mark stand in for?",
+          "slug": "placeholder",
+          "term": "Placeholder",
+          "url": "https://derekbreden.com/idioms/#placeholder"
+        },
+        {
+          "question": "What can the same mark mean?",
+          "slug": "type-icon",
+          "term": "Type icon",
+          "url": "https://derekbreden.com/idioms/#type-icon"
+        },
+        {
+          "question": "When is a replacement expected?",
+          "slug": "loading-placeholder",
+          "term": "Loading placeholder",
+          "url": "https://derekbreden.com/idioms/#loading-placeholder"
+        }
+      ]
     },
     {
       "term": "Inspector",
@@ -1077,6 +1280,211 @@
       "url": "https://derekbreden.com/idioms/#line-wrapping",
       "preview": "https://derekbreden.com/idioms/line-wrapping/preview.svg",
       "changed": "https://derekbreden.com/idioms/line-wrapping/changed.svg"
+    },
+    {
+      "term": "Loading indicator",
+      "definition": "A sign that an operation is still in progress, such as a spinner or a partly filled bar.",
+      "interfaces": [
+        {
+          "name": "Cliff camera viewer",
+          "example": "A spinner occupies the screen while the viewer fetches a photo of a puffin ledge."
+        },
+        {
+          "name": "Birdwatching dashboard",
+          "example": "A progress bar fills beneath the previous photo from the same camera."
+        }
+      ],
+      "question": "Is the puffin still on the ledge at 8:20?",
+      "states": [
+        "Loading",
+        "After the wait"
+      ],
+      "captions": [
+        [
+          "A spinner appears in place of the camera view.",
+          "The 8:20 photo shows an empty ledge."
+        ],
+        [
+          "A bar shows 60% under the 8:15 photo of a puffin.",
+          "The update failed. The puffin photo still says 8:15."
+        ]
+      ],
+      "observation": "A loading indicator can appear alone, over a placeholder or alongside an old picture. The bar also tells you how much of the new photo has arrived.",
+      "implication": "Both indicators disappear. Only one view gets a new photo. Check the time on the picture before you tell a friend the puffin is still there.",
+      "keywords": [
+        "spinner",
+        "progress bar",
+        "busy",
+        "waiting",
+        "loading state",
+        "pending",
+        "refresh",
+        "updating",
+        "download",
+        "placeholder",
+        "stale image"
+      ],
+      "slug": "loading-indicator",
+      "url": "https://derekbreden.com/idioms/#loading-indicator",
+      "preview": "https://derekbreden.com/idioms/loading-indicator/preview.svg",
+      "changed": "https://derekbreden.com/idioms/loading-indicator/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "Can work be invisible?",
+          "slug": "loading-state",
+          "term": "Loading state",
+          "url": "https://derekbreden.com/idioms/#loading-state"
+        },
+        {
+          "question": "What occupies the space while you wait?",
+          "slug": "loading-placeholder",
+          "term": "Loading placeholder",
+          "url": "https://derekbreden.com/idioms/#loading-placeholder"
+        },
+        {
+          "question": "What if the attempt fails?",
+          "slug": "error-state",
+          "term": "Error state",
+          "url": "https://derekbreden.com/idioms/#error-state"
+        }
+      ]
+    },
+    {
+      "term": "Loading placeholder",
+      "definition": "A temporary stand-in for content the interface is trying to retrieve or produce.",
+      "interfaces": [
+        {
+          "name": "Album player",
+          "example": "A field of sunset colors fills the cover while a high-resolution image loads."
+        },
+        {
+          "name": "Track listing",
+          "example": "Short gray bars occupy the lines where song names will appear."
+        }
+      ],
+      "question": "How much do you know before the download finishes?",
+      "states": [
+        "Loading",
+        "Loaded"
+      ],
+      "captions": [
+        [
+          "The colored square hints at the palette of the cover.",
+          "The sun, birds and hills come into focus."
+        ],
+        [
+          "Three bars reserve space for three song titles.",
+          "The titles appear in the same positions."
+        ]
+      ],
+      "observation": "The player already knows something about the image. The list knows how many lines to leave. Both can put the rest of the page in place while the details arrive.",
+      "implication": "A loading placeholder describes an expectation. The attempt can still fail. Once the attempt ends, leaving the same mark in place can keep someone waiting for work that has stopped.",
+      "keywords": [
+        "skeleton",
+        "skeleton screen",
+        "loading state",
+        "temporary",
+        "pending",
+        "blur",
+        "dominant color",
+        "pending preview",
+        "not loaded yet",
+        "loading image"
+      ],
+      "slug": "loading-placeholder",
+      "url": "https://derekbreden.com/idioms/#loading-placeholder",
+      "preview": "https://derekbreden.com/idioms/loading-placeholder/preview.svg",
+      "changed": "https://derekbreden.com/idioms/loading-placeholder/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "How do you know it’s working?",
+          "slug": "loading-indicator",
+          "term": "Loading indicator",
+          "url": "https://derekbreden.com/idioms/#loading-indicator"
+        },
+        {
+          "question": "What if the mark never changes?",
+          "slug": "loading-state",
+          "term": "Loading state",
+          "url": "https://derekbreden.com/idioms/#loading-state"
+        },
+        {
+          "question": "What can stay after the attempt ends?",
+          "slug": "fallback",
+          "term": "Fallback",
+          "url": "https://derekbreden.com/idioms/#fallback"
+        }
+      ]
+    },
+    {
+      "term": "Loading state",
+      "definition": "What an interface shows and lets you do while it gets content ready.",
+      "interfaces": [
+        {
+          "name": "Stamp album",
+          "example": "The album shows a generic stamp while it checks the archive for a scan of the Penny Red."
+        },
+        {
+          "name": "Archive record",
+          "example": "The record shows the same stamp with a line that says the archive is looking for a scan."
+        }
+      ],
+      "question": "Which view tells you when you can stop waiting?",
+      "states": [
+        "During the search",
+        "Search finished"
+      ],
+      "captions": [
+        [
+          "The album is checking for a scan. The stamp icon is all you see in the frame.",
+          "The search found no scan. The album looks exactly the same."
+        ],
+        [
+          "The record says “Looking for scan…”",
+          "The record now says “No scan on file.”"
+        ]
+      ],
+      "observation": "Both views go through a loading state. Only the record has a loading indicator. In the album you could watch the entire search without seeing anything change.",
+      "implication": "The archive can finish its work without finding a picture. What would let you tell the moment a loading placeholder became a fallback?",
+      "keywords": [
+        "pending",
+        "busy",
+        "unknown",
+        "checking",
+        "waiting",
+        "not loaded yet",
+        "still loading",
+        "loading indicator",
+        "missing image",
+        "no scan"
+      ],
+      "slug": "loading-state",
+      "url": "https://derekbreden.com/idioms/#loading-state",
+      "preview": "https://derekbreden.com/idioms/loading-state/preview.svg",
+      "changed": "https://derekbreden.com/idioms/loading-state/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "How can you tell the search is in progress?",
+          "slug": "loading-indicator",
+          "term": "Loading indicator",
+          "url": "https://derekbreden.com/idioms/#loading-indicator"
+        },
+        {
+          "question": "What if the search finds nothing to show?",
+          "slug": "no-preview",
+          "term": "No preview",
+          "url": "https://derekbreden.com/idioms/#no-preview"
+        },
+        {
+          "question": "What could the same mark become?",
+          "slug": "fallback",
+          "term": "Fallback",
+          "url": "https://derekbreden.com/idioms/#fallback"
+        }
+      ]
     },
     {
       "term": "Menu button",
@@ -1259,6 +1667,68 @@
       "changed": "https://derekbreden.com/idioms/navigation-sidebar/changed.svg"
     },
     {
+      "term": "No preview",
+      "definition": "A message that tells you the viewer has no picture to show for an item, even if you wait.",
+      "interfaces": [
+        {
+          "name": "Fabric archive",
+          "example": "A swatch record has measurements but no photograph."
+        },
+        {
+          "name": "Document browser",
+          "example": "An embroidery file is present, but this browser can’t display stitch patterns."
+        }
+      ],
+      "question": "What would let you see a picture?",
+      "states": [
+        "In the catalog",
+        "Take the next step"
+      ],
+      "captions": [
+        [
+          "There’s no photograph attached to the linen sample.",
+          "The archivist adds a photograph of the swatch."
+        ],
+        [
+          "The design file is listed. This viewer can’t preview it.",
+          "A stitch editor opens the same file and draws the pattern."
+        ]
+      ],
+      "observation": "In the archive the picture is absent. In the browser the limitation belongs to the viewer. Time alone will change neither tile.",
+      "implication": "“No preview” answers the question about waiting. “No photo attached” and “Open in a stitch editor” tell you two quite different ways forward.",
+      "keywords": [
+        "no thumbnail",
+        "unavailable",
+        "missing image",
+        "no model",
+        "absent",
+        "unsupported format",
+        "never loads",
+        "will never load",
+        "not applicable",
+        "known absence"
+      ],
+      "slug": "no-preview",
+      "url": "https://derekbreden.com/idioms/#no-preview",
+      "preview": "https://derekbreden.com/idioms/no-preview/preview.svg",
+      "changed": "https://derekbreden.com/idioms/no-preview/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What if the item itself is missing?",
+          "slug": "empty-state",
+          "term": "Empty state",
+          "url": "https://derekbreden.com/idioms/#empty-state"
+        },
+        {
+          "question": "Was a picture attempted?",
+          "slug": "error-state",
+          "term": "Error state",
+          "url": "https://derekbreden.com/idioms/#error-state"
+        }
+      ]
+    },
+    {
       "term": "Number formatting",
       "definition": "Separators and padding help you tell what a string of digits represents.",
       "interfaces": [
@@ -1436,6 +1906,65 @@
       "url": "https://derekbreden.com/idioms/#pinned-actions",
       "preview": "https://derekbreden.com/idioms/pinned-actions/preview.svg",
       "changed": "https://derekbreden.com/idioms/pinned-actions/changed.svg"
+    },
+    {
+      "term": "Placeholder",
+      "definition": "A stand-in that marks the place reserved for something else.",
+      "interfaces": [
+        {
+          "name": "Tournament bracket",
+          "example": "A box marked TBD reserves a place for the winner of a semifinal."
+        },
+        {
+          "name": "Dinner place card",
+          "example": "A penciled Guest keeps a seat for a companion whose name the host doesn’t know."
+        }
+      ],
+      "question": "Which name can you learn just by waiting for the match to end?",
+      "states": [
+        "Before the final whistle",
+        "After the whistle"
+      ],
+      "captions": [
+        [
+          "TBD faces the Owls in the final.",
+          "The Foxes win the semifinal and take the open spot."
+        ],
+        [
+          "The host has set a place for a guest.",
+          "The card still says Guest. Someone has to supply a name."
+        ]
+      ],
+      "observation": "TBD and Guest both tell you what belongs in a particular place. They also let you do something now. You can read the draw or set the table without knowing every name.",
+      "implication": "To recognize a placeholder, ask what would replace it. To decide whether to wait, ask what would cause that replacement.",
+      "keywords": [
+        "stand-in",
+        "reserved space",
+        "TBD",
+        "pending",
+        "slot",
+        "substitution",
+        "awaiting input"
+      ],
+      "slug": "placeholder",
+      "url": "https://derekbreden.com/idioms/#placeholder",
+      "preview": "https://derekbreden.com/idioms/placeholder/preview.svg",
+      "changed": "https://derekbreden.com/idioms/placeholder/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What if the missing thing is a picture?",
+          "slug": "image-placeholder",
+          "term": "Image placeholder",
+          "url": "https://derekbreden.com/idioms/#image-placeholder"
+        },
+        {
+          "question": "What can do the job instead?",
+          "slug": "fallback",
+          "term": "Fallback",
+          "url": "https://derekbreden.com/idioms/#fallback"
+        }
+      ]
     },
     {
       "term": "Popover",
@@ -2351,7 +2880,22 @@
       "slug": "status-indicator",
       "url": "https://derekbreden.com/idioms/#status-indicator",
       "preview": "https://derekbreden.com/idioms/status-indicator/preview.svg",
-      "changed": "https://derekbreden.com/idioms/status-indicator/changed.svg"
+      "changed": "https://derekbreden.com/idioms/status-indicator/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "Is work still going on?",
+          "slug": "loading-indicator",
+          "term": "Loading indicator",
+          "url": "https://derekbreden.com/idioms/#loading-indicator"
+        },
+        {
+          "question": "Which marks tell you what it is?",
+          "slug": "type-icon",
+          "term": "Type icon",
+          "url": "https://derekbreden.com/idioms/#type-icon"
+        }
+      ]
     },
     {
       "term": "Tabs",
@@ -2442,6 +2986,66 @@
       "url": "https://derekbreden.com/idioms/#tabular-figures",
       "preview": "https://derekbreden.com/idioms/tabular-figures/preview.svg",
       "changed": "https://derekbreden.com/idioms/tabular-figures/changed.svg"
+    },
+    {
+      "term": "Thumbnail",
+      "definition": "A miniature of a particular item that lets you recognize it at a glance.",
+      "interfaces": [
+        {
+          "name": "Poster editor",
+          "example": "A red page icon sits beside Birds.pdf above the poster."
+        },
+        {
+          "name": "Recent files",
+          "example": "A small copy of the poster sits beside Birds.pdf in the list."
+        }
+      ],
+      "question": "Which small picture changes when you replace the bird?",
+      "states": [
+        "Toucan",
+        "Flamingo"
+      ],
+      "captions": [
+        [
+          "Above the toucan poster, a red page marks the PDF.",
+          "The poster shows a flamingo. The red page stays the same."
+        ],
+        [
+          "The toucan’s long orange bill fits beside the filename.",
+          "A pink neck curves beside the same filename."
+        ]
+      ],
+      "observation": "The red page tells you the file type. The thumbnail shows enough of the poster to tell the two versions apart.",
+      "implication": "If someone asks for the one with the toucan, you can check the bird before you send the file.",
+      "keywords": [
+        "miniature",
+        "preview",
+        "picture",
+        "file type",
+        "type icon",
+        "thumbnail grid",
+        "poster",
+        "recent files"
+      ],
+      "slug": "thumbnail",
+      "url": "https://derekbreden.com/idioms/#thumbnail",
+      "preview": "https://derekbreden.com/idioms/thumbnail/preview.svg",
+      "changed": "https://derekbreden.com/idioms/thumbnail/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What stays the same across a whole category?",
+          "slug": "type-icon",
+          "term": "Type icon",
+          "url": "https://derekbreden.com/idioms/#type-icon"
+        },
+        {
+          "question": "How do you scan many pictures at once?",
+          "slug": "thumbnail-grid",
+          "term": "Thumbnail grid",
+          "url": "https://derekbreden.com/idioms/#thumbnail-grid"
+        }
+      ]
     },
     {
       "term": "Thumbnail grid",
@@ -2622,6 +3226,72 @@
       "url": "https://derekbreden.com/idioms/#trailing-alignment",
       "preview": "https://derekbreden.com/idioms/trailing-alignment/preview.svg",
       "changed": "https://derekbreden.com/idioms/trailing-alignment/changed.svg"
+    },
+    {
+      "term": "Type icon",
+      "definition": "A symbol that tells you what kind of item you’re looking at.",
+      "interfaces": [
+        {
+          "name": "File list",
+          "example": "Firefly.mp3 and Blue Moon.mp3 share a pair of notes. A sheet of paper marks Lyrics.pdf."
+        },
+        {
+          "name": "Music library",
+          "example": "The same notes fill the square where the cover for Firefly will go."
+        }
+      ],
+      "question": "Which notes disappear when the cover arrives?",
+      "states": [
+        "Loading cover",
+        "Cover ready"
+      ],
+      "captions": [
+        [
+          "Both songs have notes beside their names. Only Blue Moon has cover art.",
+          "Firefly gains a cover and keeps its notes."
+        ],
+        [
+          "Notes sit beside a moonlit cat.",
+          "A glowing firefly takes the place of the notes."
+        ]
+      ],
+      "observation": "The notes mean music in both places. In the library they have a second job, holding a cover’s place.",
+      "implication": "You can spot the audio files by their notes. The notes alone can’t tell you whether a picture is coming.",
+      "keywords": [
+        "file type",
+        "file icon",
+        "category",
+        "kind",
+        "symbol",
+        "audio",
+        "image placeholder",
+        "cover art"
+      ],
+      "slug": "type-icon",
+      "url": "https://derekbreden.com/idioms/#type-icon",
+      "preview": "https://derekbreden.com/idioms/type-icon/preview.svg",
+      "changed": "https://derekbreden.com/idioms/type-icon/changed.svg",
+      "map": "https://derekbreden.com/idioms/previews/",
+      "connections": [
+        {
+          "question": "What identifies the particular item?",
+          "slug": "thumbnail",
+          "term": "Thumbnail",
+          "url": "https://derekbreden.com/idioms/#thumbnail"
+        },
+        {
+          "question": "Can an icon also hold a place?",
+          "slug": "image-placeholder",
+          "term": "Image placeholder",
+          "url": "https://derekbreden.com/idioms/#image-placeholder"
+        },
+        {
+          "question": "What tells you what’s happening?",
+          "slug": "status-indicator",
+          "term": "Status indicator",
+          "url": "https://derekbreden.com/idioms/#status-indicator"
+        }
+      ]
     },
     {
       "term": "Typographic hierarchy",
@@ -2848,6 +3518,131 @@
       "url": "https://derekbreden.com/idioms/#workspace-switcher",
       "preview": "https://derekbreden.com/idioms/workspace-switcher/preview.svg",
       "changed": "https://derekbreden.com/idioms/workspace-switcher/changed.svg"
+    }
+  ],
+  "maps": [
+    {
+      "title": "Is a picture coming?",
+      "example": {
+        "first": "Each cube marks a part made in the shop. Which of these cubes would you wait for?",
+        "status": "Waiting can answer two questions. Does the cap have a model? Can the catalog draw the bracket?",
+        "later": "Only the bracket got a picture. The cap and knob need models. The block has one, but the catalog couldn’t draw it.",
+        "parts": [
+          {
+            "name": "End cap",
+            "status": "Checking for a model…",
+            "later": "No model attached"
+          },
+          {
+            "name": "Angle bracket",
+            "status": "Drawing preview…",
+            "later": "Preview ready",
+            "thumbnail": "bracket.svg",
+            "alt": "An angle bracket with two mounting holes"
+          },
+          {
+            "name": "Pull knob",
+            "status": "No model attached",
+            "later": "No model attached"
+          },
+          {
+            "name": "Stop block",
+            "status": "Preview failed",
+            "later": "Preview failed",
+            "error": true
+          }
+        ]
+      },
+      "groups": [
+        {
+          "question": "What does it show?",
+          "terms": [
+            {
+              "slug": "type-icon",
+              "note": "All four cubes tell you the part was made in the shop. None tells you whether it has a model.",
+              "term": "Type icon",
+              "url": "https://derekbreden.com/idioms/#type-icon"
+            },
+            {
+              "slug": "thumbnail",
+              "note": "A small drawing shows the holes in this particular bracket.",
+              "term": "Thumbnail",
+              "url": "https://derekbreden.com/idioms/#thumbnail"
+            },
+            {
+              "slug": "status-indicator",
+              "note": "“Checking for a model” tells you what the catalog is doing. It still doesn’t know whether there’s a model.",
+              "term": "Status indicator",
+              "url": "https://derekbreden.com/idioms/#status-indicator"
+            },
+            {
+              "slug": "loading-indicator",
+              "note": "“Drawing preview” tells you work is underway. Waiting will tell you how it turns out.",
+              "term": "Loading indicator",
+              "url": "https://derekbreden.com/idioms/#loading-indicator"
+            }
+          ]
+        },
+        {
+          "question": "What job is it doing?",
+          "terms": [
+            {
+              "slug": "placeholder",
+              "note": "A stand-in marks a reserved spot. What belongs in that spot?",
+              "term": "Placeholder",
+              "url": "https://derekbreden.com/idioms/#placeholder"
+            },
+            {
+              "slug": "image-placeholder",
+              "note": "The cube sits where a picture of the part would go.",
+              "term": "Image placeholder",
+              "url": "https://derekbreden.com/idioms/#image-placeholder"
+            },
+            {
+              "slug": "loading-placeholder",
+              "note": "The bracket’s cube holds the spot while the catalog draws the bracket.",
+              "term": "Loading placeholder",
+              "url": "https://derekbreden.com/idioms/#loading-placeholder"
+            },
+            {
+              "slug": "fallback",
+              "note": "Even after the preview fails, the block’s cube still tells you what kind of part it is.",
+              "term": "Fallback",
+              "url": "https://derekbreden.com/idioms/#fallback"
+            }
+          ]
+        },
+        {
+          "question": "What can change it?",
+          "terms": [
+            {
+              "slug": "loading-state",
+              "note": "The catalog learns the cap has no model. The cube looks the same before and after that discovery.",
+              "term": "Loading state",
+              "url": "https://derekbreden.com/idioms/#loading-state"
+            },
+            {
+              "slug": "no-preview",
+              "note": "The knob has no model. Someone has to supply one before the catalog can draw it.",
+              "term": "No preview",
+              "url": "https://derekbreden.com/idioms/#no-preview"
+            },
+            {
+              "slug": "error-state",
+              "note": "The catalog tried to draw the block and failed. A retry or a repair might help.",
+              "term": "Error state",
+              "url": "https://derekbreden.com/idioms/#error-state"
+            },
+            {
+              "slug": "empty-state",
+              "note": "If a filter hid all four parts, the catalog would have no items to show. Here, every item is present.",
+              "term": "Empty state",
+              "url": "https://derekbreden.com/idioms/#empty-state"
+            }
+          ]
+        }
+      ],
+      "url": "https://derekbreden.com/idioms/previews/"
     }
   ]
 }

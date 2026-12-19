@@ -13,6 +13,13 @@ Read the [glossary](https://derekbreden.com/idioms/) or search
 examples and observations. Each `url` opens the working comparison. `preview`
 links to its thumbnail. When present, `changed` shows the second state.
 
+The [preview map](https://derekbreden.com/idioms/previews/) groups terms by
+the questions they answer about one picture. In the JSON, `maps` holds these
+groups. A term’s `connections` pairs each related name with the question
+that takes you there. [Type icon](https://derekbreden.com/idioms/#type-icon)
+and [Placeholder](https://derekbreden.com/idioms/#placeholder) can both
+describe the same mark. Each says something different about it.
+
 ## Writing an entry
 
 Give the reader a way to notice the relationship. In [Above the fold](https://derekbreden.com/idioms/#above-the-fold),
@@ -50,4 +57,6 @@ Keep IDs and form groups distinct across entries. Scope optional `demo.css` and
 
 From the repository root run `python3 idioms/build.py`. It writes the alphabetized
 `site/idioms/index.html`, `site/idioms/glossary.json` and each entry's illustrations
-in `site/idioms/<term>/`. Commit these with the source. The machines serve `site/` from main.
+in `site/idioms/<term>/`. The preview map and links between entries come from
+[`previews.json`](previews.json) and [`previews.html`](previews.html).
+Commit the generated pages and illustrations with the source. The machines serve `site/` from main.

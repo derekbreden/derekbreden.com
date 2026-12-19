@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Design idioms</title>
+<meta name="description" content="Four identical cubes. Which parts have a preview on the way? Explore the names for what a picture means, what it replaces and what can change it.">
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="$url">
+<link rel="alternate" href="../glossary.json" type="application/json" title="Design idioms">
+<link rel="stylesheet" href="../glossary.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="mast">
+  <a href="../">← Design idioms</a>
+  <span>Preview map</span>
+</header>
+<main>
+  <div class="trial">
+    <div class="intro">
+      <h1>$title</h1>
+      <div class="switch" role="radiogroup" aria-label="Inspect the four parts">
+        <label><input type="radio" name="view" value="first" checked><span>First look</span></label>
+        <label><input type="radio" name="view" value="status"><span>Show status</span></label>
+        <label><input type="radio" name="view" value="later"><span>After a moment</span></label>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <div class="parts">
+        $parts
+      </div>
+      <div class="notes">
+        <p class="first">$first</p>
+        <p class="status">$status</p>
+        <p class="later">$later</p>
+      </div>
+    </div>
+  </div>
+  <div class="branches">
+    $groups
+  </div>
+</main>
+<footer><a href="../#image-placeholder">Image placeholder</a><a href="../glossary.json">Glossary as JSON</a></footer>
+</body>
+</html>

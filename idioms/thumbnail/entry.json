@@ -1,0 +1,17 @@
+{
+  "term": "Thumbnail",
+  "definition": "A miniature of a particular item that lets you recognize it at a glance.",
+  "interfaces": [
+    {"name": "Poster editor", "example": "A red page icon sits beside Birds.pdf above the poster."},
+    {"name": "Recent files", "example": "A small copy of the poster sits beside Birds.pdf in the list."}
+  ],
+  "question": "Which small picture changes when you replace the bird?",
+  "states": ["Toucan", "Flamingo"],
+  "captions": [
+    ["Above the toucan poster, a red page marks the PDF.", "The poster shows a flamingo. The red page stays the same."],
+    ["The toucan’s long orange bill fits beside the filename.", "A pink neck curves beside the same filename."]
+  ],
+  "observation": "The red page tells you the file type. The thumbnail shows enough of the poster to tell the two versions apart.",
+  "implication": "If someone asks for the one with the toucan, you can check the bird before you send the file.",
+  "keywords": ["miniature", "preview", "picture", "file type", "type icon", "thumbnail grid", "poster", "recent files"]
+}

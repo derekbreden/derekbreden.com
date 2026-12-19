@@ -1,0 +1,44 @@
+{
+  "term": "Plinth",
+  "definition": "A raised base that presents whatever stands on it as a unit.",
+  "interfaces": [
+    {
+      "name": "Tabletop strategy game",
+      "example": "Two watchtowers guard a pass."
+    },
+    {
+      "name": "Museum model selector",
+      "example": "Two mineral specimens in a rotatable display."
+    }
+  ],
+  "question": "How many pieces would you pick up?",
+  "states": [
+    "Shared base",
+    "Separate bases"
+  ],
+  "captions": [
+    [
+      "The towers stand on a single stone base.",
+      "Each tower has its own piece of stone."
+    ],
+    [
+      "One stand carries both crystals.",
+      "Two smaller stands leave a gap between the crystals."
+    ]
+  ],
+  "observation": "The towers keep their distance from each other. The crystals do too. Splitting the base changes which parts look as if they would move together.",
+  "implication": "A shared plinth can show the extent of a single move in a board game or a single selection in a model viewer.",
+  "keywords": [
+    "game",
+    "pedestal",
+    "stand",
+    "display",
+    "miniature",
+    "base",
+    "model",
+    "grouping",
+    "common region",
+    "diorama",
+    "token"
+  ]
+}

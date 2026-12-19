@@ -1,0 +1,17 @@
+{
+  "term": "Trimetric view",
+  "definition": "An angled view in which width, depth and height each have their own scale. Three equal edges at the corner of a cube appear to have three different lengths.",
+  "interfaces": [
+    {"name": "Dice game", "example": "A die turns to show more of the two than the three."},
+    {"name": "Town builder", "example": "The front window takes up more of the picture than the side door."}
+  ],
+  "question": "Which edge of the square roof looks shortest?",
+  "states": ["Look at the corner", "Compare lengths"],
+  "captions": [
+    ["The two sloping edges leave the corner at different angles.", "The yellow edge is longest, the pink upright comes next and the blue edge is shortest."],
+    ["The roof edge above the door climbs more steeply than the edge above the awning.", "The blue edge over the door is shortest. The shop is still a cube."]
+  ],
+  "observation": "The front edge rises about 17° from horizontal and the side edge about 45°. The roof looks skewed, but each pair of opposite edges stays parallel.",
+  "implication": "Turn a model this way to favor one face while keeping two others visible. A player can recognize the shop by its striped awning and still spot the entrance around the corner.",
+  "keywords": ["trimetric projection", "axonometric view", "orthographic", "three scales", "foreshortening", "asymmetric", "cube", "three-quarter view", "camera angle", "game", "model preview"]
+}

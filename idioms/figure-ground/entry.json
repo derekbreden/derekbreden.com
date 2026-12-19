@@ -1,0 +1,42 @@
+{
+  "term": "Figure–ground",
+  "definition": "The eye separates a shape to attend to from the surface that seems to continue behind it.",
+  "interfaces": [
+    {
+      "name": "Snowfield game",
+      "example": "A running hare crosses a hillside."
+    },
+    {
+      "name": "Tool board",
+      "example": "A wrench hangs against a colored backing."
+    }
+  ],
+  "question": "Where does the object end?",
+  "states": [
+    "Clear figure",
+    "Camouflage"
+  ],
+  "captions": [
+    [
+      "The hare stands out against the snow.",
+      "Its coat blends into the snow behind it."
+    ],
+    [
+      "The jaws stand out against the board.",
+      "The tool nearly disappears into the board."
+    ]
+  ],
+  "observation": "The outlines stay in exactly the same place. Change the color behind the tool or the color of the hare and the whole shape can take a moment to find.",
+  "implication": "Try the object against the surfaces it can actually cross. A strong outline on the selection screen may vanish on the playing field.",
+  "keywords": [
+    "figure and ground",
+    "contrast",
+    "foreground",
+    "background",
+    "separation",
+    "camouflage",
+    "game",
+    "legibility",
+    "silhouette"
+  ]
+}

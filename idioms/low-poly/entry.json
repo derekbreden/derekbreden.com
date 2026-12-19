@@ -1,0 +1,17 @@
+{
+  "term": "Low poly",
+  "definition": "A 3D model uses relatively few polygons. A handful of straight edges can stand in for a curve.",
+  "interfaces": [
+    {"name": "Orchard game", "example": "A ripe pear appears when you finish a harvest."},
+    {"name": "Pottery shop", "example": "A shopper previews the shape of a vase."}
+  ],
+  "question": "How many straight runs make up each side?",
+  "states": ["Fewer faces", "More faces"],
+  "captions": [
+    ["Six edges run from the stem to the bottom of the pear.", "Shorter edges round out the belly of the pear."],
+    ["The neck meets the shoulder at a sharp corner.", "Several narrow rows ease the turn at the shoulder."]
+  ],
+  "observation": "The white lines trace the polygons. Where a line reaches the outside of the model, the silhouette can change direction. Both the pear and the vase get rounder as those turns get smaller.",
+  "implication": "Look at the outer edge to spot this choice. Smoothing the shading across the faces still leaves the corners in the profile.",
+  "keywords": ["low-poly modeling", "low polygon count", "3D", "mesh", "facets", "geometry", "wireframe", "topology", "silhouette", "game art", "flat shading"]
+}

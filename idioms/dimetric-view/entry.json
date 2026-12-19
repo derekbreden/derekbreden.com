@@ -1,0 +1,17 @@
+{
+  "term": "Dimetric view",
+  "definition": "An angled view in which exactly two of the three axes share a scale. Two equal edges on a cube look alike in length and the third looks longer or shorter.",
+  "interfaces": [
+    {"name": "Dice game", "example": "A low view of a die gives the two side faces plenty of room."},
+    {"name": "Town builder", "example": "A shop has a striped awning on one wall and a door on the other."}
+  ],
+  "question": "Why does a cube look tall when its top is such a flat diamond?",
+  "states": ["Look at the corner", "Compare lengths"],
+  "captions": [
+    ["The top pip flattens into a narrow oval.", "The two sloping edges match. The pink upright runs farther."],
+    ["Both walls get equal space under a shallow roof.", "The upright corner looks almost a third longer than either roof edge."]
+  ],
+  "observation": "Lower the camera from an isometric view while keeping it aimed straight at the corner. Both roof edges flatten together. The wall edges stand out because less of their length points toward the camera.",
+  "implication": "This angle gives both storefronts and doors room on screen. Raise the camera if the player needs to pick out separate objects on the roof. The view stays dimetric as long as exactly two scales match.",
+  "keywords": ["dimetric projection", "axonometric view", "orthographic", "foreshortening", "two scales", "diamond grid", "isometric game", "tile", "camera elevation", "cube"]
+}

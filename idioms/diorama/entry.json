@@ -1,0 +1,46 @@
+{
+  "term": "Diorama",
+  "definition": "A whole scene in miniature, with a boundary you can see around the place itself.",
+  "interfaces": [
+    {
+      "name": "Kitchen planner",
+      "example": "A sink, soda machine and bottles in a kitchen you can furnish."
+    },
+    {
+      "name": "Harbor game",
+      "example": "A lighthouse and a sailboat in a harbor you can build."
+    }
+  ],
+  "question": "What would come along if you picked up the scene?",
+  "states": [
+    "Diorama",
+    "Wider world"
+  ],
+  "captions": [
+    [
+      "The kitchen comes with a little patch of floor.",
+      "The same tiles continue past the edge of the picture."
+    ],
+    [
+      "Even the sea has an edge you can see around.",
+      "The water runs off the screen in every direction."
+    ]
+  ],
+  "observation": "A sink usually stands on the floor of a room. Here the floor seems to belong to the sink. Even the boat looks as if it would travel with the lighthouse if you picked the harbor up.",
+  "implication": "Keep the camera still and extend the surface. The screen becomes a window onto a larger place. A visible boundary invites you to treat the place itself as one object.",
+  "keywords": [
+    "game",
+    "miniature",
+    "tabletop",
+    "model",
+    "room",
+    "dollhouse",
+    "vignette",
+    "scene",
+    "self-contained",
+    "axonometric",
+    "kitchen",
+    "Home Soda Machine",
+    "plinth"
+  ]
+}

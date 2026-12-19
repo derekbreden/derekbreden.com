@@ -1,0 +1,17 @@
+{
+  "term": "Contact shadow",
+  "definition": "A small, dark patch where two surfaces meet makes an object look planted.",
+  "interfaces": [
+    {"name": "Checkers game", "example": "A red king sits on a green square."},
+    {"name": "Room planner", "example": "A three-legged stool stands on a wooden floor."}
+  ],
+  "question": "How many places touch the surface?",
+  "states": ["Contact shadows", "Hide them"],
+  "captions": [
+    ["A dark crescent hugs the bottom of the red checker.", "The broad shade remains. The checker looks ready to lift."],
+    ["Three small shadows mark the ends of three legs.", "The feet appear to float over a single patch of shade."]
+  ],
+  "observation": "The checker has a broad base. On the stool the darkest patches sit far apart, with one well behind the other two. You can tell where the feet land even in a small picture.",
+  "implication": "When a model seems to hover, look at the last bit of space under it. A shadow that reaches the feet can settle it on the floor without moving it a pixel.",
+  "keywords": ["game", "contact shadows", "ambient occlusion", "grounding", "lighting", "floor", "shadow", "depth", "floating", "product render", "3D"]
+}

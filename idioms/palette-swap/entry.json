@@ -1,0 +1,17 @@
+{
+  "term": "Palette swap",
+  "definition": "A second version of a picture uses the same shapes with a different set of colors.",
+  "interfaces": [
+    {"name": "Soda menu", "example": "Two syrup bottles share a cream cap and a ring on the label."},
+    {"name": "Diving game", "example": "Two players pick divers with matching helmets, suits and fins."}
+  ],
+  "question": "How many different drawings would you need for all four choices?",
+  "states": ["Two palettes", "One palette"],
+  "captions": [
+    ["The orange bottle has a berry-colored twin.", "Even the glint on the glass is in the same place."],
+    ["One diver wears orange and one wears pink.", "Each pixel in the two suits matches."]
+  ],
+  "observation": "Two drawings do the job. Follow the darkest orange on the first bottle. It becomes deep plum on the second. The lighter oranges get their own replacements too.",
+  "implication": "You might expect the second bottle to taste different. The second diver can swim just as fast as the first. In a two-player game, the new suit helps you keep track of your own diver.",
+  "keywords": ["recolor", "reskin", "sprite", "pixel art", "variant", "flavor", "costume", "player color", "game art", "bottle", "syrup"]
+}

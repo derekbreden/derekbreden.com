@@ -1,0 +1,43 @@
+{
+  "term": "Exaggerated proportions",
+  "definition": "A drawing enlarges selected parts in relation to the rest of the object.",
+  "interfaces": [
+    {
+      "name": "Racing game",
+      "example": "A small off-road car on a selection screen."
+    },
+    {
+      "name": "Farm map",
+      "example": "A windmill marks a grain mill."
+    }
+  ],
+  "question": "Which details survive at playing-piece size?",
+  "states": [
+    "Enlarged details",
+    "Natural proportions"
+  ],
+  "captions": [
+    [
+      "The tires reach almost to the windows.",
+      "The tires sit well below the windows."
+    ],
+    [
+      "The sails reach almost to the ground.",
+      "The shorter sails take up a small part of the tower."
+    ]
+  ],
+  "observation": "The cars are drawn at the same length and the mills at the same height. The tires and sails change size inside those limits.",
+  "implication": "Enlarging a distinctive part can keep a small figure recognizable. In an assembly drawing, the same choice could make a tire look too large to fit.",
+  "keywords": [
+    "game",
+    "stylization",
+    "cartoon",
+    "oversized",
+    "toy",
+    "chunky",
+    "proportions",
+    "legibility",
+    "scale",
+    "thumbnail"
+  ]
+}

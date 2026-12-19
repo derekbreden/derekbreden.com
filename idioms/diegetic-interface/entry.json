@@ -1,0 +1,17 @@
+{
+  "term": "Diegetic interface",
+  "definition": "A game gives the player information through something that also exists in the characters’ world.",
+  "interfaces": [
+    {"name": "Soda shop game", "example": "A gauge shows how much syrup the tap has left."},
+    {"name": "Moon exploration game", "example": "A gauge shows how much oxygen an astronaut has left."}
+  ],
+  "question": "Could a character standing beside you read the gauge?",
+  "states": ["On the equipment", "Screen overlay"],
+  "captions": [
+    ["Three bars light up on the base of the soda tap.", "The syrup gauge sits in the corner of the screen."],
+    ["Three bars glow on the astronaut’s backpack.", "The oxygen gauge sits in the same corner as the syrup gauge."]
+  ],
+  "observation": "A customer at the counter could see the syrup level. Another astronaut could read the backpack. Move the gauges to an overlay and only the player sees them.",
+  "implication": "The equipment gives you a clue to what each gauge measures. Turn the camera away and you can lose sight of it. A gauge fixed to the screen can follow you anywhere.",
+  "keywords": ["diegetic UI", "in-world display", "game interface", "heads-up display", "HUD", "overlay", "non-diegetic", "meter", "screen", "readout", "kitchen", "faucet", "tap", "soda machine"]
+}

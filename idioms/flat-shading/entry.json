@@ -1,0 +1,17 @@
+{
+  "term": "Flat shading",
+  "definition": "Each face of a model gets one level of light. The brightness can jump at the edge of the next face.",
+  "interfaces": [
+    {"name": "Orchard game", "example": "A pear lights up on the harvest screen."},
+    {"name": "Pottery shop", "example": "A preview shows how light falls on a glazed vase."}
+  ],
+  "question": "Can you make the facets disappear without rounding the corners?",
+  "states": ["Flat shading", "Smooth shading"],
+  "captions": [
+    ["A bright patch on the pear ends in straight lines.", "The glow spreads across the pear. Its sides still have corners."],
+    ["A sharp step from light to dark runs down the shoulder of the vase.", "The light fades gradually across the same shoulder."]
+  ],
+  "observation": "Look at the outside edge of the pear and the neck of the vase. Both keep their angular profiles even as the light changes inside them.",
+  "implication": "A low polygon count and flat shading often appear together in game art. One sets the shape of the model. The other lets you see how each face tilts toward the light.",
+  "keywords": ["flat shaded", "faceted shading", "smooth shading", "lighting", "polygon", "3D", "low poly", "game art", "render"]
+}

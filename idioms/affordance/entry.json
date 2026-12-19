@@ -1,0 +1,42 @@
+{
+  "term": "Affordance",
+  "definition": "An action made possible by how a person or their tool fits the surroundings.",
+  "interfaces": [
+    {
+      "name": "Shape sorter",
+      "example": "A player tries to push a round peg through a hole."
+    },
+    {
+      "name": "Maze game",
+      "example": "A player steers a boat between two piers."
+    }
+  ],
+  "question": "Can the piece go through?",
+  "states": [
+    "Room to pass",
+    "Too narrow"
+  ],
+  "captions": [
+    [
+      "The peg fits through the opening.",
+      "The rim stops the wider peg."
+    ],
+    [
+      "The boat fits between the piers.",
+      "The wider hull cannot pass through the same channel."
+    ]
+  ],
+  "observation": "The hole keeps its diameter. The channel keeps its width. A passage that works for one piece can block another.",
+  "implication": "Test the action with the person or piece that has to perform it. A handle may suggest pulling, but whether you can get your fingers behind it is a separate question.",
+  "keywords": [
+    "interaction",
+    "capacity",
+    "action",
+    "game",
+    "fit",
+    "reach",
+    "physical",
+    "perceived affordance",
+    "signifier"
+  ]
+}

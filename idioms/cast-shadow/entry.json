@@ -1,0 +1,17 @@
+{
+  "term": "Cast shadow",
+  "definition": "A shape falls across a surface where an object blocks light from reaching it.",
+  "interfaces": [
+    {"name": "Golf game", "example": "A flag marks the cup on the putting green."},
+    {"name": "Patio planner", "example": "A parasol stands on a paved terrace."}
+  ],
+  "question": "What moves when the sun crosses the poles?",
+  "states": ["Sun on the left", "Sun on the right"],
+  "captions": [
+    ["A narrow shadow stretches to the right of the cup.", "The shadow swings left. The red flag still points right."],
+    ["A wide patch of shade covers the paving on the right.", "The parasol shades a different set of stones on the left."]
+  ],
+  "observation": "Each shadow begins at the foot of a pole. Follow it across the ground and you can pick out a flattened version of the flag or the canopy.",
+  "implication": "A cast shadow can tell you about the space around an object. On the patio it helps you decide where to put a chair.",
+  "keywords": ["cast shadows", "directional light", "sunlight", "shade", "lighting", "shadow projection", "3D", "depth", "game art"]
+}

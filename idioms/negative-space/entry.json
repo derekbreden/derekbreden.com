@@ -1,0 +1,44 @@
+{
+  "term": "Negative space",
+  "definition": "The space around and between shapes, which can have a recognizable outline of its own.",
+  "interfaces": [
+    {
+      "name": "Kitchen inventory",
+      "example": "A mug seen against a plain shelf."
+    },
+    {
+      "name": "Locksmith’s key board",
+      "example": "A hanging key with a ring at the end."
+    }
+  ],
+  "question": "Can you put a finger through it?",
+  "states": [
+    "Open gap",
+    "Closed gap"
+  ],
+  "captions": [
+    [
+      "A patch of the wall shows through the handle.",
+      "The handle reads as a solid lump."
+    ],
+    [
+      "The board shows through the head of the key.",
+      "The solid end looks like a round tab."
+    ]
+  ],
+  "observation": "Both objects keep the same outside contour. The little piece of background inside each one tells you whether a finger or a hook could pass through it.",
+  "implication": "Check the gaps at the size people will actually see. A recognizable silhouette can still lose the opening that explains how to use it.",
+  "keywords": [
+    "gap",
+    "opening",
+    "counter",
+    "hole",
+    "background",
+    "space",
+    "separation",
+    "silhouette",
+    "inventory",
+    "game",
+    "thumbnail"
+  ]
+}

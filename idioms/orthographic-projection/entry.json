@@ -1,0 +1,17 @@
+{
+  "term": "Orthographic projection",
+  "definition": "A view drawn along parallel lines perpendicular to the picture. An object keeps its size on screen as it moves away.",
+  "interfaces": [
+    {"name": "Racing game", "example": "Two checkered gates span a straight stretch of track."},
+    {"name": "Garden planner", "example": "Three pairs of identical trees flank a paved path."}
+  ],
+  "question": "Could you slide the near gate over the far one and get a perfect fit?",
+  "states": ["Orthographic", "Perspective"],
+  "captions": [
+    ["Both yellow gates span the same screen width.", "The road narrows and the far gate looks smaller."],
+    ["All six trees are the same size. Each pair stands the same distance apart.", "The distant pair looks smaller and closer together."]
+  ],
+  "observation": "Follow the two red and white curbs. In the orthographic view they run straight up the screen, a constant distance apart. Switch to perspective and they aim toward a common vanishing point beyond the frame.",
+  "implication": "An orthographic camera makes it easy to compare openings and line things up across a map. It can also look down at an angle. The tops of the planters are visible in both views.",
+  "keywords": ["orthogonal projection", "parallel projection", "perspective", "orthographic camera", "ortho", "axonometric view", "no vanishing point", "distance", "scale", "CAD", "map", "game"]
+}

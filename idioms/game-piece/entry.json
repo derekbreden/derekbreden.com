@@ -1,0 +1,45 @@
+{
+  "term": "Game piece",
+  "definition": "An object whose place or orientation in a game tells you something about the state of play.",
+  "interfaces": [
+    {
+      "name": "Tabletop race",
+      "example": "A horse stands on a small round base."
+    },
+    {
+      "name": "Town building game",
+      "example": "A little shop and its planters occupy one building lot."
+    }
+  ],
+  "question": "What does a move carry along?",
+  "states": [
+    "First space",
+    "Next space"
+  ],
+  "captions": [
+    [
+      "The horse starts beside the first bend.",
+      "The whole horse travels one space along the track."
+    ],
+    [
+      "The row of planters stands beside the shop on the left lot.",
+      "The shop, planters and paving all move to the right lot."
+    ]
+  ],
+  "observation": "One base carries a single horse. The other carries an entire street corner. The game only needs one position for everything on that base.",
+  "implication": "Try moving the object in your imagination. The parts you expect to come along tell you where you think the piece ends.",
+  "keywords": [
+    "token",
+    "playing piece",
+    "unit",
+    "pawn",
+    "tabletop",
+    "board game",
+    "tile",
+    "base",
+    "diorama",
+    "position",
+    "miniature",
+    "placeable object"
+  ]
+}

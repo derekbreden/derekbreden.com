@@ -1,0 +1,47 @@
+{
+  "term": "Camera angle",
+  "definition": "The direction from which you see a scene. Moving around it or looking down more steeply brings different surfaces into view.",
+  "interfaces": [
+    {
+      "name": "Installation booklet",
+      "example": "A line drawing identifies the machine in the kit."
+    },
+    {
+      "name": "Kitchen planner",
+      "example": "A model of the same machine sits beside the sink."
+    }
+  ],
+  "question": "Which edge of the machine gets steeper?",
+  "states": [
+    "Booklet angle",
+    "More of the front"
+  ],
+  "captions": [
+    [
+      "The long side of the enclosure takes up most of the drawing.",
+      "The top edge along the right side climbs at 45°. The display looks wider."
+    ],
+    [
+      "The counter and the machine recede at the same angle.",
+      "The cabinet doors face you more directly. The backsplash slopes down only about 17°."
+    ]
+  ],
+  "observation": "Both pictures use a trimetric view at both angles. Facing the front more squarely gives the doors and display more room. Looking down a little farther gives the sink more space.",
+  "implication": "To repeat the second view, start directly in front, move 29° toward the right side and look down from 33° above the horizontal. Keep the camera level from left to right and use orthographic projection.",
+  "keywords": [
+    "game",
+    "axonometric",
+    "trimetric",
+    "high angle",
+    "three-quarter view",
+    "azimuth",
+    "elevation",
+    "yaw",
+    "pitch",
+    "orthographic",
+    "Home Soda Machine",
+    "product literature",
+    "illustration",
+    "camera direction"
+  ]
+}

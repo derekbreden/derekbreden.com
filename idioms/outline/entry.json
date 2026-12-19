@@ -1,0 +1,17 @@
+{
+  "term": "Outline",
+  "definition": "A line drawn along the edge of a shape. It can separate parts inside a picture as well as trace the outside.",
+  "interfaces": [
+    {"name": "Breakfast menu", "example": "Three fried eggs share a white plate."},
+    {"name": "Card game", "example": "Three cards overlap in a player’s hand."}
+  ],
+  "question": "Where does one white shape end and the next begin?",
+  "states": ["With outlines", "Without outlines"],
+  "captions": [
+    ["Brown lines trace each egg white and circle each yolk.", "Three yolks stand out against a field of white."],
+    ["A dark line runs down the edge of each card.", "The faces merge where the cards overlap."]
+  ],
+  "observation": "The eggs need a line even at the edge of the group because the plate is nearly the same color. The cards keep a clear silhouette against the green table. It’s the edges inside the fan that get lost.",
+  "implication": "Try tracing only the boundaries a reader needs to follow. A line where two pale parts meet can explain which one sits on top.",
+  "keywords": ["outlines", "stroke", "contour line", "keyline", "ink", "edge", "silhouette", "overlap", "line art", "game art"]
+}

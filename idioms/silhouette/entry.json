@@ -1,0 +1,17 @@
+{
+  "term": "Silhouette",
+  "definition": "The shape you recognize when an object appears in one solid color against its background. Gaps like the opening in a handle count too.",
+  "interfaces": [
+    {"name": "Garden game", "example": "A watering can shows how much water the player has left."},
+    {"name": "Tea menu", "example": "A small teapot beside a blend means you can order a whole pot."}
+  ],
+  "question": "Which one would you pick up to water a plant?",
+  "states": ["Silhouettes", "Full color"],
+  "captions": [
+    ["A long, straight spout ends in a wide head. A second handle arches over the top.", "The watering can is green with a gold sprinkler head."],
+    ["A short spout curves up beside a domed lid.", "A band of flowers wraps around the red teapot."]
+  ],
+  "observation": "Both vessels have a spout, a loop handle and a flower pattern. The spouts and handles survive the change to one solid color. The flowers disappear.",
+  "implication": "Try filling in a small illustration. If two tools become hard to tell apart, turn one so a handle or blade sticks out beyond the body.",
+  "keywords": ["profile", "outer shape", "contour", "negative space", "outline", "recognition", "game art", "icon", "thumbnail", "readability"]
+}

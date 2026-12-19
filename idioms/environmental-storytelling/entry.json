@@ -1,0 +1,18 @@
+{
+  "term": "Environmental storytelling",
+  "definition": "The state and arrangement of things in a scene let you piece together what happened there.",
+  "interfaces": [
+    {"name": "Soda shop game", "example": "An open syrup bottle stands beside a finished drink."},
+    {"name": "Kitchen mystery", "example": "A trail of paw prints leads to a bitten cookie."}
+  ],
+  "question": "What happened while you were away?",
+  "states": ["Before you left", "On your return"],
+  "preview_state": "changed",
+  "captions": [
+    ["The cap is still on the bottle. The glass is empty.", "The cap lies beside a glass of orange soda with ice and lime."],
+    ["Three cookies sit on the plate.", "One partly eaten cookie remains. Paw prints cross the tablecloth."]
+  ],
+  "observation": "The drink suggests someone made a soda. The paw prints go a step further. They give you a suspect.",
+  "implication": "A bottle helps identify a soda shop. Take its cap off and put a full glass beside it and you can suggest a whole action in a single frame.",
+  "keywords": ["story", "visual storytelling", "inference", "traces", "evidence", "clues", "aftermath", "implied action", "props", "set dressing", "game", "kitchen", "bottle", "finished drink"]
+}

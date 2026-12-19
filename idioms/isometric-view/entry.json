@@ -1,0 +1,17 @@
+{
+  "term": "Isometric view",
+  "definition": "An angled view uses one scale for width, depth and height. Three equal edges that meet at the corner of a cube look equally long.",
+  "interfaces": [
+    {"name": "Dice game", "example": "One, two and three spots show on three faces of a die."},
+    {"name": "Town builder", "example": "A cubical shop sits on a square of pavement."}
+  ],
+  "question": "Could you use one roof edge to measure the height of the shop?",
+  "states": ["Look at the corner", "Compare lengths"],
+  "captions": [
+    ["Three identical diamonds meet at the near top corner.", "Lay the three colored edges flat and their ends line up."],
+    ["The roof slopes away equally to the left and right.", "The two roof edges and the upright corner reach equally far."]
+  ],
+  "observation": "Each roof edge rises 30° from horizontal. The three colored lines meet at 120° intervals, like the arms of a Y. Turn the die to put a different face on top and it fits the same outline.",
+  "implication": "A builder can use one screen length for a step along the street, a step around the corner or a step up a wall. That makes a stack of blocks easy to count in any of the three directions.",
+  "keywords": ["isometric projection", "isometric drawing", "iso", "axonometric view", "orthographic", "cube", "30 degrees", "120 degrees", "game camera", "tile", "equal scale"]
+}

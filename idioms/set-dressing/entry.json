@@ -1,0 +1,17 @@
+{
+  "term": "Set dressing",
+  "definition": "Objects placed around the action give a scene the character of a particular place.",
+  "interfaces": [
+    {"name": "Soda shop game", "example": "The player rings for service beside two bottles of syrup."},
+    {"name": "Hotel game", "example": "The player rings for service in front of a rack of room keys."}
+  ],
+  "question": "Where would you ring for a drink?",
+  "states": ["Dressed counters", "Bare counters"],
+  "captions": [
+    ["Syrup bottles sit under a striped awning.", "The bell sits alone on a wooden counter."],
+    ["Room keys hang behind a stack of luggage.", "The same bell sits on the same counter."]
+  ],
+  "observation": "Take away the objects around the bell and you can still see what to press. You lose the clues that tell you whether to expect a soda or a room key.",
+  "implication": "Even a tiny scene has room for a few telling details. The plant makes the counter feel tended. The pair of syrups suggests you’ll get to pick a flavor.",
+  "keywords": ["props", "decoration", "scenery", "environment art", "game art", "stage", "background", "diorama", "miniature", "kitchen", "plant", "bottles"]
+}

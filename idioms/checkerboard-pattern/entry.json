@@ -1,0 +1,41 @@
+{
+  "term": "Checkerboard pattern",
+  "definition": "Two colors alternate across every row and down every column of a square grid.",
+  "interfaces": [
+    {
+      "name": "Board game",
+      "example": "A red piece stands on a playing board."
+    },
+    {
+      "name": "Sticker editor",
+      "example": "A red ring has an open center and a clear surround."
+    }
+  ],
+  "question": "What can you still pick out through the gaps?",
+  "states": [
+    "Alternating squares",
+    "Solid ground"
+  ],
+  "captions": [
+    [
+      "The dark squares mark a diagonal path across the board.",
+      "The lines still divide the board into cells."
+    ],
+    [
+      "The checks show through the hole and around the outside.",
+      "Against white, the hole could be white ink."
+    ]
+  ],
+  "observation": "The same alternation helps you follow playable squares on a board and see where a sticker has no ink. In the editor, the checks belong to the work surface.",
+  "implication": "Move the sticker. If the checks stay put under it, you can tell that part of the sticker is transparent.",
+  "keywords": [
+    "checks",
+    "checkerboard",
+    "checker pattern",
+    "tile floor",
+    "game",
+    "transparency",
+    "alpha",
+    "grid"
+  ]
+}

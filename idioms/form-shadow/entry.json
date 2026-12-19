@@ -1,0 +1,17 @@
+{
+  "term": "Form shadow",
+  "definition": "The dark part of an object where its own surface turns away from the light.",
+  "interfaces": [
+    {"name": "Dice game", "example": "A red die shows three faces in a tray."},
+    {"name": "Moon atlas", "example": "A globe lets you study the same craters at different times of the lunar month."}
+  ],
+  "question": "Can the dark side move while the object stays still?",
+  "states": ["Light from the left", "Light from the right"],
+  "captions": [
+    ["The face with three dots is in shadow.", "The face with two dots is in shadow."],
+    ["A curved band of darkness covers the craters on the right.", "The large craters on the left slip into darkness."]
+  ],
+  "observation": "The die goes from light to dark at a corner. On the Moon, the surface turns away from the Sun little by little. The dots and craters stay in exactly the same places.",
+  "implication": "Look at where the darkness falls. A form shadow describes the object itself. A shadow the die casts across the tray would tell you something about the tray too.",
+  "keywords": ["game", "form shadows", "self shading", "shaded side", "core shadow", "terminator", "light and shade", "3D", "cast shadow", "rendering"]
+}

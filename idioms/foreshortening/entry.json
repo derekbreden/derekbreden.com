@@ -1,0 +1,17 @@
+{
+  "term": "Foreshortening",
+  "definition": "A length looks shorter as it turns toward or away from you. Part of it now runs into the picture.",
+  "interfaces": [
+    {"name": "Drawing app", "example": "A tool preview shows a yellow pencil with a pink eraser."},
+    {"name": "Island game", "example": "Ten boards span the water between two grassy banks."}
+  ],
+  "question": "Does the pencil get thinner when it looks shorter?",
+  "states": ["Sideways", "Toward you"],
+  "captions": [
+    ["The pencil spans nearly the whole picture.", "The pencil looks about half as long. The metal band still wraps around a thick barrel."],
+    ["Ten boards run across the screen in a long row.", "The same ten boards fit into a much shorter span. The posts stay just as tall."]
+  ],
+  "observation": "Compare the gap between the two red caps along one rope. Turning the bridge cuts that gap roughly in half. Each individual post keeps its height because it still points straight up.",
+  "implication": "Even an orthographic view can shorten a length this way. To judge whether a plank will reach across a gap, turn the model until both lengths run parallel to the screen.",
+  "keywords": ["game", "apparent length", "shortening", "depth cue", "angle", "orthographic projection", "axonometric view", "camera", "rotation", "perspective", "3D", "model preview"]
+}

@@ -1,0 +1,17 @@
+{
+  "term": "Color coding",
+  "definition": "A color stands for the same thing wherever you encounter it.",
+  "interfaces": [
+    {"name": "Soda dispenser", "example": "Each syrup has its own color in the bottle and in the glass."},
+    {"name": "Treasure hunt", "example": "A key and the lock it opens share a color."}
+  ],
+  "question": "Which bottle filled the glass? Which key opens the chest?",
+  "states": ["First round", "Next round"],
+  "captions": [
+    ["The orange drink matches the bottle on the left.", "The pink drink matches the bottle on the right."],
+    ["The pink lock takes the key on the right.", "The orange lock takes the key on the left."]
+  ],
+  "observation": "On the dispenser, pink follows a flavor from a bottle to a glass. In the game the same pink joins two different objects into a working pair.",
+  "implication": "A player who has tried one key can guess what to do with the next. To keep that match visible when the colors are hard to tell apart, repeat a symbol on each pair too.",
+  "keywords": ["color code", "colour coding", "matching", "correspondence", "association", "category", "flavor", "syrup", "bottles", "game", "key", "lock"]
+}

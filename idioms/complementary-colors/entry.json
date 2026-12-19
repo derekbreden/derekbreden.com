@@ -1,0 +1,17 @@
+{
+  "term": "Complementary colors",
+  "definition": "Two hues sit directly opposite each other on a color wheel.",
+  "interfaces": [
+    {"name": "Kitchen planner", "example": "A folded towel hangs against a blue cabinet."},
+    {"name": "Harbor rescue game", "example": "A life ring floats on turquoise water."}
+  ],
+  "question": "What happens as the two dots on each wheel move closer together?",
+  "states": ["Opposite hues", "Nearby hues"],
+  "captions": [
+    ["Orange sits across the wheel from the cabinet blue.", "The turquoise towel sits closer to blue on the wheel."],
+    ["The red bands sit opposite the turquoise water.", "Blue bands sit closer to turquoise on the wheel."]
+  ],
+  "observation": "The towel and the life ring each take up the same amount of space in both views. The warm colors against the cool backgrounds make their outlines easy to pick out.",
+  "implication": "The wheel shows how far apart the hues are. Light and dark matter too. Look at how well the cream stripes on the ring hold up in both versions.",
+  "keywords": ["color contrast", "colour wheel", "hue", "opposite colors", "warm and cool", "orange", "teal", "blue", "red", "cabinet", "towel", "kitchen", "game"]
+}

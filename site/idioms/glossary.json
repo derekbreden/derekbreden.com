@@ -112,6 +112,104 @@
       "preview_alt": "Two picture tabs become three. The yellow plus moves one place to the right in the first sketchbook and stays at the edge in the second."
     },
     {
+      "term": "Affordance",
+      "definition": "An action made possible by how a person or their tool fits the surroundings.",
+      "interfaces": [
+        {
+          "name": "Shape sorter",
+          "example": "A player tries to push a round peg through a hole."
+        },
+        {
+          "name": "Maze game",
+          "example": "A player steers a boat between two piers."
+        }
+      ],
+      "question": "Can the piece go through?",
+      "states": [
+        "Room to pass",
+        "Too narrow"
+      ],
+      "captions": [
+        [
+          "The peg fits through the opening.",
+          "The rim stops the wider peg."
+        ],
+        [
+          "The boat fits between the piers.",
+          "The wider hull cannot pass through the same channel."
+        ]
+      ],
+      "observation": "The hole keeps its diameter. The channel keeps its width. A passage that works for one piece can block another.",
+      "implication": "Test the action with the person or piece that has to perform it. A handle may suggest pulling, but whether you can get your fingers behind it is a separate question.",
+      "keywords": [
+        "interaction",
+        "capacity",
+        "action",
+        "game",
+        "fit",
+        "reach",
+        "physical",
+        "perceived affordance",
+        "signifier"
+      ],
+      "slug": "affordance",
+      "url": "https://derekbreden.com/idioms/#affordance",
+      "preview": "https://derekbreden.com/idioms/affordance/preview.svg",
+      "initial": "https://derekbreden.com/idioms/affordance/initial.svg",
+      "changed": "https://derekbreden.com/idioms/affordance/changed.svg",
+      "preview_alt": "The narrow boat enters the gap. The wider boat meets the ends of both piers."
+    },
+    {
+      "term": "Ambient occlusion",
+      "definition": "A shading technique darkens recesses where nearby surfaces block light from many directions.",
+      "interfaces": [
+        {
+          "name": "Kitchen planner",
+          "example": "An open cupboard holds two cups above a pair of doors."
+        },
+        {
+          "name": "Castle game",
+          "example": "A pair of wooden gates sits inside a stone arch."
+        }
+      ],
+      "question": "Which parts of the recess get the least light?",
+      "states": [
+        "Ambient occlusion",
+        "Turn it off"
+      ],
+      "captions": [
+        [
+          "The back of the cupboard darkens under the shelf and along both sides.",
+          "The back looks like a single patch of pale green."
+        ],
+        [
+          "The wood darkens all the way around the curve of the arch.",
+          "The boards look nearly flush with the stone frame."
+        ]
+      ],
+      "observation": "Imagine looking out from the middle of the back panel, then from an upper corner. Less of the bright room is visible from the corner. The same thing happens at the edges of the gate.",
+      "implication": "A little darkening along the inside edges helps you see how far an opening goes back, even without a strong light shining from one side.",
+      "keywords": [
+        "ambient light",
+        "AO",
+        "ambient occlusion shading",
+        "occluded light",
+        "indirect light",
+        "cavity",
+        "contact shadow",
+        "overhang",
+        "depth",
+        "3D",
+        "game art"
+      ],
+      "slug": "ambient-occlusion",
+      "url": "https://derekbreden.com/idioms/#ambient-occlusion",
+      "preview": "https://derekbreden.com/idioms/ambient-occlusion/preview.svg",
+      "initial": "https://derekbreden.com/idioms/ambient-occlusion/preview.svg",
+      "changed": "https://derekbreden.com/idioms/ambient-occlusion/changed.svg",
+      "preview_alt": "The back of the cupboard darkens under the shelf and along both sides. The wood darkens all the way around the curve of the arch."
+    },
+    {
       "term": "Axonometric view",
       "definition": "An angled drawing shows several faces of an object at once. Parallel edges stay parallel as they recede.",
       "interfaces": [
@@ -208,6 +306,59 @@
       "preview_alt": "From the pie on page 14, Back skips over the cake and returns to rolls on page 9. Previous goes to the cake on page 13."
     },
     {
+      "term": "Camera angle",
+      "definition": "The direction from which you see a scene. Moving around it or looking down more steeply brings different surfaces into view.",
+      "interfaces": [
+        {
+          "name": "Installation booklet",
+          "example": "A line drawing identifies the machine in the kit."
+        },
+        {
+          "name": "Kitchen planner",
+          "example": "A model of the same machine sits beside the sink."
+        }
+      ],
+      "question": "Which edge of the machine gets steeper?",
+      "states": [
+        "Booklet angle",
+        "More of the front"
+      ],
+      "captions": [
+        [
+          "The long side of the enclosure takes up most of the drawing.",
+          "The top edge along the right side climbs at 45°. The display looks wider."
+        ],
+        [
+          "The counter and the machine recede at the same angle.",
+          "The cabinet doors face you more directly. The backsplash slopes down only about 17°."
+        ]
+      ],
+      "observation": "Both pictures use a trimetric view at both angles. Facing the front more squarely gives the doors and display more room. Looking down a little farther gives the sink more space.",
+      "implication": "To repeat the second view, start directly in front, move 29° toward the right side and look down from 33° above the horizontal. Keep the camera level from left to right and use orthographic projection.",
+      "keywords": [
+        "game",
+        "axonometric",
+        "trimetric",
+        "high angle",
+        "three-quarter view",
+        "azimuth",
+        "elevation",
+        "yaw",
+        "pitch",
+        "orthographic",
+        "Home Soda Machine",
+        "product literature",
+        "illustration",
+        "camera direction"
+      ],
+      "slug": "camera-angle",
+      "url": "https://derekbreden.com/idioms/#camera-angle",
+      "preview": "https://derekbreden.com/idioms/camera-angle/preview.svg",
+      "initial": "https://derekbreden.com/idioms/camera-angle/initial.svg",
+      "changed": "https://derekbreden.com/idioms/camera-angle/changed.svg",
+      "preview_alt": "At the new angle the cabinet doors look wider and the counter’s side edge climbs more steeply."
+    },
+    {
       "term": "Card",
       "definition": "A picture, title and details grouped into a single item that can move as a unit.",
       "interfaces": [
@@ -253,6 +404,303 @@
       "initial": "https://derekbreden.com/idioms/card/initial.svg",
       "changed": "https://derekbreden.com/idioms/card/changed.svg",
       "preview_alt": "The birds move from right to left. Their pointed price tag goes with them."
+    },
+    {
+      "term": "Cast shadow",
+      "definition": "A shape falls across a surface where an object blocks light from reaching it.",
+      "interfaces": [
+        {
+          "name": "Golf game",
+          "example": "A flag marks the cup on the putting green."
+        },
+        {
+          "name": "Patio planner",
+          "example": "A parasol stands on a paved terrace."
+        }
+      ],
+      "question": "What moves when the sun crosses the poles?",
+      "states": [
+        "Sun on the left",
+        "Sun on the right"
+      ],
+      "captions": [
+        [
+          "A narrow shadow stretches to the right of the cup.",
+          "The shadow swings left. The red flag still points right."
+        ],
+        [
+          "A wide patch of shade covers the paving on the right.",
+          "The parasol shades a different set of stones on the left."
+        ]
+      ],
+      "observation": "Each shadow begins at the foot of a pole. Follow it across the ground and you can pick out a flattened version of the flag or the canopy.",
+      "implication": "A cast shadow can tell you about the space around an object. On the patio it helps you decide where to put a chair.",
+      "keywords": [
+        "cast shadows",
+        "directional light",
+        "sunlight",
+        "shade",
+        "lighting",
+        "shadow projection",
+        "3D",
+        "depth",
+        "game art"
+      ],
+      "slug": "cast-shadow",
+      "url": "https://derekbreden.com/idioms/#cast-shadow",
+      "preview": "https://derekbreden.com/idioms/cast-shadow/preview.svg",
+      "initial": "https://derekbreden.com/idioms/cast-shadow/preview.svg",
+      "changed": "https://derekbreden.com/idioms/cast-shadow/changed.svg",
+      "preview_alt": "A narrow shadow stretches to the right of the cup. A wide patch of shade covers the paving on the right."
+    },
+    {
+      "term": "Checkerboard pattern",
+      "definition": "Two colors alternate across every row and down every column of a square grid.",
+      "interfaces": [
+        {
+          "name": "Board game",
+          "example": "A red piece stands on a playing board."
+        },
+        {
+          "name": "Sticker editor",
+          "example": "A red ring has an open center and a clear surround."
+        }
+      ],
+      "question": "What can you still pick out through the gaps?",
+      "states": [
+        "Alternating squares",
+        "Solid ground"
+      ],
+      "captions": [
+        [
+          "The dark squares mark a diagonal path across the board.",
+          "The lines still divide the board into cells."
+        ],
+        [
+          "The checks show through the hole and around the outside.",
+          "Against white, the hole could be white ink."
+        ]
+      ],
+      "observation": "The same alternation helps you follow playable squares on a board and see where a sticker has no ink. In the editor, the checks belong to the work surface.",
+      "implication": "Move the sticker. If the checks stay put under it, you can tell that part of the sticker is transparent.",
+      "keywords": [
+        "checks",
+        "checkerboard",
+        "checker pattern",
+        "tile floor",
+        "game",
+        "transparency",
+        "alpha",
+        "grid"
+      ],
+      "slug": "checkerboard-pattern",
+      "url": "https://derekbreden.com/idioms/#checkerboard-pattern",
+      "preview": "https://derekbreden.com/idioms/checkerboard-pattern/preview.svg",
+      "initial": "https://derekbreden.com/idioms/checkerboard-pattern/preview.svg",
+      "changed": "https://derekbreden.com/idioms/checkerboard-pattern/changed.svg",
+      "preview_alt": "The dark squares mark a diagonal path across the board. The checks show through the hole and around the outside."
+    },
+    {
+      "term": "Color coding",
+      "definition": "A color stands for the same thing wherever you encounter it.",
+      "interfaces": [
+        {
+          "name": "Soda dispenser",
+          "example": "Each syrup has its own color in the bottle and in the glass."
+        },
+        {
+          "name": "Treasure hunt",
+          "example": "A key and the lock it opens share a color."
+        }
+      ],
+      "question": "Which bottle filled the glass? Which key opens the chest?",
+      "states": [
+        "First round",
+        "Next round"
+      ],
+      "captions": [
+        [
+          "The orange drink matches the bottle on the left.",
+          "The pink drink matches the bottle on the right."
+        ],
+        [
+          "The pink lock takes the key on the right.",
+          "The orange lock takes the key on the left."
+        ]
+      ],
+      "observation": "On the dispenser, pink follows a flavor from a bottle to a glass. In the game the same pink joins two different objects into a working pair.",
+      "implication": "A player who has tried one key can guess what to do with the next. To keep that match visible when the colors are hard to tell apart, repeat a symbol on each pair too.",
+      "keywords": [
+        "color code",
+        "colour coding",
+        "matching",
+        "correspondence",
+        "association",
+        "category",
+        "flavor",
+        "syrup",
+        "bottles",
+        "game",
+        "key",
+        "lock"
+      ],
+      "slug": "color-coding",
+      "url": "https://derekbreden.com/idioms/#color-coding",
+      "preview": "https://derekbreden.com/idioms/color-coding/preview.svg",
+      "initial": "https://derekbreden.com/idioms/color-coding/preview.svg",
+      "changed": "https://derekbreden.com/idioms/color-coding/changed.svg",
+      "preview_alt": "The orange drink matches the bottle on the left. The pink lock takes the key on the right."
+    },
+    {
+      "term": "Common region",
+      "definition": "Things inside the same visible boundary tend to look like a group.",
+      "interfaces": [
+        {
+          "name": "Sorting trays",
+          "example": "Four differently colored marbles sit in two trays."
+        },
+        {
+          "name": "Game inventory",
+          "example": "Four treasures are packed in two compartments."
+        }
+      ],
+      "question": "Which two belong together?",
+      "states": [
+        "Across",
+        "Down"
+      ],
+      "captions": [
+        [
+          "The blue marble shares a tray with the orange one.",
+          "It shares a tray with the yellow one."
+        ],
+        [
+          "The key and the gem share a compartment.",
+          "The key and the coin share a compartment."
+        ]
+      ],
+      "observation": "No item changes position. Moving just the divider gives the same four things two different pairings.",
+      "implication": "A frame, a patch of color or a shared piece of floor can do this job. Try tracing the edge to see which things it collects.",
+      "keywords": [
+        "gestalt",
+        "grouping",
+        "enclosure",
+        "common area",
+        "containment",
+        "shared boundary",
+        "proximity",
+        "game",
+        "inventory",
+        "base"
+      ],
+      "slug": "common-region",
+      "url": "https://derekbreden.com/idioms/#common-region",
+      "preview": "https://derekbreden.com/idioms/common-region/preview.svg",
+      "initial": "https://derekbreden.com/idioms/common-region/initial.svg",
+      "changed": "https://derekbreden.com/idioms/common-region/changed.svg",
+      "preview_alt": "Four marbles stay in place as two trays group them first by row, then by column."
+    },
+    {
+      "term": "Complementary colors",
+      "definition": "Two hues sit directly opposite each other on a color wheel.",
+      "interfaces": [
+        {
+          "name": "Kitchen planner",
+          "example": "A folded towel hangs against a blue cabinet."
+        },
+        {
+          "name": "Harbor rescue game",
+          "example": "A life ring floats on turquoise water."
+        }
+      ],
+      "question": "What happens as the two dots on each wheel move closer together?",
+      "states": [
+        "Opposite hues",
+        "Nearby hues"
+      ],
+      "captions": [
+        [
+          "Orange sits across the wheel from the cabinet blue.",
+          "The turquoise towel sits closer to blue on the wheel."
+        ],
+        [
+          "The red bands sit opposite the turquoise water.",
+          "Blue bands sit closer to turquoise on the wheel."
+        ]
+      ],
+      "observation": "The towel and the life ring each take up the same amount of space in both views. The warm colors against the cool backgrounds make their outlines easy to pick out.",
+      "implication": "The wheel shows how far apart the hues are. Light and dark matter too. Look at how well the cream stripes on the ring hold up in both versions.",
+      "keywords": [
+        "color contrast",
+        "colour wheel",
+        "hue",
+        "opposite colors",
+        "warm and cool",
+        "orange",
+        "teal",
+        "blue",
+        "red",
+        "cabinet",
+        "towel",
+        "kitchen",
+        "game"
+      ],
+      "slug": "complementary-colors",
+      "url": "https://derekbreden.com/idioms/#complementary-colors",
+      "preview": "https://derekbreden.com/idioms/complementary-colors/preview.svg",
+      "initial": "https://derekbreden.com/idioms/complementary-colors/preview.svg",
+      "changed": "https://derekbreden.com/idioms/complementary-colors/changed.svg",
+      "preview_alt": "Orange sits across the wheel from the cabinet blue. The red bands sit opposite the turquoise water."
+    },
+    {
+      "term": "Contact shadow",
+      "definition": "A small, dark patch where two surfaces meet makes an object look planted.",
+      "interfaces": [
+        {
+          "name": "Checkers game",
+          "example": "A red king sits on a green square."
+        },
+        {
+          "name": "Room planner",
+          "example": "A three-legged stool stands on a wooden floor."
+        }
+      ],
+      "question": "How many places touch the surface?",
+      "states": [
+        "Contact shadows",
+        "Hide them"
+      ],
+      "captions": [
+        [
+          "A dark crescent hugs the bottom of the red checker.",
+          "The broad shade remains. The checker looks ready to lift."
+        ],
+        [
+          "Three small shadows mark the ends of three legs.",
+          "The feet appear to float over a single patch of shade."
+        ]
+      ],
+      "observation": "The checker has a broad base. On the stool the darkest patches sit far apart, with one well behind the other two. You can tell where the feet land even in a small picture.",
+      "implication": "When a model seems to hover, look at the last bit of space under it. A shadow that reaches the feet can settle it on the floor without moving it a pixel.",
+      "keywords": [
+        "game",
+        "contact shadows",
+        "ambient occlusion",
+        "grounding",
+        "lighting",
+        "floor",
+        "shadow",
+        "depth",
+        "floating",
+        "product render",
+        "3D"
+      ],
+      "slug": "contact-shadow",
+      "url": "https://derekbreden.com/idioms/#contact-shadow",
+      "preview": "https://derekbreden.com/idioms/contact-shadow/preview.svg",
+      "initial": "https://derekbreden.com/idioms/contact-shadow/preview.svg",
+      "changed": "https://derekbreden.com/idioms/contact-shadow/changed.svg",
+      "preview_alt": "A dark crescent hugs the bottom of the red checker. Three small shadows mark the ends of three legs."
     },
     {
       "term": "Contextual assistant",
@@ -496,6 +944,55 @@
       "preview_alt": "Sunday has the outline, but Saturday keeps the underline and the night market. Sunday turns gold. The kite show replaces the night market."
     },
     {
+      "term": "Cutout",
+      "definition": "An image that follows the outline of its subject, letting the surroundings show through everywhere else.",
+      "interfaces": [
+        {
+          "name": "Sticker book",
+          "example": "A strawberry sticker lies across two sheets of patterned paper."
+        },
+        {
+          "name": "Building menu",
+          "example": "A pine tree floats over a proposed location on a map."
+        }
+      ],
+      "question": "Where does the picture stop?",
+      "states": [
+        "Cutout",
+        "Rectangle"
+      ],
+      "captions": [
+        [
+          "The pattern reaches the edge of the leaves.",
+          "A white rectangle covers the paper beside the berry."
+        ],
+        [
+          "The river shows through the gaps beside the trunk.",
+          "A patch of sky comes along with the tree."
+        ]
+      ],
+      "observation": "A rectangular picture brings its own setting. A cutout borrows whatever background it lands on. Part of the effect comes from the little gaps between the branches.",
+      "implication": "Move the image across a boundary. Both backgrounds should meet the contour cleanly if the object is going to look at home on either side.",
+      "keywords": [
+        "isolation",
+        "isolated object",
+        "silhouette",
+        "transparent background",
+        "alpha",
+        "clipping",
+        "sticker",
+        "sprite",
+        "game",
+        "object preview"
+      ],
+      "slug": "cutout",
+      "url": "https://derekbreden.com/idioms/#cutout",
+      "preview": "https://derekbreden.com/idioms/cutout/preview.svg",
+      "initial": "https://derekbreden.com/idioms/cutout/preview.svg",
+      "changed": "https://derekbreden.com/idioms/cutout/changed.svg",
+      "preview_alt": "The pattern reaches the edge of the leaves. The river shows through the gaps beside the trunk."
+    },
+    {
       "term": "Dark theme",
       "definition": "A palette that uses dark surfaces behind lighter text and controls.",
       "interfaces": [
@@ -540,6 +1037,160 @@
       "initial": "https://derekbreden.com/idioms/dark-theme/preview.svg",
       "changed": "https://derekbreden.com/idioms/dark-theme/changed.svg",
       "preview_alt": "Black dots mark the seven brightest stars. Bright points stand out against navy."
+    },
+    {
+      "term": "Diegetic interface",
+      "definition": "A game gives the player information through something that also exists in the characters’ world.",
+      "interfaces": [
+        {
+          "name": "Soda shop game",
+          "example": "A gauge shows how much syrup the tap has left."
+        },
+        {
+          "name": "Moon exploration game",
+          "example": "A gauge shows how much oxygen an astronaut has left."
+        }
+      ],
+      "question": "Could a character standing beside you read the gauge?",
+      "states": [
+        "On the equipment",
+        "Screen overlay"
+      ],
+      "captions": [
+        [
+          "Three bars light up on the base of the soda tap.",
+          "The syrup gauge sits in the corner of the screen."
+        ],
+        [
+          "Three bars glow on the astronaut’s backpack.",
+          "The oxygen gauge sits in the same corner as the syrup gauge."
+        ]
+      ],
+      "observation": "A customer at the counter could see the syrup level. Another astronaut could read the backpack. Move the gauges to an overlay and only the player sees them.",
+      "implication": "The equipment gives you a clue to what each gauge measures. Turn the camera away and you can lose sight of it. A gauge fixed to the screen can follow you anywhere.",
+      "keywords": [
+        "diegetic UI",
+        "in-world display",
+        "game interface",
+        "heads-up display",
+        "HUD",
+        "overlay",
+        "non-diegetic",
+        "meter",
+        "screen",
+        "readout",
+        "kitchen",
+        "faucet",
+        "tap",
+        "soda machine"
+      ],
+      "slug": "diegetic-interface",
+      "url": "https://derekbreden.com/idioms/#diegetic-interface",
+      "preview": "https://derekbreden.com/idioms/diegetic-interface/preview.svg",
+      "initial": "https://derekbreden.com/idioms/diegetic-interface/initial.svg",
+      "changed": "https://derekbreden.com/idioms/diegetic-interface/changed.svg",
+      "preview_alt": "A glowing gauge is built into a soda tap. An astronaut’s gauge floats in the corner of the screen."
+    },
+    {
+      "term": "Dimetric view",
+      "definition": "An angled view in which exactly two of the three axes share a scale. Two equal edges on a cube look alike in length and the third looks longer or shorter.",
+      "interfaces": [
+        {
+          "name": "Dice game",
+          "example": "A low view of a die gives the two side faces plenty of room."
+        },
+        {
+          "name": "Town builder",
+          "example": "A shop has a striped awning on one wall and a door on the other."
+        }
+      ],
+      "question": "Why does a cube look tall when its top is such a flat diamond?",
+      "states": [
+        "Look at the corner",
+        "Compare lengths"
+      ],
+      "captions": [
+        [
+          "The top pip flattens into a narrow oval.",
+          "The two sloping edges match. The pink upright runs farther."
+        ],
+        [
+          "Both walls get equal space under a shallow roof.",
+          "The upright corner looks almost a third longer than either roof edge."
+        ]
+      ],
+      "observation": "Lower the camera from an isometric view while keeping it aimed straight at the corner. Both roof edges flatten together. The wall edges stand out because less of their length points toward the camera.",
+      "implication": "This angle gives both storefronts and doors room on screen. Raise the camera if the player needs to pick out separate objects on the roof. The view stays dimetric as long as exactly two scales match.",
+      "keywords": [
+        "dimetric projection",
+        "axonometric view",
+        "orthographic",
+        "foreshortening",
+        "two scales",
+        "diamond grid",
+        "isometric game",
+        "tile",
+        "camera elevation",
+        "cube"
+      ],
+      "slug": "dimetric-view",
+      "url": "https://derekbreden.com/idioms/#dimetric-view",
+      "preview": "https://derekbreden.com/idioms/dimetric-view/preview.svg",
+      "initial": "https://derekbreden.com/idioms/dimetric-view/initial.svg",
+      "changed": "https://derekbreden.com/idioms/dimetric-view/changed.svg",
+      "preview_alt": "Two equal bars and one longer bar trace a die’s edges. The shop has a shallow diamond roof and tall walls."
+    },
+    {
+      "term": "Diorama",
+      "definition": "A whole scene in miniature, with a boundary you can see around the place itself.",
+      "interfaces": [
+        {
+          "name": "Kitchen planner",
+          "example": "A sink, soda machine and bottles in a kitchen you can furnish."
+        },
+        {
+          "name": "Harbor game",
+          "example": "A lighthouse and a sailboat in a harbor you can build."
+        }
+      ],
+      "question": "What would come along if you picked up the scene?",
+      "states": [
+        "Diorama",
+        "Wider world"
+      ],
+      "captions": [
+        [
+          "The kitchen comes with a little patch of floor.",
+          "The same tiles continue past the edge of the picture."
+        ],
+        [
+          "Even the sea has an edge you can see around.",
+          "The water runs off the screen in every direction."
+        ]
+      ],
+      "observation": "A sink usually stands on the floor of a room. Here the floor seems to belong to the sink. Even the boat looks as if it would travel with the lighthouse if you picked the harbor up.",
+      "implication": "Keep the camera still and extend the surface. The screen becomes a window onto a larger place. A visible boundary invites you to treat the place itself as one object.",
+      "keywords": [
+        "game",
+        "miniature",
+        "tabletop",
+        "model",
+        "room",
+        "dollhouse",
+        "vignette",
+        "scene",
+        "self-contained",
+        "axonometric",
+        "kitchen",
+        "Home Soda Machine",
+        "plinth"
+      ],
+      "slug": "diorama",
+      "url": "https://derekbreden.com/idioms/#diorama",
+      "preview": "https://derekbreden.com/idioms/diorama/preview.svg",
+      "initial": "https://derekbreden.com/idioms/diorama/preview.svg",
+      "changed": "https://derekbreden.com/idioms/diorama/changed.svg",
+      "preview_alt": "The kitchen comes with a little patch of floor. Even the sea has an edge you can see around."
     },
     {
       "term": "Disclosure chevron",
@@ -747,6 +1398,59 @@
       ]
     },
     {
+      "term": "Environmental storytelling",
+      "definition": "The state and arrangement of things in a scene let you piece together what happened there.",
+      "interfaces": [
+        {
+          "name": "Soda shop game",
+          "example": "An open syrup bottle stands beside a finished drink."
+        },
+        {
+          "name": "Kitchen mystery",
+          "example": "A trail of paw prints leads to a bitten cookie."
+        }
+      ],
+      "question": "What happened while you were away?",
+      "states": [
+        "Before you left",
+        "On your return"
+      ],
+      "captions": [
+        [
+          "The cap is still on the bottle. The glass is empty.",
+          "The cap lies beside a glass of orange soda with ice and lime."
+        ],
+        [
+          "Three cookies sit on the plate.",
+          "One partly eaten cookie remains. Paw prints cross the tablecloth."
+        ]
+      ],
+      "observation": "The drink suggests someone made a soda. The paw prints go a step further. They give you a suspect.",
+      "implication": "A bottle helps identify a soda shop. Take its cap off and put a full glass beside it and you can suggest a whole action in a single frame.",
+      "keywords": [
+        "story",
+        "visual storytelling",
+        "inference",
+        "traces",
+        "evidence",
+        "clues",
+        "aftermath",
+        "implied action",
+        "props",
+        "set dressing",
+        "game",
+        "kitchen",
+        "bottle",
+        "finished drink"
+      ],
+      "slug": "environmental-storytelling",
+      "url": "https://derekbreden.com/idioms/#environmental-storytelling",
+      "preview": "https://derekbreden.com/idioms/environmental-storytelling/changed.svg",
+      "initial": "https://derekbreden.com/idioms/environmental-storytelling/preview.svg",
+      "changed": "https://derekbreden.com/idioms/environmental-storytelling/changed.svg",
+      "preview_alt": "The cap lies beside a glass of orange soda with ice and lime. One partly eaten cookie remains. Paw prints cross the tablecloth."
+    },
+    {
       "term": "Error state",
       "definition": "The feedback and choices an interface gives you when an action fails.",
       "interfaces": [
@@ -811,6 +1515,55 @@
       ]
     },
     {
+      "term": "Exaggerated proportions",
+      "definition": "A drawing enlarges selected parts in relation to the rest of the object.",
+      "interfaces": [
+        {
+          "name": "Racing game",
+          "example": "A small off-road car on a selection screen."
+        },
+        {
+          "name": "Farm map",
+          "example": "A windmill marks a grain mill."
+        }
+      ],
+      "question": "Which details survive at playing-piece size?",
+      "states": [
+        "Enlarged details",
+        "Natural proportions"
+      ],
+      "captions": [
+        [
+          "The tires reach almost to the windows.",
+          "The tires sit well below the windows."
+        ],
+        [
+          "The sails reach almost to the ground.",
+          "The shorter sails take up a small part of the tower."
+        ]
+      ],
+      "observation": "The cars are drawn at the same length and the mills at the same height. The tires and sails change size inside those limits.",
+      "implication": "Enlarging a distinctive part can keep a small figure recognizable. In an assembly drawing, the same choice could make a tire look too large to fit.",
+      "keywords": [
+        "game",
+        "stylization",
+        "cartoon",
+        "oversized",
+        "toy",
+        "chunky",
+        "proportions",
+        "legibility",
+        "scale",
+        "thumbnail"
+      ],
+      "slug": "exaggerated-proportions",
+      "url": "https://derekbreden.com/idioms/#exaggerated-proportions",
+      "preview": "https://derekbreden.com/idioms/exaggerated-proportions/preview.svg",
+      "initial": "https://derekbreden.com/idioms/exaggerated-proportions/initial.svg",
+      "changed": "https://derekbreden.com/idioms/exaggerated-proportions/changed.svg",
+      "preview_alt": "The same car with two sizes of tires. The large ones almost reach the windows."
+    },
+    {
       "term": "Fallback",
       "definition": "An alternative the interface can use when its first choice is unavailable.",
       "interfaces": [
@@ -871,6 +1624,54 @@
           "url": "https://derekbreden.com/idioms/#placeholder"
         }
       ]
+    },
+    {
+      "term": "Figure–ground",
+      "definition": "The eye separates a shape to attend to from the surface that seems to continue behind it.",
+      "interfaces": [
+        {
+          "name": "Snowfield game",
+          "example": "A running hare crosses a hillside."
+        },
+        {
+          "name": "Tool board",
+          "example": "A wrench hangs against a colored backing."
+        }
+      ],
+      "question": "Where does the object end?",
+      "states": [
+        "Clear figure",
+        "Camouflage"
+      ],
+      "captions": [
+        [
+          "The hare stands out against the snow.",
+          "Its coat blends into the snow behind it."
+        ],
+        [
+          "The jaws stand out against the board.",
+          "The tool nearly disappears into the board."
+        ]
+      ],
+      "observation": "The outlines stay in exactly the same place. Change the color behind the tool or the color of the hare and the whole shape can take a moment to find.",
+      "implication": "Try the object against the surfaces it can actually cross. A strong outline on the selection screen may vanish on the playing field.",
+      "keywords": [
+        "figure and ground",
+        "contrast",
+        "foreground",
+        "background",
+        "separation",
+        "camouflage",
+        "game",
+        "legibility",
+        "silhouette"
+      ],
+      "slug": "figure-ground",
+      "url": "https://derekbreden.com/idioms/#figure-ground",
+      "preview": "https://derekbreden.com/idioms/figure-ground/preview.svg",
+      "initial": "https://derekbreden.com/idioms/figure-ground/initial.svg",
+      "changed": "https://derekbreden.com/idioms/figure-ground/changed.svg",
+      "preview_alt": "A brown hare and a snow-colored hare have the same outline on the same hillside."
     },
     {
       "term": "Filter list",
@@ -969,6 +1770,205 @@
       "preview_alt": "Dark bands fill the gaps beside the tower and above and below the sunset. The top of the tower and the right edge of the sun fall outside the squares."
     },
     {
+      "term": "Flat shading",
+      "definition": "Each face of a model gets one level of light. The brightness can jump at the edge of the next face.",
+      "interfaces": [
+        {
+          "name": "Orchard game",
+          "example": "A pear lights up on the harvest screen."
+        },
+        {
+          "name": "Pottery shop",
+          "example": "A preview shows how light falls on a glazed vase."
+        }
+      ],
+      "question": "Can you make the facets disappear without rounding the corners?",
+      "states": [
+        "Flat shading",
+        "Smooth shading"
+      ],
+      "captions": [
+        [
+          "A bright patch on the pear ends in straight lines.",
+          "The glow spreads across the pear. Its sides still have corners."
+        ],
+        [
+          "A sharp step from light to dark runs down the shoulder of the vase.",
+          "The light fades gradually across the same shoulder."
+        ]
+      ],
+      "observation": "Look at the outside edge of the pear and the neck of the vase. Both keep their angular profiles even as the light changes inside them.",
+      "implication": "A low polygon count and flat shading often appear together in game art. One sets the shape of the model. The other lets you see how each face tilts toward the light.",
+      "keywords": [
+        "flat shaded",
+        "faceted shading",
+        "smooth shading",
+        "lighting",
+        "polygon",
+        "3D",
+        "low poly",
+        "game art",
+        "render"
+      ],
+      "slug": "flat-shading",
+      "url": "https://derekbreden.com/idioms/#flat-shading",
+      "preview": "https://derekbreden.com/idioms/flat-shading/preview.svg",
+      "initial": "https://derekbreden.com/idioms/flat-shading/preview.svg",
+      "changed": "https://derekbreden.com/idioms/flat-shading/changed.svg",
+      "preview_alt": "A bright patch on the pear ends in straight lines. A sharp step from light to dark runs down the shoulder of the vase."
+    },
+    {
+      "term": "Foreshortening",
+      "definition": "A length looks shorter as it turns toward or away from you. Part of it now runs into the picture.",
+      "interfaces": [
+        {
+          "name": "Drawing app",
+          "example": "A tool preview shows a yellow pencil with a pink eraser."
+        },
+        {
+          "name": "Island game",
+          "example": "Ten boards span the water between two grassy banks."
+        }
+      ],
+      "question": "Does the pencil get thinner when it looks shorter?",
+      "states": [
+        "Sideways",
+        "Toward you"
+      ],
+      "captions": [
+        [
+          "The pencil spans nearly the whole picture.",
+          "The pencil looks about half as long. The metal band still wraps around a thick barrel."
+        ],
+        [
+          "Ten boards run across the screen in a long row.",
+          "The same ten boards fit into a much shorter span. The posts stay just as tall."
+        ]
+      ],
+      "observation": "Compare the gap between the two red caps along one rope. Turning the bridge cuts that gap roughly in half. Each individual post keeps its height because it still points straight up.",
+      "implication": "Even an orthographic view can shorten a length this way. To judge whether a plank will reach across a gap, turn the model until both lengths run parallel to the screen.",
+      "keywords": [
+        "game",
+        "apparent length",
+        "shortening",
+        "depth cue",
+        "angle",
+        "orthographic projection",
+        "axonometric view",
+        "camera",
+        "rotation",
+        "perspective",
+        "3D",
+        "model preview"
+      ],
+      "slug": "foreshortening",
+      "url": "https://derekbreden.com/idioms/#foreshortening",
+      "preview": "https://derekbreden.com/idioms/foreshortening/preview.svg",
+      "initial": "https://derekbreden.com/idioms/foreshortening/initial.svg",
+      "changed": "https://derekbreden.com/idioms/foreshortening/changed.svg",
+      "preview_alt": "A pencil and a plank bridge each look shorter when they point toward you."
+    },
+    {
+      "term": "Form shadow",
+      "definition": "The dark part of an object where its own surface turns away from the light.",
+      "interfaces": [
+        {
+          "name": "Dice game",
+          "example": "A red die shows three faces in a tray."
+        },
+        {
+          "name": "Moon atlas",
+          "example": "A globe lets you study the same craters at different times of the lunar month."
+        }
+      ],
+      "question": "Can the dark side move while the object stays still?",
+      "states": [
+        "Light from the left",
+        "Light from the right"
+      ],
+      "captions": [
+        [
+          "The face with three dots is in shadow.",
+          "The face with two dots is in shadow."
+        ],
+        [
+          "A curved band of darkness covers the craters on the right.",
+          "The large craters on the left slip into darkness."
+        ]
+      ],
+      "observation": "The die goes from light to dark at a corner. On the Moon, the surface turns away from the Sun little by little. The dots and craters stay in exactly the same places.",
+      "implication": "Look at where the darkness falls. A form shadow describes the object itself. A shadow the die casts across the tray would tell you something about the tray too.",
+      "keywords": [
+        "game",
+        "form shadows",
+        "self shading",
+        "shaded side",
+        "core shadow",
+        "terminator",
+        "light and shade",
+        "3D",
+        "cast shadow",
+        "rendering"
+      ],
+      "slug": "form-shadow",
+      "url": "https://derekbreden.com/idioms/#form-shadow",
+      "preview": "https://derekbreden.com/idioms/form-shadow/preview.svg",
+      "initial": "https://derekbreden.com/idioms/form-shadow/preview.svg",
+      "changed": "https://derekbreden.com/idioms/form-shadow/changed.svg",
+      "preview_alt": "The face with three dots is in shadow. A curved band of darkness covers the craters on the right."
+    },
+    {
+      "term": "Game piece",
+      "definition": "An object whose place or orientation in a game tells you something about the state of play.",
+      "interfaces": [
+        {
+          "name": "Tabletop race",
+          "example": "A horse stands on a small round base."
+        },
+        {
+          "name": "Town building game",
+          "example": "A little shop and its planters occupy one building lot."
+        }
+      ],
+      "question": "What does a move carry along?",
+      "states": [
+        "First space",
+        "Next space"
+      ],
+      "captions": [
+        [
+          "The horse starts beside the first bend.",
+          "The whole horse travels one space along the track."
+        ],
+        [
+          "The row of planters stands beside the shop on the left lot.",
+          "The shop, planters and paving all move to the right lot."
+        ]
+      ],
+      "observation": "One base carries a single horse. The other carries an entire street corner. The game only needs one position for everything on that base.",
+      "implication": "Try moving the object in your imagination. The parts you expect to come along tell you where you think the piece ends.",
+      "keywords": [
+        "token",
+        "playing piece",
+        "unit",
+        "pawn",
+        "tabletop",
+        "board game",
+        "tile",
+        "base",
+        "diorama",
+        "position",
+        "miniature",
+        "placeable object"
+      ],
+      "slug": "game-piece",
+      "url": "https://derekbreden.com/idioms/#game-piece",
+      "preview": "https://derekbreden.com/idioms/game-piece/preview.svg",
+      "initial": "https://derekbreden.com/idioms/game-piece/initial.svg",
+      "changed": "https://derekbreden.com/idioms/game-piece/changed.svg",
+      "preview_alt": "An entire shop and its patch of ground move together between the two lots."
+    },
+    {
       "term": "Grouped buttons",
       "definition": "Buttons arranged so you can see which controls belong together.",
       "interfaces": [
@@ -1015,6 +2015,55 @@
       "initial": "https://derekbreden.com/idioms/grouped-buttons/preview.svg",
       "changed": "https://derekbreden.com/idioms/grouped-buttons/changed.svg",
       "preview_alt": "Each pair sits in its own rim. A wider gap separates tuning from volume."
+    },
+    {
+      "term": "High-angle view",
+      "definition": "A viewpoint above the subject looking down at it.",
+      "interfaces": [
+        {
+          "name": "Puzzle board",
+          "example": "A star lies among blocks on a game board."
+        },
+        {
+          "name": "Kitchen layout",
+          "example": "Two jars sit behind a mixing bowl."
+        }
+      ],
+      "question": "What’s behind the block and the bowl?",
+      "states": [
+        "From above",
+        "At eye level"
+      ],
+      "captions": [
+        [
+          "The gap between two rows opens up around the star.",
+          "The nearest block hides the prize."
+        ],
+        [
+          "The far jar has a yellow lid.",
+          "The rim of the bowl hides the shorter jar."
+        ]
+      ],
+      "observation": "The extra height lets the playing surface and the countertop read like maps. You can follow a route across the board or see which jar sits within reach.",
+      "implication": "Raise the camera when the space between things matters. Check the fronts too. As you approach a view from directly overhead, labels on vertical faces disappear.",
+      "keywords": [
+        "game",
+        "high angle",
+        "elevated camera",
+        "bird’s-eye view",
+        "top down",
+        "overhead",
+        "pitch",
+        "camera elevation",
+        "kitchen",
+        "occlusion"
+      ],
+      "slug": "high-angle-view",
+      "url": "https://derekbreden.com/idioms/#high-angle-view",
+      "preview": "https://derekbreden.com/idioms/high-angle-view/preview.svg",
+      "initial": "https://derekbreden.com/idioms/high-angle-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/high-angle-view/changed.svg",
+      "preview_alt": "The gap between two rows opens up around the star. The far jar has a yellow lid."
     },
     {
       "term": "Icon and label",
@@ -1228,6 +2277,56 @@
       "preview_alt": "The inspector shows the chair and its short bar. Both height bars are visible. The chair’s label is lit."
     },
     {
+      "term": "Isometric view",
+      "definition": "An angled view uses one scale for width, depth and height. Three equal edges that meet at the corner of a cube look equally long.",
+      "interfaces": [
+        {
+          "name": "Dice game",
+          "example": "One, two and three spots show on three faces of a die."
+        },
+        {
+          "name": "Town builder",
+          "example": "A cubical shop sits on a square of pavement."
+        }
+      ],
+      "question": "Could you use one roof edge to measure the height of the shop?",
+      "states": [
+        "Look at the corner",
+        "Compare lengths"
+      ],
+      "captions": [
+        [
+          "Three identical diamonds meet at the near top corner.",
+          "Lay the three colored edges flat and their ends line up."
+        ],
+        [
+          "The roof slopes away equally to the left and right.",
+          "The two roof edges and the upright corner reach equally far."
+        ]
+      ],
+      "observation": "Each roof edge rises 30° from horizontal. The three colored lines meet at 120° intervals, like the arms of a Y. Turn the die to put a different face on top and it fits the same outline.",
+      "implication": "A builder can use one screen length for a step along the street, a step around the corner or a step up a wall. That makes a stack of blocks easy to count in any of the three directions.",
+      "keywords": [
+        "isometric projection",
+        "isometric drawing",
+        "iso",
+        "axonometric view",
+        "orthographic",
+        "cube",
+        "30 degrees",
+        "120 degrees",
+        "game camera",
+        "tile",
+        "equal scale"
+      ],
+      "slug": "isometric-view",
+      "url": "https://derekbreden.com/idioms/#isometric-view",
+      "preview": "https://derekbreden.com/idioms/isometric-view/preview.svg",
+      "initial": "https://derekbreden.com/idioms/isometric-view/initial.svg",
+      "changed": "https://derekbreden.com/idioms/isometric-view/changed.svg",
+      "preview_alt": "The three colored edges on a die give three equal bars. The shop roof makes a symmetrical diamond."
+    },
+    {
       "term": "Label–value pair",
       "definition": "A label tells you what a nearby value measures or describes.",
       "interfaces": [
@@ -1274,6 +2373,57 @@
       "initial": "https://derekbreden.com/idioms/label-value-pair/preview.svg",
       "changed": "https://derekbreden.com/idioms/label-value-pair/changed.svg",
       "preview_alt": "Each symbol goes with one reading. Each symbol goes with a whole column."
+    },
+    {
+      "term": "Limited palette",
+      "definition": "A small set of colors does all the work across a picture or a series of pictures.",
+      "interfaces": [
+        {
+          "name": "Soda recipe card",
+          "example": "A bottle of syrup and a slice of lime go into a tall drink."
+        },
+        {
+          "name": "Kitchen game",
+          "example": "A glass stands under the spout of a soda machine beside a potted plant."
+        }
+      ],
+      "question": "How many places can you find the same orange?",
+      "states": [
+        "Three colors",
+        "More colors"
+      ],
+      "captions": [
+        [
+          "Orange fills the bottle label, the citrus and the drink.",
+          "The citrus gets a green rind and the bottle gets brown glass."
+        ],
+        [
+          "The leaves, the machine’s button and the drink share one orange.",
+          "The leaves turn green and the button turns pink."
+        ]
+      ],
+      "observation": "Cream, dark teal and orange cover both pictures. A leaf can borrow the color of a drink because its shape already tells you what it is.",
+      "implication": "Keep reusing the same few colors and a printed card and a game can feel like parts of one set. But look at the slice on the card. Is it a lime or an orange?",
+      "keywords": [
+        "restricted palette",
+        "color palette",
+        "flat color",
+        "spot color",
+        "three colors",
+        "screen printing",
+        "game art",
+        "soda machine",
+        "syrup",
+        "kitchen",
+        "orange",
+        "teal"
+      ],
+      "slug": "limited-palette",
+      "url": "https://derekbreden.com/idioms/#limited-palette",
+      "preview": "https://derekbreden.com/idioms/limited-palette/preview.svg",
+      "initial": "https://derekbreden.com/idioms/limited-palette/preview.svg",
+      "changed": "https://derekbreden.com/idioms/limited-palette/changed.svg",
+      "preview_alt": "Orange fills the bottle label, the citrus and the drink. The leaves, the machine’s button and the drink share one orange."
     },
     {
       "term": "Line wrapping",
@@ -1534,6 +2684,56 @@
       ]
     },
     {
+      "term": "Low poly",
+      "definition": "A 3D model uses relatively few polygons. A handful of straight edges can stand in for a curve.",
+      "interfaces": [
+        {
+          "name": "Orchard game",
+          "example": "A ripe pear appears when you finish a harvest."
+        },
+        {
+          "name": "Pottery shop",
+          "example": "A shopper previews the shape of a vase."
+        }
+      ],
+      "question": "How many straight runs make up each side?",
+      "states": [
+        "Fewer faces",
+        "More faces"
+      ],
+      "captions": [
+        [
+          "Six edges run from the stem to the bottom of the pear.",
+          "Shorter edges round out the belly of the pear."
+        ],
+        [
+          "The neck meets the shoulder at a sharp corner.",
+          "Several narrow rows ease the turn at the shoulder."
+        ]
+      ],
+      "observation": "The white lines trace the polygons. Where a line reaches the outside of the model, the silhouette can change direction. Both the pear and the vase get rounder as those turns get smaller.",
+      "implication": "Look at the outer edge to spot this choice. Smoothing the shading across the faces still leaves the corners in the profile.",
+      "keywords": [
+        "low-poly modeling",
+        "low polygon count",
+        "3D",
+        "mesh",
+        "facets",
+        "geometry",
+        "wireframe",
+        "topology",
+        "silhouette",
+        "game art",
+        "flat shading"
+      ],
+      "slug": "low-poly",
+      "url": "https://derekbreden.com/idioms/#low-poly",
+      "preview": "https://derekbreden.com/idioms/low-poly/preview.svg",
+      "initial": "https://derekbreden.com/idioms/low-poly/preview.svg",
+      "changed": "https://derekbreden.com/idioms/low-poly/changed.svg",
+      "preview_alt": "Six edges run from the stem to the bottom of the pear. The neck meets the shoulder at a sharp corner."
+    },
+    {
       "term": "Menu button",
       "definition": "A button that opens a list of choices beside it.",
       "interfaces": [
@@ -1629,6 +2829,54 @@
       "preview_alt": "Two centered dots separate the pin, seat and clock on the ticket. The listing has no seat, so one dot separates the clock and pin."
     },
     {
+      "term": "Miniature",
+      "definition": "A small version of something whose full size you recognize.",
+      "interfaces": [
+        {
+          "name": "Model railway catalog",
+          "example": "A locomotive for a tabletop railway."
+        },
+        {
+          "name": "House placement tool",
+          "example": "A cottage you can put down on a game board."
+        }
+      ],
+      "question": "What gives the size away?",
+      "states": [
+        "With a reference",
+        "Alone"
+      ],
+      "captions": [
+        [
+          "A coin stands almost as high as the engine.",
+          "The locomotive fills the picture on its own."
+        ],
+        [
+          "Fingertips hold the cottage at its corners.",
+          "The same cottage could be a building seen from a distance."
+        ]
+      ],
+      "observation": "A small picture can show an enormous train. The coin gives the train a neighbor of known size. The fingers do the same job for the house.",
+      "implication": "Show a familiar object beside a model when you want people to feel how small it is. A hand can also suggest what they can do with it.",
+      "keywords": [
+        "scale",
+        "scale cue",
+        "size comparison",
+        "tiny",
+        "toy",
+        "model",
+        "diorama",
+        "game",
+        "relative size"
+      ],
+      "slug": "miniature",
+      "url": "https://derekbreden.com/idioms/#miniature",
+      "preview": "https://derekbreden.com/idioms/miniature/preview.svg",
+      "initial": "https://derekbreden.com/idioms/miniature/preview.svg",
+      "changed": "https://derekbreden.com/idioms/miniature/changed.svg",
+      "preview_alt": "A coin stands almost as high as the engine. Fingertips hold the cottage at its corners."
+    },
+    {
       "term": "Monospaced type",
       "definition": "Every letter, digit and punctuation mark takes the same amount of horizontal space.",
       "interfaces": [
@@ -1721,6 +2969,56 @@
       "initial": "https://derekbreden.com/idioms/navigation-sidebar/initial.svg",
       "changed": "https://derekbreden.com/idioms/navigation-sidebar/changed.svg",
       "preview_alt": "A fish is selected in the kiosk’s left column. A crab is selected in the field guide’s right tabs."
+    },
+    {
+      "term": "Negative space",
+      "definition": "The space around and between shapes, which can have a recognizable outline of its own.",
+      "interfaces": [
+        {
+          "name": "Kitchen inventory",
+          "example": "A mug seen against a plain shelf."
+        },
+        {
+          "name": "Locksmith’s key board",
+          "example": "A hanging key with a ring at the end."
+        }
+      ],
+      "question": "Can you put a finger through it?",
+      "states": [
+        "Open gap",
+        "Closed gap"
+      ],
+      "captions": [
+        [
+          "A patch of the wall shows through the handle.",
+          "The handle reads as a solid lump."
+        ],
+        [
+          "The board shows through the head of the key.",
+          "The solid end looks like a round tab."
+        ]
+      ],
+      "observation": "Both objects keep the same outside contour. The little piece of background inside each one tells you whether a finger or a hook could pass through it.",
+      "implication": "Check the gaps at the size people will actually see. A recognizable silhouette can still lose the opening that explains how to use it.",
+      "keywords": [
+        "gap",
+        "opening",
+        "counter",
+        "hole",
+        "background",
+        "space",
+        "separation",
+        "silhouette",
+        "inventory",
+        "game",
+        "thumbnail"
+      ],
+      "slug": "negative-space",
+      "url": "https://derekbreden.com/idioms/#negative-space",
+      "preview": "https://derekbreden.com/idioms/negative-space/preview.svg",
+      "initial": "https://derekbreden.com/idioms/negative-space/initial.svg",
+      "changed": "https://derekbreden.com/idioms/negative-space/changed.svg",
+      "preview_alt": "Two mugs with the same outside contour. A gap shows through the first handle."
     },
     {
       "term": "No preview",
@@ -1836,6 +3134,154 @@
       "preview_alt": "The counter goes from 999 to 1,000, gaining a comma. The crate labels go from 0999 to 1000, keeping four digits."
     },
     {
+      "term": "Occlusion",
+      "definition": "One object hides part or all of another from a particular viewpoint.",
+      "interfaces": [
+        {
+          "name": "Map pins",
+          "example": "Two markers overlap near a bend in a road."
+        },
+        {
+          "name": "Shelf planner",
+          "example": "A tall syrup bottle and a short one share a shelf."
+        }
+      ],
+      "question": "Which object is closer?",
+      "states": [
+        "In front",
+        "Behind"
+      ],
+      "captions": [
+        [
+          "The red marker cuts into the blue one.",
+          "The blue marker breaks the outline of the red one."
+        ],
+        [
+          "The orange label hides part of the berry label.",
+          "The berry label hides part of the orange label."
+        ]
+      ],
+      "observation": "The outlines stop where they pass behind another shape. Reversing the drawing order changes the depth you see, even though neither object moves across the screen.",
+      "implication": "A small overlap can tell you which item is in reach. Too much can hide the fact that there are two items at all.",
+      "keywords": [
+        "overlap",
+        "depth cue",
+        "game",
+        "stack",
+        "layering",
+        "visibility",
+        "foreground",
+        "syrup",
+        "partial cover"
+      ],
+      "slug": "occlusion",
+      "url": "https://derekbreden.com/idioms/#occlusion",
+      "preview": "https://derekbreden.com/idioms/occlusion/preview.svg",
+      "initial": "https://derekbreden.com/idioms/occlusion/initial.svg",
+      "changed": "https://derekbreden.com/idioms/occlusion/changed.svg",
+      "preview_alt": "Two pins stay put while the red one passes from in front of the blue pin to behind it."
+    },
+    {
+      "term": "Orthographic projection",
+      "definition": "A view drawn along parallel lines perpendicular to the picture. An object keeps its size on screen as it moves away.",
+      "interfaces": [
+        {
+          "name": "Racing game",
+          "example": "Two checkered gates span a straight stretch of track."
+        },
+        {
+          "name": "Garden planner",
+          "example": "Three pairs of identical trees flank a paved path."
+        }
+      ],
+      "question": "Could you slide the near gate over the far one and get a perfect fit?",
+      "states": [
+        "Orthographic",
+        "Perspective"
+      ],
+      "captions": [
+        [
+          "Both yellow gates span the same screen width.",
+          "The road narrows and the far gate looks smaller."
+        ],
+        [
+          "All six trees are the same size. Each pair stands the same distance apart.",
+          "The distant pair looks smaller and closer together."
+        ]
+      ],
+      "observation": "Follow the two red and white curbs. In the orthographic view they run straight up the screen, a constant distance apart. Switch to perspective and they aim toward a common vanishing point beyond the frame.",
+      "implication": "An orthographic camera makes it easy to compare openings and line things up across a map. It can also look down at an angle. The tops of the planters are visible in both views.",
+      "keywords": [
+        "orthogonal projection",
+        "parallel projection",
+        "perspective",
+        "orthographic camera",
+        "ortho",
+        "axonometric view",
+        "no vanishing point",
+        "distance",
+        "scale",
+        "CAD",
+        "map",
+        "game"
+      ],
+      "slug": "orthographic-projection",
+      "url": "https://derekbreden.com/idioms/#orthographic-projection",
+      "preview": "https://derekbreden.com/idioms/orthographic-projection/preview.svg",
+      "initial": "https://derekbreden.com/idioms/orthographic-projection/initial.svg",
+      "changed": "https://derekbreden.com/idioms/orthographic-projection/changed.svg",
+      "preview_alt": "Two racing gates span the same width. Across a garden path, matching trees get smaller in the distance."
+    },
+    {
+      "term": "Outline",
+      "definition": "A line drawn along the edge of a shape. It can separate parts inside a picture as well as trace the outside.",
+      "interfaces": [
+        {
+          "name": "Breakfast menu",
+          "example": "Three fried eggs share a white plate."
+        },
+        {
+          "name": "Card game",
+          "example": "Three cards overlap in a player’s hand."
+        }
+      ],
+      "question": "Where does one white shape end and the next begin?",
+      "states": [
+        "With outlines",
+        "Without outlines"
+      ],
+      "captions": [
+        [
+          "Brown lines trace each egg white and circle each yolk.",
+          "Three yolks stand out against a field of white."
+        ],
+        [
+          "A dark line runs down the edge of each card.",
+          "The faces merge where the cards overlap."
+        ]
+      ],
+      "observation": "The eggs need a line even at the edge of the group because the plate is nearly the same color. The cards keep a clear silhouette against the green table. It’s the edges inside the fan that get lost.",
+      "implication": "Try tracing only the boundaries a reader needs to follow. A line where two pale parts meet can explain which one sits on top.",
+      "keywords": [
+        "outlines",
+        "stroke",
+        "contour line",
+        "keyline",
+        "ink",
+        "edge",
+        "silhouette",
+        "overlap",
+        "line art",
+        "game art"
+      ],
+      "slug": "outline",
+      "url": "https://derekbreden.com/idioms/#outline",
+      "preview": "https://derekbreden.com/idioms/outline/preview.svg",
+      "initial": "https://derekbreden.com/idioms/outline/preview.svg",
+      "changed": "https://derekbreden.com/idioms/outline/changed.svg",
+      "preview_alt": "Brown lines trace each egg white and circle each yolk. A dark line runs down the edge of each card."
+    },
+    {
       "term": "Outline icon",
       "definition": "A symbol drawn with strokes around a shape, leaving the interior open.",
       "interfaces": [
@@ -1880,6 +3326,105 @@
       "initial": "https://derekbreden.com/idioms/outline-icon/preview.svg",
       "changed": "https://derekbreden.com/idioms/outline-icon/changed.svg",
       "preview_alt": "The bookmark fills in. The cup keeps its shape. A ring marks the saved location."
+    },
+    {
+      "term": "Palette swap",
+      "definition": "A second version of a picture uses the same shapes with a different set of colors.",
+      "interfaces": [
+        {
+          "name": "Soda menu",
+          "example": "Two syrup bottles share a cream cap and a ring on the label."
+        },
+        {
+          "name": "Diving game",
+          "example": "Two players pick divers with matching helmets, suits and fins."
+        }
+      ],
+      "question": "How many different drawings would you need for all four choices?",
+      "states": [
+        "Two palettes",
+        "One palette"
+      ],
+      "captions": [
+        [
+          "The orange bottle has a berry-colored twin.",
+          "Even the glint on the glass is in the same place."
+        ],
+        [
+          "One diver wears orange and one wears pink.",
+          "Each pixel in the two suits matches."
+        ]
+      ],
+      "observation": "Two drawings do the job. Follow the darkest orange on the first bottle. It becomes deep plum on the second. The lighter oranges get their own replacements too.",
+      "implication": "You might expect the second bottle to taste different. The second diver can swim just as fast as the first. In a two-player game, the new suit helps you keep track of your own diver.",
+      "keywords": [
+        "recolor",
+        "reskin",
+        "sprite",
+        "pixel art",
+        "variant",
+        "flavor",
+        "costume",
+        "player color",
+        "game art",
+        "bottle",
+        "syrup"
+      ],
+      "slug": "palette-swap",
+      "url": "https://derekbreden.com/idioms/#palette-swap",
+      "preview": "https://derekbreden.com/idioms/palette-swap/preview.svg",
+      "initial": "https://derekbreden.com/idioms/palette-swap/preview.svg",
+      "changed": "https://derekbreden.com/idioms/palette-swap/changed.svg",
+      "preview_alt": "The orange bottle has a berry-colored twin. One diver wears orange and one wears pink."
+    },
+    {
+      "term": "Perceived affordance",
+      "definition": "An action someone believes an object allows, whether or not it actually works.",
+      "interfaces": [
+        {
+          "name": "Cabinet display",
+          "example": "A drawer and a fixed panel have matching pulls."
+        },
+        {
+          "name": "Tabletop puzzle",
+          "example": "Two game pieces have identical lifting rings."
+        }
+      ],
+      "question": "Which piece looks movable before you try?",
+      "states": [
+        "Before pulling",
+        "After pulling"
+      ],
+      "captions": [
+        [
+          "Both handles look ready to pull.",
+          "Only one drawer slides out."
+        ],
+        [
+          "Either ring seems like a good place to lift.",
+          "Only one piece comes off the board."
+        ]
+      ],
+      "observation": "The visible evidence supports the same guess twice. Trying the action reveals a difference that the picture alone could never settle.",
+      "implication": "A miniature on its own base can look ready to pick up. If you are describing a still picture, you can name that expectation without claiming the interface lets you drag it.",
+      "keywords": [
+        "affordance",
+        "game",
+        "interaction",
+        "handle",
+        "false affordance",
+        "expectation",
+        "draggable",
+        "invitation",
+        "pickup",
+        "game piece"
+      ],
+      "slug": "perceived-affordance",
+      "url": "https://derekbreden.com/idioms/#perceived-affordance",
+      "preview": "https://derekbreden.com/idioms/perceived-affordance/preview.svg",
+      "initial": "https://derekbreden.com/idioms/perceived-affordance/initial.svg",
+      "changed": "https://derekbreden.com/idioms/perceived-affordance/changed.svg",
+      "preview_alt": "Two identical rings suggest lifting. Only the left piece comes free."
     },
     {
       "term": "Pill button",
@@ -2037,6 +3582,56 @@
           "url": "https://derekbreden.com/idioms/#fallback"
         }
       ]
+    },
+    {
+      "term": "Plinth",
+      "definition": "A raised base that presents whatever stands on it as a unit.",
+      "interfaces": [
+        {
+          "name": "Tabletop strategy game",
+          "example": "Two watchtowers guard a pass."
+        },
+        {
+          "name": "Museum model selector",
+          "example": "Two mineral specimens in a rotatable display."
+        }
+      ],
+      "question": "How many pieces would you pick up?",
+      "states": [
+        "Shared base",
+        "Separate bases"
+      ],
+      "captions": [
+        [
+          "The towers stand on a single stone base.",
+          "Each tower has its own piece of stone."
+        ],
+        [
+          "One stand carries both crystals.",
+          "Two smaller stands leave a gap between the crystals."
+        ]
+      ],
+      "observation": "The towers keep their distance from each other. The crystals do too. Splitting the base changes which parts look as if they would move together.",
+      "implication": "A shared plinth can show the extent of a single move in a board game or a single selection in a model viewer.",
+      "keywords": [
+        "game",
+        "pedestal",
+        "stand",
+        "display",
+        "miniature",
+        "base",
+        "model",
+        "grouping",
+        "common region",
+        "diorama",
+        "token"
+      ],
+      "slug": "plinth",
+      "url": "https://derekbreden.com/idioms/#plinth",
+      "preview": "https://derekbreden.com/idioms/plinth/preview.svg",
+      "initial": "https://derekbreden.com/idioms/plinth/initial.svg",
+      "changed": "https://derekbreden.com/idioms/plinth/changed.svg",
+      "preview_alt": "The same two watchtowers stand first on a common base, then on individual bases."
     },
     {
       "term": "Popover",
@@ -2754,6 +4349,57 @@
       "preview_alt": "The guide previews Space on floor 3. The visitor stays on 2. The 3 lamp lights as the elevator carries the visitor to the top floor."
     },
     {
+      "term": "Set dressing",
+      "definition": "Objects placed around the action give a scene the character of a particular place.",
+      "interfaces": [
+        {
+          "name": "Soda shop game",
+          "example": "The player rings for service beside two bottles of syrup."
+        },
+        {
+          "name": "Hotel game",
+          "example": "The player rings for service in front of a rack of room keys."
+        }
+      ],
+      "question": "Where would you ring for a drink?",
+      "states": [
+        "Dressed counters",
+        "Bare counters"
+      ],
+      "captions": [
+        [
+          "Syrup bottles sit under a striped awning.",
+          "The bell sits alone on a wooden counter."
+        ],
+        [
+          "Room keys hang behind a stack of luggage.",
+          "The same bell sits on the same counter."
+        ]
+      ],
+      "observation": "Take away the objects around the bell and you can still see what to press. You lose the clues that tell you whether to expect a soda or a room key.",
+      "implication": "Even a tiny scene has room for a few telling details. The plant makes the counter feel tended. The pair of syrups suggests you’ll get to pick a flavor.",
+      "keywords": [
+        "props",
+        "decoration",
+        "scenery",
+        "environment art",
+        "game art",
+        "stage",
+        "background",
+        "diorama",
+        "miniature",
+        "kitchen",
+        "plant",
+        "bottles"
+      ],
+      "slug": "set-dressing",
+      "url": "https://derekbreden.com/idioms/#set-dressing",
+      "preview": "https://derekbreden.com/idioms/set-dressing/preview.svg",
+      "initial": "https://derekbreden.com/idioms/set-dressing/preview.svg",
+      "changed": "https://derekbreden.com/idioms/set-dressing/changed.svg",
+      "preview_alt": "Syrup bottles sit under a striped awning. Room keys hang behind a stack of luggage."
+    },
+    {
       "term": "Share button",
       "definition": "A control that opens ways to pass something on to someone else.",
       "interfaces": [
@@ -2849,6 +4495,153 @@
       "initial": "https://derekbreden.com/idioms/sidebar-toggle/initial.svg",
       "changed": "https://derekbreden.com/idioms/sidebar-toggle/changed.svg",
       "preview_alt": "The upper-left button hides the list and reveals the start of the trail. The same button stays above the map."
+    },
+    {
+      "term": "Signifier",
+      "definition": "A perceptible clue that points to an action or shows where to perform it.",
+      "interfaces": [
+        {
+          "name": "Sealed cup",
+          "example": "A foil lid lifts from a projecting tab."
+        },
+        {
+          "name": "Sticker tool",
+          "example": "A digital sticker peels back when dragged from a corner."
+        }
+      ],
+      "question": "Where would you start to peel?",
+      "states": [
+        "Marked edge",
+        "Unmarked edge"
+      ],
+      "captions": [
+        [
+          "A stripe points to the pull tab.",
+          "The same tab is harder to spot against the rim."
+        ],
+        [
+          "A curled corner shows where to pull.",
+          "The corner still responds when drawn flat."
+        ]
+      ],
+      "observation": "The stripe and the curl both point to a starting place. Removing the clue leaves each action available.",
+      "implication": "Try separating what a person can do from how they learn where to do it. A small change in the drawing can answer the second question.",
+      "keywords": [
+        "game",
+        "affordance",
+        "visual cue",
+        "cue",
+        "handle",
+        "discoverability",
+        "pull tab",
+        "peel",
+        "hint",
+        "interaction"
+      ],
+      "slug": "signifier",
+      "url": "https://derekbreden.com/idioms/#signifier",
+      "preview": "https://derekbreden.com/idioms/signifier/preview.svg",
+      "initial": "https://derekbreden.com/idioms/signifier/preview.svg",
+      "changed": "https://derekbreden.com/idioms/signifier/changed.svg",
+      "preview_alt": "A stripe points to the pull tab. A curled corner shows where to pull."
+    },
+    {
+      "term": "Silhouette",
+      "definition": "The shape you recognize when an object appears in one solid color against its background. Gaps like the opening in a handle count too.",
+      "interfaces": [
+        {
+          "name": "Garden game",
+          "example": "A watering can shows how much water the player has left."
+        },
+        {
+          "name": "Tea menu",
+          "example": "A small teapot beside a blend means you can order a whole pot."
+        }
+      ],
+      "question": "Which one would you pick up to water a plant?",
+      "states": [
+        "Silhouettes",
+        "Full color"
+      ],
+      "captions": [
+        [
+          "A long, straight spout ends in a wide head. A second handle arches over the top.",
+          "The watering can is green with a gold sprinkler head."
+        ],
+        [
+          "A short spout curves up beside a domed lid.",
+          "A band of flowers wraps around the red teapot."
+        ]
+      ],
+      "observation": "Both vessels have a spout, a loop handle and a flower pattern. The spouts and handles survive the change to one solid color. The flowers disappear.",
+      "implication": "Try filling in a small illustration. If two tools become hard to tell apart, turn one so a handle or blade sticks out beyond the body.",
+      "keywords": [
+        "profile",
+        "outer shape",
+        "contour",
+        "negative space",
+        "outline",
+        "recognition",
+        "game art",
+        "icon",
+        "thumbnail",
+        "readability"
+      ],
+      "slug": "silhouette",
+      "url": "https://derekbreden.com/idioms/#silhouette",
+      "preview": "https://derekbreden.com/idioms/silhouette/preview.svg",
+      "initial": "https://derekbreden.com/idioms/silhouette/preview.svg",
+      "changed": "https://derekbreden.com/idioms/silhouette/changed.svg",
+      "preview_alt": "A long, straight spout ends in a wide head. A second handle arches over the top. A short spout curves up beside a domed lid."
+    },
+    {
+      "term": "Similarity",
+      "definition": "Things that look alike tend to read as members of the same group.",
+      "interfaces": [
+        {
+          "name": "Flavor selection",
+          "example": "Tall bottles and squat jars in two flavors."
+        },
+        {
+          "name": "Transit map",
+          "example": "Two kinds of stops on two colored routes."
+        }
+      ],
+      "question": "Which objects go together when color and shape disagree?",
+      "states": [
+        "In color",
+        "One color"
+      ],
+      "captions": [
+        [
+          "Orange packaging links a bottle with a jar.",
+          "The matching bottle shapes stand out."
+        ],
+        [
+          "The colors pick out the routes.",
+          "The circles and squares pick out the kinds of stop."
+        ]
+      ],
+      "observation": "You can see two groupings in one arrangement. Color pairs the bottles with their flavors and the stops with their routes. Shape makes a different pair each time.",
+      "implication": "Give one property to each distinction. A familiar bottle shape can say what kind of item you found while a change in color suggests which variety.",
+      "keywords": [
+        "gestalt",
+        "grouping",
+        "repetition",
+        "visual similarity",
+        "family",
+        "variants",
+        "shape",
+        "palette swap",
+        "game",
+        "bottles"
+      ],
+      "slug": "similarity",
+      "url": "https://derekbreden.com/idioms/#similarity",
+      "preview": "https://derekbreden.com/idioms/similarity/preview.svg",
+      "initial": "https://derekbreden.com/idioms/similarity/initial.svg",
+      "changed": "https://derekbreden.com/idioms/similarity/changed.svg",
+      "preview_alt": "The packages group into two rows by color or two columns by shape."
     },
     {
       "term": "Single-choice checkmark",
@@ -3108,6 +4901,55 @@
       "preview_alt": "The scoreboard shows 11.88 seconds. Will’s 11.88 lines up with the other times."
     },
     {
+      "term": "Three-quarter view",
+      "definition": "A view partway between straight on and side on, showing two faces of a subject together.",
+      "interfaces": [
+        {
+          "name": "Tool catalog",
+          "example": "A drawer unit with a carrying handle on one side."
+        },
+        {
+          "name": "Adventure game",
+          "example": "A chest with a brass latch and a side grip."
+        }
+      ],
+      "question": "Which way does the handle stick out?",
+      "states": [
+        "Three-quarter",
+        "Head-on"
+      ],
+      "captions": [
+        [
+          "The pull and the side handle are both visible.",
+          "The handle peeks out from the edge of the drawer unit."
+        ],
+        [
+          "You can see where the grip attaches to the wood.",
+          "The latch is easy to see. The grip nearly disappears."
+        ]
+      ],
+      "observation": "The face with the latch identifies the chest. Its side tells you how deep it is and how you might carry it. Turning the object trades some width on the front for space to show the side.",
+      "implication": "You can look straight across at a three-quarter view or down onto it. Turning toward a corner and raising the viewpoint are separate choices.",
+      "keywords": [
+        "game",
+        "camera",
+        "three quarter",
+        "3/4 view",
+        "front",
+        "side",
+        "angle",
+        "product illustration",
+        "yaw",
+        "cabinet"
+      ],
+      "slug": "three-quarter-view",
+      "url": "https://derekbreden.com/idioms/#three-quarter-view",
+      "preview": "https://derekbreden.com/idioms/three-quarter-view/preview.svg",
+      "initial": "https://derekbreden.com/idioms/three-quarter-view/preview.svg",
+      "changed": "https://derekbreden.com/idioms/three-quarter-view/changed.svg",
+      "preview_alt": "The pull and the side handle are both visible. You can see where the grip attaches to the wood."
+    },
+    {
       "term": "Thumbnail",
       "definition": "A miniature of a particular item that lets you recognize it at a glance.",
       "interfaces": [
@@ -3216,6 +5058,55 @@
       "initial": "https://derekbreden.com/idioms/thumbnail-grid/preview.svg",
       "changed": "https://derekbreden.com/idioms/thumbnail-grid/changed.svg",
       "preview_alt": "A grease pencil circles frame 05, bottom center. A check marks the top center photo."
+    },
+    {
+      "term": "Tile grid",
+      "definition": "A surface divided into repeating cells that give objects definite places to go.",
+      "interfaces": [
+        {
+          "name": "Garden planner",
+          "example": "A tree moves across a plot of grass."
+        },
+        {
+          "name": "Railway game",
+          "example": "A short section fits between two stretches of straight track."
+        }
+      ],
+      "question": "Where can the next piece land?",
+      "states": [
+        "On the grid",
+        "Free placement"
+      ],
+      "captions": [
+        [
+          "The planting circle sits in the center of a square.",
+          "The tree can stand anywhere on the lawn."
+        ],
+        [
+          "A length of track fills exactly one cell.",
+          "The loose track can stop at an angle to its neighbors."
+        ]
+      ],
+      "observation": "The garden uses a cell to locate the center of a tree. The railway also uses the cell to set the length of each part. Adjacent tracks meet at the middle of a shared edge.",
+      "implication": "A tiled floor can suggest a placement rule before anyone moves a piece. Watch what happens when you try to leave it halfway across a line.",
+      "keywords": [
+        "grid",
+        "game",
+        "tiles",
+        "placement",
+        "cell",
+        "square",
+        "board",
+        "tile map",
+        "snap to grid",
+        "position"
+      ],
+      "slug": "tile-grid",
+      "url": "https://derekbreden.com/idioms/#tile-grid",
+      "preview": "https://derekbreden.com/idioms/tile-grid/preview.svg",
+      "initial": "https://derekbreden.com/idioms/tile-grid/preview.svg",
+      "changed": "https://derekbreden.com/idioms/tile-grid/changed.svg",
+      "preview_alt": "The planting circle sits in the center of a square. A length of track fills exactly one cell."
     },
     {
       "term": "Title bar",
@@ -3357,6 +5248,56 @@
       "preview_alt": "The tips line up. The blunt ends form steps. The stroke handles form steps."
     },
     {
+      "term": "Trimetric view",
+      "definition": "An angled view in which width, depth and height each have their own scale. Three equal edges at the corner of a cube appear to have three different lengths.",
+      "interfaces": [
+        {
+          "name": "Dice game",
+          "example": "A die turns to show more of the two than the three."
+        },
+        {
+          "name": "Town builder",
+          "example": "The front window takes up more of the picture than the side door."
+        }
+      ],
+      "question": "Which edge of the square roof looks shortest?",
+      "states": [
+        "Look at the corner",
+        "Compare lengths"
+      ],
+      "captions": [
+        [
+          "The two sloping edges leave the corner at different angles.",
+          "The yellow edge is longest, the pink upright comes next and the blue edge is shortest."
+        ],
+        [
+          "The roof edge above the door climbs more steeply than the edge above the awning.",
+          "The blue edge over the door is shortest. The shop is still a cube."
+        ]
+      ],
+      "observation": "The front edge rises about 17° from horizontal and the side edge about 45°. The roof looks skewed, but each pair of opposite edges stays parallel.",
+      "implication": "Turn a model this way to favor one face while keeping two others visible. A player can recognize the shop by its striped awning and still spot the entrance around the corner.",
+      "keywords": [
+        "trimetric projection",
+        "axonometric view",
+        "orthographic",
+        "three scales",
+        "foreshortening",
+        "asymmetric",
+        "cube",
+        "three-quarter view",
+        "camera angle",
+        "game",
+        "model preview"
+      ],
+      "slug": "trimetric-view",
+      "url": "https://derekbreden.com/idioms/#trimetric-view",
+      "preview": "https://derekbreden.com/idioms/trimetric-view/preview.svg",
+      "initial": "https://derekbreden.com/idioms/trimetric-view/initial.svg",
+      "changed": "https://derekbreden.com/idioms/trimetric-view/changed.svg",
+      "preview_alt": "The three edges of a die give three different bars. A striped awning follows the gentler slope of a shop roof."
+    },
+    {
       "term": "Type icon",
       "definition": "A symbol that tells you what kind of item you’re looking at.",
       "interfaces": [
@@ -3474,6 +5415,57 @@
       "preview_alt": "The artist gets top billing. The seat stands out below the dotted line."
     },
     {
+      "term": "Uniform connectedness",
+      "definition": "A visible link makes separate things look like parts of one unit.",
+      "interfaces": [
+        {
+          "name": "Patch panel",
+          "example": "A pair of cords links four sockets on an audio panel."
+        },
+        {
+          "name": "Puzzle map",
+          "example": "Two bridges connect four islands."
+        }
+      ],
+      "question": "Which two are connected?",
+      "states": [
+        "Straight across",
+        "Crossed"
+      ],
+      "captions": [
+        [
+          "The upper sockets are wired together.",
+          "The upper left socket is wired to the lower right."
+        ],
+        [
+          "A path connects the two northern islands.",
+          "The bridge from the northwest leads southeast."
+        ]
+      ],
+      "observation": "The sockets and islands stay still. Moving the links overrides the pairings suggested by position. The break under the upper path shows that the two paths pass each other.",
+      "implication": "Trace a hose between a machine and its faucet. If that line disappears at a crossing, a reader may infer a junction or lose the connection altogether.",
+      "keywords": [
+        "connectedness",
+        "visual connection",
+        "gestalt",
+        "grouping",
+        "cable",
+        "tubes",
+        "hose",
+        "bridge",
+        "game",
+        "crossing",
+        "connection",
+        "path"
+      ],
+      "slug": "uniform-connectedness",
+      "url": "https://derekbreden.com/idioms/#uniform-connectedness",
+      "preview": "https://derekbreden.com/idioms/uniform-connectedness/preview.svg",
+      "initial": "https://derekbreden.com/idioms/uniform-connectedness/initial.svg",
+      "changed": "https://derekbreden.com/idioms/uniform-connectedness/changed.svg",
+      "preview_alt": "The same islands form different pairs when the bridges cross."
+    },
+    {
       "term": "Visual metaphor",
       "definition": "A familiar object lends its shape and some of its meaning to a different tool.",
       "interfaces": [
@@ -3518,6 +5510,60 @@
       "initial": "https://derekbreden.com/idioms/visual-metaphor/preview.svg",
       "changed": "https://derekbreden.com/idioms/visual-metaphor/changed.svg",
       "preview_alt": "The street map and the coast map stick out of the front folder. The first row shows a folder and two map files."
+    },
+    {
+      "term": "Visual simplification",
+      "definition": "A drawing leaves out detail while keeping the features that let you recognize the subject.",
+      "interfaces": [
+        {
+          "name": "Garden guide",
+          "example": "A leaf marks the section on foliage."
+        },
+        {
+          "name": "Soda menu",
+          "example": "A slice of lime marks a citrus flavor."
+        }
+      ],
+      "question": "What can you take away and still recognize each picture?",
+      "states": [
+        "Fine detail",
+        "Simple shapes"
+      ],
+      "captions": [
+        [
+          "Small veins branch off a thick central vein and run to a jagged edge.",
+          "A pointed tip and one vein on a short stem suggest a leaf."
+        ],
+        [
+          "Seeds and rows of tiny juice sacs fill the lime segments.",
+          "A green ring and six pale spokes suggest a slice of lime."
+        ]
+      ],
+      "observation": "The leaf loses its teeth and nearly all its veins. The lime loses its seeds and some of its segments. Those few lines inside the circle do a lot of work.",
+      "implication": "Try covering the inside of the lime. A plain green disk could be a pea or a button. When a picture has to fit on the rim of a tiny glass, save room for the spokes.",
+      "keywords": [
+        "simplify",
+        "abstraction",
+        "stylization",
+        "reduction",
+        "detail",
+        "icon",
+        "iconic",
+        "readability",
+        "illustration",
+        "game art",
+        "miniature",
+        "plant",
+        "leaf",
+        "lime",
+        "garnish"
+      ],
+      "slug": "visual-simplification",
+      "url": "https://derekbreden.com/idioms/#visual-simplification",
+      "preview": "https://derekbreden.com/idioms/visual-simplification/preview.svg",
+      "initial": "https://derekbreden.com/idioms/visual-simplification/initial.svg",
+      "changed": "https://derekbreden.com/idioms/visual-simplification/changed.svg",
+      "preview_alt": "A many-veined leaf beside a leaf with one vein. A slice of lime with seeds beside a simple ring with six spokes."
     },
     {
       "term": "Window chrome",

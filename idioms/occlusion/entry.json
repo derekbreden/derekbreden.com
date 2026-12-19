@@ -1,0 +1,42 @@
+{
+  "term": "Occlusion",
+  "definition": "One object hides part or all of another from a particular viewpoint.",
+  "interfaces": [
+    {
+      "name": "Map pins",
+      "example": "Two markers overlap near a bend in a road."
+    },
+    {
+      "name": "Shelf planner",
+      "example": "A tall syrup bottle and a short one share a shelf."
+    }
+  ],
+  "question": "Which object is closer?",
+  "states": [
+    "In front",
+    "Behind"
+  ],
+  "captions": [
+    [
+      "The red marker cuts into the blue one.",
+      "The blue marker breaks the outline of the red one."
+    ],
+    [
+      "The orange label hides part of the berry label.",
+      "The berry label hides part of the orange label."
+    ]
+  ],
+  "observation": "The outlines stop where they pass behind another shape. Reversing the drawing order changes the depth you see, even though neither object moves across the screen.",
+  "implication": "A small overlap can tell you which item is in reach. Too much can hide the fact that there are two items at all.",
+  "keywords": [
+    "overlap",
+    "depth cue",
+    "game",
+    "stack",
+    "layering",
+    "visibility",
+    "foreground",
+    "syrup",
+    "partial cover"
+  ]
+}

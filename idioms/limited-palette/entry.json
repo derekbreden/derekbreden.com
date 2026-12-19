@@ -1,0 +1,17 @@
+{
+  "term": "Limited palette",
+  "definition": "A small set of colors does all the work across a picture or a series of pictures.",
+  "interfaces": [
+    {"name": "Soda recipe card", "example": "A bottle of syrup and a slice of lime go into a tall drink."},
+    {"name": "Kitchen game", "example": "A glass stands under the spout of a soda machine beside a potted plant."}
+  ],
+  "question": "How many places can you find the same orange?",
+  "states": ["Three colors", "More colors"],
+  "captions": [
+    ["Orange fills the bottle label, the citrus and the drink.", "The citrus gets a green rind and the bottle gets brown glass."],
+    ["The leaves, the machine’s button and the drink share one orange.", "The leaves turn green and the button turns pink."]
+  ],
+  "observation": "Cream, dark teal and orange cover both pictures. A leaf can borrow the color of a drink because its shape already tells you what it is.",
+  "implication": "Keep reusing the same few colors and a printed card and a game can feel like parts of one set. But look at the slice on the card. Is it a lime or an orange?",
+  "keywords": ["restricted palette", "color palette", "flat color", "spot color", "three colors", "screen printing", "game art", "soda machine", "syrup", "kitchen", "orange", "teal"]
+}

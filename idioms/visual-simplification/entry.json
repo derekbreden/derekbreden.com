@@ -1,0 +1,17 @@
+{
+  "term": "Visual simplification",
+  "definition": "A drawing leaves out detail while keeping the features that let you recognize the subject.",
+  "interfaces": [
+    {"name": "Garden guide", "example": "A leaf marks the section on foliage."},
+    {"name": "Soda menu", "example": "A slice of lime marks a citrus flavor."}
+  ],
+  "question": "What can you take away and still recognize each picture?",
+  "states": ["Fine detail", "Simple shapes"],
+  "captions": [
+    ["Small veins branch off a thick central vein and run to a jagged edge.", "A pointed tip and one vein on a short stem suggest a leaf."],
+    ["Seeds and rows of tiny juice sacs fill the lime segments.", "A green ring and six pale spokes suggest a slice of lime."]
+  ],
+  "observation": "The leaf loses its teeth and nearly all its veins. The lime loses its seeds and some of its segments. Those few lines inside the circle do a lot of work.",
+  "implication": "Try covering the inside of the lime. A plain green disk could be a pea or a button. When a picture has to fit on the rim of a tiny glass, save room for the spokes.",
+  "keywords": ["simplify", "abstraction", "stylization", "reduction", "detail", "icon", "iconic", "readability", "illustration", "game art", "miniature", "plant", "leaf", "lime", "garnish"]
+}

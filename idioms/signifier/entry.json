@@ -1,0 +1,43 @@
+{
+  "term": "Signifier",
+  "definition": "A perceptible clue that points to an action or shows where to perform it.",
+  "interfaces": [
+    {
+      "name": "Sealed cup",
+      "example": "A foil lid lifts from a projecting tab."
+    },
+    {
+      "name": "Sticker tool",
+      "example": "A digital sticker peels back when dragged from a corner."
+    }
+  ],
+  "question": "Where would you start to peel?",
+  "states": [
+    "Marked edge",
+    "Unmarked edge"
+  ],
+  "captions": [
+    [
+      "A stripe points to the pull tab.",
+      "The same tab is harder to spot against the rim."
+    ],
+    [
+      "A curled corner shows where to pull.",
+      "The corner still responds when drawn flat."
+    ]
+  ],
+  "observation": "The stripe and the curl both point to a starting place. Removing the clue leaves each action available.",
+  "implication": "Try separating what a person can do from how they learn where to do it. A small change in the drawing can answer the second question.",
+  "keywords": [
+    "game",
+    "affordance",
+    "visual cue",
+    "cue",
+    "handle",
+    "discoverability",
+    "pull tab",
+    "peel",
+    "hint",
+    "interaction"
+  ]
+}

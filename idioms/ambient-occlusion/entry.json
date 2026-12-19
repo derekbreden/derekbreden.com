@@ -1,0 +1,17 @@
+{
+  "term": "Ambient occlusion",
+  "definition": "A shading technique darkens recesses where nearby surfaces block light from many directions.",
+  "interfaces": [
+    {"name": "Kitchen planner", "example": "An open cupboard holds two cups above a pair of doors."},
+    {"name": "Castle game", "example": "A pair of wooden gates sits inside a stone arch."}
+  ],
+  "question": "Which parts of the recess get the least light?",
+  "states": ["Ambient occlusion", "Turn it off"],
+  "captions": [
+    ["The back of the cupboard darkens under the shelf and along both sides.", "The back looks like a single patch of pale green."],
+    ["The wood darkens all the way around the curve of the arch.", "The boards look nearly flush with the stone frame."]
+  ],
+  "observation": "Imagine looking out from the middle of the back panel, then from an upper corner. Less of the bright room is visible from the corner. The same thing happens at the edges of the gate.",
+  "implication": "A little darkening along the inside edges helps you see how far an opening goes back, even without a strong light shining from one side.",
+  "keywords": ["ambient light", "AO", "ambient occlusion shading", "occluded light", "indirect light", "cavity", "contact shadow", "overhang", "depth", "3D", "game art"]
+}

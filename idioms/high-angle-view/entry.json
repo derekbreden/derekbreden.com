@@ -1,0 +1,43 @@
+{
+  "term": "High-angle view",
+  "definition": "A viewpoint above the subject looking down at it.",
+  "interfaces": [
+    {
+      "name": "Puzzle board",
+      "example": "A star lies among blocks on a game board."
+    },
+    {
+      "name": "Kitchen layout",
+      "example": "Two jars sit behind a mixing bowl."
+    }
+  ],
+  "question": "What’s behind the block and the bowl?",
+  "states": [
+    "From above",
+    "At eye level"
+  ],
+  "captions": [
+    [
+      "The gap between two rows opens up around the star.",
+      "The nearest block hides the prize."
+    ],
+    [
+      "The far jar has a yellow lid.",
+      "The rim of the bowl hides the shorter jar."
+    ]
+  ],
+  "observation": "The extra height lets the playing surface and the countertop read like maps. You can follow a route across the board or see which jar sits within reach.",
+  "implication": "Raise the camera when the space between things matters. Check the fronts too. As you approach a view from directly overhead, labels on vertical faces disappear.",
+  "keywords": [
+    "game",
+    "high angle",
+    "elevated camera",
+    "bird’s-eye view",
+    "top down",
+    "overhead",
+    "pitch",
+    "camera elevation",
+    "kitchen",
+    "occlusion"
+  ]
+}

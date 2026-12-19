@@ -1,0 +1,43 @@
+{
+  "term": "Cutout",
+  "definition": "An image that follows the outline of its subject, letting the surroundings show through everywhere else.",
+  "interfaces": [
+    {
+      "name": "Sticker book",
+      "example": "A strawberry sticker lies across two sheets of patterned paper."
+    },
+    {
+      "name": "Building menu",
+      "example": "A pine tree floats over a proposed location on a map."
+    }
+  ],
+  "question": "Where does the picture stop?",
+  "states": [
+    "Cutout",
+    "Rectangle"
+  ],
+  "captions": [
+    [
+      "The pattern reaches the edge of the leaves.",
+      "A white rectangle covers the paper beside the berry."
+    ],
+    [
+      "The river shows through the gaps beside the trunk.",
+      "A patch of sky comes along with the tree."
+    ]
+  ],
+  "observation": "A rectangular picture brings its own setting. A cutout borrows whatever background it lands on. Part of the effect comes from the little gaps between the branches.",
+  "implication": "Move the image across a boundary. Both backgrounds should meet the contour cleanly if the object is going to look at home on either side.",
+  "keywords": [
+    "isolation",
+    "isolated object",
+    "silhouette",
+    "transparent background",
+    "alpha",
+    "clipping",
+    "sticker",
+    "sprite",
+    "game",
+    "object preview"
+  ]
+}

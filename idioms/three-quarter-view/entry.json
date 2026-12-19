@@ -1,0 +1,43 @@
+{
+  "term": "Three-quarter view",
+  "definition": "A view partway between straight on and side on, showing two faces of a subject together.",
+  "interfaces": [
+    {
+      "name": "Tool catalog",
+      "example": "A drawer unit with a carrying handle on one side."
+    },
+    {
+      "name": "Adventure game",
+      "example": "A chest with a brass latch and a side grip."
+    }
+  ],
+  "question": "Which way does the handle stick out?",
+  "states": [
+    "Three-quarter",
+    "Head-on"
+  ],
+  "captions": [
+    [
+      "The pull and the side handle are both visible.",
+      "The handle peeks out from the edge of the drawer unit."
+    ],
+    [
+      "You can see where the grip attaches to the wood.",
+      "The latch is easy to see. The grip nearly disappears."
+    ]
+  ],
+  "observation": "The face with the latch identifies the chest. Its side tells you how deep it is and how you might carry it. Turning the object trades some width on the front for space to show the side.",
+  "implication": "You can look straight across at a three-quarter view or down onto it. Turning toward a corner and raising the viewpoint are separate choices.",
+  "keywords": [
+    "game",
+    "camera",
+    "three quarter",
+    "3/4 view",
+    "front",
+    "side",
+    "angle",
+    "product illustration",
+    "yaw",
+    "cabinet"
+  ]
+}

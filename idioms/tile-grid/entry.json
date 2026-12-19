@@ -1,0 +1,43 @@
+{
+  "term": "Tile grid",
+  "definition": "A surface divided into repeating cells that give objects definite places to go.",
+  "interfaces": [
+    {
+      "name": "Garden planner",
+      "example": "A tree moves across a plot of grass."
+    },
+    {
+      "name": "Railway game",
+      "example": "A short section fits between two stretches of straight track."
+    }
+  ],
+  "question": "Where can the next piece land?",
+  "states": [
+    "On the grid",
+    "Free placement"
+  ],
+  "captions": [
+    [
+      "The planting circle sits in the center of a square.",
+      "The tree can stand anywhere on the lawn."
+    ],
+    [
+      "A length of track fills exactly one cell.",
+      "The loose track can stop at an angle to its neighbors."
+    ]
+  ],
+  "observation": "The garden uses a cell to locate the center of a tree. The railway also uses the cell to set the length of each part. Adjacent tracks meet at the middle of a shared edge.",
+  "implication": "A tiled floor can suggest a placement rule before anyone moves a piece. Watch what happens when you try to leave it halfway across a line.",
+  "keywords": [
+    "grid",
+    "game",
+    "tiles",
+    "placement",
+    "cell",
+    "square",
+    "board",
+    "tile map",
+    "snap to grid",
+    "position"
+  ]
+}

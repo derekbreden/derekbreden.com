@@ -1,0 +1,42 @@
+{
+  "term": "Miniature",
+  "definition": "A small version of something whose full size you recognize.",
+  "interfaces": [
+    {
+      "name": "Model railway catalog",
+      "example": "A locomotive for a tabletop railway."
+    },
+    {
+      "name": "House placement tool",
+      "example": "A cottage you can put down on a game board."
+    }
+  ],
+  "question": "What gives the size away?",
+  "states": [
+    "With a reference",
+    "Alone"
+  ],
+  "captions": [
+    [
+      "A coin stands almost as high as the engine.",
+      "The locomotive fills the picture on its own."
+    ],
+    [
+      "Fingertips hold the cottage at its corners.",
+      "The same cottage could be a building seen from a distance."
+    ]
+  ],
+  "observation": "A small picture can show an enormous train. The coin gives the train a neighbor of known size. The fingers do the same job for the house.",
+  "implication": "Show a familiar object beside a model when you want people to feel how small it is. A hand can also suggest what they can do with it.",
+  "keywords": [
+    "scale",
+    "scale cue",
+    "size comparison",
+    "tiny",
+    "toy",
+    "model",
+    "diorama",
+    "game",
+    "relative size"
+  ]
+}

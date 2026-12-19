@@ -1,0 +1,45 @@
+{
+  "term": "Uniform connectedness",
+  "definition": "A visible link makes separate things look like parts of one unit.",
+  "interfaces": [
+    {
+      "name": "Patch panel",
+      "example": "A pair of cords links four sockets on an audio panel."
+    },
+    {
+      "name": "Puzzle map",
+      "example": "Two bridges connect four islands."
+    }
+  ],
+  "question": "Which two are connected?",
+  "states": [
+    "Straight across",
+    "Crossed"
+  ],
+  "captions": [
+    [
+      "The upper sockets are wired together.",
+      "The upper left socket is wired to the lower right."
+    ],
+    [
+      "A path connects the two northern islands.",
+      "The bridge from the northwest leads southeast."
+    ]
+  ],
+  "observation": "The sockets and islands stay still. Moving the links overrides the pairings suggested by position. The break under the upper path shows that the two paths pass each other.",
+  "implication": "Trace a hose between a machine and its faucet. If that line disappears at a crossing, a reader may infer a junction or lose the connection altogether.",
+  "keywords": [
+    "connectedness",
+    "visual connection",
+    "gestalt",
+    "grouping",
+    "cable",
+    "tubes",
+    "hose",
+    "bridge",
+    "game",
+    "crossing",
+    "connection",
+    "path"
+  ]
+}

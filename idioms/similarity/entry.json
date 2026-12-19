@@ -1,0 +1,43 @@
+{
+  "term": "Similarity",
+  "definition": "Things that look alike tend to read as members of the same group.",
+  "interfaces": [
+    {
+      "name": "Flavor selection",
+      "example": "Tall bottles and squat jars in two flavors."
+    },
+    {
+      "name": "Transit map",
+      "example": "Two kinds of stops on two colored routes."
+    }
+  ],
+  "question": "Which objects go together when color and shape disagree?",
+  "states": [
+    "In color",
+    "One color"
+  ],
+  "captions": [
+    [
+      "Orange packaging links a bottle with a jar.",
+      "The matching bottle shapes stand out."
+    ],
+    [
+      "The colors pick out the routes.",
+      "The circles and squares pick out the kinds of stop."
+    ]
+  ],
+  "observation": "You can see two groupings in one arrangement. Color pairs the bottles with their flavors and the stops with their routes. Shape makes a different pair each time.",
+  "implication": "Give one property to each distinction. A familiar bottle shape can say what kind of item you found while a change in color suggests which variety.",
+  "keywords": [
+    "gestalt",
+    "grouping",
+    "repetition",
+    "visual similarity",
+    "family",
+    "variants",
+    "shape",
+    "palette swap",
+    "game",
+    "bottles"
+  ]
+}

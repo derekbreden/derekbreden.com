@@ -1,0 +1,43 @@
+{
+  "term": "Common region",
+  "definition": "Things inside the same visible boundary tend to look like a group.",
+  "interfaces": [
+    {
+      "name": "Sorting trays",
+      "example": "Four differently colored marbles sit in two trays."
+    },
+    {
+      "name": "Game inventory",
+      "example": "Four treasures are packed in two compartments."
+    }
+  ],
+  "question": "Which two belong together?",
+  "states": [
+    "Across",
+    "Down"
+  ],
+  "captions": [
+    [
+      "The blue marble shares a tray with the orange one.",
+      "It shares a tray with the yellow one."
+    ],
+    [
+      "The key and the gem share a compartment.",
+      "The key and the coin share a compartment."
+    ]
+  ],
+  "observation": "No item changes position. Moving just the divider gives the same four things two different pairings.",
+  "implication": "A frame, a patch of color or a shared piece of floor can do this job. Try tracing the edge to see which things it collects.",
+  "keywords": [
+    "gestalt",
+    "grouping",
+    "enclosure",
+    "common area",
+    "containment",
+    "shared boundary",
+    "proximity",
+    "game",
+    "inventory",
+    "base"
+  ]
+}

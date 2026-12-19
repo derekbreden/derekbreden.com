@@ -1,0 +1,43 @@
+{
+  "term": "Perceived affordance",
+  "definition": "An action someone believes an object allows, whether or not it actually works.",
+  "interfaces": [
+    {
+      "name": "Cabinet display",
+      "example": "A drawer and a fixed panel have matching pulls."
+    },
+    {
+      "name": "Tabletop puzzle",
+      "example": "Two game pieces have identical lifting rings."
+    }
+  ],
+  "question": "Which piece looks movable before you try?",
+  "states": [
+    "Before pulling",
+    "After pulling"
+  ],
+  "captions": [
+    [
+      "Both handles look ready to pull.",
+      "Only one drawer slides out."
+    ],
+    [
+      "Either ring seems like a good place to lift.",
+      "Only one piece comes off the board."
+    ]
+  ],
+  "observation": "The visible evidence supports the same guess twice. Trying the action reveals a difference that the picture alone could never settle.",
+  "implication": "A miniature on its own base can look ready to pick up. If you are describing a still picture, you can name that expectation without claiming the interface lets you drag it.",
+  "keywords": [
+    "affordance",
+    "game",
+    "interaction",
+    "handle",
+    "false affordance",
+    "expectation",
+    "draggable",
+    "invitation",
+    "pickup",
+    "game piece"
+  ]
+}

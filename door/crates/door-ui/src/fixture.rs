@@ -3070,7 +3070,13 @@ impl Gen {
                     "UPDATE visits SET last_ts = max(last_ts, ?2) WHERE id = ?1",
                     rusqlite::params![v.id, last],
                 )?;
-                if what == Recorded::Hand && !v.phone && self.summary.hand_visit.is_empty() {
+                // The hand visit is drawn in full, so it starts a day inside the replay's
+                // retention: a visit at the edge expires between building and reading.
+                if what == Recorded::Hand
+                    && !v.phone
+                    && v.started > self.now - door_record::hand::RETENTION_US + DAY
+                    && self.summary.hand_visit.is_empty()
+                {
                     self.summary.hand_visit.clone_from(&v.id);
                 }
             }

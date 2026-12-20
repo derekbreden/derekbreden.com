@@ -30,9 +30,16 @@ const HAND: &str = r#"
 const ORDERS: &str = r#"
 <p>If you order a book, Stripe processes your payment. I use your order details only to ship your book.</p>"#;
 
+const ADAPT: &str = r#"
+<p>If you use the adaptation box at the bottom of a calculator, the numbers on the page and the note you type are sent to Cloudflare and an AI model to adapt the view. Uploaded files stay on your device. I scrub obvious contact details and keep those notes and interaction trails for <strong>30 days</strong> to improve the calculators, then delete them.</p>"#;
+
 pub fn html(host: &str, hand: bool) -> String {
     let orders = match host {
         "politeconfessions.com" | "shortbigwords.com" => ORDERS,
+        _ => "",
+    };
+    let adapt = match host {
+        "howmuchshouldichargefor.com" | "howmuchshouldichargefor.derekbreden.com" => ADAPT,
         _ => "",
     };
     let host = escape(host);
@@ -65,6 +72,7 @@ nav,footer{{font-size:.9rem}}
 <p>I keep a record of what you visit here and when, the browser you use, and the approximate location associated with your IP address. I also keep part of that address and details about your connection.</p>
 <p>I store these records on my servers and with Cloudflare. I don’t sell them or use them for advertising.</p>
 {orders}
+{adapt}
 <footer><a href="https://github.com/derekbreden/derekbreden.com/tree/main/door#what-gets-recorded">Technical details</a> · <a href="mailto:derekbreden@gmail.com">Contact Derek</a></footer>
 </main>
 </body>
@@ -140,6 +148,16 @@ mod tests {
             assert_eq!(page.contains("replay"), recorder);
             assert!(page.contains("Stripe"));
         }
+    }
+
+    #[test]
+    fn pricing_site_describes_optional_adaptation_box() {
+        let page = html("howmuchshouldichargefor.com", false);
+        assert!(page.contains("adaptation box at the bottom"));
+        assert!(page.contains("Uploaded files stay on your device"));
+        assert!(page.contains("30 days</strong>"));
+        let other = html("derekbreden.com", true);
+        assert!(!other.contains("adaptation box"));
     }
 
     #[test]

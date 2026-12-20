@@ -20,7 +20,8 @@ These are a large paper notebook's, and only those.
   the gutter onto the facing page, as it can on paper.
 - There are 240 pages, bound in order ([`notebook.mjs`](notebook.mjs)). Pages are never added
   between others, moved or torn out. Page 1 came printed with a place for the owner's address.
-- What comes next goes on the next blank page. The ribbon lies there.
+- What comes next goes on the next blank page, skipping pages set aside for something that
+  has not happened yet (below). The ribbon lies after the last page drawn.
 - Everything on a page is drawn or lettered by hand with the one pen
   ([`kit/pen.mjs`](kit/pen.mjs)): black ink, a red pen, and a wash of color where a highlighter
   or a spill would put one. No photographs, screenshots, printed type or rendered CAD.
@@ -46,6 +47,10 @@ found with `jsonl2md search '<words>' --human-only --since <day> --until <day>`.
 2026 a commit with no body and no Co-Authored-By trailer is his own; after that Codex and
 scheduled routines write commits like that too, so a commit counts as his words only when a
 transcript or its plain voice says so.
+
+Pages 2 to 101 wait for weeks that have not happened yet. Anything else Derek asks to have drawn
+takes the next blank spread after page 101, one subject to a spread, drawn the same way from its
+repository and his own words.
 
 ## Drawing a page
 

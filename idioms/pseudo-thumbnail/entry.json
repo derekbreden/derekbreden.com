@@ -1,0 +1,45 @@
+{
+  "term": "Pseudo-thumbnail",
+  "definition": "A low-density sketch of a screen or sheet that shows what opens without shrinking every detail.",
+  "interfaces": [
+    {
+      "name": "Quote tool",
+      "example": "Two choice cards let you start by uploading a part drawing or entering dimensions."
+    },
+    {
+      "name": "Card table",
+      "example": "A small score pad sits in the corner of the table while cards are played."
+    }
+  ],
+  "question": "Which preview still tells you what will open at button size?",
+  "states": [
+    "Pseudo-thumbnail",
+    "Scaled screen"
+  ],
+  "captions": [
+    [
+      "A dashed upload box with a part and two input bars beside a total make the two paths distinct at a glance.",
+      "Shrinking the real pages packs headers, copy and fields into tiny gray lines that look nearly alike."
+    ],
+    [
+      "Cream paper, one header rule and two live totals read as the score sheet without cluttering the corner.",
+      "Shrinking the full six-round sheet crowds old rows and borders into an unreadable smudge on the felt."
+    ]
+  ],
+  "observation": "A literal miniature works for a bold photograph, not a form or a multi-round ledger. A pseudo-thumbnail redraws the destination at low density, keeping only the landmarks—a dashed upload box, input bars and a total, or a ruled pad with two scores—so you still recognize what will open.",
+  "implication": "Leave out toolbars, fine print and past rows when drawing a small preview. Pick the two or three shapes a person will recognize again once the full view opens, and leave generous space around them.",
+  "keywords": [
+    "schematic thumbnail",
+    "abstract thumbnail",
+    "low-density preview",
+    "wireframe preview",
+    "minimap",
+    "semantic zoom",
+    "preview card",
+    "score pad",
+    "thumbnail",
+    "miniature",
+    "destination preview",
+    "spatial continuity"
+  ]
+}

@@ -3427,6 +3427,58 @@
       "preview_alt": "The orange bottle has a berry-colored twin. One diver wears orange and one wears pink."
     },
     {
+      "term": "Peeking edge",
+      "definition": "Part of a tucked-away sheet or panel protrudes from the screen edge, acting as its own handle.",
+      "interfaces": [
+        {
+          "name": "Route map",
+          "example": "The top rim of a directions sheet rises from the bottom edge of the map."
+        },
+        {
+          "name": "Card table",
+          "example": "One edge of a paper score pad rests against the right rim of the felt."
+        }
+      ],
+      "question": "Where is each sheet waiting before you open it?",
+      "states": [
+        "At the edge",
+        "Pulled in"
+      ],
+      "captions": [
+        [
+          "A rounded white rim and grab bar peek up from the bottom of the map.",
+          "Pulling the same edge brings the full turn-by-turn sheet up over the map."
+        ],
+        [
+          "A slice of cream paper and the nearest score rest along the right edge of the table.",
+          "Tapping or pulling slides the same pad onto the felt, showing every round."
+        ]
+      ],
+      "observation": "Neither screen hides the sheet behind a separate toolbar button. Letting the rim of the directions card or the edge of the score pad protrude into view shows what is waiting, where it lives and which way it slides.",
+      "implication": "Leave enough of the edge visible to recognize the sheet—a rounded corner, a handle or a live score—not a thin sliver that looks like a clipped mistake. Unlike a scroll cue in a list, the peeking object slides in over the workspace instead of scrolling past.",
+      "keywords": [
+        "peek",
+        "peeking sheet",
+        "bottom sheet",
+        "side drawer",
+        "edge handle",
+        "partial reveal",
+        "pull tab",
+        "slide-in panel",
+        "drawer",
+        "score pad",
+        "scroll cue",
+        "affordance",
+        "spatial continuity"
+      ],
+      "slug": "peeking-edge",
+      "url": "https://derekbreden.com/idioms/#peeking-edge",
+      "preview": "https://derekbreden.com/idioms/peeking-edge/preview.svg",
+      "initial": "https://derekbreden.com/idioms/peeking-edge/preview.svg",
+      "changed": "https://derekbreden.com/idioms/peeking-edge/changed.svg",
+      "preview_alt": "A rounded white rim and grab bar peek up from the bottom of the map. A slice of cream paper and the nearest score rest along the right edge of the table."
+    },
+    {
       "term": "Perceived affordance",
       "definition": "An action someone believes an object allows, whether or not it actually works.",
       "interfaces": [
@@ -3871,6 +3923,57 @@
       "initial": "https://derekbreden.com/idioms/proximity/preview.svg",
       "changed": "https://derekbreden.com/idioms/proximity/changed.svg",
       "preview_alt": "The heart sits next to the burger. The arrow sits just below the trees."
+    },
+    {
+      "term": "Pseudo-thumbnail",
+      "definition": "A low-density sketch of a screen or sheet that shows what opens without shrinking every detail.",
+      "interfaces": [
+        {
+          "name": "Quote tool",
+          "example": "Two choice cards let you start by uploading a part drawing or entering dimensions."
+        },
+        {
+          "name": "Card table",
+          "example": "A small score pad sits in the corner of the table while cards are played."
+        }
+      ],
+      "question": "Which preview still tells you what will open at button size?",
+      "states": [
+        "Pseudo-thumbnail",
+        "Scaled screen"
+      ],
+      "captions": [
+        [
+          "A dashed upload box with a part and two input bars beside a total make the two paths distinct at a glance.",
+          "Shrinking the real pages packs headers, copy and fields into tiny gray lines that look nearly alike."
+        ],
+        [
+          "Cream paper, one header rule and two live totals read as the score sheet without cluttering the corner.",
+          "Shrinking the full six-round sheet crowds old rows and borders into an unreadable smudge on the felt."
+        ]
+      ],
+      "observation": "A literal miniature works for a bold photograph, not a form or a multi-round ledger. A pseudo-thumbnail redraws the destination at low density, keeping only the landmarks—a dashed upload box, input bars and a total, or a ruled pad with two scores—so you still recognize what will open.",
+      "implication": "Leave out toolbars, fine print and past rows when drawing a small preview. Pick the two or three shapes a person will recognize again once the full view opens, and leave generous space around them.",
+      "keywords": [
+        "schematic thumbnail",
+        "abstract thumbnail",
+        "low-density preview",
+        "wireframe preview",
+        "minimap",
+        "semantic zoom",
+        "preview card",
+        "score pad",
+        "thumbnail",
+        "miniature",
+        "destination preview",
+        "spatial continuity"
+      ],
+      "slug": "pseudo-thumbnail",
+      "url": "https://derekbreden.com/idioms/#pseudo-thumbnail",
+      "preview": "https://derekbreden.com/idioms/pseudo-thumbnail/preview.svg",
+      "initial": "https://derekbreden.com/idioms/pseudo-thumbnail/initial.svg",
+      "changed": "https://derekbreden.com/idioms/pseudo-thumbnail/changed.svg",
+      "preview_alt": "Two quote choices shown as dense scaled-down pages on the left, and redrawn as a crisp dashed upload box and input-to-total sketch on the right."
     },
     {
       "term": "Redundant cues",
@@ -5106,6 +5209,12 @@
           "slug": "thumbnail-grid",
           "term": "Thumbnail grid",
           "url": "https://derekbreden.com/idioms/#thumbnail-grid"
+        },
+        {
+          "question": "What sketches a view without shrinking it?",
+          "slug": "pseudo-thumbnail",
+          "term": "Pseudo-thumbnail",
+          "url": "https://derekbreden.com/idioms/#pseudo-thumbnail"
         }
       ]
     },

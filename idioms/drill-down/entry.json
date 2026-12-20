@@ -1,0 +1,44 @@
+{
+  "term": "Drill-down",
+  "definition": "Choosing an item replaces the current view with its contents, leaving a way back to the previous level.",
+  "interfaces": [
+    {
+      "name": "Camera album browser",
+      "example": "Opening the yellow album replaces the shelf with three large photographs and a back arrow."
+    },
+    {
+      "name": "Desktop folder tree",
+      "example": "Opening the yellow folder reveals its photographs beneath it while the other folders stay visible."
+    }
+  ],
+  "question": "After opening the yellow folder, where can you still see the other folders?",
+  "states": [
+    "Three folders",
+    "Open yellow folder"
+  ],
+  "preview_state": "changed",
+  "captions": [
+    [
+      "Teal, yellow and rust folders sit in a row.",
+      "Opening the yellow album gives all three photographs the full screen, with a back arrow at top left."
+    ],
+    [
+      "The same three folders stack down the left margin.",
+      "Opening the yellow folder expands three smaller photographs while the teal and rust folders remain."
+    ]
+  ],
+  "observation": "The camera browser spends the entire screen on the photographs inside the folder you chose. The folder tree spends part of that space keeping the neighboring folders in view.",
+  "implication": "Choose replacement when someone is stepping into a destination to work inside it. Choose inline expansion when they benefit from comparing or jumping across neighbors.",
+  "keywords": [
+    "navigation",
+    "hierarchy",
+    "master-detail",
+    "nested view",
+    "push navigation",
+    "folder",
+    "back arrow",
+    "tree view",
+    "expansion",
+    "subview"
+  ]
+}

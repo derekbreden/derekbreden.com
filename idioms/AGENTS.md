@@ -14,8 +14,8 @@ examples and observations. Each `url` opens the working comparison. `preview`
 links to its thumbnail and `preview_alt` describes it. For two-state examples, `initial` and `changed` link
 to the illustrations shown when the entry is open.
 
-The [Image placeholders map](https://derekbreden.com/idioms/previews/) groups terms by
-the questions they answer about one picture. In the JSON, `maps` holds these
+The [Image placeholders map](https://derekbreden.com/idioms/previews/) and [Quiet availability map](https://derekbreden.com/idioms/quiet-availability/) group terms by
+the questions they answer about one interface. In the JSON, `maps` holds these
 groups. A term’s `connections` pairs each related name with the question
 that takes you there. [Type icon](https://derekbreden.com/idioms/#type-icon)
 and [Placeholder](https://derekbreden.com/idioms/#placeholder) can both
@@ -79,6 +79,6 @@ Keep IDs and form groups distinct across entries. Scope optional `demo.css` and
 
 From the repository root run `python3 idioms/build.py`. It writes the alphabetized
 `site/idioms/index.html`, `site/idioms/glossary.json` and each entry's illustrations
-in `site/idioms/<term>/`. The preview map and links between entries come from
-[`previews.json`](previews.json) and [`previews.html`](previews.html).
+in `site/idioms/<term>/`. The concept maps and links between entries come from
+[`previews.json`](previews.json), [`previews.html`](previews.html), [`quiet-availability.json`](quiet-availability.json) and [`quiet-availability.html`](quiet-availability.html).
 Commit the generated pages and illustrations with the source. The machines serve `site/` from main.

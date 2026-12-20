@@ -1,0 +1,43 @@
+{
+  "term": "Inline editing",
+  "definition": "A displayed value becomes editable in the place where you are already reading it.",
+  "interfaces": [
+    {
+      "name": "Lunch order",
+      "example": "Choosing the middle quantity turns it into a field right inside its row."
+    },
+    {
+      "name": "Inventory terminal",
+      "example": "Choosing the middle item opens a separate screen to change its quantity."
+    }
+  ],
+  "question": "Can you still see the neighboring quantities while changing the middle one?",
+  "states": [
+    "Read quantities",
+    "Edit middle quantity"
+  ],
+  "preview_state": "changed",
+  "captions": [
+    [
+      "Three items sit in one list with their quantities aligned down the right.",
+      "The middle 8 becomes an active field right beside 4 and 2."
+    ],
+    [
+      "The same three items sit in one list with their quantities down the right.",
+      "Editing leaves the list for a single-number screen with a back arrow."
+    ]
+  ],
+  "observation": "Both screens show the exact same editable number. Only the lunch order keeps the other two quantities and the middle item’s position in view while you type.",
+  "implication": "Editing in place preserves the surrounding numbers someone needs to check their work—and lets position itself tell you whose number is being changed.",
+  "keywords": [
+    "edit in place",
+    "in-place",
+    "click to edit",
+    "direct manipulation",
+    "quantity",
+    "score sheet",
+    "table",
+    "field",
+    "context"
+  ]
+}

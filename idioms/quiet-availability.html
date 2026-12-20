@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Design idioms</title>
+<meta name="description" content="Explore how one household photo kiosk stays calm at rest while letting edits, copy counts and paper trays become available when reached for.">
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="$url">
+<link rel="alternate" href="../glossary.json" type="application/json" title="Design idioms">
+<link rel="stylesheet" href="../glossary.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="mast">
+  <a href="../">← Design idioms</a>
+  <span>Availability map</span>
+</header>
+<main>
+  <div class="trial">
+    <div class="intro">
+      <h1>$title</h1>
+      <div class="switch" role="radiogroup" aria-label="Inspect the photo kiosk">
+        $controls
+      </div>
+    </div>
+    <div aria-live="polite">
+      <div class="kiosk-stage">
+        $scenes
+      </div>
+      <div class="notes">
+        $notes
+      </div>
+    </div>
+  </div>
+  <div class="branches">
+    $groups
+  </div>
+</main>
+<footer>
+  <a href="../#progressive-disclosure">Progressive disclosure</a>
+  <a href="../previews/">Image placeholders map</a>
+  <a href="../glossary.json">Glossary as JSON</a>
+</footer>
+</body>
+</html>

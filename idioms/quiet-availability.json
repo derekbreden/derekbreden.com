@@ -1,0 +1,224 @@
+{
+  "title": "Quiet availability",
+  "example": {
+    "rest": "One button invites you to print right away. Three quieter clues sit nearby: a pencil beside the count, a calm link for edits and the rim of the paper tray.",
+    "copies": "Tapping the copy count opens a field right in its row, so the photograph and the Print button stay beside the number you’re changing.",
+    "editor": "Choosing the quiet Crop & color link clears the print screen for a full editor. Picking a swatch repaints the photograph live, with a back arrow at top left.",
+    "tray": "Pulling the protruding rim slides paper sizes into reach from the exact edge where the tray was waiting, without leaving the photograph behind.",
+    "states": [
+      {
+        "id": "rest",
+        "label": "At rest",
+        "alt": "A household photo-printing kiosk shows a family landscape photograph above Copies 2 with a small pencil, a prominent yellow Print photo button, a quiet underlined Crop and color link below, and a 4 by 6 paper tray peeking out from the bottom rim."
+      },
+      {
+        "id": "copies",
+        "label": "Edit copies",
+        "alt": "The same kiosk turns the 2 beside Copies into an active bordered input field with a cursor while keeping the photograph, Print photo button and paper tray rim in place."
+      },
+      {
+        "id": "editor",
+        "label": "Crop & color",
+        "alt": "Choosing Crop and color replaces the print screen with a full editor: a back arrow to Photos at top left, the photograph tinted live to the selected teal swatch, four color swatches below, and a pinned Apply button."
+      },
+      {
+        "id": "tray",
+        "label": "Paper tray",
+        "alt": "Pulling the peeking bottom rim slides a paper-size sheet up over the lower part of the kiosk showing 4 by 6 selected beside 5 by 7 and 8 by 10, while the photograph stays visible above."
+      }
+    ]
+  },
+  "groups": [
+    {
+      "question": "What catches your eye first?",
+      "terms": [
+        {
+          "slug": "primary-action-button",
+          "note": "Print photo gets the largest fill and weight, so someone ready to print can act in one tap.",
+          "links": {
+            "quiet-alternative": "What happens when a quieter path is chosen instead?",
+            "accent-color": "What draws the eye to one spot without enlarging it?",
+            "typographic-hierarchy": "How does type alone set a reading order?"
+          }
+        },
+        {
+          "slug": "typographic-hierarchy",
+          "note": "Copies sits quieter than the figure 2, letting you verify the count before reading its label.",
+          "links": {
+            "secondary-text": "How do supporting details step back?",
+            "primary-action-button": "What gives one action the most weight?"
+          }
+        },
+        {
+          "slug": "accent-color",
+          "note": "Warm gold marks Print photo first, and later marks the selected paper size or active swatch.",
+          "links": {
+            "primary-action-button": "How do size and color work together on a button?",
+            "selection-highlight": "How do you show which choice is active?"
+          }
+        },
+        {
+          "slug": "secondary-text",
+          "note": "Quiet muted type carries 4×6 glossy on the tray edge without competing with the photograph.",
+          "links": {
+            "typographic-hierarchy": "How do size and weight establish order?",
+            "information-scent": "What makes a quiet label still predict its destination?"
+          }
+        }
+      ]
+    },
+    {
+      "question": "How do you know what else is available?",
+      "terms": [
+        {
+          "slug": "signifier",
+          "note": "A small pencil beside 2 and a short grip bar on the tray rim point to where you can touch.",
+          "links": {
+            "information-scent": "What tells you what waits beyond that touch?",
+            "peeking-edge": "What if the hidden sheet acts as its own handle?"
+          }
+        },
+        {
+          "slug": "information-scent",
+          "note": "Crop & color names the destination directly instead of hiding edits behind three generic dots.",
+          "links": {
+            "signifier": "What points to where an action begins?",
+            "quiet-alternative": "How does a named quiet link behave after you click it?",
+            "progressive-disclosure": "What triggers extra controls to appear?"
+          }
+        },
+        {
+          "slug": "peeking-edge",
+          "note": "The 4×6 tray protrudes just enough from the bottom edge to show where paper sizes wait and which way they slide.",
+          "links": {
+            "pseudo-thumbnail": "How do you keep a small preview readable?",
+            "signifier": "What smaller clue can mark a handle?",
+            "progressive-disclosure": "What else reveals choices only when reached for?"
+          }
+        },
+        {
+          "slug": "pseudo-thumbnail",
+          "note": "Each paper-size card sketches a clean 4×6 or 5×7 proportion rather than shrinking a crowded settings sheet.",
+          "links": {
+            "peeking-edge": "Where can a sheet rest before opening?",
+            "live-preview": "What updates the actual photo while you choose?"
+          }
+        },
+        {
+          "slug": "visible-absence",
+          "note": "If the second tray is empty, keeping its dimmed slot shows that another paper size belongs there.",
+          "links": {
+            "peeking-edge": "How do you show a panel that is ready to pull in?",
+            "signifier": "What signals an available action?"
+          }
+        }
+      ]
+    },
+    {
+      "question": "What brings it forward?",
+      "terms": [
+        {
+          "slug": "progressive-disclosure",
+          "note": "Color swatches and paper options stay off the main screen until you ask for them or make a choice that calls for them.",
+          "links": {
+            "quiet-alternative": "What if the secondary path needs the whole room?",
+            "disclosure-chevron": "What mark expands a row in place?",
+            "popover": "What opens a small panel right beside its button?"
+          }
+        },
+        {
+          "slug": "quiet-alternative",
+          "note": "Crop & color sits as a calm underlined link until tapped, then takes over the entire kiosk screen.",
+          "links": {
+            "drill-down": "How does replacing the screen compare with expanding inline?",
+            "primary-action-button": "What stays loudest before you choose it?",
+            "information-scent": "What helps the right person recognize the quiet link?"
+          }
+        },
+        {
+          "slug": "drill-down",
+          "note": "Entering Crop & color replaces the print screen with dedicated editing space and leaves ← Photos at top left.",
+          "links": {
+            "quiet-alternative": "How can a secondary route stay small before it takes over?",
+            "back-and-forward": "How do you return to where you came from?",
+            "disclosure-chevron": "When is expanding in place better than replacing the view?"
+          }
+        },
+        {
+          "slug": "popover",
+          "note": "A brief finish choice can open right beside its swatch without replacing the photograph.",
+          "links": {
+            "drill-down": "When should a choice take over the whole screen instead?",
+            "peeking-edge": "What slides in from a screen edge instead of floating?"
+          }
+        },
+        {
+          "slug": "disclosure-chevron",
+          "note": "A small turning angle reveals an occasional detail row inline without leaving the sheet.",
+          "links": {
+            "progressive-disclosure": "What else brings extra controls forward?",
+            "drill-down": "When should opening replace the whole view instead?"
+          }
+        }
+      ]
+    },
+    {
+      "question": "How can you tell what will change?",
+      "terms": [
+        {
+          "slug": "live-preview",
+          "note": "Inside Crop & color, tapping a swatch updates the family photograph immediately while you are still choosing.",
+          "links": {
+            "selection-highlight": "What marks which swatch is chosen even without a preview?",
+            "inline-editing": "What keeps surrounding numbers visible while you type?"
+          }
+        },
+        {
+          "slug": "selection-highlight",
+          "note": "A crisp ring marks the active swatch and paper size so you can always see what is currently picked.",
+          "links": {
+            "live-preview": "How do you show the result of that pick in context?",
+            "accent-color": "What draws attention to one active mark?"
+          }
+        },
+        {
+          "slug": "inline-editing",
+          "note": "Changing Copies from 2 to 4 happens inside its own row, keeping the photograph and Print button right in sight.",
+          "links": {
+            "live-preview": "What updates a picture in real time as you adjust it?",
+            "drill-down": "When is leaving the screen for a dedicated room better?"
+          }
+        }
+      ]
+    },
+    {
+      "question": "What stays within reach afterward?",
+      "terms": [
+        {
+          "slug": "back-and-forward",
+          "note": "← Photos returns you from Crop & color to the exact print screen and copy count you started from.",
+          "links": {
+            "drill-down": "What leaves a back path at the top of a subview?",
+            "exit-friction": "When should going back take a deliberate pause?"
+          }
+        },
+        {
+          "slug": "pinned-actions",
+          "note": "Apply stays anchored at the bottom of the editor while you inspect swatches and framing above.",
+          "links": {
+            "primary-action-button": "What gives the main commit control the most weight?",
+            "back-and-forward": "How do you step back without committing?"
+          }
+        },
+        {
+          "slug": "exit-friction",
+          "note": "Once a print run or live card hand is underway, leaving sits behind a calm pause so a stray tap never loses the session.",
+          "links": {
+            "back-and-forward": "When should one tap go straight back?",
+            "pinned-actions": "What should stay reachable without risking an accidental exit?"
+          }
+        }
+      ]
+    }
+  ]
+}

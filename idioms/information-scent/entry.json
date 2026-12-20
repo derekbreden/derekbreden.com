@@ -1,0 +1,44 @@
+{
+  "term": "Information scent",
+  "definition": "A clue at an entrance helps someone predict what they will find beyond it.",
+  "interfaces": [
+    {
+      "name": "Craft cabinet",
+      "example": "Two drawers have identical handles. One bears scissors and the other a paintbrush."
+    },
+    {
+      "name": "Drawing app",
+      "example": "Two equal tool buttons each show three dots. One opens to reveal scissors."
+    }
+  ],
+  "question": "Which drawer would you open to find the scissors?",
+  "states": [
+    "Closed",
+    "Open left drawer"
+  ],
+  "captions": [
+    [
+      "The left drawer carries scissors above its handle. The right carries a paintbrush.",
+      "Opening the left drawer reveals the scissors its emblem promised."
+    ],
+    [
+      "Both tool buttons carry the same three dots.",
+      "The scissors appear only after guessing which button to open."
+    ]
+  ],
+  "observation": "Both interfaces make every entrance visible. Only the cabinet gives useful evidence about what lies behind each door before you open it.",
+  "implication": "A small, specific clue can make a route easier to find than a much larger generic control. Where a signifier points to where you can act, information scent tells you what is waiting there.",
+  "keywords": [
+    "scent",
+    "discoverability",
+    "label",
+    "clue",
+    "navigation",
+    "overflow menu",
+    "three dots",
+    "ellipsis",
+    "drawer",
+    "predictability",
+    "wayfinding"
+  ]
+}

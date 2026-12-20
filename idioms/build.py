@@ -8,6 +8,7 @@ from string import Template
 from xml.etree import ElementTree
 
 from ink import pair
+import quiet_availability_art
 
 SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parent / "site" / "idioms"
@@ -96,10 +97,8 @@ def part_figure(part, pictures):
     ])
 
 
-def preview_map(entries):
+def populate_map_groups(study, entries):
     by_slug = {entry["slug"]: entry for entry in entries}
-    study = json.loads((SOURCE / "previews.json").read_text())
-    study["url"] = URL + "previews/"
     groups = []
     for section in study["groups"]:
         links = []
@@ -116,6 +115,13 @@ def preview_map(entries):
             {escape(item["term"])}</a>
             <p>{escape(item["note"])}</p></li>''')
         groups.append(f'<section><h2>{escape(section["question"])}</h2><ul>{"".join(links)}</ul></section>')
+    return groups
+
+
+def preview_map(entries):
+    study = json.loads((SOURCE / "previews.json").read_text())
+    study["url"] = URL + "previews/"
+    groups = populate_map_groups(study, entries)
     example = study["example"]
     page = Template((SOURCE / "previews.html").read_text()).substitute(
         title=escape(study["title"]), groups="\n".join(groups), url=study["url"],
@@ -125,20 +131,50 @@ def preview_map(entries):
     return study
 
 
-def connections(entry):
+def quiet_availability_map(entries):
+    study = json.loads((SOURCE / "quiet-availability.json").read_text())
+    study["url"] = URL + "quiet-availability/"
+    groups = populate_map_groups(study, entries)
+    dest = SITE / "quiet-availability"
+    example = study["example"]
+    quiet_availability_art.write_all(dest, example["states"])
+    controls = "\n        ".join(
+        f'<label><input type="radio" name="view" value="{item["id"]}"{" checked" if idx == 0 else ""}>'
+        f'<span>{escape(item["label"])}</span></label>'
+        for idx, item in enumerate(example["states"])
+    )
+    scenes = "\n        ".join(
+        f'<figure class="scene {item["id"]}"><img src="{item["id"]}.svg" width="640" height="320" alt="{escape(item["alt"])}"></figure>'
+        for item in example["states"]
+    )
+    notes = "\n        ".join(
+        f'<p class="{item["id"]}">{escape(example[item["id"]])}</p>'
+        for item in example["states"]
+    )
+    page = Template((SOURCE / "quiet-availability.html").read_text()).substitute(
+        title=escape(study["title"]), groups="\n".join(groups), url=study["url"],
+        controls=controls, scenes=scenes, notes=notes)
+    (dest / "index.html").write_text(page)
+    return study
+
+
+def connections(entry, map_titles):
     if "connections" not in entry:
         return ""
+    map_url = entry["map"]
+    map_href = map_url.removeprefix(URL)
+    map_label = f'{map_titles[map_url]} map'
     links = "".join(
         f'<a href="#{link["slug"]}">{escape(link["question"])} <b>{escape(link["term"])}</b></a>'
         for link in entry["connections"]
     )
     return f'''
   <nav class="connections" aria-label="Related terms">
-    <a href="previews/">Image placeholders map</a><div>{links}</div>
+    <a href="{map_href}">{escape(map_label)}</a><div>{links}</div>
   </nav>'''
 
 
-def render(entry, demo):
+def render(entry, demo, map_titles):
     slug = entry["slug"]
     dest = SITE / slug
     width, height = (640, 240) if "states" in entry else (334, 128)
@@ -159,7 +195,7 @@ def render(entry, demo):
   <div class="reading">
     <p>{escape(entry["observation"])}</p>
     <p>{escape(entry["implication"])}</p>
-  </div>{connections(entry)}
+  </div>{connections(entry, map_titles)}
   <div class="entry-actions">
     <a href="#{slug}" aria-label="Link to {term}"><svg width="17" height="17" aria-hidden="true"><use href="#link"/></svg>Link to entry</a>
     <button type="button">Collapse <span aria-hidden="true">↑</span></button>
@@ -186,13 +222,14 @@ def build():
         demos[slug], entry["preview_alt"] = demonstrate(entry, SOURCE / slug, folder)
         if (folder / "demo.css").exists():
             styles.append(f'<link rel="stylesheet" href="{folder.name}/demo.css">')
-    study = preview_map(entries)
+    maps = [preview_map(entries), quiet_availability_map(entries)]
+    map_titles = {m["url"]: m["title"] for m in maps}
     html = Template((SOURCE / "glossary.html").read_text()).substitute(
         definition=escape(DEFINITION), url=URL,
         styles="\n".join(styles),
-        articles="\n".join(render(e, demos[e["slug"]]) for e in entries),
+        articles="\n".join(render(e, demos[e["slug"]], map_titles) for e in entries),
     )
-    data = {"definition": DEFINITION, "url": URL, "entries": entries, "maps": [study]}
+    data = {"definition": DEFINITION, "url": URL, "entries": entries, "maps": maps}
     (SITE / "index.html").write_text(html)
     (SITE / "glossary.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 

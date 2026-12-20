@@ -1,0 +1,43 @@
+{
+  "term": "Quiet alternative",
+  "definition": "A secondary route occupies little space until chosen, then takes over the working area.",
+  "interfaces": [
+    {
+      "name": "Focused kiosk",
+      "example": "Scanning fills the default screen while a small keypad link waits below; choosing manual entry hands it the entire screen."
+    },
+    {
+      "name": "Split kiosk",
+      "example": "The same default screen keeps the barcode scanner across the top half even after manual entry is chosen."
+    }
+  ],
+  "question": "After choosing manual entry, which screen still gives scanning the most space?",
+  "states": [
+    "Default screen",
+    "Choose manual entry"
+  ],
+  "captions": [
+    [
+      "Scanning takes the main card while a small keypad option waits quietly underneath.",
+      "Manual entry clears the scanner away and fills the whole screen with six crisp code boxes and a back arrow."
+    ],
+    [
+      "The same scanner leads while the keypad option waits quietly underneath.",
+      "The scanner still holds the top half while the six code boxes squeeze into a narrow strip at the bottom."
+    ]
+  ],
+  "observation": "Both kiosks begin with scanning in front and manual entry tucked aside. Only the focused kiosk transfers visual priority once you choose the quieter route.",
+  "implication": "Keep an uncommon route small so it does not compete with the everyday one—then clear the stage once someone asks for it instead of making them work in a cramped corner.",
+  "keywords": [
+    "secondary path",
+    "subtle link",
+    "escape hatch",
+    "self-serve",
+    "manual entry",
+    "priority transfer",
+    "visual hierarchy",
+    "pro path",
+    "power user",
+    "progressive disclosure"
+  ]
+}

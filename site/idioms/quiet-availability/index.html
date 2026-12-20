@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet availability · Design idioms</title>
+<meta name="description" content="Explore how one household photo kiosk stays calm at rest while letting edits, copy counts and paper trays become available when reached for.">
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://derekbreden.com/idioms/quiet-availability/">
+<link rel="alternate" href="../glossary.json" type="application/json" title="Design idioms">
+<link rel="stylesheet" href="../glossary.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="mast">
+  <a href="../">← Design idioms</a>
+  <span>Availability map</span>
+</header>
+<main>
+  <div class="trial">
+    <div class="intro">
+      <h1>Quiet availability</h1>
+      <div class="switch" role="radiogroup" aria-label="Inspect the photo kiosk">
+        <label><input type="radio" name="view" value="rest" checked><span>At rest</span></label>
+        <label><input type="radio" name="view" value="copies"><span>Edit copies</span></label>
+        <label><input type="radio" name="view" value="editor"><span>Crop &amp; color</span></label>
+        <label><input type="radio" name="view" value="tray"><span>Paper tray</span></label>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <div class="kiosk-stage">
+        <figure class="scene rest"><img src="rest.svg" width="640" height="320" alt="A household photo-printing kiosk shows a family landscape photograph above Copies 2 with a small pencil, a prominent yellow Print photo button, a quiet underlined Crop and color link below, and a 4 by 6 paper tray peeking out from the bottom rim."></figure>
+        <figure class="scene copies"><img src="copies.svg" width="640" height="320" alt="The same kiosk turns the 2 beside Copies into an active bordered input field with a cursor while keeping the photograph, Print photo button and paper tray rim in place."></figure>
+        <figure class="scene editor"><img src="editor.svg" width="640" height="320" alt="Choosing Crop and color replaces the print screen with a full editor: a back arrow to Photos at top left, the photograph tinted live to the selected teal swatch, four color swatches below, and a pinned Apply button."></figure>
+        <figure class="scene tray"><img src="tray.svg" width="640" height="320" alt="Pulling the peeking bottom rim slides a paper-size sheet up over the lower part of the kiosk showing 4 by 6 selected beside 5 by 7 and 8 by 10, while the photograph stays visible above."></figure>
+      </div>
+      <div class="notes">
+        <p class="rest">One button invites you to print right away. Three quieter clues sit nearby: a pencil beside the count, a calm link for edits and the rim of the paper tray.</p>
+        <p class="copies">Tapping the copy count opens a field right in its row, so the photograph and the Print button stay beside the number you’re changing.</p>
+        <p class="editor">Choosing the quiet Crop &amp; color link clears the print screen for a full editor. Picking a swatch repaints the photograph live, with a back arrow at top left.</p>
+        <p class="tray">Pulling the protruding rim slides paper sizes into reach from the exact edge where the tray was waiting, without leaving the photograph behind.</p>
+      </div>
+    </div>
+  </div>
+  <div class="branches">
+    <section><h2>What catches your eye first?</h2><ul><li><a href="../#primary-action-button">
+            <img src="../primary-action-button/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Primary action button</a>
+            <p>Print photo gets the largest fill and weight, so someone ready to print can act in one tap.</p></li><li><a href="../#typographic-hierarchy">
+            <img src="../typographic-hierarchy/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Typographic hierarchy</a>
+            <p>Copies sits quieter than the figure 2, letting you verify the count before reading its label.</p></li><li><a href="../#accent-color">
+            <img src="../accent-color/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Accent color</a>
+            <p>Warm gold marks Print photo first, and later marks the selected paper size or active swatch.</p></li><li><a href="../#secondary-text">
+            <img src="../secondary-text/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Secondary text</a>
+            <p>Quiet muted type carries 4×6 glossy on the tray edge without competing with the photograph.</p></li></ul></section>
+<section><h2>How do you know what else is available?</h2><ul><li><a href="../#signifier">
+            <img src="../signifier/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Signifier</a>
+            <p>A small pencil beside 2 and a short grip bar on the tray rim point to where you can touch.</p></li><li><a href="../#information-scent">
+            <img src="../information-scent/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Information scent</a>
+            <p>Crop &amp; color names the destination directly instead of hiding edits behind three generic dots.</p></li><li><a href="../#peeking-edge">
+            <img src="../peeking-edge/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Peeking edge</a>
+            <p>The 4×6 tray protrudes just enough from the bottom edge to show where paper sizes wait and which way they slide.</p></li><li><a href="../#pseudo-thumbnail">
+            <img src="../pseudo-thumbnail/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Pseudo-thumbnail</a>
+            <p>Each paper-size card sketches a clean 4×6 or 5×7 proportion rather than shrinking a crowded settings sheet.</p></li><li><a href="../#visible-absence">
+            <img src="../visible-absence/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Visible absence</a>
+            <p>If the second tray is empty, keeping its dimmed slot shows that another paper size belongs there.</p></li></ul></section>
+<section><h2>What brings it forward?</h2><ul><li><a href="../#progressive-disclosure">
+            <img src="../progressive-disclosure/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Progressive disclosure</a>
+            <p>Color swatches and paper options stay off the main screen until you ask for them or make a choice that calls for them.</p></li><li><a href="../#quiet-alternative">
+            <img src="../quiet-alternative/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Quiet alternative</a>
+            <p>Crop &amp; color sits as a calm underlined link until tapped, then takes over the entire kiosk screen.</p></li><li><a href="../#drill-down">
+            <img src="../drill-down/changed.svg" loading="lazy" width="640" height="240" alt="">
+            Drill-down</a>
+            <p>Entering Crop &amp; color replaces the print screen with dedicated editing space and leaves ← Photos at top left.</p></li><li><a href="../#popover">
+            <img src="../popover/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Popover</a>
+            <p>A brief finish choice can open right beside its swatch without replacing the photograph.</p></li><li><a href="../#disclosure-chevron">
+            <img src="../disclosure-chevron/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Disclosure chevron</a>
+            <p>A small turning angle reveals an occasional detail row inline without leaving the sheet.</p></li></ul></section>
+<section><h2>How can you tell what will change?</h2><ul><li><a href="../#live-preview">
+            <img src="../live-preview/changed.svg" loading="lazy" width="640" height="240" alt="">
+            Live preview</a>
+            <p>Inside Crop &amp; color, tapping a swatch updates the family photograph immediately while you are still choosing.</p></li><li><a href="../#selection-highlight">
+            <img src="../selection-highlight/changed.svg" loading="lazy" width="640" height="240" alt="">
+            Selection highlight</a>
+            <p>A crisp ring marks the active swatch and paper size so you can always see what is currently picked.</p></li><li><a href="../#inline-editing">
+            <img src="../inline-editing/changed.svg" loading="lazy" width="640" height="240" alt="">
+            Inline editing</a>
+            <p>Changing Copies from 2 to 4 happens inside its own row, keeping the photograph and Print button right in sight.</p></li></ul></section>
+<section><h2>What stays within reach afterward?</h2><ul><li><a href="../#back-and-forward">
+            <img src="../back-and-forward/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Back and forward</a>
+            <p>← Photos returns you from Crop &amp; color to the exact print screen and copy count you started from.</p></li><li><a href="../#pinned-actions">
+            <img src="../pinned-actions/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Pinned actions</a>
+            <p>Apply stays anchored at the bottom of the editor while you inspect swatches and framing above.</p></li><li><a href="../#exit-friction">
+            <img src="../exit-friction/preview.svg" loading="lazy" width="640" height="240" alt="">
+            Exit friction</a>
+            <p>Once a print run or live card hand is underway, leaving sits behind a calm pause so a stray tap never loses the session.</p></li></ul></section>
+  </div>
+</main>
+<footer>
+  <a href="../#progressive-disclosure">Progressive disclosure</a>
+  <a href="../previews/">Image placeholders map</a>
+  <a href="../glossary.json">Glossary as JSON</a>
+</footer>
+</body>
+</html>

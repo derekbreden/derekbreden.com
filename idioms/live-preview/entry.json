@@ -1,0 +1,43 @@
+{
+  "term": "Live preview",
+  "definition": "An adjustment changes a visible sample of its result while you are still choosing.",
+  "interfaces": [
+    {
+      "name": "Room-color visualizer",
+      "example": "Selecting teal repaints the wall behind a sofa before you confirm."
+    },
+    {
+      "name": "Paint-order kiosk",
+      "example": "Selecting teal highlights the swatch while the wall stays yellow until you confirm."
+    }
+  ],
+  "question": "Which wall has already changed color?",
+  "states": [
+    "Choose yellow",
+    "Choose teal"
+  ],
+  "preview_state": "changed",
+  "captions": [
+    [
+      "The yellow swatch is selected and the wall behind the sofa is yellow.",
+      "Picking teal repaints the wall behind the sofa right away."
+    ],
+    [
+      "The yellow swatch is selected and the photographed wall is yellow.",
+      "The ring moves to the teal swatch, but the wall stays yellow until you confirm."
+    ]
+  ],
+  "observation": "Both kiosks show which swatch you just tapped. Only the visualizer updates the room itself so you can judge the color beside the sofa and frame before committing.",
+  "implication": "A live sample shortens the loop between choosing and checking. When a setting changes how something looks or behaves, let the person see it happen on real material instead of acting on faith.",
+  "keywords": [
+    "preview",
+    "direct manipulation",
+    "instant feedback",
+    "WYSIWYG",
+    "sample",
+    "swatch",
+    "settings",
+    "appearance",
+    "live update"
+  ]
+}

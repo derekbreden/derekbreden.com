@@ -78,7 +78,22 @@
       "preview": "https://derekbreden.com/idioms/accent-color/preview.svg",
       "initial": "https://derekbreden.com/idioms/accent-color/preview.svg",
       "changed": "https://derekbreden.com/idioms/accent-color/changed.svg",
-      "preview_alt": "The map draws Line 4 in red. A red clock flags a delay on Line 4."
+      "preview_alt": "The map draws Line 4 in red. A red clock flags a delay on Line 4.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do size and color work together on a button?",
+          "slug": "primary-action-button",
+          "term": "Primary action button",
+          "url": "https://derekbreden.com/idioms/#primary-action-button"
+        },
+        {
+          "question": "How do you show which choice is active?",
+          "slug": "selection-highlight",
+          "term": "Selection highlight",
+          "url": "https://derekbreden.com/idioms/#selection-highlight"
+        }
+      ]
     },
     {
       "term": "Add tab",
@@ -303,7 +318,22 @@
       "preview": "https://derekbreden.com/idioms/back-and-forward/preview.svg",
       "initial": "https://derekbreden.com/idioms/back-and-forward/initial.svg",
       "changed": "https://derekbreden.com/idioms/back-and-forward/changed.svg",
-      "preview_alt": "From the pie on page 14, Back skips over the cake and returns to rolls on page 9. Previous goes to the cake on page 13."
+      "preview_alt": "From the pie on page 14, Back skips over the cake and returns to rolls on page 9. Previous goes to the cake on page 13.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What leaves a back path at the top of a subview?",
+          "slug": "drill-down",
+          "term": "Drill-down",
+          "url": "https://derekbreden.com/idioms/#drill-down"
+        },
+        {
+          "question": "When should going back take a deliberate pause?",
+          "slug": "exit-friction",
+          "term": "Exit friction",
+          "url": "https://derekbreden.com/idioms/#exit-friction"
+        }
+      ]
     },
     {
       "term": "Camera angle",
@@ -1239,7 +1269,92 @@
       "preview": "https://derekbreden.com/idioms/disclosure-chevron/preview.svg",
       "initial": "https://derekbreden.com/idioms/disclosure-chevron/preview.svg",
       "changed": "https://derekbreden.com/idioms/disclosure-chevron/changed.svg",
-      "preview_alt": "The arrow turns down to three pictures inside the folder. The arrow points up above the camera and the crossed-out flash. The café arrow below still points down."
+      "preview_alt": "The arrow turns down to three pictures inside the folder. The arrow points up above the camera and the crossed-out flash. The café arrow below still points down.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What else brings extra controls forward?",
+          "slug": "progressive-disclosure",
+          "term": "Progressive disclosure",
+          "url": "https://derekbreden.com/idioms/#progressive-disclosure"
+        },
+        {
+          "question": "When should opening replace the whole view instead?",
+          "slug": "drill-down",
+          "term": "Drill-down",
+          "url": "https://derekbreden.com/idioms/#drill-down"
+        }
+      ]
+    },
+    {
+      "term": "Drill-down",
+      "definition": "Choosing an item replaces the current view with its contents, leaving a way back to the previous level.",
+      "interfaces": [
+        {
+          "name": "Camera album browser",
+          "example": "Opening the yellow album replaces the shelf with three large photographs and a back arrow."
+        },
+        {
+          "name": "Desktop folder tree",
+          "example": "Opening the yellow folder reveals its photographs beneath it while the other folders stay visible."
+        }
+      ],
+      "question": "After opening the yellow folder, where can you still see the other folders?",
+      "states": [
+        "Three folders",
+        "Open yellow folder"
+      ],
+      "captions": [
+        [
+          "Teal, yellow and rust folders sit in a row.",
+          "Opening the yellow album gives all three photographs the full screen, with a back arrow at top left."
+        ],
+        [
+          "The same three folders stack down the left margin.",
+          "Opening the yellow folder expands three smaller photographs while the teal and rust folders remain."
+        ]
+      ],
+      "observation": "The camera browser spends the entire screen on the photographs inside the folder you chose. The folder tree spends part of that space keeping the neighboring folders in view.",
+      "implication": "Choose replacement when someone is stepping into a destination to work inside it. Choose inline expansion when they benefit from comparing or jumping across neighbors.",
+      "keywords": [
+        "navigation",
+        "hierarchy",
+        "master-detail",
+        "nested view",
+        "push navigation",
+        "folder",
+        "back arrow",
+        "tree view",
+        "expansion",
+        "subview"
+      ],
+      "slug": "drill-down",
+      "url": "https://derekbreden.com/idioms/#drill-down",
+      "preview": "https://derekbreden.com/idioms/drill-down/changed.svg",
+      "initial": "https://derekbreden.com/idioms/drill-down/preview.svg",
+      "changed": "https://derekbreden.com/idioms/drill-down/changed.svg",
+      "preview_alt": "Opening the yellow album gives all three photographs the full screen, with a back arrow at top left. Opening the yellow folder expands three smaller photographs while the teal and rust folders remain.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How can a secondary route stay small before it takes over?",
+          "slug": "quiet-alternative",
+          "term": "Quiet alternative",
+          "url": "https://derekbreden.com/idioms/#quiet-alternative"
+        },
+        {
+          "question": "How do you return to where you came from?",
+          "slug": "back-and-forward",
+          "term": "Back and forward",
+          "url": "https://derekbreden.com/idioms/#back-and-forward"
+        },
+        {
+          "question": "When is expanding in place better than replacing the view?",
+          "slug": "disclosure-chevron",
+          "term": "Disclosure chevron",
+          "url": "https://derekbreden.com/idioms/#disclosure-chevron"
+        }
+      ]
     },
     {
       "term": "Elevation",
@@ -1610,7 +1725,22 @@
       "preview": "https://derekbreden.com/idioms/exit-friction/preview.svg",
       "initial": "https://derekbreden.com/idioms/exit-friction/initial.svg",
       "changed": "https://derekbreden.com/idioms/exit-friction/changed.svg",
-      "preview_alt": "One corner tap drops the note reader straight back to the folder list. The same tap in the card game opens a pause sheet while the cards stay waiting underneath."
+      "preview_alt": "One corner tap drops the note reader straight back to the folder list. The same tap in the card game opens a pause sheet while the cards stay waiting underneath.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "When should one tap go straight back?",
+          "slug": "back-and-forward",
+          "term": "Back and forward",
+          "url": "https://derekbreden.com/idioms/#back-and-forward"
+        },
+        {
+          "question": "What should stay reachable without risking an accidental exit?",
+          "slug": "pinned-actions",
+          "term": "Pinned actions",
+          "url": "https://derekbreden.com/idioms/#pinned-actions"
+        }
+      ]
     },
     {
       "term": "Fallback",
@@ -2279,6 +2409,140 @@
       ]
     },
     {
+      "term": "Information scent",
+      "definition": "A clue at an entrance helps someone predict what they will find beyond it.",
+      "interfaces": [
+        {
+          "name": "Craft cabinet",
+          "example": "Two drawers have identical handles. One bears scissors and the other a paintbrush."
+        },
+        {
+          "name": "Drawing app",
+          "example": "Two equal tool buttons each show three dots. One opens to reveal scissors."
+        }
+      ],
+      "question": "Which drawer would you open to find the scissors?",
+      "states": [
+        "Closed",
+        "Open left drawer"
+      ],
+      "captions": [
+        [
+          "The left drawer carries scissors above its handle. The right carries a paintbrush.",
+          "Opening the left drawer reveals the scissors its emblem promised."
+        ],
+        [
+          "Both tool buttons carry the same three dots.",
+          "The scissors appear only after guessing which button to open."
+        ]
+      ],
+      "observation": "Both interfaces make every entrance visible. Only the cabinet gives useful evidence about what lies behind each door before you open it.",
+      "implication": "A small, specific clue can make a route easier to find than a much larger generic control. Where a signifier points to where you can act, information scent tells you what is waiting there.",
+      "keywords": [
+        "scent",
+        "discoverability",
+        "label",
+        "clue",
+        "navigation",
+        "overflow menu",
+        "three dots",
+        "ellipsis",
+        "drawer",
+        "predictability",
+        "wayfinding"
+      ],
+      "slug": "information-scent",
+      "url": "https://derekbreden.com/idioms/#information-scent",
+      "preview": "https://derekbreden.com/idioms/information-scent/preview.svg",
+      "initial": "https://derekbreden.com/idioms/information-scent/initial.svg",
+      "changed": "https://derekbreden.com/idioms/information-scent/changed.svg",
+      "preview_alt": "The left cabinet drawer bears scissors and opens straight to them; the app shows two identical three-dot buttons before revealing the scissors.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What points to where an action begins?",
+          "slug": "signifier",
+          "term": "Signifier",
+          "url": "https://derekbreden.com/idioms/#signifier"
+        },
+        {
+          "question": "How does a named quiet link behave after you click it?",
+          "slug": "quiet-alternative",
+          "term": "Quiet alternative",
+          "url": "https://derekbreden.com/idioms/#quiet-alternative"
+        },
+        {
+          "question": "What triggers extra controls to appear?",
+          "slug": "progressive-disclosure",
+          "term": "Progressive disclosure",
+          "url": "https://derekbreden.com/idioms/#progressive-disclosure"
+        }
+      ]
+    },
+    {
+      "term": "Inline editing",
+      "definition": "A displayed value becomes editable in the place where you are already reading it.",
+      "interfaces": [
+        {
+          "name": "Lunch order",
+          "example": "Choosing the middle quantity turns it into a field right inside its row."
+        },
+        {
+          "name": "Inventory terminal",
+          "example": "Choosing the middle item opens a separate screen to change its quantity."
+        }
+      ],
+      "question": "Can you still see the neighboring quantities while changing the middle one?",
+      "states": [
+        "Read quantities",
+        "Edit middle quantity"
+      ],
+      "captions": [
+        [
+          "Three items sit in one list with their quantities aligned down the right.",
+          "The middle 8 becomes an active field right beside 4 and 2."
+        ],
+        [
+          "The same three items sit in one list with their quantities down the right.",
+          "Editing leaves the list for a single-number screen with a back arrow."
+        ]
+      ],
+      "observation": "Both screens show the exact same editable number. Only the lunch order keeps the other two quantities and the middle item’s position in view while you type.",
+      "implication": "Editing in place preserves the surrounding numbers someone needs to check their work—and lets position itself tell you whose number is being changed.",
+      "keywords": [
+        "edit in place",
+        "in-place",
+        "click to edit",
+        "direct manipulation",
+        "quantity",
+        "score sheet",
+        "table",
+        "field",
+        "context"
+      ],
+      "slug": "inline-editing",
+      "url": "https://derekbreden.com/idioms/#inline-editing",
+      "preview": "https://derekbreden.com/idioms/inline-editing/changed.svg",
+      "initial": "https://derekbreden.com/idioms/inline-editing/preview.svg",
+      "changed": "https://derekbreden.com/idioms/inline-editing/changed.svg",
+      "preview_alt": "The middle 8 becomes an active field right beside 4 and 2. Editing leaves the list for a single-number screen with a back arrow.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What updates a picture in real time as you adjust it?",
+          "slug": "live-preview",
+          "term": "Live preview",
+          "url": "https://derekbreden.com/idioms/#live-preview"
+        },
+        {
+          "question": "When is leaving the screen for a dedicated room better?",
+          "slug": "drill-down",
+          "term": "Drill-down",
+          "url": "https://derekbreden.com/idioms/#drill-down"
+        }
+      ]
+    },
+    {
       "term": "Inspector",
       "definition": "A panel that shows the properties of whatever you select.",
       "interfaces": [
@@ -2520,6 +2784,69 @@
       "initial": "https://derekbreden.com/idioms/line-wrapping/initial.svg",
       "changed": "https://derekbreden.com/idioms/line-wrapping/changed.svg",
       "preview_alt": "The trail name ends in dots on one line. A second line makes room for South and its compass arrow."
+    },
+    {
+      "term": "Live preview",
+      "definition": "An adjustment changes a visible sample of its result while you are still choosing.",
+      "interfaces": [
+        {
+          "name": "Room-color visualizer",
+          "example": "Selecting teal repaints the wall behind a sofa before you confirm."
+        },
+        {
+          "name": "Paint-order kiosk",
+          "example": "Selecting teal highlights the swatch while the wall stays yellow until you confirm."
+        }
+      ],
+      "question": "Which wall has already changed color?",
+      "states": [
+        "Choose yellow",
+        "Choose teal"
+      ],
+      "captions": [
+        [
+          "The yellow swatch is selected and the wall behind the sofa is yellow.",
+          "Picking teal repaints the wall behind the sofa right away."
+        ],
+        [
+          "The yellow swatch is selected and the photographed wall is yellow.",
+          "The ring moves to the teal swatch, but the wall stays yellow until you confirm."
+        ]
+      ],
+      "observation": "Both kiosks show which swatch you just tapped. Only the visualizer updates the room itself so you can judge the color beside the sofa and frame before committing.",
+      "implication": "A live sample shortens the loop between choosing and checking. When a setting changes how something looks or behaves, let the person see it happen on real material instead of acting on faith.",
+      "keywords": [
+        "preview",
+        "direct manipulation",
+        "instant feedback",
+        "WYSIWYG",
+        "sample",
+        "swatch",
+        "settings",
+        "appearance",
+        "live update"
+      ],
+      "slug": "live-preview",
+      "url": "https://derekbreden.com/idioms/#live-preview",
+      "preview": "https://derekbreden.com/idioms/live-preview/changed.svg",
+      "initial": "https://derekbreden.com/idioms/live-preview/preview.svg",
+      "changed": "https://derekbreden.com/idioms/live-preview/changed.svg",
+      "preview_alt": "Picking teal repaints the wall behind the sofa right away. The ring moves to the teal swatch, but the wall stays yellow until you confirm.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What marks which swatch is chosen even without a preview?",
+          "slug": "selection-highlight",
+          "term": "Selection highlight",
+          "url": "https://derekbreden.com/idioms/#selection-highlight"
+        },
+        {
+          "question": "What keeps surrounding numbers visible while you type?",
+          "slug": "inline-editing",
+          "term": "Inline editing",
+          "url": "https://derekbreden.com/idioms/#inline-editing"
+        }
+      ]
     },
     {
       "term": "Loading indicator",
@@ -3476,7 +3803,28 @@
       "preview": "https://derekbreden.com/idioms/peeking-edge/preview.svg",
       "initial": "https://derekbreden.com/idioms/peeking-edge/preview.svg",
       "changed": "https://derekbreden.com/idioms/peeking-edge/changed.svg",
-      "preview_alt": "A rounded white rim and grab bar peek up from the bottom of the map. A slice of cream paper and the nearest score rest along the right edge of the table."
+      "preview_alt": "A rounded white rim and grab bar peek up from the bottom of the map. A slice of cream paper and the nearest score rest along the right edge of the table.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do you keep a small preview readable?",
+          "slug": "pseudo-thumbnail",
+          "term": "Pseudo-thumbnail",
+          "url": "https://derekbreden.com/idioms/#pseudo-thumbnail"
+        },
+        {
+          "question": "What smaller clue can mark a handle?",
+          "slug": "signifier",
+          "term": "Signifier",
+          "url": "https://derekbreden.com/idioms/#signifier"
+        },
+        {
+          "question": "What else reveals choices only when reached for?",
+          "slug": "progressive-disclosure",
+          "term": "Progressive disclosure",
+          "url": "https://derekbreden.com/idioms/#progressive-disclosure"
+        }
+      ]
     },
     {
       "term": "Perceived affordance",
@@ -3619,7 +3967,22 @@
       "preview": "https://derekbreden.com/idioms/pinned-actions/preview.svg",
       "initial": "https://derekbreden.com/idioms/pinned-actions/initial.svg",
       "changed": "https://derekbreden.com/idioms/pinned-actions/changed.svg",
-      "preview_alt": "The cherries scroll from the bottom of the queue to the top. Pause and both skip buttons stay in the same place."
+      "preview_alt": "The cherries scroll from the bottom of the queue to the top. Pause and both skip buttons stay in the same place.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What gives the main commit control the most weight?",
+          "slug": "primary-action-button",
+          "term": "Primary action button",
+          "url": "https://derekbreden.com/idioms/#primary-action-button"
+        },
+        {
+          "question": "How do you step back without committing?",
+          "slug": "back-and-forward",
+          "term": "Back and forward",
+          "url": "https://derekbreden.com/idioms/#back-and-forward"
+        }
+      ]
     },
     {
       "term": "Placeholder",
@@ -3779,7 +4142,22 @@
       "preview": "https://derekbreden.com/idioms/popover/preview.svg",
       "initial": "https://derekbreden.com/idioms/popover/preview.svg",
       "changed": "https://derekbreden.com/idioms/popover/changed.svg",
-      "preview_alt": "The volume panel points to the speaker button. The panel sits above both stops. Its tip points to the one on the left."
+      "preview_alt": "The volume panel points to the speaker button. The panel sits above both stops. Its tip points to the one on the left.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "When should a choice take over the whole screen instead?",
+          "slug": "drill-down",
+          "term": "Drill-down",
+          "url": "https://derekbreden.com/idioms/#drill-down"
+        },
+        {
+          "question": "What slides in from a screen edge instead of floating?",
+          "slug": "peeking-edge",
+          "term": "Peeking edge",
+          "url": "https://derekbreden.com/idioms/#peeking-edge"
+        }
+      ]
     },
     {
       "term": "Primary action button",
@@ -3827,7 +4205,28 @@
       "preview": "https://derekbreden.com/idioms/primary-action-button/preview.svg",
       "initial": "https://derekbreden.com/idioms/primary-action-button/preview.svg",
       "changed": "https://derekbreden.com/idioms/primary-action-button/changed.svg",
-      "preview_alt": "The printer has a larger, brighter key than the camera. Only the printer gets a solid blue button."
+      "preview_alt": "The printer has a larger, brighter key than the camera. Only the printer gets a solid blue button.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What happens when a quieter path is chosen instead?",
+          "slug": "quiet-alternative",
+          "term": "Quiet alternative",
+          "url": "https://derekbreden.com/idioms/#quiet-alternative"
+        },
+        {
+          "question": "What draws the eye to one spot without enlarging it?",
+          "slug": "accent-color",
+          "term": "Accent color",
+          "url": "https://derekbreden.com/idioms/#accent-color"
+        },
+        {
+          "question": "How does type alone set a reading order?",
+          "slug": "typographic-hierarchy",
+          "term": "Typographic hierarchy",
+          "url": "https://derekbreden.com/idioms/#typographic-hierarchy"
+        }
+      ]
     },
     {
       "term": "Progressive disclosure",
@@ -3875,7 +4274,28 @@
       "preview": "https://derekbreden.com/idioms/progressive-disclosure/preview.svg",
       "initial": "https://derekbreden.com/idioms/progressive-disclosure/initial.svg",
       "changed": "https://derekbreden.com/idioms/progressive-disclosure/changed.svg",
-      "preview_alt": "Choosing the tiny sliders under the pointer reveals two full-size controls beneath the picture."
+      "preview_alt": "Choosing the tiny sliders under the pointer reveals two full-size controls beneath the picture.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What if the secondary path needs the whole room?",
+          "slug": "quiet-alternative",
+          "term": "Quiet alternative",
+          "url": "https://derekbreden.com/idioms/#quiet-alternative"
+        },
+        {
+          "question": "What mark expands a row in place?",
+          "slug": "disclosure-chevron",
+          "term": "Disclosure chevron",
+          "url": "https://derekbreden.com/idioms/#disclosure-chevron"
+        },
+        {
+          "question": "What opens a small panel right beside its button?",
+          "slug": "popover",
+          "term": "Popover",
+          "url": "https://derekbreden.com/idioms/#popover"
+        }
+      ]
     },
     {
       "term": "Proximity",
@@ -3973,7 +4393,92 @@
       "preview": "https://derekbreden.com/idioms/pseudo-thumbnail/preview.svg",
       "initial": "https://derekbreden.com/idioms/pseudo-thumbnail/initial.svg",
       "changed": "https://derekbreden.com/idioms/pseudo-thumbnail/changed.svg",
-      "preview_alt": "Two quote choices shown as dense scaled-down pages on the left, and redrawn as a crisp dashed upload box and input-to-total sketch on the right."
+      "preview_alt": "Two quote choices shown as dense scaled-down pages on the left, and redrawn as a crisp dashed upload box and input-to-total sketch on the right.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "Where can a sheet rest before opening?",
+          "slug": "peeking-edge",
+          "term": "Peeking edge",
+          "url": "https://derekbreden.com/idioms/#peeking-edge"
+        },
+        {
+          "question": "What updates the actual photo while you choose?",
+          "slug": "live-preview",
+          "term": "Live preview",
+          "url": "https://derekbreden.com/idioms/#live-preview"
+        }
+      ]
+    },
+    {
+      "term": "Quiet alternative",
+      "definition": "A secondary route occupies little space until chosen, then takes over the working area.",
+      "interfaces": [
+        {
+          "name": "Focused kiosk",
+          "example": "Scanning fills the default screen while a small keypad link waits below; choosing manual entry hands it the entire screen."
+        },
+        {
+          "name": "Split kiosk",
+          "example": "The same default screen keeps the barcode scanner across the top half even after manual entry is chosen."
+        }
+      ],
+      "question": "After choosing manual entry, which screen still gives scanning the most space?",
+      "states": [
+        "Default screen",
+        "Choose manual entry"
+      ],
+      "captions": [
+        [
+          "Scanning takes the main card while a small keypad option waits quietly underneath.",
+          "Manual entry clears the scanner away and fills the whole screen with six crisp code boxes and a back arrow."
+        ],
+        [
+          "The same scanner leads while the keypad option waits quietly underneath.",
+          "The scanner still holds the top half while the six code boxes squeeze into a narrow strip at the bottom."
+        ]
+      ],
+      "observation": "Both kiosks begin with scanning in front and manual entry tucked aside. Only the focused kiosk transfers visual priority once you choose the quieter route.",
+      "implication": "Keep an uncommon route small so it does not compete with the everyday one—then clear the stage once someone asks for it instead of making them work in a cramped corner.",
+      "keywords": [
+        "secondary path",
+        "subtle link",
+        "escape hatch",
+        "self-serve",
+        "manual entry",
+        "priority transfer",
+        "visual hierarchy",
+        "pro path",
+        "power user",
+        "progressive disclosure"
+      ],
+      "slug": "quiet-alternative",
+      "url": "https://derekbreden.com/idioms/#quiet-alternative",
+      "preview": "https://derekbreden.com/idioms/quiet-alternative/preview.svg",
+      "initial": "https://derekbreden.com/idioms/quiet-alternative/initial.svg",
+      "changed": "https://derekbreden.com/idioms/quiet-alternative/changed.svg",
+      "preview_alt": "Choosing the quiet keypad link beneath the scanner clears the kiosk for six full-size code boxes.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How does replacing the screen compare with expanding inline?",
+          "slug": "drill-down",
+          "term": "Drill-down",
+          "url": "https://derekbreden.com/idioms/#drill-down"
+        },
+        {
+          "question": "What stays loudest before you choose it?",
+          "slug": "primary-action-button",
+          "term": "Primary action button",
+          "url": "https://derekbreden.com/idioms/#primary-action-button"
+        },
+        {
+          "question": "What helps the right person recognize the quiet link?",
+          "slug": "information-scent",
+          "term": "Information scent",
+          "url": "https://derekbreden.com/idioms/#information-scent"
+        }
+      ]
     },
     {
       "term": "Redundant cues",
@@ -4309,7 +4814,22 @@
       "preview": "https://derekbreden.com/idioms/secondary-text/preview.svg",
       "initial": "https://derekbreden.com/idioms/secondary-text/preview.svg",
       "changed": "https://derekbreden.com/idioms/secondary-text/changed.svg",
-      "preview_alt": "The sailboat and whale tail covers share a title. The dates below it differ. The speaker is active. The headphones are dim."
+      "preview_alt": "The sailboat and whale tail covers share a title. The dates below it differ. The speaker is active. The headphones are dim.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do size and weight establish order?",
+          "slug": "typographic-hierarchy",
+          "term": "Typographic hierarchy",
+          "url": "https://derekbreden.com/idioms/#typographic-hierarchy"
+        },
+        {
+          "question": "What makes a quiet label still predict its destination?",
+          "slug": "information-scent",
+          "term": "Information scent",
+          "url": "https://derekbreden.com/idioms/#information-scent"
+        }
+      ]
     },
     {
       "term": "Section divider",
@@ -4498,7 +5018,22 @@
       "preview": "https://derekbreden.com/idioms/selection-highlight/changed.svg",
       "initial": "https://derekbreden.com/idioms/selection-highlight/preview.svg",
       "changed": "https://derekbreden.com/idioms/selection-highlight/changed.svg",
-      "preview_alt": "The guide previews Space on floor 3. The visitor stays on 2. The 3 lamp lights as the elevator carries the visitor to the top floor."
+      "preview_alt": "The guide previews Space on floor 3. The visitor stays on 2. The 3 lamp lights as the elevator carries the visitor to the top floor.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do you show the result of that pick in context?",
+          "slug": "live-preview",
+          "term": "Live preview",
+          "url": "https://derekbreden.com/idioms/#live-preview"
+        },
+        {
+          "question": "What draws attention to one active mark?",
+          "slug": "accent-color",
+          "term": "Accent color",
+          "url": "https://derekbreden.com/idioms/#accent-color"
+        }
+      ]
     },
     {
       "term": "Set dressing",
@@ -4744,7 +5279,22 @@
       "preview": "https://derekbreden.com/idioms/signifier/preview.svg",
       "initial": "https://derekbreden.com/idioms/signifier/preview.svg",
       "changed": "https://derekbreden.com/idioms/signifier/changed.svg",
-      "preview_alt": "A stripe points to the pull tab. A curled corner shows where to pull."
+      "preview_alt": "A stripe points to the pull tab. A curled corner shows where to pull.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "What tells you what waits beyond that touch?",
+          "slug": "information-scent",
+          "term": "Information scent",
+          "url": "https://derekbreden.com/idioms/#information-scent"
+        },
+        {
+          "question": "What if the hidden sheet acts as its own handle?",
+          "slug": "peeking-edge",
+          "term": "Peeking edge",
+          "url": "https://derekbreden.com/idioms/#peeking-edge"
+        }
+      ]
     },
     {
       "term": "Silhouette",
@@ -5619,7 +6169,22 @@
       "preview": "https://derekbreden.com/idioms/typographic-hierarchy/preview.svg",
       "initial": "https://derekbreden.com/idioms/typographic-hierarchy/preview.svg",
       "changed": "https://derekbreden.com/idioms/typographic-hierarchy/changed.svg",
-      "preview_alt": "The artist gets top billing. The seat stands out below the dotted line."
+      "preview_alt": "The artist gets top billing. The seat stands out below the dotted line.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do supporting details step back?",
+          "slug": "secondary-text",
+          "term": "Secondary text",
+          "url": "https://derekbreden.com/idioms/#secondary-text"
+        },
+        {
+          "question": "What gives one action the most weight?",
+          "slug": "primary-action-button",
+          "term": "Primary action button",
+          "url": "https://derekbreden.com/idioms/#primary-action-button"
+        }
+      ]
     },
     {
       "term": "Uniform connectedness",
@@ -5719,7 +6284,22 @@
       "preview": "https://derekbreden.com/idioms/visible-absence/preview.svg",
       "initial": "https://derekbreden.com/idioms/visible-absence/preview.svg",
       "changed": "https://derekbreden.com/idioms/visible-absence/changed.svg",
-      "preview_alt": "With the network off, no trace of other people appears in the top bar. Even in solo mode, dimmed camera-off frames wait quietly at each seat around the felt."
+      "preview_alt": "With the network off, no trace of other people appears in the top bar. Even in solo mode, dimmed camera-off frames wait quietly at each seat around the felt.",
+      "map": "https://derekbreden.com/idioms/quiet-availability/",
+      "connections": [
+        {
+          "question": "How do you show a panel that is ready to pull in?",
+          "slug": "peeking-edge",
+          "term": "Peeking edge",
+          "url": "https://derekbreden.com/idioms/#peeking-edge"
+        },
+        {
+          "question": "What signals an available action?",
+          "slug": "signifier",
+          "term": "Signifier",
+          "url": "https://derekbreden.com/idioms/#signifier"
+        }
+      ]
     },
     {
       "term": "Visual metaphor",
@@ -6100,6 +6680,185 @@
         }
       ],
       "url": "https://derekbreden.com/idioms/previews/"
+    },
+    {
+      "title": "Quiet availability",
+      "example": {
+        "rest": "One button invites you to print right away. Three quieter clues sit nearby: a pencil beside the count, a calm link for edits and the rim of the paper tray.",
+        "copies": "Tapping the copy count opens a field right in its row, so the photograph and the Print button stay beside the number you’re changing.",
+        "editor": "Choosing the quiet Crop & color link clears the print screen for a full editor. Picking a swatch repaints the photograph live, with a back arrow at top left.",
+        "tray": "Pulling the protruding rim slides paper sizes into reach from the exact edge where the tray was waiting, without leaving the photograph behind.",
+        "states": [
+          {
+            "id": "rest",
+            "label": "At rest",
+            "alt": "A household photo-printing kiosk shows a family landscape photograph above Copies 2 with a small pencil, a prominent yellow Print photo button, a quiet underlined Crop and color link below, and a 4 by 6 paper tray peeking out from the bottom rim."
+          },
+          {
+            "id": "copies",
+            "label": "Edit copies",
+            "alt": "The same kiosk turns the 2 beside Copies into an active bordered input field with a cursor while keeping the photograph, Print photo button and paper tray rim in place."
+          },
+          {
+            "id": "editor",
+            "label": "Crop & color",
+            "alt": "Choosing Crop and color replaces the print screen with a full editor: a back arrow to Photos at top left, the photograph tinted live to the selected teal swatch, four color swatches below, and a pinned Apply button."
+          },
+          {
+            "id": "tray",
+            "label": "Paper tray",
+            "alt": "Pulling the peeking bottom rim slides a paper-size sheet up over the lower part of the kiosk showing 4 by 6 selected beside 5 by 7 and 8 by 10, while the photograph stays visible above."
+          }
+        ]
+      },
+      "groups": [
+        {
+          "question": "What catches your eye first?",
+          "terms": [
+            {
+              "slug": "primary-action-button",
+              "note": "Print photo gets the largest fill and weight, so someone ready to print can act in one tap.",
+              "term": "Primary action button",
+              "url": "https://derekbreden.com/idioms/#primary-action-button"
+            },
+            {
+              "slug": "typographic-hierarchy",
+              "note": "Copies sits quieter than the figure 2, letting you verify the count before reading its label.",
+              "term": "Typographic hierarchy",
+              "url": "https://derekbreden.com/idioms/#typographic-hierarchy"
+            },
+            {
+              "slug": "accent-color",
+              "note": "Warm gold marks Print photo first, and later marks the selected paper size or active swatch.",
+              "term": "Accent color",
+              "url": "https://derekbreden.com/idioms/#accent-color"
+            },
+            {
+              "slug": "secondary-text",
+              "note": "Quiet muted type carries 4×6 glossy on the tray edge without competing with the photograph.",
+              "term": "Secondary text",
+              "url": "https://derekbreden.com/idioms/#secondary-text"
+            }
+          ]
+        },
+        {
+          "question": "How do you know what else is available?",
+          "terms": [
+            {
+              "slug": "signifier",
+              "note": "A small pencil beside 2 and a short grip bar on the tray rim point to where you can touch.",
+              "term": "Signifier",
+              "url": "https://derekbreden.com/idioms/#signifier"
+            },
+            {
+              "slug": "information-scent",
+              "note": "Crop & color names the destination directly instead of hiding edits behind three generic dots.",
+              "term": "Information scent",
+              "url": "https://derekbreden.com/idioms/#information-scent"
+            },
+            {
+              "slug": "peeking-edge",
+              "note": "The 4×6 tray protrudes just enough from the bottom edge to show where paper sizes wait and which way they slide.",
+              "term": "Peeking edge",
+              "url": "https://derekbreden.com/idioms/#peeking-edge"
+            },
+            {
+              "slug": "pseudo-thumbnail",
+              "note": "Each paper-size card sketches a clean 4×6 or 5×7 proportion rather than shrinking a crowded settings sheet.",
+              "term": "Pseudo-thumbnail",
+              "url": "https://derekbreden.com/idioms/#pseudo-thumbnail"
+            },
+            {
+              "slug": "visible-absence",
+              "note": "If the second tray is empty, keeping its dimmed slot shows that another paper size belongs there.",
+              "term": "Visible absence",
+              "url": "https://derekbreden.com/idioms/#visible-absence"
+            }
+          ]
+        },
+        {
+          "question": "What brings it forward?",
+          "terms": [
+            {
+              "slug": "progressive-disclosure",
+              "note": "Color swatches and paper options stay off the main screen until you ask for them or make a choice that calls for them.",
+              "term": "Progressive disclosure",
+              "url": "https://derekbreden.com/idioms/#progressive-disclosure"
+            },
+            {
+              "slug": "quiet-alternative",
+              "note": "Crop & color sits as a calm underlined link until tapped, then takes over the entire kiosk screen.",
+              "term": "Quiet alternative",
+              "url": "https://derekbreden.com/idioms/#quiet-alternative"
+            },
+            {
+              "slug": "drill-down",
+              "note": "Entering Crop & color replaces the print screen with dedicated editing space and leaves ← Photos at top left.",
+              "term": "Drill-down",
+              "url": "https://derekbreden.com/idioms/#drill-down"
+            },
+            {
+              "slug": "popover",
+              "note": "A brief finish choice can open right beside its swatch without replacing the photograph.",
+              "term": "Popover",
+              "url": "https://derekbreden.com/idioms/#popover"
+            },
+            {
+              "slug": "disclosure-chevron",
+              "note": "A small turning angle reveals an occasional detail row inline without leaving the sheet.",
+              "term": "Disclosure chevron",
+              "url": "https://derekbreden.com/idioms/#disclosure-chevron"
+            }
+          ]
+        },
+        {
+          "question": "How can you tell what will change?",
+          "terms": [
+            {
+              "slug": "live-preview",
+              "note": "Inside Crop & color, tapping a swatch updates the family photograph immediately while you are still choosing.",
+              "term": "Live preview",
+              "url": "https://derekbreden.com/idioms/#live-preview"
+            },
+            {
+              "slug": "selection-highlight",
+              "note": "A crisp ring marks the active swatch and paper size so you can always see what is currently picked.",
+              "term": "Selection highlight",
+              "url": "https://derekbreden.com/idioms/#selection-highlight"
+            },
+            {
+              "slug": "inline-editing",
+              "note": "Changing Copies from 2 to 4 happens inside its own row, keeping the photograph and Print button right in sight.",
+              "term": "Inline editing",
+              "url": "https://derekbreden.com/idioms/#inline-editing"
+            }
+          ]
+        },
+        {
+          "question": "What stays within reach afterward?",
+          "terms": [
+            {
+              "slug": "back-and-forward",
+              "note": "← Photos returns you from Crop & color to the exact print screen and copy count you started from.",
+              "term": "Back and forward",
+              "url": "https://derekbreden.com/idioms/#back-and-forward"
+            },
+            {
+              "slug": "pinned-actions",
+              "note": "Apply stays anchored at the bottom of the editor while you inspect swatches and framing above.",
+              "term": "Pinned actions",
+              "url": "https://derekbreden.com/idioms/#pinned-actions"
+            },
+            {
+              "slug": "exit-friction",
+              "note": "Once a print run or live card hand is underway, leaving sits behind a calm pause so a stray tap never loses the session.",
+              "term": "Exit friction",
+              "url": "https://derekbreden.com/idioms/#exit-friction"
+            }
+          ]
+        }
+      ],
+      "url": "https://derekbreden.com/idioms/quiet-availability/"
     }
   ]
 }

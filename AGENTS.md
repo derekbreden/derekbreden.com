@@ -7,8 +7,14 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - The machines serve `site/` as it stands on `main`. A push reaches visitors within a minute and
   releases nothing.
 - `portfolio/build.py` writes `site/index.html` and `site/thumbs/` from `portfolio/sites.toml`.
-  Change the list or the script and run it; its output is not edited by hand.
-  `site/style.css` and `site/favicon.svg` are written by hand.
+  Change the list or the script and run `python3 portfolio/build.py`; its output is not edited by
+  hand. `site/style.css`, `site/portfolio.js`, and `site/favicon.svg` are written by hand.
+- Original front-page art lives in `portfolio/art/`: run `python3 portfolio/art/studio.py` (with
+  Pillow) to draw both rooms, the loop, and the sharing image before rebuilding the gallery;
+  `python3 portfolio/art/lincoln.py` (with Pillow) draws Lincoln in daylight and at night;
+  `python3 portfolio/art/lettering.py` (with `fonttools[woff]`) builds the Workshop display font.
+- Run `python3 portfolio/build.py --refresh` to refresh book covers, product views, and film frames
+  from sibling checkouts via `portfolio/photograph.py` (requires ImageMagick and Poppler's `pdftoppm`).
 - The page loads nothing from another host: no fonts, scripts or images.
 
 ## The grail notebook
@@ -53,16 +59,11 @@ and its paths start there.
 
 - Rust is at `/opt/homebrew/opt/rustup/bin` and is not on `PATH`:
   `export PATH=/opt/homebrew/opt/rustup/bin:$PATH`. Run cargo from `door/`.
-- Several agents work in this workspace at once. Stay inside the crate you were given. Keep
-  its `Cargo.toml` valid at every moment: a broken manifest stops every other crate from
-  building. Do not edit the workspace's `Cargo.toml`; a dependency only your crate needs goes in your
-  crate's manifest with an explicit version.
 - Build and test one crate at a time: `cargo test -p <crate>`, `cargo clippy -p <crate>`.
   This Mac has 8 GB of memory, so never start a second cargo command while one is running and
   never use `cargo build --release` locally.
 - Many dependencies here are newer than a model's memory of them. Read the version actually
   in use before calling it: sources are under `~/.cargo/registry/src/` after `cargo fetch`.
-- Do not commit. The session that started you commits.
 - Never print a secret. Keys come from the environment; print lengths or booleans only.
 
 ### A client's full address

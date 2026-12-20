@@ -27,6 +27,10 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - The [glossary](https://derekbreden.com/idioms/) and its [data](https://derekbreden.com/idioms/glossary.json)
   share one source. See [how to write an entry](idioms/AGENTS.md).
 
+## Summarized
+
+- `site/summarized/index.html` is a standalone page served at `derekbreden.com/summarized/` holding Derek's short summaries (written by hand).
+
 ## door
 
 One Rust program that answers for Derek's sites, records every connection and request in full

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summarized · Derek Bredensteiner</title>
+  <meta name="description" content="Short summaries of ideas that have stuck: Alan Watts, CBT, and NVC.">
+  <link rel="canonical" href="https://derekbreden.com/summarized/">
+  <link rel="icon" href="../favicon.svg">
+  <style>
+    @font-face {
+      font-family: "Plex Sans";
+      src: url(../fonts/plex-sans.woff2) format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plex Mono";
+      src: url(../fonts/plex-mono.woff2) format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfbf7;
+      --ink: #181715;
+      --dim: #57534a;
+      --rule: #d4d0c4;
+      --accent: #b84625;
+      --gold: #f7d917;
+      --highlight: #f7f1d5;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono: "Plex Mono", ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #181815;
+        --ink: #faf8eb;
+        --dim: #bab6aa;
+        --rule: #3a3932;
+        --accent: #ff9870;
+        --highlight: #2a281f;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 860px;
+      min-height: 100dvh;
+      padding: 0 clamp(20px, 5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      font: 400 17px/1.6 var(--sans);
+    }
+
+    h1, h2, p, ol, ul { margin: 0; }
+    a { color: inherit; text-underline-offset: 0.22em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    ::selection { color: #181715; background: #ffb880; }
+
+    .mast {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: clamp(24px, 4vh, 42px) 0 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .mast h1 {
+      font: 700 clamp(26px, 3.6vw, 36px)/1.05 var(--serif);
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mast h1::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 1.5px solid rgba(24, 23, 21, 0.75);
+      flex: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mast h1::before {
+        border-color: transparent;
+      }
+    }
+
+    .mast a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dim);
+      text-decoration: none;
+    }
+
+    .mast a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      padding: clamp(8px, 1.4vh, 16px) 0 clamp(24px, 4vh, 44px);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(135px, 175px) minmax(0, 1fr);
+      gap: 12px clamp(24px, 4vw, 48px);
+      align-items: baseline;
+      padding: clamp(22px, 3.5vh, 36px) 0;
+      scroll-margin-top: 24px;
+      transition: background-color 0.2s ease;
+    }
+
+    .entry + .entry {
+      border-top: 1px solid var(--rule);
+    }
+
+    .entry:target {
+      background: var(--highlight);
+      margin-inline: -16px;
+      padding-inline: 16px;
+      border-radius: 6px;
+    }
+
+    .entry h2 {
+      font: 600 1.05rem/1.45 var(--sans);
+      letter-spacing: -0.01em;
+    }
+
+    .entry h2 a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .entry h2 a .hash {
+      font: 600 0.85em/1 var(--mono);
+      color: var(--dim);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .entry h2 a:hover .hash,
+    .entry h2 a:focus-visible .hash,
+    .entry:target h2 a .hash {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .body {
+      font: 400 clamp(18px, 2vw, 21px)/1.56 var(--serif);
+      max-width: 56ch;
+    }
+
+    .body p,
+    .body li {
+      text-wrap: pretty;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      counter-reset: step;
+      display: grid;
+      gap: 0.42em;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: 0.45rem;
+      align-items: baseline;
+    }
+
+    .steps li::before {
+      content: counter(step) ".";
+      font: 600 0.78em/1 var(--mono);
+      color: var(--dim);
+      text-align: right;
+    }
+
+    .lines {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.58em;
+    }
+
+    .lines li {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: 0.45rem;
+      align-items: baseline;
+    }
+
+    .lines li::before {
+      content: "—";
+      color: var(--dim);
+      font-family: var(--serif);
+      text-align: right;
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 16px 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .mast {
+        padding: 20px 0 14px;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0;
+      }
+
+      .entry h2 {
+        font-size: 0.92rem;
+        color: var(--dim);
+      }
+
+      .steps li,
+      .lines li {
+        grid-template-columns: 1.45rem minmax(0, 1fr);
+        gap: 0.4rem;
+      }
+
+      .entry:target {
+        margin-inline: -12px;
+        padding-inline: 12px;
+      }
+    }
+
+    @media print {
+      :root {
+        --paper: #ffffff;
+        --ink: #000000;
+        --dim: #444444;
+        --rule: #cccccc;
+      }
+      body { min-height: auto; padding: 0; }
+      .mast a, footer, .hash { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <h1>Summarized</h1>
+    <a href="/">derekbreden.com <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="entry" id="alan-watts" aria-labelledby="alan-watts-heading">
+      <h2 id="alan-watts-heading"><a href="#alan-watts">Alan Watts <span class="hash" aria-hidden="true">#</span></a></h2>
+      <div class="body">
+        <p>You are the universe discovering itself, they are the universe discovering itself, we are the universe discovering itself. What a marvelous journey we are all on, each in our own way, and together.</p>
+      </div>
+    </section>
+
+    <section class="entry" id="cbt" aria-labelledby="cbt-heading">
+      <h2 id="cbt-heading"><a href="#cbt">CBT <span class="hash" aria-hidden="true">#</span></a></h2>
+      <div class="body">
+        <ol class="steps">
+          <li>What do you feel?</li>
+          <li>Why do you feel that way?</li>
+          <li>Can you do anything about that why?</li>
+          <li>Repeat steps 1 and 2 until the answer to 3 is yes.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="entry" id="nvc" aria-labelledby="nvc-heading">
+      <h2 id="nvc-heading"><a href="#nvc">NVC <span class="hash" aria-hidden="true">#</span></a></h2>
+      <div class="body">
+        <ul class="lines">
+          <li>Everything everyone says and does is a tragic expression of an unmet need</li>
+          <li>There is a way in which everyone’s needs can be met</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">derekbreden.com</a> · <a href="/-/privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>

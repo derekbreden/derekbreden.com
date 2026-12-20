@@ -1564,6 +1564,55 @@
       "preview_alt": "The same car with two sizes of tires. The large ones almost reach the windows."
     },
     {
+      "term": "Exit friction",
+      "definition": "Placing the way out behind a pause or confirmation so a stray tap cannot leave an active task.",
+      "interfaces": [
+        {
+          "name": "Note reader",
+          "example": "A live back button sits in the top-left corner while you read a note."
+        },
+        {
+          "name": "Card game",
+          "example": "A quiet pause button sits in the same corner while a hand is underway."
+        }
+      ],
+      "question": "What happens after one stray tap in the top-left corner?",
+      "states": [
+        "In progress",
+        "Corner tapped"
+      ],
+      "captions": [
+        [
+          "A back arrow sits directly in the top bar while the note is open.",
+          "One tap closes the note and drops you straight back into the folder list."
+        ],
+        [
+          "A quiet pause button sits in the corner. No back link crosses the table.",
+          "The same tap opens a pause sheet over the cards. Leaving takes a second, deliberate choice."
+        ]
+      ],
+      "observation": "Both screens put a control in the top-left corner. One treats leaving as cheap navigation, so a single tap is enough. The other treats the session as something easy to lose by accident, so the first tap only pauses it.",
+      "implication": "Easy exits help when you are skimming a list of notes. Inside a live game or half-finished form, the same one-tap corner turns a clumsy thumb into a sudden exit.",
+      "keywords": [
+        "accidental exit",
+        "back button",
+        "pause menu",
+        "confirmation",
+        "guarded exit",
+        "game chrome",
+        "mode boundary",
+        "stray tap",
+        "navigation",
+        "friction"
+      ],
+      "slug": "exit-friction",
+      "url": "https://derekbreden.com/idioms/#exit-friction",
+      "preview": "https://derekbreden.com/idioms/exit-friction/preview.svg",
+      "initial": "https://derekbreden.com/idioms/exit-friction/initial.svg",
+      "changed": "https://derekbreden.com/idioms/exit-friction/changed.svg",
+      "preview_alt": "One corner tap drops the note reader straight back to the folder list. The same tap in the card game opens a pause sheet while the cards stay waiting underneath."
+    },
+    {
       "term": "Fallback",
       "definition": "An alternative the interface can use when its first choice is unavailable.",
       "interfaces": [
@@ -4448,6 +4497,55 @@
       "preview_alt": "A copy of the picture goes into an envelope. A person with a plus sign appears beside the album."
     },
     {
+      "term": "Shared focus",
+      "definition": "Keeping the shared activity at the center while participants stay small around the edge.",
+      "interfaces": [
+        {
+          "name": "Video call",
+          "example": "Four portraits fill the screen; whoever speaks expands to claim the center."
+        },
+        {
+          "name": "Card table",
+          "example": "A green card table holds the center while the same four portraits sit small along its rim."
+        }
+      ],
+      "question": "Who takes the center when someone speaks or plays?",
+      "states": [
+        "All four",
+        "One acts"
+      ],
+      "captions": [
+        [
+          "Four portraits split the window evenly. Every face is the main subject.",
+          "The active speaker grows to fill the frame while the other three shrink to a strip."
+        ],
+        [
+          "The felt and cards fill the center. The same four portraits sit quietly around the rim.",
+          "A played card lands in the middle with a quiet ring beside the player. No face takes over."
+        ]
+      ],
+      "observation": "Both screens show the same four people. In the video call, one person’s face expands to claim the room. Around the card table, every portrait stays small and the played card takes the spotlight.",
+      "implication": "Putting faces in the middle asks everyone to perform for the camera. Keeping the table in the middle lets people watch the cards instead of each other, while still catching a smile across the felt.",
+      "keywords": [
+        "video call",
+        "small video",
+        "peripheral presence",
+        "shared table",
+        "card table",
+        "speaker view",
+        "attention",
+        "social comfort",
+        "co-presence",
+        "focus"
+      ],
+      "slug": "shared-focus",
+      "url": "https://derekbreden.com/idioms/#shared-focus",
+      "preview": "https://derekbreden.com/idioms/shared-focus/preview.svg",
+      "initial": "https://derekbreden.com/idioms/shared-focus/initial.svg",
+      "changed": "https://derekbreden.com/idioms/shared-focus/changed.svg",
+      "preview_alt": "In the video call, one speaker fills almost the entire frame. Around the card table, the cards hold the center while four small portraits stay on the rim."
+    },
+    {
       "term": "Sidebar toggle",
       "definition": "A control that hides a side panel and brings it back.",
       "interfaces": [
@@ -5464,6 +5562,55 @@
       "initial": "https://derekbreden.com/idioms/uniform-connectedness/initial.svg",
       "changed": "https://derekbreden.com/idioms/uniform-connectedness/changed.svg",
       "preview_alt": "The same islands form different pairs when the bridges cross."
+    },
+    {
+      "term": "Visible absence",
+      "definition": "Keeping a dimmed or empty slot on screen when a core capability is off, so the interface still shows what belongs there.",
+      "interfaces": [
+        {
+          "name": "Collaborative notebook",
+          "example": "When offline, the collaborator strip vanishes and the top bar looks like a single-person page."
+        },
+        {
+          "name": "Card table",
+          "example": "When playing solo offline, dimmed camera frames stay beside each seat around the felt."
+        }
+      ],
+      "question": "Offline, can you tell this place is built for other people?",
+      "states": [
+        "Offline",
+        "People join"
+      ],
+      "captions": [
+        [
+          "With the network off, no trace of other people appears in the top bar.",
+          "When collaborators connect, three portraits suddenly crowd into the bar."
+        ],
+        [
+          "Even in solo mode, dimmed camera-off frames wait quietly at each seat around the felt.",
+          "When family joins, live portraits fill the exact frames that were already waiting."
+        ]
+      ],
+      "observation": "Offline, the notebook looks like a single-person editor until avatars appear out of nowhere. The card table keeps muted camera frames beside every seat, so even a solo player sees that faces belong around this table.",
+      "implication": "Hiding an inactive feature gives you a quieter screen while you work alone. Showing its dimmed slot teaches what the tool is for—and keeps the layout from jumping when the feature turns on.",
+      "keywords": [
+        "disabled slot",
+        "offline mode",
+        "solo mode",
+        "absent feature",
+        "reserved seat",
+        "discoverability",
+        "video seat",
+        "placeholder",
+        "identity",
+        "empty slot"
+      ],
+      "slug": "visible-absence",
+      "url": "https://derekbreden.com/idioms/#visible-absence",
+      "preview": "https://derekbreden.com/idioms/visible-absence/preview.svg",
+      "initial": "https://derekbreden.com/idioms/visible-absence/preview.svg",
+      "changed": "https://derekbreden.com/idioms/visible-absence/changed.svg",
+      "preview_alt": "With the network off, no trace of other people appears in the top bar. Even in solo mode, dimmed camera-off frames wait quietly at each seat around the felt."
     },
     {
       "term": "Visual metaphor",

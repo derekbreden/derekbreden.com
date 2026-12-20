@@ -1,0 +1,43 @@
+{
+  "term": "Visible absence",
+  "definition": "Keeping a dimmed or empty slot on screen when a core capability is off, so the interface still shows what belongs there.",
+  "interfaces": [
+    {
+      "name": "Collaborative notebook",
+      "example": "When offline, the collaborator strip vanishes and the top bar looks like a single-person page."
+    },
+    {
+      "name": "Card table",
+      "example": "When playing solo offline, dimmed camera frames stay beside each seat around the felt."
+    }
+  ],
+  "question": "Offline, can you tell this place is built for other people?",
+  "states": [
+    "Offline",
+    "People join"
+  ],
+  "captions": [
+    [
+      "With the network off, no trace of other people appears in the top bar.",
+      "When collaborators connect, three portraits suddenly crowd into the bar."
+    ],
+    [
+      "Even in solo mode, dimmed camera-off frames wait quietly at each seat around the felt.",
+      "When family joins, live portraits fill the exact frames that were already waiting."
+    ]
+  ],
+  "observation": "Offline, the notebook looks like a single-person editor until avatars appear out of nowhere. The card table keeps muted camera frames beside every seat, so even a solo player sees that faces belong around this table.",
+  "implication": "Hiding an inactive feature gives you a quieter screen while you work alone. Showing its dimmed slot teaches what the tool is for—and keeps the layout from jumping when the feature turns on.",
+  "keywords": [
+    "disabled slot",
+    "offline mode",
+    "solo mode",
+    "absent feature",
+    "reserved seat",
+    "discoverability",
+    "video seat",
+    "placeholder",
+    "identity",
+    "empty slot"
+  ]
+}

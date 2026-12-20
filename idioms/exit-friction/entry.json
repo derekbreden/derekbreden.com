@@ -1,0 +1,43 @@
+{
+  "term": "Exit friction",
+  "definition": "Placing the way out behind a pause or confirmation so a stray tap cannot leave an active task.",
+  "interfaces": [
+    {
+      "name": "Note reader",
+      "example": "A live back button sits in the top-left corner while you read a note."
+    },
+    {
+      "name": "Card game",
+      "example": "A quiet pause button sits in the same corner while a hand is underway."
+    }
+  ],
+  "question": "What happens after one stray tap in the top-left corner?",
+  "states": [
+    "In progress",
+    "Corner tapped"
+  ],
+  "captions": [
+    [
+      "A back arrow sits directly in the top bar while the note is open.",
+      "One tap closes the note and drops you straight back into the folder list."
+    ],
+    [
+      "A quiet pause button sits in the corner. No back link crosses the table.",
+      "The same tap opens a pause sheet over the cards. Leaving takes a second, deliberate choice."
+    ]
+  ],
+  "observation": "Both screens put a control in the top-left corner. One treats leaving as cheap navigation, so a single tap is enough. The other treats the session as something easy to lose by accident, so the first tap only pauses it.",
+  "implication": "Easy exits help when you are skimming a list of notes. Inside a live game or half-finished form, the same one-tap corner turns a clumsy thumb into a sudden exit.",
+  "keywords": [
+    "accidental exit",
+    "back button",
+    "pause menu",
+    "confirmation",
+    "guarded exit",
+    "game chrome",
+    "mode boundary",
+    "stray tap",
+    "navigation",
+    "friction"
+  ]
+}

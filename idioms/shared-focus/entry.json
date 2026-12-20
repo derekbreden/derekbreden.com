@@ -1,0 +1,43 @@
+{
+  "term": "Shared focus",
+  "definition": "Keeping the shared activity at the center while participants stay small around the edge.",
+  "interfaces": [
+    {
+      "name": "Video call",
+      "example": "Four portraits fill the screen; whoever speaks expands to claim the center."
+    },
+    {
+      "name": "Card table",
+      "example": "A green card table holds the center while the same four portraits sit small along its rim."
+    }
+  ],
+  "question": "Who takes the center when someone speaks or plays?",
+  "states": [
+    "All four",
+    "One acts"
+  ],
+  "captions": [
+    [
+      "Four portraits split the window evenly. Every face is the main subject.",
+      "The active speaker grows to fill the frame while the other three shrink to a strip."
+    ],
+    [
+      "The felt and cards fill the center. The same four portraits sit quietly around the rim.",
+      "A played card lands in the middle with a quiet ring beside the player. No face takes over."
+    ]
+  ],
+  "observation": "Both screens show the same four people. In the video call, one person’s face expands to claim the room. Around the card table, every portrait stays small and the played card takes the spotlight.",
+  "implication": "Putting faces in the middle asks everyone to perform for the camera. Keeping the table in the middle lets people watch the cards instead of each other, while still catching a smile across the felt.",
+  "keywords": [
+    "video call",
+    "small video",
+    "peripheral presence",
+    "shared table",
+    "card table",
+    "speaker view",
+    "attention",
+    "social comfort",
+    "co-presence",
+    "focus"
+  ]
+}

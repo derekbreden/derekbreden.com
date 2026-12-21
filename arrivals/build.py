@@ -123,7 +123,7 @@ def _tracked_files_under(repo: Path, rel_root: Path) -> list[Path]:
     for raw in proc.stdout.split("\0"):
         if not raw:
             continue
-        p = repo / raw
+        p = (repo / raw).resolve()
         if p.is_file():
             files.append(p)
     return sorted(files)
@@ -397,7 +397,7 @@ def discover_github_repos(owner: str, work_dir: Path) -> tuple[list[Path], Path 
         dst = work_dir / name
         clone_url = f"https://github.com/{owner}/{name}.git"
         proc = subprocess.run(
-            ["git", "clone", "--depth", "1", "--branch", branch, clone_url, str(dst)],
+            ["git", "clone", "--filter=blob:none", "--branch", branch, clone_url, str(dst)],
             capture_output=True,
             text=True,
             check=False,

@@ -1,0 +1,37 @@
+name: sync-arrivals
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Nightly sweep across public derekbreden/* repos to keep site/arrivals/ active and pruned.
+    - cron: '0 4 * * *'
+
+concurrency:
+  group: sync-arrivals
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Confirm active Cold Arrivals across public repos and build site/arrivals/
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 arrivals/build.py --github
+      - name: Commit and push if site/arrivals/ changed
+        run: |
+          if [ -z "$(git status --porcelain site/arrivals/)" ]; then
+            echo "site/arrivals/ already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/arrivals/
+          git commit -m "arrivals: sync active Cold Arrival bundles from public repos [skip ci]"
+          git push origin HEAD:main

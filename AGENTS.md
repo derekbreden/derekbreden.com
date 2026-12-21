@@ -27,6 +27,12 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - The [glossary](https://derekbreden.com/idioms/) and its [data](https://derekbreden.com/idioms/glossary.json)
   share one source. See [how to write an entry](idioms/AGENTS.md).
 
+## Cold arrivals
+
+- [Cold arrivals](https://derekbreden.com/arrivals/) and its [index](https://derekbreden.com/arrivals/arrivals.json)
+  are built from Git-tracked `.agents/arrivals.json` manifests across public repositories via
+  `python3 arrivals/build.py` (or `cold-arrival publish [--push]`). See [arrivals/AGENTS.md](arrivals/AGENTS.md).
+
 ## Summarized
 
 - `site/summarized/index.html` is a standalone page served at `derekbreden.com/summarized/` holding Derek's short summaries (written by hand).

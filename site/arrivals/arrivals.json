@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "site": "https://derekbreden.com/arrivals/",
+  "confirmed_at": "2026-12-21T03:13:59Z",
+  "count": 2,
+  "channels": {
+    "google-search": {
+      "name": "Google Search & Paid Ad",
+      "sequence": "Search query → Sponsored ad or organic result among rivals → Live landing & first input"
+    },
+    "app-store": {
+      "name": "Apple App Store Search",
+      "sequence": "App Store query → Listing + 3 screenshots among rivals → Get → Open → Launch splash → Welcome & first tap"
+    },
+    "play-store": {
+      "name": "Google Play Store Search",
+      "sequence": "Play Store query → Listing among rivals → Install → Open → Launch splash → Welcome & first tap"
+    },
+    "text-invite": {
+      "name": "Text / Group Chat Invite",
+      "sequence": "Incoming text message + link preview bubble → Tap link → Live room or shared page"
+    },
+    "email-inbox": {
+      "name": "Email Inbox",
+      "sequence": "Inbox row beside ordinary mail → Open message → Click primary link → Landing screen"
+    },
+    "desktop-download": {
+      "name": "Desktop Web Download & Install",
+      "sequence": "Website download click → OS download / DMG / installer prompt → First app launch window"
+    },
+    "qr-scan": {
+      "name": "Physical or Screen QR Scan",
+      "sequence": "Camera QR banner → Tap notification → Live room or join flow"
+    }
+  },
+  "arrivals": [
+    {
+      "slug": "fch-appstore-cold-launch",
+      "title": "Family Card House — App Store Search → Get → Splash → Welcome",
+      "channel": "app-store",
+      "channel_name": "Apple App Store Search",
+      "trigger": "Play cards with family",
+      "device": "phone",
+      "summary": "Search the iOS App Store beside competing card apps, tap Get → Open, cross the felt launch splash, and land on Welcome where Play, Always-on house, and Join a table are live.",
+      "live_url": "https://derekbreden.com/arrivals/fch-appstore-cold-launch/",
+      "blind_url": "https://derekbreden.com/arrivals/fch-appstore-cold-launch/?blind=1",
+      "live_path": "fch-appstore-cold-launch/",
+      "live_entry": "fch-appstore-cold-launch/index.html",
+      "also": [],
+      "steps": [
+        {
+          "label": "App Store Search",
+          "note": "Query 'Play cards with family' showing Family Card House + 3 compiled screenshots flanked by competing apps (tappable product page or rival listings)."
+        },
+        {
+          "label": "Get → Download Ring → Open",
+          "note": "Tapping Get runs the iOS circular download progress animation and turns the pill into Open."
+        },
+        {
+          "label": "Native Launch Splash",
+          "note": "Tapping Open crosses the exact #071E18 AccentColor felt launch screen with the Ace-of-Hearts mark."
+        },
+        {
+          "label": "Welcome (Cold Launch Home)",
+          "note": "Lands on the compiled SwiftUI Welcome screen: warm-gold Play CTA, borderless informational At your house on felt, elevated cream Always-on house ($20/month), and Join a table."
+        },
+        {
+          "label": "First Tap → Play Solo",
+          "note": "Tapping Play reaches all 6 offline games immediately with zero account gate; tapping Pitch enters the live Sunday table with two-step exit friction."
+        }
+      ],
+      "preview_paths": [
+        "previews/fch-appstore-cold-launch/01-appstore-search.jpg",
+        "previews/fch-appstore-cold-launch/02-get-open.jpg",
+        "previews/fch-appstore-cold-launch/03-launch-splash.jpg",
+        "previews/fch-appstore-cold-launch/04-welcome-home.jpg",
+        "previews/fch-appstore-cold-launch/05-play-solo.jpg"
+      ],
+      "catches": [
+        {
+          "id": "static-composite-gap",
+          "name": "Static App Store PNG strip cannot test the Get → Splash → Welcome handoff",
+          "symptom": "The First sight session delivered a static App Store search composite (appstore-search-strip.png) and a screenshot gallery (final-proof-gallery.html), leaving Derek unable to click through Get → Open → Splash → Welcome as a real user.",
+          "fix": "Compiled an offline, spoiler-free interactive App Store Cold Arrival via `cold-arrival render` (familycardhouse/bars/ux/arrival/index.html) wiring Get → download ring → Open → Launch Splash → Welcome → Play / Pitch / Always-on house / Join a table while keeping 'At your house' truthfully non-tappable on iPhone.",
+          "excerpt": "apple search store search result -to- get -to- open the app splash screen -to- our welcome screen (where I can click through as the user just like I do for that google search term/result/ad)"
+        },
+        {
+          "id": "blind-play-solo-surprise",
+          "name": "Live blind Codex eval surfaced 'Play → Play solo' & 'tap At your house' friction",
+          "symptom": "Running `cold-arrival eval fch-appstore-cold-launch --runner codex` (bare trigger 'Play cards with family', zero repo context) won the tap over UNO, praised the cozy green launch splash, tapped Play expecting to invite family, paused at 'Play solo' ('Oh. I thought I was going to pick a game and invite my family'), and still wanted to tap 'At your house' once to see what laptop hosting involves.",
+          "fix": "Documented as an active open UX finding for Family Card House's First sight thread — proving the Cold Arrival blind runner catches real arrival-to-first-tap disconnects that static gallery reviews missed."
+        }
+      ],
+      "lessons": [
+        "Static store screenshot composites and HTML proof galleries do not replace clicking through Get → Open → Splash → Welcome in one continuous motion.",
+        "Keep native mobile Cold Arrivals faithful to the compiled app's real affordances (for example, leaving 'At your house' non-tappable on iPhone so figure-ground contrast is tested honestly, and keeping a 2-step pause sheet inside active Pitch play).",
+        "Use ?blind=1 to strip even the outside-the-bezel desktop Start over pill so an isolated blind browser agent sees zero evaluation scaffolding."
+      ],
+      "source": {
+        "repo": "familycardhouse",
+        "github_url": "https://github.com/derekbreden/familycardhouse",
+        "root": "bars/ux/arrival",
+        "entry": "index.html",
+        "tree_url": "https://github.com/derekbreden/familycardhouse/tree/09e3a99/bars/ux/arrival",
+        "commit": "09e3a996416f0dc43d18175eaa868d938c968aec",
+        "commit_short": "09e3a99",
+        "committed_at": "2026-12-20T18:16:29-06:00",
+        "bundle_sha256": "fedc43b9af856cf8e64a5f6f129cee79419c157040da75aba1728b36db93297f",
+        "bundle_files": 10,
+        "bundle_bytes": 665242
+      }
+    },
+    {
+      "slug": "hmicf-3d-printing-search",
+      "title": "3D Printing Cost Calculator — Google Search → Sponsored Ad → Landing",
+      "channel": "google-search",
+      "channel_name": "Google Search & Paid Ad",
+      "trigger": "3d printing cost calculator",
+      "device": "phone",
+      "summary": "An offline Google Search SERP for '3d printing cost calculator' placing our Sponsored ad and sitelinks above Prusa, Omni Calculator, Formlabs, and Reddit, clicking straight into the working calculator (with real .gcode.3mf drop).",
+      "live_url": "https://derekbreden.com/arrivals/hmicf-3d-printing-search/",
+      "blind_url": "https://derekbreden.com/arrivals/hmicf-3d-printing-search/?blind=1",
+      "live_path": "hmicf-3d-printing-search/",
+      "live_entry": "hmicf-3d-printing-search/search.html",
+      "also": [
+        {
+          "label": "2-Beat Door-First Switcher",
+          "href": "directions/beats/index.html"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Google Search SERP",
+          "note": "Exact query '3d printing cost calculator' with our Sponsored ad + sitelinks above Prusa, Omni Calculator, Formlabs, and Reddit."
+        },
+        {
+          "label": "Landing (Post-Wrench #1)",
+          "note": "Clicking the Sponsored ad opens the live calculator stripped back to one print ($2.62) — which immediately exposed Wrench #2 ('what are you asking me for?')."
+        },
+        {
+          "label": "Door-First Opening (Post-Wrench #2)",
+          "note": "Resulting input-first opening ('What do you have for your print?': 3D file / Slicer numbers / Just an idea) so a cold visitor sees their first move before a pre-computed total."
+        }
+      ],
+      "preview_paths": [
+        "previews/hmicf-3d-printing-search/01-search.jpg",
+        "previews/hmicf-3d-printing-search/02-landing-v2.jpg",
+        "previews/hmicf-3d-printing-search/03-door-first.jpg"
+      ],
+      "catches": [
+        {
+          "id": "wrench-001-screen1-bloat",
+          "name": "Screen-1 formula bloat & story-contaminated blind reader",
+          "symptom": "Clicking in from Google Search immediately confronted a naive visitor with 'Pay myself [ON · $18/h | OFF · $0] · 22 m hands-on · Printer [Pay off $400 (20 h/wk)]' — and the blind agent missed it because the coordinator leaked the page's invented 8-planter coworker story into its brief.",
+          "fix": "Stripped Screen 1 back to one print behind four closed progressive-disclosure doors, and locked blind briefs structurally to bare {channel, trigger, url, device} only.",
+          "excerpt": "That entire row of content starting with \"Pay myself\" is beyond comprehension"
+        },
+        {
+          "id": "wrench-002-sequence-input-first",
+          "name": "Premature pre-computed total before obvious first user input",
+          "symptom": "Even after removing Screen-1 bloat, arriving cold from Google onto a giant '$2.62' total assumed the visitor already knew 'grams' / 'filament weight' was an input they should provide and where to find it.",
+          "fix": "Replaced the premature answer with 3 unmistakable starting doors ('A 3D file', 'Numbers from my slicer', 'Just an idea') plus visual input affordances before lighting up the cost receipt.",
+          "excerpt": "okay I see 2.62 is my total but what the hell are you asking me for"
+        }
+      ],
+      "lessons": [
+        "Starting on the real Google SERP puts both human and agent evaluators into the exact cold-arrival mindset — exposing cognitive bloat and sequence breaks that inspecting landing.html alone misses.",
+        "Never leak an invented backstory into a blind evaluator's prompt; enforce bare {channel, trigger, url, device} briefs structurally.",
+        "Big typography is not low density: when a secondary feature confuses a cold arrival, tuck it behind progressive disclosure instead of bolting explanation pills onto Screen 1.",
+        "Lead with what the arriving person actually holds in their hands before flashing a giant pre-computed answer for someone else's numbers."
+      ],
+      "source": {
+        "repo": "howmuchshouldichargefor.com",
+        "github_url": "https://github.com/derekbreden/howmuchshouldichargefor.com",
+        "root": "research/print-studio/flagship",
+        "entry": "search.html",
+        "tree_url": "https://github.com/derekbreden/howmuchshouldichargefor.com/tree/9dfbfec/research/print-studio/flagship",
+        "commit": "9dfbfec7efc4ac686dbea395abf6d4672a075e30",
+        "commit_short": "9dfbfec",
+        "committed_at": "2026-12-19T22:42:05-06:00",
+        "bundle_sha256": "9a825f9d969082c20121ca65b34ea2f8b3fd6e9ec89f96803a144830158d7198",
+        "bundle_files": 13,
+        "bundle_bytes": 743460
+      }
+    }
+  ]
+}

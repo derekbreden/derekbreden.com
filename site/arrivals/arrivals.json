@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "site": "https://derekbreden.com/arrivals/",
-  "confirmed_at": "2026-12-21T07:26:25Z",
+  "confirmed_at": "2026-12-21T11:33:17Z",
   "count": 2,
   "channels": {
     "google-search": {
@@ -101,13 +101,13 @@
         "github_url": "https://github.com/derekbreden/familycardhouse",
         "root": "bars/ux/arrival",
         "entry": "index.html",
-        "tree_url": "https://github.com/derekbreden/familycardhouse/tree/63d0279/bars/ux/arrival",
-        "commit": "63d0279efd5ca750624109bff176cae3b0a4da04",
-        "commit_short": "63d0279",
-        "committed_at": "2026-12-21T01:25:02-06:00",
-        "bundle_sha256": "701592d06bac10153327831e1762ae8d15e946202583e08fd6c984a1ad8a00bd",
-        "bundle_files": 25,
-        "bundle_bytes": 3504163
+        "tree_url": "https://github.com/derekbreden/familycardhouse/tree/90c1c96/bars/ux/arrival",
+        "commit": "90c1c96de4fc5ced80b82f39acfa9e23b9d65e09",
+        "commit_short": "90c1c96",
+        "committed_at": "2026-12-21T01:44:07-06:00",
+        "bundle_sha256": "71ec3fe6962ed964b93208ae2581d8467bb6eaf6ff2709fec9e5cc90d5db98b4",
+        "bundle_files": 21,
+        "bundle_bytes": 3133483
       }
     },
     {

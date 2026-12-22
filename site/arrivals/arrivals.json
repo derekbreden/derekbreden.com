@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "site": "https://derekbreden.com/arrivals/",
-  "confirmed_at": "2026-12-21T11:33:17Z",
-  "count": 2,
+  "confirmed_at": "2026-12-22T03:48:47Z",
+  "count": 3,
   "channels": {
     "google-search": {
       "name": "Google Search & Paid Ad",
@@ -34,6 +34,54 @@
     }
   },
   "arrivals": [
+    {
+      "slug": "bomcad-3d-printing-search",
+      "title": "Bomcad 3D Printing Cost Calculator — Google Search → Sponsored Ad → Calculator → Shop",
+      "channel": "google-search",
+      "channel_name": "Google Search & Paid Ad",
+      "trigger": "3d printing cost calculator",
+      "device": "desktop",
+      "summary": "An offline Google Search SERP for '3d printing cost calculator' placing Bomcad's Sponsored ad above Prusa, Omni Calculator, Formlabs, and Reddit, clicking straight into bomcad.com/3d-printing-cost-calculator/ (zero-chrome 3-door arrival that grows into a 12-week Bambu utilization/spend ledger and Shop Studio bridge).",
+      "live_url": "https://derekbreden.com/arrivals/bomcad-3d-printing-search/",
+      "blind_url": "https://derekbreden.com/arrivals/bomcad-3d-printing-search/?blind=1",
+      "live_path": "bomcad-3d-printing-search/",
+      "live_entry": "bomcad-3d-printing-search/search.html",
+      "also": [],
+      "steps": [
+        {
+          "label": "Google Search SERP",
+          "note": ""
+        },
+        {
+          "label": "Sponsored Ad Click",
+          "note": ""
+        },
+        {
+          "label": "3-Door Zero-Chrome Arrival",
+          "note": ""
+        },
+        {
+          "label": "Post-Drop Print Ledger → Shop",
+          "note": ""
+        }
+      ],
+      "preview_paths": [],
+      "catches": [],
+      "lessons": [],
+      "source": {
+        "repo": "bomcad",
+        "github_url": "https://github.com/derekbreden/bomcad",
+        "root": "bars/ux/arrivals/3d-printing-cost-calculator",
+        "entry": "search.html",
+        "tree_url": "https://github.com/derekbreden/bomcad/tree/3e44323e/bars/ux/arrivals/3d-printing-cost-calculator",
+        "commit": "3e44323eef7f4f738543d9f5efde6b1fa738905b",
+        "commit_short": "3e44323e",
+        "committed_at": "2026-12-21T21:48:32-06:00",
+        "bundle_sha256": "3120e80d92cf3f0c1cb6c16250f6b44b56bf624fb2767b91fbbdd5646277c393",
+        "bundle_files": 1,
+        "bundle_bytes": 12756
+      }
+    },
     {
       "slug": "fch-appstore-cold-launch",
       "title": "Family Card House — App Store Search → Get → Splash → Welcome",
@@ -101,13 +149,13 @@
         "github_url": "https://github.com/derekbreden/familycardhouse",
         "root": "bars/ux/arrival",
         "entry": "index.html",
-        "tree_url": "https://github.com/derekbreden/familycardhouse/tree/90c1c96/bars/ux/arrival",
-        "commit": "90c1c96de4fc5ced80b82f39acfa9e23b9d65e09",
-        "commit_short": "90c1c96",
-        "committed_at": "2026-12-21T01:44:07-06:00",
-        "bundle_sha256": "71ec3fe6962ed964b93208ae2581d8467bb6eaf6ff2709fec9e5cc90d5db98b4",
+        "tree_url": "https://github.com/derekbreden/familycardhouse/tree/6ae297e/bars/ux/arrival",
+        "commit": "6ae297e03206d7f27e2fbaec3fe041c5013e9b71",
+        "commit_short": "6ae297e",
+        "committed_at": "2026-12-21T18:44:42-06:00",
+        "bundle_sha256": "f1428d76548b24d199e570240bea8775280d7ad5801c1643868bd2810847cc15",
         "bundle_files": 21,
-        "bundle_bytes": 3133483
+        "bundle_bytes": 3136151
       }
     },
     {

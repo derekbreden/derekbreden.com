@@ -59,6 +59,8 @@ pub struct SiteEntry {
     /// The site's pages load the recorder of pointer movement and scrolling, so this server
     /// answers for the recorder's script and takes what it posts. See [`crate::hand`].
     pub hand: bool,
+    /// Optional live transcript search API mounted under `/transcripts/api/...`.
+    pub transcripts: Option<axum::Router>,
 }
 
 pub struct App {
@@ -419,6 +421,27 @@ async fn route(
             let (response, piece) = crate::hand::accept(req, earlier).await;
             *hand = piece;
             (named(&entry.name, "hand", Some("piece")), response)
+        }
+        Handler::Static(_)
+            if entry.transcripts.is_some()
+                && req.uri().path().starts_with("/transcripts/api/") =>
+        {
+            let router = entry.transcripts.as_ref().cloned();
+            if let Some(router) = router {
+                let (parts, body) = req.into_parts();
+                let req = Request::from_parts(parts, axum::body::Body::new(body));
+                let response = match router.oneshot(req).await {
+                    Ok(response) => response,
+                    Err(never) => match never {},
+                };
+                let response = response.map(|body| body.map_err(io::Error::other).boxed_unsync());
+                (named(&entry.name, "transcripts", None), response)
+            } else {
+                (
+                    named(&entry.name, "transcripts", None),
+                    text(StatusCode::NOT_FOUND, "Not found.\n"),
+                )
+            }
         }
         Handler::Static(site) => {
             let revision = site.revision();

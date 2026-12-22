@@ -1,0 +1,1033 @@
+#!/usr/bin/env python3
+"""Build a scrubbed, read-only SQLite FTS5 archive of Derek's public-repo AI transcripts
+and upload it to Cloudflare R2 for door to serve on derekbreden.com/transcripts.
+
+Standard library only (plus `zstd` CLI for compression and optional `gh` CLI to discover
+newly created public repos).
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_INDEX_DB = Path.home() / ".local/share/transcript-index/index.db"
+DEFAULT_OUT_DIR = Path.home() / ".cache/derekbreden-transcripts"
+DEFAULT_STATS_PATH = REPO_ROOT / "site/transcripts/stats.json"
+
+R2_ACCOUNT_ID = "e74c6ab34db572feede34d4b76bc3256"
+R2_BUCKET = "door-records"
+R2_PREFIX = "transcripts"
+CLOUDFLARE_API = "https://api.cloudflare.com/client/v4"
+SCHEMA_VERSION = "1"
+CT_TZ = ZoneInfo("America/Chicago")
+
+# Confirmed public repos under github.com/derekbreden (augmented dynamically via `gh` when available).
+KNOWN_PUBLIC_REPOS = {
+    "homesodamachine",
+    "bomcad",
+    "familycardhouse",
+    "derekbreden.com",
+    "harness",
+    "howmuchshouldichargefor.com",
+    "shortbigwords",
+    "nobody-home",
+    "truce-web",
+    "calipers",
+    "browser-tools",
+    "polite-confessions",
+    "meremetaphor",
+    "gametable",
+    "repo-replay",
+    "shuffler",
+    "jsonl2md",
+    "good-and-evil-concepts",
+    "mithril-myth",
+    "htmelf",
+    "PersistentLog",
+}
+
+# Historical project names / early markdown archives belonging to public repos.
+REPO_ALIASES = {
+    "soda-flavor-injector": "homesodamachine",
+    "hsm": "homesodamachine",
+    "may20chats": "homesodamachine",
+    "may24chats": "homesodamachine",
+    "samples": "homesodamachine",
+}
+
+# Never publish under any circumstance (fail-closed denylist).
+PRIVATE_PROJECTS = {
+    "biography",
+    "home",
+    "claude-ai",
+    "claude-memory",
+    "Derek's Psychology",
+    "Developer",
+    "",
+}
+
+PRIVATE_PATH_RE = re.compile(r"(?:/Users/[^/\s]+)?/Developer/(?:biography|home)(?:/|\b)", re.I)
+
+# Scrubbing patterns applied to all published text and titles.
+SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----"), "[redacted private key]"),
+    (re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b"), "[redacted key]"),
+    (re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b"), "[redacted token]"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"), "[redacted token]"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[redacted key]"),
+    (re.compile(r"\b(Bearer\s+)[A-Za-z0-9._~+/=-]{25,}\b"), r"\1[redacted]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@(?:gmail|yahoo|icloud|hotmail|outlook|me|mac|proton|protonmail)\.[A-Za-z]{2,}\b", re.I), "[redacted email]"),
+    (re.compile(r"(?<!\d)(?:\+1[-.\s]?)?\([2-9]\d{2}\)[-.\s]?\d{3}[-.\s]\d{4}(?!\d)"), "[redacted phone]"),
+    (re.compile(r"(?<!\d)(?:\+1[-.\s])[2-9]\d{2}[-.\s]\d{3}[-.\s]\d{4}(?!\d)"), "[redacted phone]"),
+    (re.compile(r"(?i)(?:phone|cell|tel|call|text)\s*[:#]?\s*[2-9]\d{2}[-.\s]\d{3}[-.\s]\d{4}\b"), "[redacted phone]"),
+    (PRIVATE_PATH_RE, "~/[private]"),
+    (re.compile(r"/Users/derekbredensteiner/"), "~/"),
+    (re.compile(r"/Users/derekbredensteiner\b"), "~"),
+]
+
+# Post-build fail-closed leak verification patterns.
+VERIFY_FORBIDDEN: list[tuple[str, re.Pattern[str]]] = [
+    ("private_key", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
+    ("api_key_sk", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{24,}\b")),
+    ("github_pat", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("aws_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("private_repo_path", PRIVATE_PATH_RE),
+]
+
+EXPLETIVE_RE = re.compile(
+    r"\b("
+    r"motherfuck(?:er|ers|ing)?|clusterfuck|fuck(?:ing|ed|er|ers|s|up|ups)?|"
+    r"bullshit(?:ting)?|shit(?:ty|tier|tiest|ting|s|show|hole|load)?|"
+    r"goddamn(?:it|ed)?|damn(?:ed|it|ing)?|"
+    r"asshole(?:s)?|dumbass|jackass|smartass|half-?ass(?:ed)?|"
+    r"crap(?:py|pier|s)?|piss(?:ed|ing)?|bitch(?:es|ing|ed|y)?|bastard(?:s)?|wtf|hell"
+    r")\b",
+    re.I,
+)
+HELL_EXCLAM_RE = re.compile(
+    r"(?:what|who|where|why|how)\s+the\s+hell|the\s+hell\b|\bhell\s+(?:no|yeah|yes)|\b(?:bloody|in|like|as|to)\s+hell\b",
+    re.I,
+)
+PRAISE_DAMN_RE = re.compile(
+    r"\bdamn\s+(?:good|crisp|clean|nice|sight|simple|well|cool|close|fast|great|printable|solid|smart|fine)\b",
+    re.I,
+)
+POLITE_RE = re.compile(r"\b(please|thanks|thank you|sorry|appreciate)\b", re.I)
+
+FAMILY_ORDER = [
+    ("damn", "damn*", "#e08b28"),
+    ("hell", "hell", "#1d63b8"),
+    ("shit", "shit*", "#b84625"),
+    ("fuck", "fuck*", "#e03c28"),
+    ("crap", "crap*", "#6b7d65"),
+    ("other", "other", "#8a8275"),
+]
+
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def family_of(word: str) -> str:
+    w = word.lower()
+    if "fuck" in w:
+        return "fuck"
+    if "shit" in w:
+        return "shit"
+    if "damn" in w:
+        return "damn"
+    if w == "hell":
+        return "hell"
+    if "crap" in w:
+        return "crap"
+    return "other"
+
+
+def scrub(text: str | None) -> str:
+    if not text:
+        return ""
+    out = text
+    for pat, repl in SCRUB_RULES:
+        out = pat.sub(repl, out)
+    return out
+
+
+def discover_public_repos(use_gh: bool = True) -> set[str]:
+    repos = set(KNOWN_PUBLIC_REPOS)
+    if not use_gh or not shutil.which("gh"):
+        return repos
+    try:
+        proc = subprocess.run(
+            ["gh", "repo", "list", "derekbreden", "--visibility", "public", "--limit", "100", "--json", "name"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            for row in json.loads(proc.stdout):
+                name = (row.get("name") or "").strip()
+                if name and name not in PRIVATE_PROJECTS:
+                    repos.add(name)
+    except Exception:
+        pass
+    return repos
+
+
+def resolve_public_repo(project: str | None, cwd: str | None, public_repos: set[str]) -> str | None:
+    p = (project or "").strip()
+    c = (cwd or "").strip()
+    if p in PRIVATE_PROJECTS and not c:
+        return None
+    if p in ("biography", "home", "claude-ai", "claude-memory", "Derek's Psychology"):
+        return None
+    if PRIVATE_PATH_RE.search(c):
+        return None
+    if p in public_repos:
+        return p
+    if p in REPO_ALIASES:
+        return REPO_ALIASES[p]
+    if p == "Developer":
+        return None
+    for repo in public_repos:
+        if re.search(rf"/Developer/{re.escape(repo)}(?:/|$)", c):
+            return repo
+    return None
+
+
+def find_expletives(text: str) -> list[tuple[str, str, int, int]]:
+    """Return list of (family, exact_lower, start, end) in non-code-fenced prose."""
+    clean = re.sub(r"```[\s\S]*?```", lambda m: " " * (m.end() - m.start()), text)
+    hits: list[tuple[str, str, int, int]] = []
+    for m in EXPLETIVE_RE.finditer(clean):
+        w = m.group(1).lower()
+        if w == "hell":
+            ctx = clean[max(0, m.start() - 25) : m.end() + 25]
+            if not HELL_EXCLAM_RE.search(ctx):
+                continue
+        hits.append((family_of(w), w, m.start(), m.end()))
+    return hits
+
+
+def parse_hour_ct(ts: str | None) -> int | None:
+    if not ts:
+        return None
+    try:
+        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(CT_TZ).hour
+    except Exception:
+        return None
+
+
+UUID_ONLY_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+
+
+def build_snippet(text: str, start: int, end: int, radius: int = 75) -> str:
+    s = max(0, start - radius)
+    e = min(len(text), end + radius)
+    frag = re.sub(r"\s+", " ", text[s:e]).strip()
+    frag = re.sub(r"^@\[Quote\]\s*", "", frag)
+    if s > 0:
+        frag = "…" + frag
+    if e < len(text):
+        frag = frag + "…"
+    return frag[:220]
+
+
+def ensure_local_index_fresh(refresh: bool) -> None:
+    if not refresh:
+        return
+    if shutil.which("transcript-index"):
+        subprocess.run(["transcript-index", "update"], check=False, timeout=180)
+
+
+def build_archive(
+    index_db: Path,
+    out_db: Path,
+    stats_out: Path | None,
+    use_gh: bool = True,
+) -> dict:
+    public_repos = discover_public_repos(use_gh=use_gh)
+    src = sqlite3.connect(f"file:{index_db}?mode=ro", uri=True)
+    src.row_factory = sqlite3.Row
+
+    # Pass 1: select public-repo sessions (direct match + subagents whose parent is public).
+    all_rows = src.execute(
+        """
+        SELECT session_key, runtime, session_id, parent_id, is_subagent, title,
+               project, cwd, model, started_at, ended_at, turn_count
+        FROM sessions
+        """
+    ).fetchall()
+
+    by_rt_sid: dict[tuple[str, str], sqlite3.Row] = {}
+    for r in all_rows:
+        by_rt_sid[(r["runtime"], r["session_id"])] = r
+
+    selected: dict[str, tuple[str, sqlite3.Row]] = {}
+    for r in all_rows:
+        repo = resolve_public_repo(r["project"], r["cwd"], public_repos)
+        if repo:
+            selected[r["session_key"]] = (repo, r)
+
+    # Inherit public repo for subagents whose parent session is public (unless subagent explicitly private).
+    for r in all_rows:
+        sk = r["session_key"]
+        if sk in selected or not r["is_subagent"] or not r["parent_id"]:
+            continue
+        p = (r["project"] or "").strip()
+        c = (r["cwd"] or "").strip()
+        if p in ("biography", "home", "claude-ai", "claude-memory", "Derek's Psychology"):
+            continue
+        if PRIVATE_PATH_RE.search(c):
+            continue
+        parent = by_rt_sid.get((r["runtime"], r["parent_id"]))
+        if parent and parent["session_key"] in selected:
+            selected[sk] = (selected[parent["session_key"]][0], r)
+
+    # Prepare destination DB atomically in a temp file beside out_db.
+    out_db.parent.mkdir(parents=True, exist_ok=True)
+    tmp_db = out_db.with_suffix(".sqlite3.tmp")
+    if tmp_db.exists():
+        tmp_db.unlink()
+
+    dst = sqlite3.connect(str(tmp_db))
+    dst.executescript(
+        """
+        PRAGMA page_size = 4096;
+        PRAGMA journal_mode = OFF;
+        PRAGMA synchronous = OFF;
+        PRAGMA temp_store = MEMORY;
+
+        CREATE TABLE meta (
+            k TEXT PRIMARY KEY,
+            v TEXT NOT NULL
+        );
+
+        CREATE TABLE sessions (
+            id TEXT PRIMARY KEY,
+            runtime TEXT NOT NULL,
+            repo TEXT NOT NULL,
+            is_subagent INTEGER NOT NULL,
+            parent_id TEXT,
+            title TEXT NOT NULL,
+            model TEXT,
+            started_at TEXT,
+            ended_at TEXT,
+            month TEXT,
+            turn_count INTEGER NOT NULL DEFAULT 0,
+            human_turns INTEGER NOT NULL DEFAULT 0,
+            user_words INTEGER NOT NULL DEFAULT 0,
+            assistant_words INTEGER NOT NULL DEFAULT 0,
+            expletive_count INTEGER NOT NULL DEFAULT 0
+        );
+
+        CREATE TABLE turns (
+            id INTEGER PRIMARY KEY,
+            session_id TEXT NOT NULL,
+            seq INTEGER NOT NULL,
+            role TEXT NOT NULL,
+            origin TEXT NOT NULL,
+            is_human INTEGER NOT NULL,
+            timestamp TEXT,
+            hour_ct INTEGER,
+            month TEXT,
+            repo TEXT NOT NULL,
+            runtime TEXT NOT NULL,
+            is_subagent INTEGER NOT NULL,
+            expletives TEXT NOT NULL,
+            text TEXT NOT NULL
+        );
+
+        CREATE VIRTUAL TABLE turns_fts USING fts5(
+            text,
+            content='turns',
+            content_rowid='id',
+            tokenize='porter unicode61 remove_diacritics 2'
+        );
+
+        CREATE VIRTUAL TABLE sessions_fts USING fts5(
+            title,
+            repo,
+            content='sessions',
+            content_rowid='rowid',
+            tokenize='porter unicode61 remove_diacritics 2'
+        );
+        """
+    )
+
+    # Stats accumulators
+    seen_human_dedup: set[tuple[str, str, str, str, int]] = set()
+    sess_turns: Counter[str] = Counter()
+    sess_human_turns: Counter[str] = Counter()
+    sess_user_words: Counter[str] = Counter()
+    sess_asst_words: Counter[str] = Counter()
+    sess_exp_count: Counter[str] = Counter()
+    sess_first_line: dict[str, str] = {}
+
+    total_dialogue_turns = 0
+    total_human_turns = 0
+    total_human_words = 0
+    total_asst_words = 0
+    hour_turns = [0] * 24
+    hour_exp = [0] * 24
+    exp_family_counts: Counter[str] = Counter()
+    exp_exact_counts: Counter[str] = Counter()
+    exp_repo_counts: Counter[str] = Counter()
+    exp_sessions: set[str] = set()
+    praise_damn = 0
+    polite_total = 0
+    repo_words: Counter[str] = Counter()
+    sample_quotes: dict[str, list[dict]] = defaultdict(list)
+
+    # Stream turns in order and write directly to dst.
+    turn_batch: list[tuple] = []
+    next_turn_id = 0
+
+    def flush_turns() -> None:
+        if not turn_batch:
+            return
+        dst.executemany(
+            """
+            INSERT INTO turns (
+                id, session_id, seq, role, origin, is_human, timestamp,
+                hour_ct, month, repo, runtime, is_subagent, expletives, text
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            turn_batch,
+        )
+        turn_batch.clear()
+
+    cur = src.execute(
+        """
+        SELECT session_key, seq, role, origin, timestamp, text
+        FROM turns
+        WHERE origin != 'tool'
+        ORDER BY session_key, seq
+        """
+    )
+    for row in cur:
+        sk = row["session_key"]
+        item = selected.get(sk)
+        if item is None:
+            continue
+        repo, srow = item
+        runtime = srow["runtime"]
+        is_sub = int(srow["is_subagent"])
+        role = row["role"]
+        origin = row["origin"]
+        ts = row["timestamp"] or srow["started_at"] or ""
+        month = ts[:7] if len(ts) >= 7 else (srow["started_at"] or "")[:7]
+        raw_text = scrub(row["text"])
+        if not raw_text.strip():
+            continue
+
+        next_turn_id += 1
+        total_dialogue_turns += 1
+        sess_turns[sk] += 1
+        if sk not in sess_first_line:
+            first_clean = re.sub(r"^@\[Quote\]\s*", "", re.sub(r"\s+", " ", raw_text).strip())
+            if first_clean:
+                sess_first_line[sk] = first_clean[:96]
+
+        words_len = len(raw_text.split())
+        repo_words[repo] += words_len
+        if role == "assistant":
+            sess_asst_words[sk] += words_len
+            if origin == "assistant":
+                total_asst_words += words_len
+        else:
+            sess_user_words[sk] += words_len
+
+        hour_ct = parse_hour_ct(ts)
+        is_human = 0
+        exp_tags_str = ""
+
+        if role == "user" and origin in ("human", "queue_op", "attachment") and is_sub == 0:
+            dk = (repo, ts[:19], origin, raw_text[:120], len(raw_text))
+            if dk not in seen_human_dedup:
+                seen_human_dedup.add(dk)
+                is_human = 1
+                total_human_turns += 1
+                sess_human_turns[sk] += 1
+
+                prose = re.sub(r"```[\s\S]*?```", " ", raw_text)
+                total_human_words += len(prose.split())
+                if hour_ct is not None:
+                    hour_turns[hour_ct] += 1
+
+                polite_total += len(POLITE_RE.findall(prose))
+
+                hits = find_expletives(raw_text)
+                if hits:
+                    fams_in_turn = sorted({h[0] for h in hits})
+                    exp_tags_str = "," + ",".join(fams_in_turn) + ","
+                    sess_exp_count[sk] += len(hits)
+                    exp_sessions.add(sk)
+                    for fam, exact, st, en in hits:
+                        exp_family_counts[fam] += 1
+                        exp_exact_counts[exact] += 1
+                        exp_repo_counts[repo] += 1
+                        if hour_ct is not None:
+                            hour_exp[hour_ct] += 1
+                        if fam == "damn":
+                            ctx = prose[max(0, st - 20) : en + 30]
+                            if PRAISE_DAMN_RE.search(ctx):
+                                praise_damn += 1
+                    # Keep concise, clean real quotes per family for the Swear Jar card
+                    first_fam, first_exact, st, en = hits[0]
+                    if 16 <= len(prose.strip()) <= 260 and len(sample_quotes[first_fam]) < 5:
+                        q_entry = {
+                            "session_id": sk,
+                            "seq": int(row["seq"]),
+                            "repo": repo,
+                            "runtime": runtime,
+                            "date": ts[:10],
+                            "family": first_fam,
+                            "word": first_exact,
+                            "text": build_snippet(raw_text, st, en, radius=70),
+                        }
+                        sample_quotes[first_fam].append(q_entry)
+                        if len(sample_quotes["all"]) < 8:
+                            sample_quotes["all"].append(q_entry)
+
+        turn_batch.append(
+            (
+                next_turn_id,
+                sk,
+                int(row["seq"]),
+                role,
+                origin,
+                is_human,
+                ts,
+                hour_ct,
+                month,
+                repo,
+                runtime,
+                is_sub,
+                exp_tags_str,
+                raw_text,
+            )
+        )
+        if len(turn_batch) >= 5000:
+            flush_turns()
+
+    flush_turns()
+
+    # Insert sessions (only those that exist in selected; resolve parent_id to full session_key when public).
+    month_stats: dict[str, Counter[str]] = defaultdict(Counter)
+    repo_stats: dict[str, Counter[str]] = defaultdict(Counter)
+    runtime_stats: dict[str, Counter[str]] = defaultdict(Counter)
+    active_days: set[date] = set()
+    main_sessions_count = 0
+    subagent_sessions_count = 0
+
+    sess_rows_out = []
+    for sk, (repo, srow) in selected.items():
+        if sess_turns[sk] == 0:
+            continue
+        rt = srow["runtime"]
+        is_sub = int(srow["is_subagent"])
+        started = srow["started_at"] or ""
+        ended = srow["ended_at"] or started
+        month = started[:7] if len(started) >= 7 else ""
+        parent_key = None
+        if srow["parent_id"]:
+            cand = f"{rt}:{srow['parent_id']}"
+            if cand in selected:
+                parent_key = cand
+
+        raw_title = scrub(srow["title"] or "").strip()
+        if not raw_title or UUID_ONLY_RE.match(raw_title):
+            if sk in sess_first_line:
+                raw_title = sess_first_line[sk]
+            else:
+                parent_title = ""
+                if parent_key and parent_key in selected:
+                    pt = scrub(selected[parent_key][1]["title"] or "").strip()
+                    if pt and not UUID_ONLY_RE.match(pt):
+                        parent_title = pt
+                if parent_title and is_sub:
+                    raw_title = f"{parent_title} (subagent)"
+                else:
+                    raw_title = f"{repo} ({started[:10] or rt})"
+
+        sess_rows_out.append(
+            (
+                sk,
+                rt,
+                repo,
+                is_sub,
+                parent_key,
+                raw_title[:240],
+                srow["model"] or "",
+                started,
+                ended,
+                month,
+                sess_turns[sk],
+                sess_human_turns[sk],
+                sess_user_words[sk],
+                sess_asst_words[sk],
+                sess_exp_count[sk],
+            )
+        )
+        if is_sub == 0:
+            main_sessions_count += 1
+        else:
+            subagent_sessions_count += 1
+
+        if month:
+            month_stats[month]["total"] += 1
+            month_stats[month]["main" if is_sub == 0 else "subagents"] += 1
+            if rt in ("claude", "codex", "antigravity"):
+                month_stats[month][rt] += 1
+            else:
+                month_stats[month]["other"] += 1
+
+        repo_stats[repo]["sessions"] += 1
+        repo_stats[repo]["main" if is_sub == 0 else "subagents"] += 1
+        runtime_stats[rt]["sessions"] += 1
+        if is_sub == 0:
+            runtime_stats[rt]["main"] += 1
+
+        if len(started) >= 10:
+            try:
+                active_days.add(date.fromisoformat(started[:10]))
+            except ValueError:
+                pass
+
+    dst.executemany(
+        """
+        INSERT INTO sessions (
+            id, runtime, repo, is_subagent, parent_id, title, model,
+            started_at, ended_at, month, turn_count, human_turns,
+            user_words, assistant_words, expletive_count
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        sess_rows_out,
+    )
+
+    # Populate FTS5 indexes & secondary indexes.
+    dst.executescript(
+        """
+        INSERT INTO turns_fts(turns_fts) VALUES('rebuild');
+        INSERT INTO sessions_fts(sessions_fts) VALUES('rebuild');
+
+        CREATE INDEX idx_sessions_started ON sessions(started_at DESC);
+        CREATE INDEX idx_sessions_repo_started ON sessions(repo, started_at DESC);
+        CREATE INDEX idx_sessions_month ON sessions(month);
+        CREATE INDEX idx_sessions_runtime ON sessions(runtime);
+        CREATE INDEX idx_sessions_parent ON sessions(parent_id);
+        CREATE INDEX idx_sessions_expletives ON sessions(expletive_count DESC);
+
+        CREATE INDEX idx_turns_session_seq ON turns(session_id, seq);
+        CREATE INDEX idx_turns_human_ts ON turns(is_human, timestamp DESC);
+        CREATE INDEX idx_turns_repo_ts ON turns(repo, timestamp DESC);
+        CREATE INDEX idx_turns_hour ON turns(hour_ct);
+        CREATE INDEX idx_turns_month ON turns(month);
+        """
+    )
+
+    # Verify zero forbidden secrets or private paths slipped into the DB.
+    for row in dst.execute("SELECT id, text FROM turns"):
+        txt = row[1]
+        for label, pat in VERIFY_FORBIDDEN:
+            if pat.search(txt):
+                dst.close()
+                tmp_db.unlink(missing_ok=True)
+                raise RuntimeError(f"Privacy/secret check failed ({label}) on turn {row[0]}")
+
+    # Compute streak & date range.
+    sorted_days = sorted(active_days)
+    best_streak = cur_streak = 1 if sorted_days else 0
+    best_end = sorted_days[0] if sorted_days else None
+    for i in range(1, len(sorted_days)):
+        if sorted_days[i] == sorted_days[i - 1] + timedelta(days=1):
+            cur_streak += 1
+            if cur_streak > best_streak:
+                best_streak = cur_streak
+                best_end = sorted_days[i]
+        else:
+            cur_streak = 1
+
+    # Continuous month range from first month to last month
+    all_months: list[str] = []
+    if month_stats:
+        first_m = min(month_stats)
+        last_m = max(month_stats)
+        y, mo = int(first_m[:4]), int(first_m[5:7])
+        ly, lmo = int(last_m[:4]), int(last_m[5:7])
+        while (y, mo) <= (ly, lmo):
+            all_months.append(f"{y:04d}-{mo:02d}")
+            mo += 1
+            if mo > 12:
+                mo = 1
+                y += 1
+
+    by_month = []
+    for m in all_months:
+        st = month_stats[m]
+        mo_idx = int(m[5:7]) - 1
+        by_month.append(
+            {
+                "month": m,
+                "label": MONTH_NAMES[mo_idx],
+                "total": st["total"],
+                "main": st["main"],
+                "subagents": st["subagents"],
+                "claude": st["claude"],
+                "codex": st["codex"],
+                "antigravity": st["antigravity"],
+                "other": st["other"],
+            }
+        )
+
+    by_repo = [
+        {
+            "repo": repo,
+            "sessions": st["sessions"],
+            "main": st["main"],
+            "subagents": st["subagents"],
+            "words": repo_words[repo],
+            "expletives": exp_repo_counts[repo],
+        }
+        for repo, st in sorted(repo_stats.items(), key=lambda kv: kv[1]["sessions"], reverse=True)
+    ]
+
+    rt_labels = {
+        "claude": "Claude",
+        "codex": "Codex",
+        "antigravity": "Antigravity",
+        "markdown": "Markdown",
+        "opencode": "OpenCode",
+    }
+    by_runtime = [
+        {
+            "runtime": rt,
+            "label": rt_labels.get(rt, rt),
+            "sessions": st["sessions"],
+            "main": st["main"],
+        }
+        for rt, st in sorted(runtime_stats.items(), key=lambda kv: kv[1]["sessions"], reverse=True)
+    ]
+
+    total_exp = sum(exp_family_counts.values())
+    # Peak swear rate hour (among hours with >= 100 human turns so tiny hours don't skew)
+    peak_exp_hour = 1
+    peak_exp_rate = 0.0
+    for h in range(24):
+        if hour_turns[h] >= 100:
+            rate = (hour_exp[h] / hour_turns[h]) * 100.0
+            if rate > peak_exp_rate:
+                peak_exp_rate = rate
+                peak_exp_hour = h
+
+    peak_turn_hour = max(range(24), key=lambda h: hour_turns[h])
+    night_turns = sum(hour_turns[h] for h in (21, 22, 23, 0, 1, 2))
+    night_pct = round(night_turns / max(1, sum(hour_turns)) * 100.0, 1)
+
+    families_out = []
+    for key, label, color in FAMILY_ORDER:
+        cnt = exp_family_counts[key]
+        # Build concise detail breakdown of exact words in this family
+        words_in_fam = [(w, c) for w, c in exp_exact_counts.most_common() if family_of(w) == key]
+        detail = " · ".join(f"{c} {w}" for w, c in words_in_fam[:3])
+        families_out.append({"key": key, "label": label, "color": color, "count": cnt, "detail": detail})
+
+    built_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stats = {
+        "schema_version": SCHEMA_VERSION,
+        "built_at": built_at,
+        "totals": {
+            "sessions": len(sess_rows_out),
+            "main_sessions": main_sessions_count,
+            "subagents": subagent_sessions_count,
+            "repos": len(by_repo),
+            "turns": total_dialogue_turns,
+            "human_turns": total_human_turns,
+            "human_words": total_human_words,
+            "assistant_words": total_asst_words,
+            "ratio": round(total_asst_words / max(1, total_human_words), 1),
+            "active_days": len(sorted_days),
+            "streak_days": best_streak,
+            "streak_start": (best_end - timedelta(days=best_streak - 1)).isoformat() if best_end else None,
+            "streak_end": best_end.isoformat() if best_end else None,
+            "first_date": sorted_days[0].isoformat() if sorted_days else None,
+            "last_date": sorted_days[-1].isoformat() if sorted_days else None,
+        },
+        "expletives": {
+            "total": total_exp,
+            "sessions": len(exp_sessions),
+            "per_1k_words": round(total_exp / max(1, total_human_words) * 1000.0, 2),
+            "polite_total": polite_total,
+            "polite_ratio": round(polite_total / max(1, total_exp), 1),
+            "praise_damn": praise_damn,
+            "peak_hour_ct": peak_exp_hour,
+            "peak_hour_rate": round(peak_exp_rate, 1),
+            "families": families_out,
+            "sample_quotes": dict(sample_quotes),
+        },
+        "by_hour": [
+            {"hour": h, "turns": hour_turns[h], "expletives": hour_exp[h]}
+            for h in range(24)
+        ],
+        "peak_turn_hour": peak_turn_hour,
+        "night_pct": night_pct,
+        "by_month": by_month,
+        "by_repo": by_repo,
+        "by_runtime": by_runtime,
+    }
+
+    stats_json = json.dumps(stats, separators=(",", ":"), ensure_ascii=False)
+    dst.executemany(
+        "INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)",
+        [
+            ("schema_version", SCHEMA_VERSION),
+            ("built_at", built_at),
+            ("stats_json", stats_json),
+        ],
+    )
+    dst.commit()
+    dst.execute("VACUUM")
+    dst.close()
+    src.close()
+
+    tmp_db.replace(out_db)
+    if stats_out is not None:
+        stats_out.parent.mkdir(parents=True, exist_ok=True)
+        stats_out.write_text(json.dumps(stats, indent=2, ensure_ascii=False) + "\n")
+
+    return stats
+
+
+def compress_zstd(db_path: Path, zst_path: Path, level: int = 10) -> tuple[str, int, int]:
+    zstd_bin = shutil.which("zstd")
+    if not zstd_bin:
+        raise RuntimeError("zstd binary not found on PATH (brew install zstd)")
+    tmp_zst = zst_path.with_suffix(".zst.tmp")
+    tmp_zst.unlink(missing_ok=True)
+    subprocess.run(
+        [zstd_bin, f"-{level}", "-q", "-f", str(db_path), "-o", str(tmp_zst)],
+        check=True,
+    )
+    # SHA-256 of the compressed payload (what door verifies on download)
+    h = hashlib.sha256()
+    with tmp_zst.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    tmp_zst.replace(zst_path)
+    return h.hexdigest(), db_path.stat().st_size, zst_path.stat().st_size
+
+
+# --- Pure-stdlib Cloudflare R2 S3 SigV4 uploader (mirrors door-store credentials) ---
+
+def _cf_token_id(account_id: str, token: str) -> str:
+    for url in (
+        f"{CLOUDFLARE_API}/accounts/{account_id}/tokens/verify",
+        f"{CLOUDFLARE_API}/user/tokens/verify",
+    ):
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if data.get("success") and data.get("result", {}).get("id"):
+                    return str(data["result"]["id"])
+        except urllib.error.HTTPError:
+            continue
+    raise RuntimeError("Cloudflare rejected DOOR_R2_TOKEN when resolving token id")
+
+
+def _sign_v4(key: bytes, msg: str) -> bytes:
+    return hmac.new(key, msg.encode("utf-8"), hashlib.sha256).digest()
+
+
+def _r2_request(
+    method: str,
+    account_id: str,
+    bucket: str,
+    object_key: str,
+    access_key: str,
+    secret_key: str,
+    body: bytes = b"",
+    content_type: str | None = None,
+) -> tuple[int, bytes]:
+    host = f"{account_id}.r2.cloudflarestorage.com"
+    canonical_uri = "/" + urllib.parse.quote(f"{bucket}/{object_key}", safe="/-_.~")
+    now = datetime.now(timezone.utc)
+    amz_date = now.strftime("%Y%m%dT%H%M%SZ")
+    date_stamp = now.strftime("%Y%m%d")
+    payload_hash = hashlib.sha256(body).hexdigest()
+
+    headers = {
+        "host": host,
+        "x-amz-content-sha256": payload_hash,
+        "x-amz-date": amz_date,
+    }
+    if content_type:
+        headers["content-type"] = content_type
+
+    signed_names = sorted(headers.keys())
+    canonical_headers = "".join(f"{k}:{headers[k]}\n" for k in signed_names)
+    signed_headers = ";".join(signed_names)
+    canonical_request = "\n".join([method, canonical_uri, "", canonical_headers, signed_headers, payload_hash])
+
+    scope = f"{date_stamp}/auto/s3/aws4_request"
+    string_to_sign = "\n".join(
+        [
+            "AWS4-HMAC-SHA256",
+            amz_date,
+            scope,
+            hashlib.sha256(canonical_request.encode("utf-8")).hexdigest(),
+        ]
+    )
+    k_date = _sign_v4(("AWS4" + secret_key).encode("utf-8"), date_stamp)
+    k_region = _sign_v4(k_date, "auto")
+    k_service = _sign_v4(k_region, "s3")
+    k_signing = _sign_v4(k_service, "aws4_request")
+    signature = hmac.new(k_signing, string_to_sign.encode("utf-8"), hashlib.sha256).hexdigest()
+
+    auth = f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={signed_headers}, Signature={signature}"
+    req_headers = {
+        "Authorization": auth,
+        "x-amz-date": amz_date,
+        "x-amz-content-sha256": payload_hash,
+    }
+    if content_type:
+        req_headers["Content-Type"] = content_type
+
+    url = f"https://{host}{canonical_uri}"
+    req = urllib.request.Request(url, data=body if method == "PUT" else None, headers=req_headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_if_changed: bool = False) -> bool:
+    token = os.environ.get("DOOR_R2_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("DOOR_R2_TOKEN is not set (run via `lockbox run -e door-r2 -- ...`)")
+    access_key = _cf_token_id(R2_ACCOUNT_ID, token)
+    secret_key = hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+    manifest_key = f"{prefix}/manifest.json"
+    db_key = f"{prefix}/latest.db.zst"
+
+    if only_if_changed:
+        code, raw = _r2_request("GET", R2_ACCOUNT_ID, R2_BUCKET, manifest_key, access_key, secret_key)
+        if code == 200:
+            try:
+                remote = json.loads(raw.decode("utf-8"))
+                if (
+                    remote.get("sessions") == manifest.get("sessions")
+                    and remote.get("turns") == manifest.get("turns")
+                    and remote.get("schema_version") == manifest.get("schema_version")
+                ):
+                    print("Remote R2 manifest already has identical session/turn counts; skipping upload.")
+                    return False
+            except Exception:
+                pass
+
+    db_bytes = zst_path.read_bytes()
+    code, err = _r2_request(
+        "PUT",
+        R2_ACCOUNT_ID,
+        R2_BUCKET,
+        db_key,
+        access_key,
+        secret_key,
+        body=db_bytes,
+        content_type="application/zstd",
+    )
+    if code not in (200, 201):
+        raise RuntimeError(f"R2 PUT {db_key} failed: HTTP {code} {err[:200]!r}")
+
+    manifest_bytes = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+    code, err = _r2_request(
+        "PUT",
+        R2_ACCOUNT_ID,
+        R2_BUCKET,
+        manifest_key,
+        access_key,
+        secret_key,
+        body=manifest_bytes,
+        content_type="application/json",
+    )
+    if code not in (200, 201):
+        raise RuntimeError(f"R2 PUT {manifest_key} failed: HTTP {code} {err[:200]!r}")
+
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--index-db", type=Path, default=DEFAULT_INDEX_DB)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--stats-out", type=Path, default=DEFAULT_STATS_PATH)
+    parser.add_argument("--no-stats-out", action="store_true", help="Do not touch site/transcripts/stats.json")
+    parser.add_argument("--no-gh", action="store_true", help="Skip `gh repo list` discovery")
+    parser.add_argument("--refresh-index", action="store_true", help="Run `transcript-index update` first")
+    parser.add_argument("--upload", action="store_true", help="Upload compressed DB and manifest to Cloudflare R2")
+    parser.add_argument("--only-if-changed", action="store_true", help="Skip R2 upload when counts match remote manifest")
+    parser.add_argument("--zstd-level", type=int, default=10)
+    args = parser.parse_args()
+
+    ensure_local_index_fresh(args.refresh_index)
+
+    db_path = args.out_dir / "transcripts.sqlite3"
+    zst_path = args.out_dir / "latest.db.zst"
+    manifest_path = args.out_dir / "manifest.json"
+
+    stats = build_archive(
+        index_db=args.index_db,
+        out_db=db_path,
+        stats_out=None if args.no_stats_out else args.stats_out,
+        use_gh=not args.no_gh,
+    )
+    sha256_zst, raw_bytes, zst_bytes = compress_zstd(db_path, zst_path, level=args.zstd_level)
+    manifest = {
+        "schema_version": SCHEMA_VERSION,
+        "built_at": stats["built_at"],
+        "sha256": sha256_zst,
+        "db_bytes": raw_bytes,
+        "compressed_bytes": zst_bytes,
+        "sessions": stats["totals"]["sessions"],
+        "turns": stats["totals"]["turns"],
+        "object": f"{R2_PREFIX}/latest.db.zst",
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+    print(
+        f"Built {db_path} ({raw_bytes/1048576:.1f} MiB -> {zst_bytes/1048576:.1f} MiB zst, sha={sha256_zst[:12]}) | "
+        f"{stats['totals']['sessions']:,} sessions ({stats['totals']['main_sessions']:,} main, "
+        f"{stats['totals']['subagents']:,} subagents), {stats['totals']['turns']:,} turns, "
+        f"{stats['expletives']['total']} expletives"
+    )
+
+    if args.upload:
+        uploaded = upload_to_r2(zst_path, manifest, only_if_changed=args.only_if_changed)
+        if uploaded:
+            print(f"Uploaded to R2 bucket {R2_BUCKET}/{R2_PREFIX}/ (sha={sha256_zst[:12]})")
+
+
+if __name__ == "__main__":
+    main()

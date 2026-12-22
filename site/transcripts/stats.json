@@ -1,0 +1,760 @@
+{
+  "schema_version": "1",
+  "built_at": "2026-12-22T09:17:42Z",
+  "totals": {
+    "sessions": 5191,
+    "main_sessions": 1763,
+    "subagents": 3428,
+    "repos": 10,
+    "turns": 141304,
+    "human_turns": 11105,
+    "human_words": 891710,
+    "assistant_words": 9335297,
+    "ratio": 10.5,
+    "active_days": 174,
+    "streak_days": 164,
+    "streak_start": "2026-07-12",
+    "streak_end": "2026-12-22",
+    "first_date": "2026-04-29",
+    "last_date": "2026-12-22"
+  },
+  "expletives": {
+    "total": 226,
+    "sessions": 149,
+    "per_1k_words": 0.25,
+    "polite_total": 3919,
+    "polite_ratio": 17.3,
+    "praise_damn": 11,
+    "peak_hour_ct": 16,
+    "peak_hour_rate": 4.6,
+    "families": [
+      {
+        "key": "damn",
+        "label": "damn*",
+        "color": "#e08b28",
+        "count": 82,
+        "detail": "80 damn · 2 damnit"
+      },
+      {
+        "key": "hell",
+        "label": "hell",
+        "color": "#1d63b8",
+        "count": 57,
+        "detail": "57 hell"
+      },
+      {
+        "key": "shit",
+        "label": "shit*",
+        "color": "#b84625",
+        "count": 47,
+        "detail": "29 shit · 18 bullshit"
+      },
+      {
+        "key": "fuck",
+        "label": "fuck*",
+        "color": "#e03c28",
+        "count": 26,
+        "detail": "13 fucking · 12 fuck · 1 clusterfuck"
+      },
+      {
+        "key": "crap",
+        "label": "crap*",
+        "color": "#6b7d65",
+        "count": 7,
+        "detail": "7 crap"
+      },
+      {
+        "key": "other",
+        "label": "other",
+        "color": "#8a8275",
+        "count": 7,
+        "detail": "3 piss · 2 wtf · 1 bastard"
+      }
+    ],
+    "sample_quotes": {
+      "damn": [
+        {
+          "session_id": "antigravity:475e9441-e542-4b1b-947b-b53e521a31b8",
+          "seq": 91,
+          "repo": "familycardhouse",
+          "runtime": "antigravity",
+          "date": "2026-12-20",
+          "family": "damn",
+          "word": "damn",
+          "text": "Damn - I was hoping you'd be more conflicted on it as I am, because honest…"
+        },
+        {
+          "session_id": "claude:0d2ce915-f79b-428c-a233-1ad492e211df",
+          "seq": 1,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-31",
+          "family": "damn",
+          "word": "damn",
+          "text": "…nd give me your bigger plan to get us to a truly beautiful place, and damn the expense of getting there."
+        },
+        {
+          "session_id": "claude:42607525-fe31-4991-a444-6ea1caab9551",
+          "seq": 73,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-12",
+          "family": "damn",
+          "word": "damn",
+          "text": "Do we ... do we have to do that? I'd like to leave the damn thing plugged in and not have to worry about it."
+        },
+        {
+          "session_id": "claude:58cb02f6-c0ca-46fa-92de-29fc9e949bd9",
+          "seq": 398,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-31",
+          "family": "damn",
+          "word": "damn",
+          "text": "NO! not an S bend, just a bend, rotate the Tee, damn son"
+        },
+        {
+          "session_id": "claude:ba690a31-a73a-4b48-88a2-66382b7d84ff",
+          "seq": 27,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-07-27",
+          "family": "damn",
+          "word": "damn",
+          "text": "I don't know how to be more clear here - yes I want the whole damn thing horizontal, lol."
+        }
+      ],
+      "all": [
+        {
+          "session_id": "antigravity:475e9441-e542-4b1b-947b-b53e521a31b8",
+          "seq": 91,
+          "repo": "familycardhouse",
+          "runtime": "antigravity",
+          "date": "2026-12-20",
+          "family": "damn",
+          "word": "damn",
+          "text": "Damn - I was hoping you'd be more conflicted on it as I am, because honest…"
+        },
+        {
+          "session_id": "antigravity:5b92da5b-5683-498b-af44-53e24ae6f78a",
+          "seq": 112,
+          "repo": "harness",
+          "runtime": "antigravity",
+          "date": "2026-12-06",
+          "family": "hell",
+          "word": "hell",
+          "text": "…nts don't spend money to begin with, so why call it out? And what the hell do you irreplaceable? What on earth is irreplaceable about any of tho…"
+        },
+        {
+          "session_id": "claude:0d2ce915-f79b-428c-a233-1ad492e211df",
+          "seq": 1,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-31",
+          "family": "damn",
+          "word": "damn",
+          "text": "…nd give me your bigger plan to get us to a truly beautiful place, and damn the expense of getting there."
+        },
+        {
+          "session_id": "claude:187792c6-84e5-4d12-8640-9eafa2aaf71f",
+          "seq": 76,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-23",
+          "family": "fuck",
+          "word": "fucking",
+          "text": "…dentical in all ways on all 3? Nobody measured the other two? Are you fucking kidding me?"
+        },
+        {
+          "session_id": "claude:18b673a9-5fbb-4946-b17d-a50f1582ccbc",
+          "seq": 84,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-04",
+          "family": "hell",
+          "word": "hell",
+          "text": "…ipping that relationship is totally beyond your imagination? What the hell? > Y-G's X is derived off the nozzle tray's box."
+        },
+        {
+          "session_id": "claude:1bba25e2-fd7c-4ade-ba01-9caaf167d44b",
+          "seq": 320,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-06",
+          "family": "shit",
+          "word": "bullshit",
+          "text": "…ves looking at this and making sure it is not unprintable nonsensical bullshit. Just, keep it simple."
+        },
+        {
+          "session_id": "claude:22853d09-9737-481f-9e3f-a8c4f51799eb",
+          "seq": 443,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-18",
+          "family": "shit",
+          "word": "bullshit",
+          "text": "…es of you, so all of you own everything. I don't like this \"not mine\" bullshit."
+        },
+        {
+          "session_id": "claude:27e5429a-00a3-43e2-b718-8b7d6f020a92",
+          "seq": 251,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-10",
+          "family": "shit",
+          "word": "shit",
+          "text": "It seems like I have to be the arbiter of shit here ... but it really is only the shit I am worried about, and so I'…"
+        }
+      ],
+      "hell": [
+        {
+          "session_id": "antigravity:5b92da5b-5683-498b-af44-53e24ae6f78a",
+          "seq": 112,
+          "repo": "harness",
+          "runtime": "antigravity",
+          "date": "2026-12-06",
+          "family": "hell",
+          "word": "hell",
+          "text": "…nts don't spend money to begin with, so why call it out? And what the hell do you irreplaceable? What on earth is irreplaceable about any of tho…"
+        },
+        {
+          "session_id": "claude:18b673a9-5fbb-4946-b17d-a50f1582ccbc",
+          "seq": 84,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-04",
+          "family": "hell",
+          "word": "hell",
+          "text": "…ipping that relationship is totally beyond your imagination? What the hell? > Y-G's X is derived off the nozzle tray's box."
+        },
+        {
+          "session_id": "claude:3bdf6867-7e14-4c06-8f6f-6008168bd5a5",
+          "seq": 150,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-28",
+          "family": "hell",
+          "word": "hell",
+          "text": "What the hell is a CI grant?"
+        },
+        {
+          "session_id": "claude:3c1b4b6b-0dc3-4d92-ba05-b37de0e33971",
+          "seq": 322,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-11-05",
+          "family": "hell",
+          "word": "hell",
+          "text": "The hell do you need 86 GB for?"
+        },
+        {
+          "session_id": "claude:43b8282b-8989-4c72-a212-eefc73e82ab6",
+          "seq": 691,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-11-13",
+          "family": "hell",
+          "word": "hell",
+          "text": "…. See our most recent print next to this one from weeks ago. What the hell happened?"
+        }
+      ],
+      "fuck": [
+        {
+          "session_id": "claude:187792c6-84e5-4d12-8640-9eafa2aaf71f",
+          "seq": 76,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-23",
+          "family": "fuck",
+          "word": "fucking",
+          "text": "…dentical in all ways on all 3? Nobody measured the other two? Are you fucking kidding me?"
+        },
+        {
+          "session_id": "claude:3c1b4b6b-0dc3-4d92-ba05-b37de0e33971",
+          "seq": 2875,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-11-06",
+          "family": "fuck",
+          "word": "fucking",
+          "text": "…it and run loop is shorter\" in Python? Because that's kinda the whole fucking point isn't it?"
+        },
+        {
+          "session_id": "claude:73abc6f9-0f5f-485a-b064-ed08e0b3ff09",
+          "seq": 91,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-12",
+          "family": "fuck",
+          "word": "fuck",
+          "text": "…cradle and then published nothing, not even the cap. What the actual fuck?! I thought we had settled this point eons ago. I WANT TO SEE THINGS…"
+        },
+        {
+          "session_id": "claude:85db034e-7092-4c90-bc5a-152e812cd7a9",
+          "seq": 565,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-09",
+          "family": "fuck",
+          "word": "fucking",
+          "text": "> I shipped a corrupted sheet, and nothing stopped me I don't fucking care. Nothing should stop you. I want things published fast! Reconcil…"
+        },
+        {
+          "session_id": "claude:a8674f41-c7d3-40f1-98bf-13f52aeb7eaa",
+          "seq": 608,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-14",
+          "family": "fuck",
+          "word": "fuck",
+          "text": "lol - what the actual fuck - you're telling me this whole time you've been adding lead to both e…"
+        }
+      ],
+      "shit": [
+        {
+          "session_id": "claude:1bba25e2-fd7c-4ade-ba01-9caaf167d44b",
+          "seq": 320,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-06",
+          "family": "shit",
+          "word": "bullshit",
+          "text": "…ves looking at this and making sure it is not unprintable nonsensical bullshit. Just, keep it simple."
+        },
+        {
+          "session_id": "claude:22853d09-9737-481f-9e3f-a8c4f51799eb",
+          "seq": 443,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-18",
+          "family": "shit",
+          "word": "bullshit",
+          "text": "…es of you, so all of you own everything. I don't like this \"not mine\" bullshit."
+        },
+        {
+          "session_id": "claude:27e5429a-00a3-43e2-b718-8b7d6f020a92",
+          "seq": 251,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-10",
+          "family": "shit",
+          "word": "shit",
+          "text": "It seems like I have to be the arbiter of shit here ... but it really is only the shit I am worried about, and so I'…"
+        },
+        {
+          "session_id": "claude:3c1b4b6b-0dc3-4d92-ba05-b37de0e33971",
+          "seq": 3054,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-11-06",
+          "family": "shit",
+          "word": "bullshit",
+          "text": "…right. I suspect we are wasting a lot of time on complete and utter bullshit like this, that should not even be computed in the first place in any…"
+        },
+        {
+          "session_id": "claude:71c4f63b-a04c-42c9-b218-3382343ea46c",
+          "seq": 76,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-09-21",
+          "family": "shit",
+          "word": "shit",
+          "text": "Holy shit ... why is the scan so far off on such a basic measurement?"
+        }
+      ],
+      "other": [
+        {
+          "session_id": "claude:6a6fbf03-0178-455a-9cba-29fab981fc03",
+          "seq": 218,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-10-29",
+          "family": "other",
+          "word": "wtf",
+          "text": "Dude. Wtf. Lead times and high volume. That's it. It's not complicated. I ***KN…"
+        },
+        {
+          "session_id": "codex:01a17653-e00f-7c40-b0f8-bb2c8b25f571",
+          "seq": 134,
+          "repo": "homesodamachine",
+          "runtime": "codex",
+          "date": "2026-10-27",
+          "family": "other",
+          "word": "wtf",
+          "text": "lol wtf ... you didn't ... you didn't *do* anything at all, lol"
+        }
+      ],
+      "crap": [
+        {
+          "session_id": "claude:d3162537-6566-4497-996d-2276ca34b9e7",
+          "seq": 14,
+          "repo": "homesodamachine",
+          "runtime": "claude",
+          "date": "2026-08-16",
+          "family": "crap",
+          "word": "crap",
+          "text": "…inish here. If you can make things simpler from this, and remove more crap from our code, then please do so."
+        },
+        {
+          "session_id": "codex:01a02aa5-3b1e-7870-90c5-83cf1afab70b",
+          "seq": 6,
+          "repo": "homesodamachine",
+          "runtime": "codex",
+          "date": "2026-08-22",
+          "family": "crap",
+          "word": "crap",
+          "text": "OH wait, holy crap, Keurig is the same company? They make devices ... kitchen devices ..…"
+        },
+        {
+          "session_id": "codex:01a06b23-6d6d-7aa1-b78d-ca3930895714",
+          "seq": 6,
+          "repo": "homesodamachine",
+          "runtime": "codex",
+          "date": "2026-09-04",
+          "family": "crap",
+          "word": "crap",
+          "text": "…e tube with a handle, that's all - we don't need that fancy two level crap you see in the other tools, it really doesn't help."
+        }
+      ]
+    }
+  },
+  "by_hour": [
+    {
+      "hour": 0,
+      "turns": 993,
+      "expletives": 13
+    },
+    {
+      "hour": 1,
+      "turns": 862,
+      "expletives": 31
+    },
+    {
+      "hour": 2,
+      "turns": 592,
+      "expletives": 16
+    },
+    {
+      "hour": 3,
+      "turns": 222,
+      "expletives": 0
+    },
+    {
+      "hour": 4,
+      "turns": 42,
+      "expletives": 1
+    },
+    {
+      "hour": 5,
+      "turns": 88,
+      "expletives": 0
+    },
+    {
+      "hour": 6,
+      "turns": 267,
+      "expletives": 3
+    },
+    {
+      "hour": 7,
+      "turns": 35,
+      "expletives": 0
+    },
+    {
+      "hour": 8,
+      "turns": 81,
+      "expletives": 1
+    },
+    {
+      "hour": 9,
+      "turns": 192,
+      "expletives": 5
+    },
+    {
+      "hour": 10,
+      "turns": 272,
+      "expletives": 0
+    },
+    {
+      "hour": 11,
+      "turns": 385,
+      "expletives": 4
+    },
+    {
+      "hour": 12,
+      "turns": 325,
+      "expletives": 6
+    },
+    {
+      "hour": 13,
+      "turns": 268,
+      "expletives": 5
+    },
+    {
+      "hour": 14,
+      "turns": 307,
+      "expletives": 6
+    },
+    {
+      "hour": 15,
+      "turns": 319,
+      "expletives": 10
+    },
+    {
+      "hour": 16,
+      "turns": 389,
+      "expletives": 18
+    },
+    {
+      "hour": 17,
+      "turns": 419,
+      "expletives": 8
+    },
+    {
+      "hour": 18,
+      "turns": 519,
+      "expletives": 10
+    },
+    {
+      "hour": 19,
+      "turns": 551,
+      "expletives": 11
+    },
+    {
+      "hour": 20,
+      "turns": 701,
+      "expletives": 25
+    },
+    {
+      "hour": 21,
+      "turns": 827,
+      "expletives": 13
+    },
+    {
+      "hour": 22,
+      "turns": 1034,
+      "expletives": 13
+    },
+    {
+      "hour": 23,
+      "turns": 1415,
+      "expletives": 27
+    }
+  ],
+  "peak_turn_hour": 23,
+  "night_pct": 51.5,
+  "by_month": [
+    {
+      "month": "2026-04",
+      "label": "Apr",
+      "total": 3,
+      "main": 3,
+      "subagents": 0,
+      "claude": 0,
+      "codex": 3,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-05",
+      "label": "May",
+      "total": 88,
+      "main": 81,
+      "subagents": 7,
+      "claude": 12,
+      "codex": 13,
+      "antigravity": 0,
+      "other": 63
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun",
+      "total": 0,
+      "main": 0,
+      "subagents": 0,
+      "claude": 0,
+      "codex": 0,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul",
+      "total": 274,
+      "main": 190,
+      "subagents": 84,
+      "claude": 274,
+      "codex": 0,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug",
+      "total": 955,
+      "main": 554,
+      "subagents": 401,
+      "claude": 803,
+      "codex": 152,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep",
+      "total": 668,
+      "main": 259,
+      "subagents": 409,
+      "claude": 449,
+      "codex": 219,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct",
+      "total": 778,
+      "main": 279,
+      "subagents": 499,
+      "claude": 529,
+      "codex": 249,
+      "antigravity": 0,
+      "other": 0
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov",
+      "total": 875,
+      "main": 246,
+      "subagents": 629,
+      "claude": 369,
+      "codex": 417,
+      "antigravity": 79,
+      "other": 10
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec",
+      "total": 1550,
+      "main": 151,
+      "subagents": 1399,
+      "claude": 157,
+      "codex": 441,
+      "antigravity": 952,
+      "other": 0
+    }
+  ],
+  "by_repo": [
+    {
+      "repo": "homesodamachine",
+      "sessions": 3746,
+      "main": 1635,
+      "subagents": 2111,
+      "words": 13096122,
+      "expletives": 204
+    },
+    {
+      "repo": "bomcad",
+      "sessions": 870,
+      "main": 66,
+      "subagents": 804,
+      "words": 743149,
+      "expletives": 9
+    },
+    {
+      "repo": "familycardhouse",
+      "sessions": 267,
+      "main": 40,
+      "subagents": 227,
+      "words": 205691,
+      "expletives": 10
+    },
+    {
+      "repo": "howmuchshouldichargefor.com",
+      "sessions": 116,
+      "main": 3,
+      "subagents": 113,
+      "words": 30728,
+      "expletives": 0
+    },
+    {
+      "repo": "derekbreden.com",
+      "sessions": 70,
+      "main": 4,
+      "subagents": 66,
+      "words": 87092,
+      "expletives": 0
+    },
+    {
+      "repo": "shortbigwords",
+      "sessions": 60,
+      "main": 5,
+      "subagents": 55,
+      "words": 22036,
+      "expletives": 0
+    },
+    {
+      "repo": "harness",
+      "sessions": 49,
+      "main": 8,
+      "subagents": 41,
+      "words": 48514,
+      "expletives": 2
+    },
+    {
+      "repo": "calipers",
+      "sessions": 7,
+      "main": 0,
+      "subagents": 7,
+      "words": 6475,
+      "expletives": 0
+    },
+    {
+      "repo": "nobody-home",
+      "sessions": 5,
+      "main": 1,
+      "subagents": 4,
+      "words": 2759,
+      "expletives": 1
+    },
+    {
+      "repo": "truce-web",
+      "sessions": 1,
+      "main": 1,
+      "subagents": 0,
+      "words": 598,
+      "expletives": 0
+    }
+  ],
+  "by_runtime": [
+    {
+      "runtime": "claude",
+      "label": "Claude",
+      "sessions": 2593,
+      "main": 1164
+    },
+    {
+      "runtime": "codex",
+      "label": "Codex",
+      "sessions": 1494,
+      "main": 420
+    },
+    {
+      "runtime": "antigravity",
+      "label": "Antigravity",
+      "sessions": 1031,
+      "main": 106
+    },
+    {
+      "runtime": "markdown",
+      "label": "Markdown",
+      "sessions": 63,
+      "main": 63
+    },
+    {
+      "runtime": "opencode",
+      "label": "OpenCode",
+      "sessions": 10,
+      "main": 10
+    }
+  ]
+}

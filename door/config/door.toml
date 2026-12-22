@@ -27,6 +27,7 @@ healthy_minutes = 10
 name = "derekbreden"
 hosts = ["derekbreden.com"]
 source = { repo = "derekbreden/derekbreden.com", dir = "site" }
+transcripts = { prefix = "transcripts" }
 
 [[site]]
 name = "derekbreden"

@@ -225,6 +225,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
 
     let mut sites: HashMap<String, Arc<SiteEntry>> = HashMap::new();
     let mut cert_groups: Vec<Vec<String>> = Vec::new();
+    let mut transcript_services: Vec<Arc<door_transcripts::Transcripts>> = Vec::new();
 
     for site in &config.sites {
         let hand = site.source.is_some() && site.hand.unwrap_or(true);
@@ -262,10 +263,27 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         } else {
             bail!("site {} has neither a source nor a redirect", site.name);
         };
+        let transcripts = if let Some(tcfg) = &site.transcripts {
+            let svc = door_transcripts::Transcripts::start(
+                store.clone(),
+                door_transcripts::TranscriptsOptions::new(
+                    config.data_dir.join("transcripts").join(&site.name),
+                    tcfg.prefix.clone(),
+                ),
+            )
+            .await
+            .with_context(|| format!("starting transcripts for site {}", site.name))?;
+            let router = svc.router();
+            transcript_services.push(svc);
+            Some(router)
+        } else {
+            None
+        };
         let entry = Arc::new(SiteEntry {
             name: site.name.clone(),
             handler,
             hand,
+            transcripts,
         });
         for host in &site.hosts {
             sites.insert(host.clone(), entry.clone());
@@ -280,6 +298,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 name: "node".to_string(),
                 handler: Handler::Node,
                 hand: false,
+                transcripts: None,
             }),
         );
         cert_groups.push(vec![node_host]);
@@ -328,6 +347,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 name: "analysis".to_string(),
                 handler: Handler::Analysis(auth.protect(ui)),
                 hand: false,
+                transcripts: None,
             }),
         );
         cert_groups.push(vec![section.host.clone()]);
@@ -409,6 +429,9 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
     }
     if let Some(analysis) = &analysis {
         analysis.shutdown().await;
+    }
+    for svc in &transcript_services {
+        svc.shutdown();
     }
     drop(app);
     keys.shutdown().await;

@@ -164,6 +164,15 @@ pub struct Site {
     /// Whether the site's pages load the recorder of pointer movement and scrolling
     /// ([`crate::hand`]). On unless set to `false`.
     pub hand: Option<bool>,
+    /// Optional live searchable transcript archive mounted at `/transcripts/api/...`.
+    pub transcripts: Option<TranscriptsConfig>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TranscriptsConfig {
+    /// Key prefix inside the object store holding `manifest.json` and `latest.db.zst`.
+    pub prefix: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -269,6 +278,27 @@ impl Config {
                 }
                 if !seen.insert(host.clone()) {
                     bail!("host {host:?} is listed twice");
+                }
+            }
+            if let Some(transcripts) = &site.transcripts {
+                if site.source.is_none() {
+                    bail!(
+                        "site {:?} cannot enable `transcripts` without a static `source`",
+                        site.name
+                    );
+                }
+                let p = transcripts.prefix.trim_matches('/');
+                if p.is_empty()
+                    || p.contains("..")
+                    || !p
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'/' | b'.'))
+                {
+                    bail!(
+                        "transcripts prefix {:?} of site {:?} is invalid",
+                        transcripts.prefix,
+                        site.name
+                    );
                 }
             }
             if let Some(redirect) = &site.redirect {
@@ -440,6 +470,26 @@ mod tests {
         assert!(parse(&duplicate).is_err());
         let unknown = format!("{BASE}\nsurprise = 1\n");
         assert!(parse(&unknown).is_err());
+        let bad_transcripts = format!(
+            r#"{BASE}
+            [[site]]
+            name = "x"
+            hosts = ["x.example.com"]
+            redirect = {{ to = "https://example.org" }}
+            transcripts = {{ prefix = "transcripts" }}
+            "#
+        );
+        assert!(parse(&bad_transcripts).is_err());
+        let bad_prefix = format!(
+            r#"{BASE}
+            [[site]]
+            name = "x"
+            hosts = ["x.example.com"]
+            source = {{ repo = "o/r" }}
+            transcripts = {{ prefix = "../evil" }}
+            "#
+        );
+        assert!(parse(&bad_prefix).is_err());
     }
 
     #[test]

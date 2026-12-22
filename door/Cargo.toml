@@ -21,6 +21,7 @@ door-auth = { path = "crates/door-auth" }
 door-acme = { path = "crates/door-acme" }
 door-address = { path = "crates/door-address" }
 door-update = { path = "crates/door-update" }
+door-transcripts = { path = "crates/door-transcripts" }
 
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "signal", "sync", "fs", "process"] }
 tokio-util = { version = "0.7", features = ["io"] }

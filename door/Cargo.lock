@@ -946,6 +946,7 @@ dependencies = [
  "door-sites",
  "door-spool",
  "door-store",
+ "door-transcripts",
  "door-ui",
  "door-update",
  "door-wire",
@@ -1139,6 +1140,27 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "door-transcripts"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "hex",
+ "http",
+ "http-body-util",
+ "object_store",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tower",
+ "tracing",
+ "zstd",
 ]
 
 [[package]]

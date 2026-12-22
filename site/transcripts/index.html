@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcripts · Derek Bredensteiner</title>
+<meta name="description" content="Searchable archive and visual stats from Derek Bredensteiner’s public repository AI transcripts.">
+<link rel="canonical" href="https://derekbreden.com/transcripts/">
+<meta name="theme-color" content="#f7d917" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#25241f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/workshop.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#archive">Skip to search results</a>
+
+<header class="band">
+  <div class="band-inner">
+    <div class="brand-col">
+      <a class="crumb" href="/">← derekbreden.com</a>
+      <h1>TRANSCRIPTS</h1>
+    </div>
+
+    <div class="search-card">
+      <form id="search-form" class="search-row" role="search" aria-label="Search transcripts">
+        <label class="sr" for="q">Search transcripts</label>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search transcripts…">
+        <button type="submit" class="btn-go">SEARCH</button>
+      </form>
+      <dl class="ticker" id="ticker" aria-label="Archive totals">
+        <div><dt>sessions</dt><dd id="stat-sessions">—</dd></div>
+        <div><dt>streak</dt><dd id="stat-streak">—</dd></div>
+        <div><dt>AI : human</dt><dd id="stat-ratio">—</dd></div>
+        <div><dt>polite : swear</dt><dd id="stat-polite">—</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="posters" aria-label="Transcript visuals">
+    <article class="poster" id="card-swear">
+      <div class="poster-head">
+        <h2>THE SWEAR JAR</h2>
+        <button type="button" class="badge badge-red" id="badge-polite" title="Filter to all expletive turns">—</button>
+      </div>
+      <div class="jar-body">
+        <div class="donut-slot" id="chart-swear"></div>
+        <div class="jar-side">
+          <ul class="legend-grid" id="swear-legend" role="list"></ul>
+          <button type="button" class="quote-bubble" id="swear-quote" hidden>
+            <span class="quote-text" id="swear-quote-text"></span>
+            <span class="quote-cite" id="swear-quote-cite"></span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="poster" id="card-hour">
+      <div class="poster-head">
+        <h2>BY HOUR (CT)</h2>
+        <span class="badge" id="badge-hour">—</span>
+      </div>
+      <div class="chart-slot" id="chart-hour"></div>
+      <div class="chart-foot" id="foot-hour"></div>
+    </article>
+
+    <article class="poster" id="card-month">
+      <div class="poster-head">
+        <h2>OVER TIME</h2>
+        <span class="badge" id="badge-month">—</span>
+      </div>
+      <div class="runtime-legend" id="runtime-legend" role="group" aria-label="Filter by harness"></div>
+      <div class="chart-slot" id="chart-month"></div>
+    </article>
+
+    <article class="poster" id="card-repo">
+      <div class="poster-head">
+        <h2>BY REPO</h2>
+        <span class="badge" id="badge-repo">—</span>
+      </div>
+      <div class="repo-bars" id="chart-repo"></div>
+    </article>
+  </section>
+
+  <section class="meters" aria-label="Volume proportions">
+    <div class="meter-card">
+      <div class="meter-head">
+        <span class="meter-title">WORDS</span>
+        <span class="meter-nums" id="meter-words-nums">—</span>
+      </div>
+      <div class="meter-track" id="meter-words-track" aria-hidden="true"></div>
+    </div>
+    <div class="meter-card">
+      <div class="meter-head">
+        <span class="meter-title">SESSIONS</span>
+        <span class="meter-nums" id="meter-agents-nums">—</span>
+      </div>
+      <div class="meter-track" id="meter-agents-track" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="archive" id="archive" aria-label="Searchable archive">
+    <div class="archive-bar">
+      <div class="bar-left">
+        <span class="result-count" id="result-count">—</span>
+        <div class="chips" id="active-chips"></div>
+      </div>
+      <div class="bar-right">
+        <div class="seg" role="group" aria-label="Speaker scope">
+          <button type="button" data-scope="all" aria-pressed="true">All</button>
+          <button type="button" data-scope="human" aria-pressed="false">Derek</button>
+        </div>
+        <button type="button" class="toggle-btn" id="toggle-subagents" aria-pressed="true">Subagents</button>
+        <label class="sr" for="sort-select">Sort order</label>
+        <select id="sort-select" class="sort-select">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="turns">Most turns</option>
+          <option value="colorful">Most colorful</option>
+          <option value="relevance" hidden>Relevance</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="results" class="results" aria-live="polite"></div>
+
+    <div class="more-wrap">
+      <button type="button" id="btn-more" class="btn-more" hidden>LOAD MORE</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a href="/">derekbreden.com</a>
+  <span id="foot-updated"></span>
+  <a href="/-/privacy">Privacy</a>
+  <a href="#top">Top ↑</a>
+</footer>
+
+<dialog id="reader" class="reader" aria-labelledby="reader-title">
+  <div class="reader-head">
+    <div class="reader-title-wrap">
+      <div class="reader-badges" id="reader-badges"></div>
+      <h2 id="reader-title"></h2>
+    </div>
+    <div class="reader-actions">
+      <button type="button" id="reader-copy" class="icon-btn" title="Copy link">Link</button>
+      <button type="button" id="reader-close" class="icon-btn icon-close" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="reader-rel" id="reader-rel" hidden></div>
+  <div class="reader-body" id="reader-body"></div>
+  <div class="reader-foot" id="reader-foot" hidden>
+    <button type="button" id="reader-more" class="btn-more">LOAD MORE TURNS</button>
+  </div>
+</dialog>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+</body>
+</html>

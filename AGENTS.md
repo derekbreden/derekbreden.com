@@ -37,6 +37,12 @@ This repository holds derekbreden.com and door, the server that answers for it a
 
 - `site/summarized/index.html` is a standalone page served at `derekbreden.com/summarized/` holding Derek's short summaries (written by hand).
 
+## Transcripts
+
+- [Transcripts](https://derekbreden.com/transcripts/) serves a Workshop-style visual splash and live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).
+- `transcripts/build.py` builds the scrubbed, read-only SQLite FTS5 archive from `~/.local/share/transcript-index/index.db`, writes `site/transcripts/stats.json`, compresses it with `zstd`, and uploads `transcripts/latest.db.zst` + `transcripts/manifest.json` to the `door-records` Cloudflare R2 bucket (`--upload` via `lockbox run -e door-r2 --`).
+- `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`. Static UI lives in `site/transcripts/`.
+
 ## door
 
 One Rust program that answers for Derek's sites, records every connection and request in full
@@ -60,6 +66,7 @@ and its paths start there.
 | `door-auth` | Passkey sign-in and sessions for the analysis site. |
 | `door-acme` | Certificates: storage, selection by server name, issuing and renewing with ACME. |
 | `door-update` | A machine replacing its own binary with the latest release. |
+| `door-transcripts` | Syncing the scrubbed public transcripts SQLite FTS5 archive from object storage and answering `/transcripts/api/...`. |
 | `door` | The binary: configuration, wiring, the HTTP server loop, the recorder script every hosted page loads. |
 
 `crates/door-analysis/schema.sql` is the contract between `door-analysis` (writes) and `door-ui`

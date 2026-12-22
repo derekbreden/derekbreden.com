@@ -229,6 +229,118 @@ pub(crate) fn sanitize_fts_query(raw: &str) -> Option<String> {
     }
 }
 
+fn expletive_word_matches_family(word_lower: &str, family: &str) -> bool {
+    let matches_any = word_lower.contains("fuck")
+        || word_lower.contains("shit")
+        || word_lower.contains("damn")
+        || word_lower == "hell"
+        || word_lower.starts_with("crap")
+        || word_lower.starts_with("piss")
+        || word_lower == "wtf"
+        || word_lower.starts_with("bastard")
+        || word_lower.starts_with("bitch")
+        || word_lower.starts_with("asshole")
+        || word_lower == "dumbass"
+        || word_lower == "jackass"
+        || word_lower == "smartass"
+        || word_lower.starts_with("half-ass")
+        || word_lower.starts_with("halfass");
+    if !matches_any {
+        return false;
+    }
+    let fam = if word_lower.contains("fuck") {
+        "fuck"
+    } else if word_lower.contains("shit") {
+        "shit"
+    } else if word_lower.contains("damn") {
+        "damn"
+    } else if word_lower == "hell" {
+        "hell"
+    } else if word_lower.starts_with("crap") {
+        "crap"
+    } else {
+        "other"
+    };
+    family == "any" || fam == family
+}
+
+/// Centers a ~280-char snippet around the first expletive matching `family`, wrapping
+/// matched words in `\u{001e}...\u{001f}` so long prompts or `[Attached: ...]` prefixes
+/// never hide the expletive.
+fn expletive_snippet(text: &str, family: &str) -> String {
+    let mut match_spans: Vec<(usize, usize)> = Vec::new();
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i].is_ascii_alphabetic() {
+            let start = i;
+            while i < bytes.len() && (bytes[i].is_ascii_alphabetic() || bytes[i] == b'-') {
+                i += 1;
+            }
+            let end = i;
+            let raw_tok = &text[start..end];
+            let lower = raw_tok.to_ascii_lowercase();
+            let trimmed = lower.trim_matches('-');
+            if expletive_word_matches_family(trimmed, family) {
+                match_spans.push((start, end));
+            }
+        } else {
+            i += 1;
+        }
+    }
+
+    let Some(&(first_start, first_end)) = match_spans.first() else {
+        return text.chars().take(300).collect();
+    };
+
+    // Snap slice boundaries to UTF-8 char boundaries ~120 bytes before and ~180 bytes after.
+    let mut win_start = first_start.saturating_sub(120);
+    while win_start > 0 && !text.is_char_boundary(win_start) {
+        win_start -= 1;
+    }
+    if win_start > 0
+        && let Some(sp) = text[win_start..first_start].find(char::is_whitespace)
+    {
+        win_start += sp + 1;
+    }
+    let mut win_end = (first_end + 180).min(text.len());
+    while win_end < text.len() && !text.is_char_boundary(win_end) {
+        win_end += 1;
+    }
+    if win_end < text.len()
+        && let Some(sp) = text[first_end..win_end].rfind(char::is_whitespace)
+    {
+        win_end = first_end + sp;
+    }
+
+    let mut out = String::with_capacity((win_end - win_start) + 24);
+    if win_start > 0 {
+        out.push('…');
+    }
+    let mut cursor = win_start;
+    for &(ms, me) in &match_spans {
+        if me <= win_start || ms >= win_end {
+            continue;
+        }
+        let s = ms.max(win_start);
+        let e = me.min(win_end);
+        if s > cursor {
+            out.push_str(&text[cursor..s]);
+        }
+        out.push('\u{001e}');
+        out.push_str(&text[s..e]);
+        out.push('\u{001f}');
+        cursor = e;
+    }
+    if cursor < win_end {
+        out.push_str(&text[cursor..win_end]);
+    }
+    if win_end < text.len() {
+        out.push('…');
+    }
+    out
+}
+
 fn parse_expletive_tags(raw: &str) -> Vec<String> {
     raw.split(',')
         .map(str::trim)
@@ -494,6 +606,8 @@ fn search_turns(
 
     let snippet_expr = if fts_query.is_some() {
         "snippet(turns_fts, 0, '\u{001e}', '\u{001f}', '…', 26)"
+    } else if expletive.is_some() {
+        "t.text"
     } else {
         "substr(t.text, 1, 320)"
     };
@@ -514,8 +628,14 @@ fn search_turns(
     query_vals.push(Value::Integer(offset as i64));
 
     let mut stmt = conn.prepare(&list_sql)?;
+    let exp_family = if fts_query.is_none() { expletive } else { None };
     let rows = stmt.query_map(params_from_iter(query_vals.iter()), |r| {
         let raw_exp: String = r.get(12)?;
+        let raw_snip: String = r.get(13)?;
+        let snippet = match exp_family {
+            Some(fam) => expletive_snippet(&raw_snip, fam),
+            None => raw_snip,
+        };
         Ok(SearchItem::Turn(TurnHit {
             id: r.get(0)?,
             session_id: r.get(1)?,
@@ -530,7 +650,7 @@ fn search_turns(
             is_subagent: r.get::<_, i64>(10)? != 0,
             session_title: r.get(11)?,
             expletives: parse_expletive_tags(&raw_exp),
-            snippet: r.get(13)?,
+            snippet,
         }))
     })?;
     let mut items = Vec::with_capacity(limit);
@@ -692,5 +812,18 @@ mod tests {
             sanitize_fts_query("derekbreden.com/transcripts"),
             Some("\"derekbreden\"* AND \"com\"* AND \"transcripts\"*".into())
         );
+    }
+
+    #[test]
+    fn expletive_snippet_centers_on_deep_match() {
+        let long = format!(
+            "[Attached: Screenshot 1.png] {} how piss poorly designed this is {}",
+            "word ".repeat(90),
+            "tail ".repeat(40)
+        );
+        let snip = expletive_snippet(&long, "other");
+        assert!(snip.contains("\u{001e}piss\u{001f}"), "{snip}");
+        assert!(snip.starts_with('…'));
+        assert!(snip.len() < 400, "len={}", snip.len());
     }
 }

@@ -609,13 +609,31 @@
     const wrap = $("results");
     if (!append) wrap.replaceChildren();
 
+    if (!state.apiAvailable) {
+      $("result-count").textContent = "RETRYING…";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const msg = document.createElement("div");
+      msg.textContent = "Search server is updating — try again in a moment.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-more";
+      retry.style.marginTop = "12px";
+      retry.textContent = "RETRY";
+      retry.onclick = () => runSearch(false, 0);
+      empty.append(msg, retry);
+      wrap.appendChild(empty);
+      $("btn-more").hidden = true;
+      return;
+    }
+
     const unit = state.mode === "turns" ? (state.total === 1 ? "match" : "matches") : (state.total === 1 ? "session" : "sessions");
     $("result-count").textContent = `${fmtNum(state.total)} ${unit}`;
 
     if (!state.items.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = state.apiAvailable ? "No matching transcripts." : "Live search connects automatically on derekbreden.com.";
+      empty.textContent = "No matching transcripts.";
       wrap.appendChild(empty);
       $("btn-more").hidden = true;
       return;
@@ -714,7 +732,9 @@
   }
 
   let searchSeq = 0;
-  async function runSearch(append = false) {
+  let retryTimer = null;
+  async function runSearch(append = false, attempt = 0) {
+    clearTimeout(retryTimer);
     const mySeq = ++searchSeq;
     state.loading = true;
     const p = new URLSearchParams();
@@ -750,6 +770,9 @@
       state.items = [];
       state.total = 0;
       renderResults(false);
+      if (attempt < 3) {
+        retryTimer = setTimeout(() => runSearch(false, attempt + 1), 3000);
+      }
     } finally {
       if (mySeq === searchSeq) state.loading = false;
     }

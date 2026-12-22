@@ -759,5 +759,5 @@ button { background: none; border: none; padding: 0; cursor: pointer; touch-acti
   .ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .session-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
   .session-row .r-date, .session-row .r-repo { font-size: 11px; }
-  .repo-btn { grid-template-columns: 112px minmax(0, 1fr) 46px; }
+  .repo-btn { grid-template-columns: 136px minmax(0, 1fr) 44px; }
 }

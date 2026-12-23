@@ -379,7 +379,12 @@ button.badge:hover { translate: 0 -1px; }
 
 /* --- Human : AI: every full line of text is the same number of words --- */
 .talk { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(14px, 6%, 36px); align-items: end; }
+.talk-side { display: flex; flex-direction: column; min-width: 0; }
 .talker { display: flex; flex-direction: column; min-width: 0; text-align: left; border-radius: 6px; }
+.tools { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.tools.ai { justify-content: flex-end; }
+.tool-art { display: block; width: 50px; height: 52px; image-rendering: pixelated; flex: none; transition: translate 0.12s ease; }
+.tool-art:hover { translate: 0 -2px; }
 .talker .bubble {
   position: relative;
   padding: 11px 12px;
@@ -799,6 +804,8 @@ button.talker:hover .who b { text-decoration: underline; text-decoration-thickne
   .jar-body { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
   .legend-grid { width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   .face { width: 50px; height: 52px; }
+  .tools { gap: 7px; margin-top: 8px; }
+  .tool-art { width: 36px; height: 37px; }
   .who { gap: 8px; }
   .who b { font-size: 20px; }
   .talker .bubble { padding: 9px; }

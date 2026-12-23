@@ -453,8 +453,41 @@
     ai.setAttribute("aria-label", `AI: ${fmtNum(t.assistant_words)} words`);
     tipOn(ai, `AI: ${fmtNum(t.assistant_words)} words`);
 
+    const toolsRow = (cls, items) => {
+      const row = make("div", `tools ${cls}`);
+      items.forEach(([file, label]) => {
+        const img = make("img", "tool-art");
+        img.src = file;
+        img.width = 50;
+        img.height = 52;
+        img.alt = label;
+        tipOn(img, label);
+        row.appendChild(img);
+      });
+      return row;
+    };
+
+    const youSide = make("div", "talk-side you");
+    youSide.append(
+      you,
+      toolsRow("you", [
+        ["canon.png", "Canon EOS R50 V"],
+        ["phone.png", "iPhone"],
+        ["welder.png", "Laser welding gun"],
+      ]),
+    );
+    const aiSide = make("div", "talk-side ai");
+    aiSide.append(
+      ai,
+      toolsRow("ai", [
+        ["laptop.png", "Laptop"],
+        ["agents.png", "Agents"],
+        ["terminal.png", "Terminal"],
+      ]),
+    );
+
     const wrap = make("div", "talk");
-    wrap.append(you, ai);
+    wrap.append(youSide, aiSide);
     $("chart-talk").replaceChildren(wrap);
 
     if (!talked) {

@@ -3,48 +3,55 @@
 
   const API_BASE = "/transcripts/api";
   const FALLBACK_STATS = "stats.json";
-  const RUNTIME_SERIES = [
-    { key: "claude", label: "Claude", color: "#d97757" },
-    { key: "codex", label: "Codex", color: "#1d63b8" },
-    { key: "antigravity", label: "Antigravity", color: "#167a5b" },
-    { key: "other", label: "Other", color: "#8d877a" },
-  ];
+  const FILTERS = ["repo", "runtime", "month", "hour", "expletive", "pretends"];
+  const PAGE = 200;
 
   const state = {
     stats: null,
+    view: "",
     q: "",
     repo: "",
     runtime: "",
     month: "",
     hour: "",
     expletive: "",
+    pretends: "",
     scope: "all",
     subagents: true,
     sort: "newest",
-    offset: 0,
     limit: 25,
     total: 0,
     mode: "sessions",
     items: [],
-    loading: false,
     apiAvailable: true,
-    readerSession: null,
-    readerOffset: 0,
-    readerTotal: 0,
-    readerTargetSeq: null,
+    reader: null,
     quoteIndex: 0,
+    pick: null,
   };
 
   const $ = (id) => document.getElementById(id);
   const tipEl = $("tip");
   const readerEl = $("reader");
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function make(tag, className = "", text = "") {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+  function makeButton(className, text = "") {
+    const el = make("button", className, text);
+    el.type = "button";
+    return el;
+  }
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString("en-US");
   }
   function fmtCompact(n) {
     const v = Number(n || 0);
-    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(2)}M`;
+    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
     if (v >= 1_000) return `${Math.round(v / 1_000)}k`;
     return String(v);
   }
@@ -55,96 +62,254 @@
     return n < 12 ? `${n} AM` : `${n - 12} PM`;
   }
   function fmtHourShort(h) {
-    const n = Number(h);
-    if (n === 0) return "12a";
-    if (n === 12) return "12p";
-    return n < 12 ? `${n}a` : `${n - 12}p`;
+    return fmtHour(h).replace(" AM", "a").replace(" PM", "p");
   }
+  // The hours are Central time, so the dates are too. Swedish writes a date as 2026-12-22.
+  const central = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Chicago" });
   function fmtDate(ts) {
-    return ts ? String(ts).slice(0, 10) : "";
+    const when = new Date(ts || NaN);
+    return Number.isNaN(when.getTime()) ? "" : central.format(when);
+  }
+  function cite(el, ...facts) {
+    el.replaceChildren(...facts.map((text) => make("span", "", text)));
   }
 
-  function showTip(evt, text) {
+  // --- Tooltips and keyboard ---
+  // A tap can leave a pointer behind that wanders as the page scrolls.
+  const byMouse = (e) => mouse.matches && e.pointerType === "mouse";
+  function placeTip(text, x, y) {
     tipEl.textContent = text;
     tipEl.hidden = false;
-    const x = Math.min(window.innerWidth - tipEl.offsetWidth - 12, evt.clientX + 12);
-    const y = Math.max(8, evt.clientY - tipEl.offsetHeight - 10);
-    tipEl.style.left = `${Math.max(8, x)}px`;
-    tipEl.style.top = `${y}px`;
+    tipEl.style.left = `${Math.max(8, Math.min(window.innerWidth - tipEl.offsetWidth - 8, x))}px`;
+    tipEl.style.top = `${Math.max(8, y - tipEl.offsetHeight - 10)}px`;
   }
   function hideTip() {
     tipEl.hidden = true;
   }
+  function tipOn(el, text) {
+    el.addEventListener("pointermove", (e) => {
+      if (byMouse(e)) placeTip(text, e.clientX + 12, e.clientY);
+    });
+    el.addEventListener("pointerleave", hideTip);
+    el.addEventListener("focus", () => {
+      if (!el.matches(":focus-visible")) return;
+      const box = el.getBoundingClientRect();
+      placeTip(text, box.left, box.top);
+    });
+    el.addEventListener("blur", hideTip);
+  }
+
+  // One Tab stop for a whole chart; the arrow keys move along its marks.
+  function arrowKeys(marks, start = 0) {
+    marks.forEach((el, i) => {
+      el.tabIndex = i === start ? 0 : -1;
+      el.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = marks[i + step];
+        if (!next) return;
+        el.tabIndex = -1;
+        next.tabIndex = 0;
+        next.focus();
+      });
+    });
+  }
+
+  // --- State and address bar ---
+  function setView(view) {
+    state.view = view;
+    if (view) document.documentElement.dataset.view = view;
+    else delete document.documentElement.dataset.view;
+  }
 
   function readUrlState() {
     const p = new URLSearchParams(window.location.search);
+    setView(p.has("q") ? "results" : "");
     state.q = p.get("q") || "";
-    state.repo = p.get("repo") || "";
-    state.runtime = p.get("runtime") || "";
-    state.month = p.get("month") || "";
-    state.hour = p.get("hour") || "";
-    state.expletive = p.get("expletive") || "";
+    FILTERS.forEach((f) => { state[f] = p.get(f) || ""; });
     state.scope = p.get("scope") === "human" ? "human" : "all";
     state.subagents = p.get("subagents") !== "0";
     state.sort = p.get("sort") || (state.q ? "relevance" : "newest");
-    const sess = p.get("session");
     const turn = p.get("turn");
-    return { session: sess, turn: turn ? Number(turn) : null };
+    return { session: p.get("session"), turn: turn ? Number(turn) : null };
   }
 
   function writeUrlState(push = false) {
     const p = new URLSearchParams();
-    if (state.q) p.set("q", state.q);
-    if (state.repo) p.set("repo", state.repo);
-    if (state.runtime) p.set("runtime", state.runtime);
-    if (state.month) p.set("month", state.month);
-    if (state.hour !== "") p.set("hour", state.hour);
-    if (state.expletive) p.set("expletive", state.expletive);
+    if (state.view) p.set("q", state.q);
+    FILTERS.forEach((f) => { if (state[f] !== "") p.set(f, state[f]); });
     if (state.scope === "human") p.set("scope", "human");
     if (!state.subagents) p.set("subagents", "0");
     if (state.sort && state.sort !== (state.q ? "relevance" : "newest")) p.set("sort", state.sort);
-    if (state.readerSession) p.set("session", state.readerSession);
-    if (state.readerSession && state.readerTargetSeq) p.set("turn", String(state.readerTargetSeq));
+    if (state.reader) {
+      p.set("session", state.reader.id);
+      if (state.reader.seq != null) p.set("turn", String(state.reader.seq));
+    }
     const qs = p.toString();
     const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     if (push) history.pushState(null, "", url);
     else history.replaceState(null, "", url);
   }
 
+  function clearFilters() {
+    state.q = "";
+    state.scope = "all";
+    FILTERS.forEach((f) => { state[f] = ""; });
+  }
+
   function syncControls() {
-    $("q").value = state.q;
-    document.querySelectorAll(".seg button").forEach((b) => {
+    if ($("q").value.trim() !== state.q) $("q").value = state.q;
+    const scopes = document.querySelector(".seg");
+    scopes.hidden = Boolean(state.pretends);
+    scopes.querySelectorAll("button").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.scope === state.scope));
     });
+    $("toggle-subagents").hidden = Boolean(state.pretends);
     $("toggle-subagents").setAttribute("aria-pressed", String(state.subagents));
     const sortSel = $("sort-select");
-    const relOpt = sortSel.querySelector('option[value="relevance"]');
-    const turnOpt = sortSel.querySelector('option[value="turns"]');
-    const colOpt = sortSel.querySelector('option[value="colorful"]');
-    const isTurnMode = Boolean(state.q || state.expletive || state.hour !== "" || state.scope === "human");
-    relOpt.hidden = !state.q;
-    turnOpt.hidden = isTurnMode;
-    colOpt.hidden = isTurnMode;
+    const option = (value) => sortSel.querySelector(`option[value="${value}"]`);
+    const isTurnMode = Boolean(state.q || state.expletive || state.pretends || state.hour !== "" || state.scope === "human");
+    option("relevance").hidden = !state.q;
+    option("turns").hidden = isTurnMode;
+    option("colorful").hidden = isTurnMode;
     if (!state.q && state.sort === "relevance") state.sort = "newest";
     if (isTurnMode && (state.sort === "turns" || state.sort === "colorful")) state.sort = "newest";
     sortSel.value = state.sort;
   }
 
-  // --- SVG Chart Renderers ---
+  // --- Pretends to have known ---
+  const TALL = 196;
+  const caseKey = (c) => `${c.session_id}#${c.seq}`;
+  // Their words without the markdown, and with quote marks inside quote marks turned single.
+  const said = (words) => `“${words.replace(/[*`]/g, "").replace(/“|(?<!\S)"/g, "‘").replace(/[”"]/g, "’")}”`;
+
+  // The largest size that fits and still puts every drawn pixel on whole screen pixels.
+  function markWidth(column, most) {
+    const dpr = window.devicePixelRatio || 1;
+    for (let k = Math.floor(2 * dpr); k >= 1; k--) {
+      const w = (26 * k) / dpr;
+      const across = Math.floor(column / w);
+      if (across && Math.ceil(most / across) * w * (24 / 26) <= TALL) return w;
+    }
+    return Math.min(column, 18);
+  }
+
+  function renderPretends(s) {
+    const p = s.pretends;
+    $("card-pretends").hidden = !p;
+    if (!p) return;
+    const cases = p.cases;
+
+    const legend = $("pretends-legend");
+    legend.replaceChildren();
+    [["human", "DEREK"], ["ai", "AI"]].forEach(([who, name]) => {
+      const btn = makeButton("who-btn");
+      btn.setAttribute("aria-pressed", String(state.pretends === who));
+      btn.append(make("span", `mark ${who}`), make("span", "", `${name} ${fmtNum(cases.filter((c) => c.who === who).length)}`));
+      btn.addEventListener("click", () => {
+        const on = state.pretends !== who;
+        clearFilters();
+        state.pretends = on ? who : "";
+        applyFilter(true);
+      });
+      legend.appendChild(btn);
+    });
+
+    const badge = $("badge-pretends");
+    const last = cases[cases.length - 1];
+    badge.hidden = !last;
+    if (last) {
+      const days = Math.max(0, Math.floor((Date.parse(s.built_at) - Date.parse(last.ts)) / 864e5));
+      badge.replaceChildren(make("b", "", fmtNum(days)), ` ${days === 1 ? "DAY" : "DAYS"} SINCE LAST`);
+      badge.onclick = () => openSession(last.session_id, last.seq);
+    }
+
+    const slot = $("chart-pretends");
+    const months = p.months.slice(-12);
+    const column = slot.clientWidth / months.length;
+    const byMonth = new Map(months.map((m) => [m.month, []]));
+    cases.forEach((c) => byMonth.get(c.month)?.push(c));
+    const shown = [...byMonth.values()];
+    const most = Math.max(1, ...shown.map((list) => list.length));
+    const w = markWidth(column, most);
+    const rows = Math.ceil(most / Math.max(1, Math.floor(column / w)));
+    const tall = Math.min(TALL, Math.ceil(rows * w * (24 / 26)) + 20);
+
+    const grid = make("div", "months");
+    grid.style.cssText = `--n:${months.length};--w:${w}px;--tall:${tall}px`;
+    const marks = [];
+    months.forEach((m) => {
+      const list = byMonth.get(m.month);
+      const col = make("div", "month");
+      const stack = make("div", "stack");
+      list.forEach((c) => {
+        const btn = makeButton(`mark ${c.who}`);
+        btn.dataset.key = caseKey(c);
+        btn.setAttribute("aria-label", `${c.who === "human" ? "Derek" : "AI"}, ${fmtDate(c.ts)}: ${said(c.after)}`);
+        btn.addEventListener("pointerenter", (e) => { if (byMouse(e)) pickCase(c); });
+        btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) pickCase(c); });
+        btn.addEventListener("click", (e) => {
+          // A tap shows the words first; the bubble or a second tap opens the chat.
+          const seen = caseKey(c) === (state.pick && caseKey(state.pick));
+          pickCase(c);
+          if (mouse.matches || seen || e.detail === 0) openSession(c.session_id, c.seq);
+        });
+        marks.push(btn);
+        stack.appendChild(btn);
+      });
+      const label = make("span", "month-label", m.label);
+      tipOn(col, `${m.label} ${m.month.slice(0, 4)}: ${list.length} in ${fmtNum(m.turns)} messages`);
+      col.append(stack, label);
+      grid.appendChild(col);
+    });
+    slot.replaceChildren(grid);
+    // Room for the longest pair, so nothing moves while the pointer crosses the heads.
+    const bubble = $("pretends-quote");
+    bubble.hidden = !last;
+    bubble.style.minHeight = "";
+    const heights = shown.flat().map((c) => { showWords(c); return bubble.offsetHeight; });
+    bubble.style.minHeight = `${Math.max(0, ...heights)}px`;
+    const picked = cases.find((c) => state.pick && caseKey(c) === caseKey(state.pick)) || last;
+    arrowKeys(marks, Math.max(0, marks.findIndex((el) => picked && el.dataset.key === caseKey(picked))));
+    if (picked) pickCase(picked);
+  }
+
+  function showWords(c) {
+    $("pretends-before").textContent = said(c.before);
+    $("pretends-after").textContent = said(c.after);
+    cite($("pretends-cite"), c.repo, c.runtime, fmtDate(c.ts));
+  }
+
+  function pickCase(c) {
+    state.pick = c;
+    let at = null;
+    $("chart-pretends").querySelectorAll(".stack .mark").forEach((el) => {
+      const on = el.dataset.key === caseKey(c);
+      if (on) at = el;
+      if (on) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
+    });
+    const bubble = $("pretends-quote");
+    if (at) {
+      const head = at.getBoundingClientRect();
+      bubble.style.setProperty("--tail", `${head.left + head.width / 2 - bubble.getBoundingClientRect().left}px`);
+    }
+    showWords(c);
+    bubble.onclick = () => openSession(c.session_id, c.seq);
+  }
+
+  // --- The swear jar ---
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
     return el;
   }
 
-  function renderTicker(s) {
-    $("stat-sessions").textContent = fmtNum(s.totals.sessions);
-    $("stat-streak").textContent = `${s.totals.streak_days}d`;
-    $("stat-ratio").textContent = `${s.totals.ratio}×`;
-    $("stat-polite").textContent = `${s.expletives.polite_ratio}:1`;
-    if (s.built_at) {
-      $("foot-updated").textContent = `Updated ${fmtDate(s.built_at)}`;
-    }
+  function toggle(filter, value) {
+    state[filter] = state[filter] === value ? "" : value;
+    state.pretends = "";
+    applyFilter(true);
   }
 
   function renderSwearJar(s) {
@@ -152,412 +317,248 @@
     const fams = exp.families || [];
     const total = exp.total || 1;
     $("badge-polite").textContent = `${exp.polite_ratio} "PLEASE" : 1`;
-    $("badge-polite").onclick = () => {
-      state.expletive = state.expletive === "any" ? "" : "any";
-      applyFilter(true);
-    };
+    $("badge-polite").onclick = () => toggle("expletive", "any");
 
     const size = 182;
     const cx = size / 2;
     const cy = size / 2;
     const rOut = 80;
     const rIn = 46;
-    const svg = svgEl("svg", { viewBox: `0 0 ${size} ${size}`, width: size, height: size, role: "img", "aria-label": "Expletive breakdown" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": "Expletive breakdown" });
 
     let angle = -Math.PI / 2;
     const activeFam = state.expletive && state.expletive !== "any" ? state.expletive : "";
 
     fams.forEach((f) => {
-      const frac = f.count / total;
       const a0 = angle;
-      const a1 = angle + frac * Math.PI * 2;
+      const a1 = angle + (f.count / total) * Math.PI * 2;
       const mid = (a0 + a1) / 2;
       angle = a1;
 
       const isActive = activeFam === f.key;
       const pop = isActive ? 7 : 0;
-      const ox = Math.cos(mid) * pop;
-      const oy = Math.sin(mid) * pop;
+      const ox = cx + Math.cos(mid) * pop;
+      const oy = cy + Math.sin(mid) * pop;
       const ro = rOut + (isActive ? 2 : 0);
-      const x0 = cx + ox + ro * Math.cos(a0);
-      const y0 = cy + oy + ro * Math.sin(a0);
-      const x1 = cx + ox + ro * Math.cos(a1);
-      const y1 = cy + oy + ro * Math.sin(a1);
-      const ix1 = cx + ox + rIn * Math.cos(a1);
-      const iy1 = cy + oy + rIn * Math.sin(a1);
-      const ix0 = cx + ox + rIn * Math.cos(a0);
-      const iy0 = cy + oy + rIn * Math.sin(a0);
+      const at = (r, a) => `${(ox + r * Math.cos(a)).toFixed(2)} ${(oy + r * Math.sin(a)).toFixed(2)}`;
       const large = a1 - a0 > Math.PI ? 1 : 0;
-
-      const d = `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${ro} ${ro} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} L ${ix1.toFixed(2)} ${iy1.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${ix0.toFixed(2)} ${iy0.toFixed(2)} Z`;
       const path = svgEl("path", {
-        d,
+        d: `M ${at(ro, a0)} A ${ro} ${ro} 0 ${large} 1 ${at(ro, a1)} L ${at(rIn, a1)} A ${rIn} ${rIn} 0 ${large} 0 ${at(rIn, a0)} Z`,
         fill: f.color,
         stroke: "var(--ink)",
         "stroke-width": "1.8",
         class: "slice-path",
         opacity: activeFam && !isActive ? "0.4" : "1",
       });
-      path.addEventListener("mousemove", (e) => showTip(e, `${f.label}: ${f.count} (${f.detail})`));
-      path.addEventListener("mouseleave", hideTip);
-      path.addEventListener("click", () => {
-        state.expletive = state.expletive === f.key ? "" : f.key;
-        applyFilter(true);
-      });
+      tipOn(path, `${f.label}: ${f.count} (${f.detail})`);
+      path.addEventListener("click", () => toggle("expletive", f.key));
       svg.appendChild(path);
     });
 
-    const selectedObj = fams.find((f) => f.key === activeFam);
-    const centerTop = svgEl("text", {
-      x: cx,
-      y: cy - 3,
-      "text-anchor": "middle",
-      "font-family": "Plex Mono, monospace",
-      "font-weight": "700",
-      "font-size": "25",
-      fill: "currentColor",
-    });
-    centerTop.textContent = selectedObj ? String(selectedObj.count) : String(exp.total);
-    const centerSub = svgEl("text", {
-      x: cx,
-      y: cy + 15,
-      "text-anchor": "middle",
-      "font-family": "Plex Mono, monospace",
-      "font-size": "10.5",
-      fill: "var(--dim)",
-    });
-    centerSub.textContent = selectedObj ? selectedObj.label : `${exp.per_1k_words}/1k words`;
-    svg.appendChild(centerTop);
-    svg.appendChild(centerSub);
+    const selected = fams.find((f) => f.key === activeFam);
+    const label = (y, sizePx, weight, fill, text) => {
+      const el = svgEl("text", { x: cx, y, "text-anchor": "middle", "font-family": "Plex Mono, monospace", "font-weight": weight, "font-size": sizePx, fill });
+      el.textContent = text;
+      svg.appendChild(el);
+    };
+    label(cy - 3, 25, 700, "currentColor", String(selected ? selected.count : exp.total));
+    label(cy + 14, 9.4, 600, "var(--dim)", selected ? selected.label : `${exp.per_1k_words}/1k words`);
+    $("chart-swear").replaceChildren(svg);
 
-    const slot = $("chart-swear");
-    slot.replaceChildren(svg);
-
-    // Legend buttons
     const leg = $("swear-legend");
     leg.replaceChildren();
     fams.forEach((f) => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "leg-btn";
+      const li = make("li");
+      const btn = makeButton("leg-btn");
       btn.setAttribute("aria-pressed", String(state.expletive === f.key));
-      btn.innerHTML = `<span class="swatch" style="background:${f.color}"></span><span></span><span class="leg-count"></span>`;
-      btn.children[1].textContent = f.label;
-      btn.children[2].textContent = String(f.count);
-      btn.addEventListener("click", () => {
-        state.expletive = state.expletive === f.key ? "" : f.key;
-        applyFilter(true);
-      });
+      const swatch = make("span", "swatch");
+      swatch.style.background = f.color;
+      btn.append(swatch, make("span", "", f.label), make("span", "leg-count", String(f.count)));
+      btn.addEventListener("click", () => toggle("expletive", f.key));
       li.appendChild(btn);
       leg.appendChild(li);
     });
 
-    // Sample quote bubble
-    const quotesMap = exp.sample_quotes || {};
-    const list = (activeFam && quotesMap[activeFam] && quotesMap[activeFam].length) ? quotesMap[activeFam] : (quotesMap.all || []);
+    const quotes = exp.sample_quotes || {};
+    const list = (activeFam && quotes[activeFam]?.length) ? quotes[activeFam] : (quotes.all || []);
     const qBtn = $("swear-quote");
+    qBtn.hidden = !list.length;
     if (list.length) {
       const q = list[state.quoteIndex % list.length];
       $("swear-quote-text").textContent = `“${q.text}”`;
-      $("swear-quote-cite").textContent = `${q.repo} · ${q.runtime} · ${q.date}`;
-      qBtn.hidden = false;
+      cite($("swear-quote-cite"), q.repo, q.runtime, q.date);
       qBtn.onclick = () => openSession(q.session_id, q.seq);
-    } else {
-      qBtn.hidden = true;
     }
   }
 
-  function renderHourlyChart(s) {
+  // --- Human : AI ---
+  // Word widths, two apart, that fill a line of 64. A full line stands for all of Derek's words.
+  const TEXT_LINES = [
+    [10, 6, 14, 10, 16],
+    [5, 12, 9, 4, 11, 13],
+    [16, 7, 5, 18, 10],
+    [8, 11, 6, 15, 4, 10],
+    [13, 4, 17, 12, 10],
+    [6, 9, 14, 5, 8, 12],
+    [19, 8, 13, 18],
+  ];
+  function textLines(count) {
+    const svg = svgEl("svg", { viewBox: `0 0 64 ${Math.ceil(count) * 5 - 2}`, "aria-hidden": "true" });
+    for (let row = 0; row < count; row++) {
+      const end = 64 * Math.min(1, count - row);
+      let x = 0;
+      TEXT_LINES[row % TEXT_LINES.length].forEach((w) => {
+        const width = Math.min(w, end - x);
+        if (width > 0) svg.appendChild(svgEl("rect", { x, y: row * 5, width, height: 3, fill: "currentColor" }));
+        x += w + 2;
+      });
+    }
+    return svg;
+  }
+
+  let talked = false;
+  function renderTalk(s) {
+    const t = s.totals;
+    $("badge-talk").textContent = `1 : ${t.ratio}`;
+    const talker = (el, words, count) => {
+      const bubble = make("span", "bubble");
+      bubble.appendChild(textLines(count));
+      const who = make("span", "who");
+      const total = make("span");
+      total.append(make("b", "", fmtCompact(words)), make("small", "", "words"));
+      who.append(make("span", "face"), total);
+      el.style.cssText = `--rows:${count};--steps:${Math.ceil(count)}`;
+      el.append(bubble, who);
+      el.addEventListener("pointerenter", (e) => { if (byMouse(e)) talk(el); });
+      el.addEventListener("animationend", () => {
+        if (!el.getAnimations({ subtree: true }).some((a) => a.playState === "running")) el.classList.remove("talking", "after-you");
+      });
+      return el;
+    };
+    const talk = (el) => {
+      if (el.classList.contains("talking")) return;
+      el.classList.add("talking");
+    };
+
+    const you = talker(makeButton("talker you"), t.human_words, 1);
+    you.setAttribute("aria-label", `Derek: ${fmtNum(t.human_words)} words. Show his messages`);
+    you.addEventListener("click", () => {
+      state.scope = state.scope === "human" ? "all" : "human";
+      state.pretends = "";
+      applyFilter(true);
+    });
+    tipOn(you, `Derek: ${fmtNum(t.human_words)} words in ${fmtNum(t.human_turns)} messages`);
+    const ai = talker(make("div", "talker ai"), t.assistant_words, t.ratio);
+    ai.setAttribute("role", "img");
+    ai.setAttribute("aria-label", `AI: ${fmtNum(t.assistant_words)} words`);
+    tipOn(ai, `AI: ${fmtNum(t.assistant_words)} words`);
+
+    const wrap = make("div", "talk");
+    wrap.append(you, ai);
+    $("chart-talk").replaceChildren(wrap);
+
+    if (!talked) {
+      new IntersectionObserver((seen, watch) => {
+        if (!seen.some((x) => x.isIntersecting)) return;
+        watch.disconnect();
+        talked = true;
+        talk(you);
+        ai.classList.add("after-you");
+        talk(ai);
+      }, { threshold: 0.6 }).observe(wrap);
+    }
+  }
+
+  // --- By hour ---
+  function renderHours(s) {
     const hours = s.by_hour || [];
-    const maxV = Math.max(1, ...hours.map((h) => h.turns));
-    const peakH = s.peak_turn_hour ?? 23;
-    const swearH = s.expletives.peak_hour_ct ?? 1;
-    $("badge-hour").textContent = `PEAK ${fmtHour(peakH)}`;
+    const most = Math.max(1, ...hours.map((h) => h.turns));
+    const peak = s.peak_turn_hour ?? 23;
+    const swear = s.expletives.peak_hour_ct ?? 1;
+    $("badge-hour").textContent = `PEAK ${fmtHour(peak)}`;
 
-    const w = 520;
-    const h = 166;
-    const padL = 8, padR = 8, padT = 14, padB = 24;
-    const cw = w - padL - padR;
-    const ch = h - padT - padB;
-    const bw = cw / 24;
-
-    const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": "Messages by hour in Central Time" });
-    // Night band (0..2 and 21..23)
-    svg.appendChild(svgEl("rect", { x: padL, y: padT, width: bw * 3, height: ch, fill: "var(--night-band)", rx: 3 }));
-    svg.appendChild(svgEl("rect", { x: padL + bw * 21, y: padT, width: bw * 3, height: ch, fill: "var(--night-band)", rx: 3 }));
-
-    [0.33, 0.66].forEach((f) => {
-      const gy = padT + ch * (1 - f);
-      svg.appendChild(svgEl("line", { x1: padL, y1: gy, x2: w - padR, y2: gy, stroke: "currentColor", opacity: "0.12", "stroke-dasharray": "3 3" }));
-    });
-
-    hours.forEach((item, i) => {
-      const bh = Math.max(3, (item.turns / maxV) * ch);
-      const x = padL + i * bw + 2;
-      const y = padT + ch - bh;
-      const isSelected = state.hour !== "" && Number(state.hour) === i;
-      let fill = "var(--blue)";
-      if (i === swearH) fill = "var(--red)";
-      if (i === peakH) fill = "var(--ink)";
-      if (isSelected) fill = "var(--gold)";
-
-      const rect = svgEl("rect", {
-        x: x.toFixed(1),
-        y: y.toFixed(1),
-        width: (bw - 4).toFixed(1),
-        height: bh.toFixed(1),
-        rx: 2,
-        fill,
-        stroke: isSelected ? "var(--ink)" : "none",
-        "stroke-width": isSelected ? "1.8" : "0",
-        opacity: state.hour !== "" && !isSelected ? "0.35" : "1",
-        class: "bar-hit",
-      });
+    const chart = make("div", `hours${state.hour !== "" ? " picked" : ""}`);
+    chart.setAttribute("role", "group");
+    chart.setAttribute("aria-label", "Derek's messages by hour, Central Time");
+    const marks = hours.map((item, i) => {
+      const night = i <= 2 || i >= 21;
+      const btn = makeButton(`hour${night ? " night" : ""}${i === swear ? " swear" : ""}${i === peak ? " peak" : ""}`);
       const rate = item.turns ? ((item.expletives / item.turns) * 100).toFixed(1) : "0.0";
-      rect.addEventListener("mousemove", (e) => showTip(e, `${fmtHour(i)}: ${fmtNum(item.turns)} prompts · ${item.expletives} swears (${rate}%)`));
-      rect.addEventListener("mouseleave", hideTip);
-      rect.addEventListener("click", () => {
-        state.hour = state.hour === String(i) ? "" : String(i);
-        applyFilter(true);
-      });
-      svg.appendChild(rect);
+      const text = `${fmtHour(i)}: ${fmtNum(item.turns)} messages · ${item.expletives} swears (${rate}%)`;
+      btn.style.setProperty("--v", (item.turns / most).toFixed(4));
+      btn.setAttribute("aria-label", text);
+      btn.setAttribute("aria-pressed", String(state.hour === String(i)));
+      btn.appendChild(make("i"));
+      tipOn(btn, text);
+      btn.addEventListener("click", () => toggle("hour", String(i)));
+      return btn;
     });
+    chart.append(...marks);
+    arrowKeys(marks, state.hour === "" ? 0 : Number(state.hour));
 
-    [0, 6, 12, 18, 23].forEach((hr) => {
-      const t = svgEl("text", {
-        x: (padL + (hr + 0.5) * bw).toFixed(1),
-        y: h - 5,
-        "text-anchor": "middle",
-        "font-family": "Plex Mono, monospace",
-        "font-size": "10.5",
-        fill: "var(--dim)",
-      });
-      t.textContent = fmtHourShort(hr);
-      svg.appendChild(t);
+    const axis = make("div", "hour-axis");
+    axis.setAttribute("aria-hidden", "true");
+    [0, 6, 12, 18, 23].forEach((h) => {
+      const label = make("span", "", fmtHourShort(h));
+      label.style.setProperty("--h", h);
+      axis.appendChild(label);
     });
+    const whole = make("div", "hour-chart");
+    whole.append(chart, axis);
+    $("chart-hour").replaceChildren(whole);
 
-    $("chart-hour").replaceChildren(svg);
-    const foot = $("foot-hour");
-    foot.replaceChildren();
-    const l = document.createElement("span");
-    l.textContent = `9 PM–2 AM: ${s.night_pct}%`;
-    const r = document.createElement("span");
-    r.className = "hot";
-    r.textContent = `${fmtHour(swearH)}: ${s.expletives.peak_hour_rate}% swear rate`;
-    foot.append(l, r);
-  }
-
-  function renderMonthlyChart(s) {
-    const months = s.by_month || [];
-    const maxV = Math.max(1, ...months.map((m) => m.total));
-    const lastM = months[months.length - 1];
-    const swarmRatio = lastM && lastM.main ? (lastM.subagents / lastM.main).toFixed(1) : "0";
-    $("badge-month").textContent = `${swarmRatio}× SWARMS IN ${lastM ? lastM.label.toUpperCase() : ""}`;
-
-    // Runtime legend filter buttons
-    const leg = $("runtime-legend");
-    leg.replaceChildren();
-    RUNTIME_SERIES.forEach((rt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "rt-btn";
-      btn.setAttribute("aria-pressed", String(state.runtime === rt.key));
-      btn.innerHTML = `<span class="swatch" style="background:${rt.color}"></span><span></span>`;
-      btn.children[1].textContent = rt.label;
-      btn.addEventListener("click", () => {
-        state.runtime = state.runtime === rt.key ? "" : rt.key;
-        applyFilter(true);
-      });
-      leg.appendChild(btn);
-    });
-
-    const w = 520;
-    const h = 166;
-    const padL = 10, padR = 10, padT = 18, padB = 24;
-    const cw = w - padL - padR;
-    const ch = h - padT - padB;
-    const slot = cw / Math.max(1, months.length);
-    const bw = Math.min(36, slot * 0.62);
-
-    const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": "Sessions per month by harness" });
-    [0.33, 0.66, 1].forEach((f) => {
-      const gy = padT + ch * (1 - f);
-      svg.appendChild(svgEl("line", { x1: padL, y1: gy, x2: w - padR, y2: gy, stroke: "currentColor", opacity: "0.11", "stroke-dasharray": "3 3" }));
-    });
-
-    months.forEach((m, i) => {
-      const cx = padL + (i + 0.5) * slot;
-      const x = cx - bw / 2;
-      const mSelected = state.month === m.month;
-      const dimMonth = Boolean(state.month && !mSelected);
-      let acc = 0;
-
-      const g = svgEl("g", { class: "bar-hit", opacity: dimMonth ? "0.35" : "1" });
-      RUNTIME_SERIES.forEach((rt) => {
-        const val = m[rt.key] || 0;
-        if (val <= 0) return;
-        const dimRt = Boolean(state.runtime && state.runtime !== rt.key);
-        const y0 = padT + ch - ((acc + val) / maxV) * ch;
-        const bh = Math.max(2, (val / maxV) * ch);
-        g.appendChild(svgEl("rect", {
-          x: x.toFixed(1),
-          y: y0.toFixed(1),
-          width: bw.toFixed(1),
-          height: bh.toFixed(1),
-          rx: 1.5,
-          fill: rt.color,
-          opacity: dimRt ? "0.25" : "1",
-        }));
-        acc += val;
-      });
-
-      if (mSelected && acc > 0) {
-        const yTop = padT + ch - (acc / maxV) * ch;
-        g.appendChild(svgEl("rect", {
-          x: (x - 2).toFixed(1),
-          y: (yTop - 2).toFixed(1),
-          width: (bw + 4).toFixed(1),
-          height: ((acc / maxV) * ch + 4).toFixed(1),
-          rx: 3,
-          fill: "none",
-          stroke: "var(--ink)",
-          "stroke-width": "2",
-        }));
-      }
-
-      if (acc > 0) {
-        const num = svgEl("text", {
-          x: cx.toFixed(1),
-          y: (padT + ch - (acc / maxV) * ch - 4).toFixed(1),
-          "text-anchor": "middle",
-          "font-family": "Plex Mono, monospace",
-          "font-size": "9.5",
-          fill: "var(--dim)",
-        });
-        num.textContent = fmtNum(acc);
-        g.appendChild(num);
-      }
-
-      // Invisible hit target across the column so short months are easy to click
-      g.appendChild(svgEl("rect", { x: (cx - slot / 2).toFixed(1), y: padT, width: slot.toFixed(1), height: ch + padB, fill: "transparent" }));
-      g.addEventListener("mousemove", (e) => {
-        showTip(e, `${m.month}: ${fmtNum(m.total)} (${fmtNum(m.main)} main · ${fmtNum(m.subagents)} subagents)`);
-      });
-      g.addEventListener("mouseleave", hideTip);
-      g.addEventListener("click", () => {
-        state.month = state.month === m.month ? "" : m.month;
-        applyFilter(true);
-      });
-      svg.appendChild(g);
-
-      const lbl = svgEl("text", {
-        x: cx.toFixed(1),
-        y: h - 5,
-        "text-anchor": "middle",
-        "font-family": "Plex Mono, monospace",
-        "font-size": "10.5",
-        fill: mSelected ? "var(--ink)" : "var(--dim)",
-        "font-weight": mSelected ? "700" : "400",
-      });
-      lbl.textContent = m.label;
-      svg.appendChild(lbl);
-    });
-
-    $("chart-month").replaceChildren(svg);
-  }
-
-  function renderRepoBars(s) {
-    const repos = (s.by_repo || []).slice(0, 7);
-    const maxV = Math.max(1, ...repos.map((r) => r.sessions));
-    $("badge-repo").textContent = `${s.totals.repos} REPOS`;
-
-    const wrap = $("chart-repo");
-    wrap.replaceChildren();
-    repos.forEach((r) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "repo-btn";
-      btn.setAttribute("aria-pressed", String(state.repo === r.repo));
-      const pct = Math.max(2.5, (r.sessions / maxV) * 100);
-      btn.innerHTML = `<span class="repo-name"></span><span class="repo-track"><span class="repo-fill" style="width:${pct.toFixed(1)}%"></span></span><span class="repo-val"></span>`;
-      btn.children[0].textContent = r.repo;
-      btn.children[2].textContent = fmtNum(r.sessions);
-      btn.addEventListener("mousemove", (e) => {
-        showTip(e, `${r.repo}: ${fmtNum(r.sessions)} sessions (${fmtNum(r.main)} main · ${fmtCompact(r.words)} words)`);
-      });
-      btn.addEventListener("mouseleave", hideTip);
-      btn.addEventListener("click", () => {
-        state.repo = state.repo === r.repo ? "" : r.repo;
-        applyFilter(true);
-      });
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderMeters(s) {
-    const hw = s.totals.human_words || 0;
-    const aw = s.totals.assistant_words || 0;
-    const totW = Math.max(1, hw + aw);
-    $("meter-words-nums").innerHTML = `<strong>${fmtCompact(hw)}</strong> Derek · <strong>${fmtCompact(aw)}</strong> AI`;
-    $("meter-words-track").innerHTML =
-      `<span class="meter-seg" style="width:${(hw / totW * 100).toFixed(1)}%;background:var(--gold)"></span>` +
-      `<span class="meter-seg" style="width:${(aw / totW * 100).toFixed(1)}%;background:var(--blue)"></span>`;
-
-    const ms = s.totals.main_sessions || 0;
-    const ss = s.totals.subagents || 0;
-    const totS = Math.max(1, ms + ss);
-    $("meter-agents-nums").innerHTML = `<strong>${fmtNum(ms)}</strong> main · <strong>${fmtNum(ss)}</strong> subagents`;
-    $("meter-agents-track").innerHTML =
-      `<span class="meter-seg" style="width:${(ms / totS * 100).toFixed(1)}%;background:var(--ink)"></span>` +
-      `<span class="meter-seg" style="width:${(ss / totS * 100).toFixed(1)}%;background:var(--green)"></span>`;
+    const key = (color, text) => {
+      const el = make("span");
+      const swatch = make("i", "swatch");
+      swatch.style.background = color;
+      el.append(swatch, text);
+      return el;
+    };
+    $("foot-hour").replaceChildren(
+      key("var(--night-band)", `9 PM–2 AM: ${s.night_pct}%`),
+      key("var(--red)", `${fmtHour(swear)}: ${s.expletives.peak_hour_rate}% swear rate`),
+    );
   }
 
   function renderCharts() {
-    if (!state.stats) return;
-    renderTicker(state.stats);
-    renderSwearJar(state.stats);
-    renderHourlyChart(state.stats);
-    renderMonthlyChart(state.stats);
-    renderRepoBars(state.stats);
-    renderMeters(state.stats);
+    const s = state.stats;
+    if (!s || state.view) return;
+    hideTip();
+    if (s.built_at) $("foot-updated").textContent = `Updated ${fmtDate(s.built_at)}`;
+    renderPretends(s);
+    renderSwearJar(s);
+    renderTalk(s);
+    renderHours(s);
   }
 
+  // --- The list ---
   function renderChips() {
     const wrap = $("active-chips");
     wrap.replaceChildren();
-    const list = [];
-    if (state.q) list.push({ label: `“${state.q}”`, clear: () => { state.q = ""; } });
-    if (state.repo) list.push({ label: `repo: ${state.repo}`, clear: () => { state.repo = ""; } });
-    if (state.runtime) list.push({ label: `harness: ${state.runtime}`, clear: () => { state.runtime = ""; } });
-    if (state.month) list.push({ label: `month: ${state.month}`, clear: () => { state.month = ""; } });
-    if (state.hour !== "") list.push({ label: `hour: ${fmtHour(state.hour)}`, clear: () => { state.hour = ""; } });
-    if (state.expletive) list.push({ label: `swear: ${state.expletive}`, clear: () => { state.expletive = ""; } });
+    const names = {
+      repo: (v) => `repo: ${v}`,
+      runtime: (v) => `app: ${v}`,
+      month: (v) => `month: ${v}`,
+      hour: (v) => `hour: ${fmtHour(v)}`,
+      expletive: (v) => `swear: ${v}`,
+      pretends: (v) => `pretends: ${v === "human" ? "Derek" : "AI"}`,
+    };
+    const list = FILTERS.filter((f) => state[f] !== "").map((f) => ({ label: names[f](state[f]), clear: () => { state[f] = ""; } }));
+    if (state.q) list.unshift({ label: `“${state.q}”`, clear: () => { state.q = ""; } });
 
     list.forEach((c) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = `${c.label} ×`;
+      const b = makeButton("chip", `${c.label} ×`);
       b.onclick = () => {
         c.clear();
-        applyFilter(false);
+        applyFilter();
       };
       wrap.appendChild(b);
     });
     if (list.length > 1) {
-      const clr = document.createElement("button");
-      clr.type = "button";
-      clr.className = "chip chip-clear";
-      clr.textContent = "Clear all";
+      const clr = makeButton("chip chip-clear", "Clear all");
       clr.onclick = () => {
-        state.q = "";
-        state.repo = "";
-        state.runtime = "";
-        state.month = "";
-        state.hour = "";
-        state.expletive = "";
-        applyFilter(false);
+        clearFilters();
+        applyFilter();
       };
       wrap.appendChild(clr);
     }
@@ -572,38 +573,89 @@
       const parts = str.split("\u001e");
       parts.forEach((part, idx) => {
         if (idx === 0) {
-          if (part) el.appendChild(document.createTextNode(part));
+          if (part) el.append(part);
           return;
         }
         const close = part.indexOf("\u001f");
         if (close === -1) {
-          el.appendChild(document.createTextNode(part));
+          el.append(part);
         } else {
-          const mark = document.createElement("mark");
-          mark.textContent = part.slice(0, close);
-          el.appendChild(mark);
-          const rest = part.slice(close + 1);
-          if (rest) el.appendChild(document.createTextNode(rest));
+          el.append(make("mark", "", part.slice(0, close)), part.slice(close + 1));
         }
       });
       return;
     }
     if (state.expletive) {
       let last = 0;
-      EXP_HIGHLIGHT_RE.lastIndex = 0;
-      let m;
-      while ((m = EXP_HIGHLIGHT_RE.exec(str)) !== null) {
-        if (m.index > last) el.appendChild(document.createTextNode(str.slice(last, m.index)));
-        const mark = document.createElement("mark");
-        mark.textContent = m[0];
-        el.appendChild(mark);
+      for (const m of str.matchAll(EXP_HIGHLIGHT_RE)) {
+        el.append(str.slice(last, m.index), make("mark", "", m[0]));
         last = m.index + m[0].length;
       }
-      if (last < str.length) el.appendChild(document.createTextNode(str.slice(last)));
+      el.append(str.slice(last));
       return;
     }
-    el.appendChild(document.createTextNode(str));
+    el.append(str);
   }
+
+  function sessionRow(item) {
+    const btn = makeButton("session-row");
+    btn.onclick = () => openSession(item.id);
+    const meta = make("span", "r-meta");
+    if (item.is_subagent) meta.appendChild(make("span", "pill-sub", "sub"));
+    if (item.expletive_count > 0) meta.appendChild(make("span", "pill-swear", `#! ${item.expletive_count}`));
+    meta.appendChild(make("span", "", `${fmtNum(item.turn_count)}t`));
+    btn.append(
+      make("span", "r-date", fmtDate(item.started_at)),
+      make("span", "r-repo", item.repo),
+      make("span", "r-rt", item.runtime),
+      make("span", "r-title", item.title),
+      meta,
+    );
+    return btn;
+  }
+
+  function hitTop(isHuman, who, item, when, title) {
+    const top = make("div", "hit-top");
+    top.append(
+      make("span", `hit-role${isHuman ? " you" : ""}`, isHuman ? "DEREK" : who),
+      make("span", "r-repo", item.repo),
+      make("span", "", when),
+      make("span", "hit-title", title),
+    );
+    return top;
+  }
+
+  function turnRow(item) {
+    const btn = makeButton("turn-hit");
+    btn.onclick = () => openSession(item.session_id, item.seq);
+    const who = (item.role === "assistant" ? item.runtime : item.origin).toUpperCase();
+    const when = fmtDate(item.timestamp) + (item.hour_ct != null ? ` · ${fmtHour(item.hour_ct)}` : "");
+    const top = hitTop(item.is_human, who, item, when, item.session_title);
+    if (item.expletives && item.expletives.length) top.appendChild(make("span", "pill-swear", item.expletives.join(", ")));
+    const snip = make("div", "hit-snippet");
+    appendMarkedSnippet(snip, item.snippet);
+    btn.append(top, snip);
+    return btn;
+  }
+
+  function caseRow(c) {
+    const btn = makeButton("turn-hit");
+    btn.onclick = () => openSession(c.session_id, c.seq);
+    const line = (name, words) => {
+      const el = make("span", "pair-line");
+      el.append(make("b", "", name), make("span", "", said(words)));
+      return el;
+    };
+    btn.append(
+      hitTop(c.who === "human", c.runtime.toUpperCase(), c, fmtDate(c.ts), c.title),
+      line("BEFORE", c.before),
+      line("AFTER", c.after),
+    );
+    return btn;
+  }
+
+  const ROWS = { sessions: sessionRow, turns: turnRow, cases: caseRow };
+  const UNITS = { sessions: ["session", "sessions"], turns: ["match", "matches"], cases: ["time", "times"] };
 
   function renderResults(append = false) {
     const wrap = $("results");
@@ -611,124 +663,41 @@
 
     if (!state.apiAvailable) {
       $("result-count").textContent = "RETRYING…";
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      const msg = document.createElement("div");
-      msg.textContent = "Search server is updating — try again in a moment.";
-      const retry = document.createElement("button");
-      retry.type = "button";
-      retry.className = "btn-more";
+      const empty = make("div", "empty-state");
+      const retry = makeButton("btn-more", "RETRY");
       retry.style.marginTop = "12px";
-      retry.textContent = "RETRY";
-      retry.onclick = () => runSearch(false, 0);
-      empty.append(msg, retry);
+      retry.onclick = () => runSearch();
+      empty.append(make("div", "", "Search server is updating — try again in a moment."), retry);
       wrap.appendChild(empty);
       $("btn-more").hidden = true;
       return;
     }
 
-    const unit = state.mode === "turns" ? (state.total === 1 ? "match" : "matches") : (state.total === 1 ? "session" : "sessions");
-    $("result-count").textContent = `${fmtNum(state.total)} ${unit}`;
-
+    $("result-count").textContent = `${fmtNum(state.total)} ${UNITS[state.mode][state.total === 1 ? 0 : 1]}`;
     if (!state.items.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "No matching transcripts.";
-      wrap.appendChild(empty);
+      wrap.appendChild(make("div", "empty-state", state.mode === "cases" ? "None yet." : "No matching transcripts."));
       $("btn-more").hidden = true;
       return;
     }
-
-    const startIdx = append ? wrap.children.length : 0;
-    const frag = document.createDocumentFragment();
-
-    for (let i = startIdx; i < state.items.length; i++) {
-      const item = state.items[i];
-      if (state.mode === "sessions") {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "session-row";
-        btn.onclick = () => openSession(item.id, null);
-
-        const dt = document.createElement("span");
-        dt.className = "r-date";
-        dt.textContent = fmtDate(item.started_at);
-
-        const rp = document.createElement("span");
-        rp.className = "r-repo";
-        rp.textContent = item.repo;
-
-        const rt = document.createElement("span");
-        rt.className = "r-rt";
-        rt.textContent = item.runtime;
-
-        const tt = document.createElement("span");
-        tt.className = "r-title";
-        tt.textContent = item.title;
-
-        const mt = document.createElement("span");
-        mt.className = "r-meta";
-        if (item.is_subagent) {
-          const sp = document.createElement("span");
-          sp.className = "pill-sub";
-          sp.textContent = "sub";
-          mt.appendChild(sp);
-        }
-        if (item.expletive_count > 0) {
-          const sw = document.createElement("span");
-          sw.className = "pill-swear";
-          sw.textContent = `#! ${item.expletive_count}`;
-          mt.appendChild(sw);
-        }
-        const tc = document.createElement("span");
-        tc.textContent = `${fmtNum(item.turn_count)}t`;
-        mt.appendChild(tc);
-
-        btn.append(dt, rp, rt, tt, mt);
-        frag.appendChild(btn);
-      } else {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "turn-hit";
-        btn.onclick = () => openSession(item.session_id, item.seq);
-
-        const top = document.createElement("div");
-        top.className = "hit-top";
-
-        const role = document.createElement("span");
-        role.className = `hit-role${item.is_human ? " you" : ""}`;
-        role.textContent = item.is_human ? "DEREK" : (item.role === "assistant" ? item.runtime.toUpperCase() : item.origin.toUpperCase());
-
-        const rp = document.createElement("span");
-        rp.className = "r-repo";
-        rp.textContent = item.repo;
-
-        const dt = document.createElement("span");
-        dt.textContent = fmtDate(item.timestamp) + (item.hour_ct != null ? ` · ${fmtHour(item.hour_ct)}` : "");
-
-        const tt = document.createElement("span");
-        tt.className = "hit-title";
-        tt.textContent = item.session_title;
-
-        top.append(role, rp, dt, tt);
-        if (item.expletives && item.expletives.length) {
-          const sw = document.createElement("span");
-          sw.className = "pill-swear";
-          sw.textContent = item.expletives.join(", ");
-          top.appendChild(sw);
-        }
-
-        const snip = document.createElement("div");
-        snip.className = "hit-snippet";
-        appendMarkedSnippet(snip, item.snippet);
-
-        btn.append(top, snip);
-        frag.appendChild(btn);
-      }
-    }
-
-    wrap.appendChild(frag);
+    const start = append ? wrap.children.length : 0;
+    wrap.append(...state.items.slice(start).map(ROWS[state.mode]));
     $("btn-more").hidden = state.items.length >= state.total;
+  }
+
+  function filterParams() {
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    FILTERS.forEach((f) => { if (state[f] !== "" && f !== "pretends") p.set(f, state[f]); });
+    if (state.scope === "human") p.set("scope", "human");
+    if (!state.subagents) p.set("subagents", "0");
+    if (state.sort) p.set("sort", state.sort);
+    return p;
+  }
+
+  async function getJson(url) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
   }
 
   let searchSeq = 0;
@@ -736,204 +705,255 @@
   async function runSearch(append = false, attempt = 0) {
     clearTimeout(retryTimer);
     const mySeq = ++searchSeq;
-    state.loading = true;
-    const p = new URLSearchParams();
-    if (state.q) p.set("q", state.q);
-    if (state.repo) p.set("repo", state.repo);
-    if (state.runtime) p.set("runtime", state.runtime);
-    if (state.month) p.set("month", state.month);
-    if (state.hour !== "") p.set("hour", state.hour);
-    if (state.expletive) p.set("expletive", state.expletive);
-    if (state.scope === "human") p.set("scope", "human");
-    if (!state.subagents) p.set("subagents", "0");
-    if (state.sort) p.set("sort", state.sort);
+
+    if (state.pretends) {
+      const cases = (state.stats?.pretends?.cases || [])
+        .filter((c) => c.who === state.pretends && ["repo", "runtime", "month"].every((f) => !state[f] || c[f] === state[f]));
+      if (state.sort !== "oldest") cases.reverse();
+      Object.assign(state, { apiAvailable: true, mode: "cases", items: cases, total: cases.length });
+      renderResults();
+      return;
+    }
+
+    const p = filterParams();
     p.set("limit", String(state.limit));
     p.set("offset", String(append ? state.items.length : 0));
-
     try {
-      const resp = await fetch(`${API_BASE}/search?${p.toString()}`);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
+      const data = await getJson(`${API_BASE}/search?${p}`);
       if (mySeq !== searchSeq) return;
       state.apiAvailable = true;
       state.mode = data.mode;
       state.total = data.total;
-      if (append) {
-        state.items = state.items.concat(data.items || []);
-      } else {
-        state.items = data.items || [];
-      }
+      state.items = append ? state.items.concat(data.items || []) : (data.items || []);
       renderResults(append);
     } catch (_err) {
       if (mySeq !== searchSeq) return;
-      state.apiAvailable = false;
-      state.items = [];
-      state.total = 0;
-      renderResults(false);
-      if (attempt < 3) {
-        retryTimer = setTimeout(() => runSearch(false, attempt + 1), 3000);
-      }
-    } finally {
-      if (mySeq === searchSeq) state.loading = false;
+      Object.assign(state, { apiAvailable: false, items: [], total: 0 });
+      renderResults();
+      if (attempt < 3) retryTimer = setTimeout(() => runSearch(false, attempt + 1), 3000);
     }
   }
 
-  function applyFilter(scrollToArchive = false) {
+  function applyFilter(scrollToArchive = false, push = false) {
     syncControls();
     renderCharts();
     renderChips();
-    writeUrlState(false);
-    runSearch(false);
-    if (scrollToArchive) {
-      const el = $("archive");
-      const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.78) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+    writeUrlState(push);
+    runSearch();
+    if (!scrollToArchive) return;
+    const el = $("archive");
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.78) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  // --- Transcript Reader ---
-  function renderMessageBody(container, text) {
+  function search(q) {
+    const entering = !state.view;
+    if (entering) {
+      clearFilters();
+      setView("results");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    state.q = q;
+    if (q && state.sort === "newest") state.sort = "relevance";
+    applyFilter(false, entering);
+  }
+
+  // Opens the best match for what is typed, or any conversation at all.
+  async function lucky() {
+    const q = $("q").value.trim();
+    const p = new URLSearchParams({ limit: "1" });
+    if (q) {
+      p.set("q", q);
+    } else {
+      p.set("subagents", "0");
+      p.set("offset", String(Math.floor(Math.random() * (state.stats?.totals.main_sessions || 1))));
+    }
+    try {
+      const hit = (await getJson(`${API_BASE}/search?${p}`)).items[0];
+      if (hit) openSession(hit.session_id || hit.id, hit.seq ?? null);
+    } catch (_err) {
+      search(q);
+    }
+  }
+
+  // --- Transcript reader ---
+  function casesIn(id) {
+    return (state.stats?.pretends?.cases || []).filter((c) => c.session_id === id);
+  }
+
+  function appendMarked(el, text, quotes) {
+    const at = quotes.map((q) => [text.indexOf(q), q]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
+    if (!at) {
+      el.append(text);
+      return;
+    }
+    const [i, q] = at;
+    el.append(text.slice(0, i), make("mark", "", q));
+    appendMarked(el, text.slice(i + q.length), quotes);
+  }
+
+  function renderMessageBody(container, text, quotes) {
     // Split fenced code blocks cleanly using DOM nodes (never innerHTML).
-    const parts = String(text || "").split(/```(?:[a-zA-Z0-9_-]*\n)?/);
-    parts.forEach((part, idx) => {
+    String(text || "").split(/```(?:[a-zA-Z0-9_-]*\n)?/).forEach((part, idx) => {
       if (!part) return;
-      if (idx % 2 === 1) {
-        const pre = document.createElement("pre");
-        pre.textContent = part.replace(/\n$/, "");
-        container.appendChild(pre);
-      } else {
-        container.appendChild(document.createTextNode(part));
-      }
+      if (idx % 2 === 1) container.appendChild(make("pre", "", part.replace(/\n$/, "")));
+      else appendMarked(container, part, quotes);
     });
   }
 
-  async function openSession(id, targetSeq = null, append = false) {
-    if (!id) return;
-    if (!append) {
-      state.readerSession = id;
-      state.readerTargetSeq = targetSeq;
-      state.readerOffset = 0;
-      writeUrlState(true);
-      $("reader-title").textContent = "Loading…";
-      $("reader-badges").replaceChildren();
-      $("reader-rel").hidden = true;
-      $("reader-body").replaceChildren();
-      $("reader-foot").hidden = true;
-      if (!readerEl.open) readerEl.showModal();
+  function turnCard(t, session, target) {
+    const card = make("article", `msg${t.is_human ? " human" : ""}${t.seq === target ? " target" : ""}`);
+    card.id = `turn-${t.seq}`;
+    const head = make("div", "msg-head");
+    let role = (t.origin || t.role).replace("_", " ");
+    if (t.is_human) role = "Derek";
+    else if (t.role === "assistant") role = session.runtime || "AI";
+    head.append(
+      make("span", "msg-role", role),
+      make("span", "", `#${t.seq}${t.timestamp ? ` · ${fmtDate(t.timestamp)}` : ""}${t.hour_ct != null ? ` ${fmtHour(t.hour_ct)}` : ""}`),
+    );
+    const body = make("div", "msg-text");
+    const quotes = casesIn(session.id).flatMap((c) => [[c.before_seq, c.before], [c.seq, c.after]]);
+    renderMessageBody(body, t.text, quotes.filter(([seq]) => seq === t.seq).map(([, words]) => words));
+    card.append(head, body);
+    return card;
+  }
+
+  const getTurns = (id, offset) => getJson(`${API_BASE}/session?id=${encodeURIComponent(id)}&offset=${offset}&limit=${PAGE}`);
+
+  // Turn numbers count tool calls that the archive leaves out, so a late turn is found by halving the range it can be in.
+  async function getTurnsAround(id, seq) {
+    const known = casesIn(id).find((c) => c.seq === seq);
+    let start = known ? Math.max(0, known.offset - PAGE / 2) : 0;
+    let data = await getTurns(id, start);
+    let low = 0;
+    let high = data.total_turns;
+    while (seq != null && data.turns.length) {
+      if (seq < data.turns[0].seq) high = start;
+      else if (seq > data.turns[data.turns.length - 1].seq) low = start + data.turns.length;
+      else break;
+      if (low >= high) break;
+      start = Math.max(low, Math.floor((low + high - PAGE) / 2));
+      data = await getTurns(id, start);
     }
+    return { start, data };
+  }
 
-    const limit = 200;
-    const offset = append ? state.readerOffset : 0;
-    try {
-      const resp = await fetch(`${API_BASE}/session?id=${encodeURIComponent(id)}&offset=${offset}&limit=${limit}`);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      if (state.readerSession !== id) return;
+  function renderReaderHead(data, seq) {
+    const s = data.session;
+    $("reader-title").textContent = s.title;
+    $("reader-badges").replaceChildren(
+      ...[s.repo, s.runtime, fmtDate(s.started_at), s.model, `${fmtNum(s.turn_count)} ${s.turn_count === 1 ? "turn" : "turns"}`]
+        .filter(Boolean)
+        .map((text) => make("span", "", text)),
+    );
 
-      if (!append) {
-        const s = data.session;
-        $("reader-title").textContent = s.title;
-        const badges = $("reader-badges");
-        badges.replaceChildren();
-        [s.repo, s.runtime, fmtDate(s.started_at), s.model, `${fmtNum(s.turn_count)} ${s.turn_count === 1 ? "turn" : "turns"}`]
-          .filter(Boolean)
-          .forEach((txt) => {
-            const sp = document.createElement("span");
-            sp.textContent = txt;
-            badges.appendChild(sp);
-          });
-
-        const rel = $("reader-rel");
-        rel.replaceChildren();
-        let hasRel = false;
-        if (data.parent) {
-          hasRel = true;
-          const lbl = document.createElement("span");
-          lbl.textContent = "Parent:";
-          const a = document.createElement("button");
-          a.type = "button";
-          a.className = "rel-link";
-          a.textContent = `↑ ${data.parent.title}`;
-          a.onclick = () => openSession(data.parent.id, null);
-          rel.append(lbl, a);
-        }
-        if (data.children && data.children.length) {
-          hasRel = true;
-          const lbl = document.createElement("span");
-          lbl.textContent = `Subagents (${data.children.length}):`;
-          rel.appendChild(lbl);
-          data.children.slice(0, 12).forEach((c) => {
-            const a = document.createElement("button");
-            a.type = "button";
-            a.className = "rel-link";
-            a.textContent = c.title.slice(0, 42);
-            a.onclick = () => openSession(c.id, null);
-            rel.appendChild(a);
-          });
-        }
-        rel.hidden = !hasRel;
-      }
-
-      const body = $("reader-body");
-      const frag = document.createDocumentFragment();
-      let targetEl = null;
-
-      (data.turns || []).forEach((t) => {
-        const card = document.createElement("article");
-        card.className = `msg${t.is_human ? " human" : ""}`;
-        card.id = `turn-${t.seq}`;
-        if (targetSeq != null && t.seq === targetSeq) {
-          card.classList.add("target");
-          targetEl = card;
-        }
-
-        const head = document.createElement("div");
-        head.className = "msg-head";
-        const role = document.createElement("span");
-        role.className = "msg-role";
-        if (t.is_human) role.textContent = "DEREK";
-        else if (t.role === "assistant") role.textContent = (data.session.runtime || "AI").toUpperCase();
-        else role.textContent = (t.origin || t.role).replace("_", " ").toUpperCase();
-        const meta = document.createElement("span");
-        meta.textContent = `#${t.seq}` + (t.timestamp ? ` · ${fmtDate(t.timestamp)}` : "") + (t.hour_ct != null ? ` ${fmtHour(t.hour_ct)}` : "");
-        head.append(role, meta);
-
-        const txt = document.createElement("div");
-        txt.className = "msg-text";
-        renderMessageBody(txt, t.text);
-
-        card.append(head, txt);
-        frag.appendChild(card);
+    const rel = $("reader-rel");
+    rel.replaceChildren();
+    const link = (text, id, turn = null) => {
+      const a = makeButton("rel-link", text);
+      a.onclick = () => openSession(id, turn);
+      rel.appendChild(a);
+      return a;
+    };
+    const c = casesIn(s.id).find((x) => x.seq === seq || x.before_seq === seq);
+    if (c) {
+      [["BEFORE", c.before_seq], ["AFTER", c.seq]].forEach(([name, turn]) => {
+        link(`${name} #${turn}`, s.id, turn).setAttribute("aria-pressed", String(turn === seq));
       });
+    }
+    if (data.parent) {
+      rel.appendChild(make("span", "", "Parent:"));
+      link(`↑ ${data.parent.title}`, data.parent.id);
+    }
+    if (data.children && data.children.length) {
+      rel.appendChild(make("span", "", `Subagents (${data.children.length}):`));
+      data.children.slice(0, 12).forEach((x) => link(x.title.slice(0, 42), x.id));
+    }
+    rel.hidden = !rel.children.length;
+  }
 
-      body.appendChild(frag);
-      state.readerOffset = offset + (data.turns || []).length;
-      state.readerTotal = data.total_turns || state.readerOffset;
-      $("reader-foot").hidden = state.readerOffset >= state.readerTotal;
+  function showTurnButtons() {
+    const r = state.reader;
+    $("reader-earlier").hidden = !r || r.start <= 0;
+    $("reader-foot").hidden = !r || r.end >= r.total;
+  }
 
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+  async function openSession(id, seq = null) {
+    if (!id) return;
+    const r = { id, seq, start: 0, end: 0, total: 0 };
+    state.reader = r;
+    hideTip();
+    writeUrlState(true);
+    $("reader-title").textContent = "Loading…";
+    $("reader-badges").replaceChildren();
+    $("reader-rel").hidden = true;
+    $("reader-turns").replaceChildren();
+    showTurnButtons();
+    if (!readerEl.open) readerEl.showModal();
+
+    try {
+      const { start, data } = await getTurnsAround(id, seq);
+      if (state.reader !== r) return;
+      r.start = start;
+      r.end = start + data.turns.length;
+      r.total = data.total_turns;
+      r.session = data.session;
+      renderReaderHead(data, seq);
+      $("reader-turns").replaceChildren(...data.turns.map((t) => turnCard(t, data.session, seq)));
+      showTurnButtons();
+      $("reader-body").scrollTop = 0;
+      const target = $(`turn-${seq}`);
+      (target?.querySelector("mark") || target?.firstChild)?.scrollIntoView({ block: "center", behavior: "instant" });
     } catch (_err) {
-      $("reader-title").textContent = "Could not load session";
+      if (state.reader === r) $("reader-title").textContent = "Could not load session";
+    }
+  }
+
+  async function moreTurns(earlier) {
+    const r = state.reader;
+    if (!r || !r.session || r.busy) return;
+    r.busy = true;
+    const body = $("reader-body");
+    const start = earlier ? Math.max(0, r.start - PAGE) : r.end;
+    try {
+      const data = await getTurns(r.id, start);
+      if (state.reader !== r) return;
+      const cards = (earlier ? data.turns.slice(0, r.start - start) : data.turns).map((t) => turnCard(t, r.session, r.seq));
+      const below = body.scrollHeight - body.scrollTop;
+      $("reader-turns")[earlier ? "prepend" : "append"](...cards);
+      if (earlier) r.start = start;
+      else r.end = start + data.turns.length;
+      showTurnButtons();
+      if (earlier) body.scrollTop = body.scrollHeight - below;
+    } catch (_err) {
+      // The button stays, so another click tries again.
+    } finally {
+      r.busy = false;
     }
   }
 
   function closeReader() {
     if (readerEl.open) readerEl.close();
-    state.readerSession = null;
-    state.readerTargetSeq = null;
-    writeUrlState(false);
+    state.reader = null;
+    writeUrlState();
   }
 
   // --- Wire UI events ---
   $("search-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    state.q = $("q").value.trim();
-    if (state.q && state.sort === "newest") state.sort = "relevance";
-    applyFilter(true);
+    clearTimeout(debounceTimer);
+    search($("q").value.trim());
+  });
+  $("lucky").addEventListener("click", lucky);
+  $("home").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    clearFilters();
+    setView("");
+    applyFilter(false, true);
+    window.scrollTo({ top: 0 });
   });
 
   let debounceTimer = null;
@@ -941,34 +961,29 @@
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       const next = $("q").value.trim();
-      if (next !== state.q) {
-        state.q = next;
-        if (state.q && state.sort === "newest") state.sort = "relevance";
-        applyFilter(false);
-      }
+      if (next !== state.q) search(next);
     }, 220);
   });
 
   document.querySelectorAll(".seg button").forEach((b) => {
     b.addEventListener("click", () => {
       state.scope = b.dataset.scope;
-      applyFilter(false);
+      applyFilter();
     });
   });
-
   $("toggle-subagents").addEventListener("click", () => {
     state.subagents = !state.subagents;
-    applyFilter(false);
+    applyFilter();
   });
-
   $("sort-select").addEventListener("change", (e) => {
     state.sort = e.target.value;
-    applyFilter(false);
+    applyFilter();
   });
 
   $("btn-more").addEventListener("click", () => runSearch(true));
   $("reader-close").addEventListener("click", closeReader);
-  $("reader-more").addEventListener("click", () => openSession(state.readerSession, null, true));
+  $("reader-more").addEventListener("click", () => moreTurns(false));
+  $("reader-earlier").addEventListener("click", () => moreTurns(true));
   $("reader-copy").addEventListener("click", () => {
     navigator.clipboard?.writeText(window.location.href).then(() => {
       const btn = $("reader-copy");
@@ -989,35 +1004,39 @@
     syncControls();
     renderCharts();
     renderChips();
-    runSearch(false);
-    if (deep.session) openSession(deep.session, deep.turn);
-    else if (readerEl.open) readerEl.close();
+    runSearch();
+    if (deep.session) {
+      openSession(deep.session, deep.turn);
+    } else {
+      state.reader = null;
+      if (readerEl.open) readerEl.close();
+    }
+  });
+
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    if (state.stats && !state.view) renderPretends(state.stats);
   });
 
   async function init() {
     const deep = readUrlState();
     syncControls();
     renderChips();
+    if (mouse.matches && !deep.session) $("q").focus({ preventScroll: true });
 
-    // Load live stats from door API, falling back immediately to static stats.json.
-    try {
-      const resp = await fetch(`${API_BASE}/stats`);
-      if (resp.ok) state.stats = await resp.json();
-    } catch (_err) {
-      // Fallback below
-    }
-    if (!state.stats) {
+    for (const url of [`${API_BASE}/stats`, FALLBACK_STATS]) {
       try {
-        const resp = await fetch(FALLBACK_STATS);
-        if (resp.ok) state.stats = await resp.json();
-      } catch (_err) {}
+        state.stats = await getJson(url);
+        break;
+      } catch (_err) {
+        // The page's own copy of the numbers stands in for the server's.
+      }
     }
-
     renderCharts();
-    await runSearch(false);
-    if (deep.session) {
-      openSession(deep.session, deep.turn);
-    }
+    await runSearch();
+    if (deep.session) openSession(deep.session, deep.turn);
   }
 
   init();

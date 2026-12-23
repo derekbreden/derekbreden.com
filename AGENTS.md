@@ -39,9 +39,12 @@ This repository holds derekbreden.com and door, the server that answers for it a
 
 ## Transcripts
 
-- [Transcripts](https://derekbreden.com/transcripts/) serves a Workshop-style visual splash and live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).
-- `transcripts/build.py` builds the scrubbed, read-only SQLite FTS5 archive from `~/.local/share/transcript-index/index.db`, writes `site/transcripts/stats.json`, compresses it with `zstd`, and uploads `transcripts/latest.db.zst` + `transcripts/manifest.json` to the `door-records` Cloudflare R2 bucket (`--upload` via `lockbox run -e door-r2 --`).
-- `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`. Static UI lives in `site/transcripts/`.
+- [Transcripts](https://derekbreden.com/transcripts/) is a search box, four charts, and a live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).
+- `transcripts/build.py` builds the scrubbed, read-only SQLite FTS5 archive from `~/.local/share/transcript-index/index.db`, writes `site/transcripts/stats.json`, compresses it with `zstd`, and uploads `transcripts/latest.db.zst` + `transcripts/manifest.json` to the `door-records` Cloudflare R2 bucket (`--upload` via `lockbox run -e door-r2 -e anthropic --`). `transcripts/publish.sh` does that every four hours when something is new.
+- `transcripts/knew.py` finds the times Derek or an AI "pretends to have known", in his definition. Two Haiku readers flag moments in each main chat once it has been quiet for two hours, and Opus has to say yes to a moment twice. Take a wrong one off the page by adding it to `WRONG`.
+- `~/.config/transcript-publish/knew.sqlite3` holds every answer those models gave, so nothing is paid for twice. Without it the next runs read the whole archive again, for about $20.
+- `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`. Static UI lives in `site/transcripts/`; `press-python portfolio/art/heads.py` draws its heads.
+- Run `python3 -m unittest discover -s transcripts` after changing either script.
 
 ## door
 

@@ -12,7 +12,7 @@ if command -v transcript-index >/dev/null 2>&1; then
   transcript-index update >/dev/null 2>&1 || true
 fi
 
-exec lockbox run -e door-r2 -- /opt/homebrew/bin/python3 -u "$REPO/transcripts/build.py" \
+exec lockbox run -e door-r2 -e anthropic -- /opt/homebrew/bin/python3 -u "$REPO/transcripts/build.py" \
   --no-stats-out \
   --upload \
   --only-if-changed \

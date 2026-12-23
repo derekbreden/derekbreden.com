@@ -3,14 +3,14 @@
 and upload it to Cloudflare R2 for door to serve on derekbreden.com/transcripts.
 
 Standard library only (plus `zstd` CLI for compression and optional `gh` CLI to discover
-newly created public repos).
+newly created public repos). `knew.py` counts the times someone pretends to have known.
 """
 
 from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
@@ -20,12 +20,12 @@ import re
 import shutil
 import sqlite3
 import subprocess
-import sys
-import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+
+import knew
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INDEX_DB = Path.home() / ".local/share/transcript-index/index.db"
@@ -225,19 +225,16 @@ def find_expletives(text: str) -> list[tuple[str, str, int, int]]:
     return hits
 
 
-def parse_hour_ct(ts: str | None) -> int | None:
-    if not ts:
-        return None
+def central(ts: str | None) -> datetime | None:
+    """The time on Derek's clock. An evening chat is already tomorrow's in UTC."""
     try:
-        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(CT_TZ).hour
-    except Exception:
+        dt = datetime.fromisoformat((ts or "").replace("Z", "+00:00"))
+        return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(CT_TZ)
+    except (ValueError, OverflowError):
         return None
 
 
-UUID_ONLY_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+ID_ONLY_RE = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(/agent-\w+)?$", re.I)
 
 
 def build_snippet(text: str, start: int, end: int, radius: int = 75) -> str:
@@ -257,6 +254,11 @@ def ensure_local_index_fresh(refresh: bool) -> None:
         return
     if shutil.which("transcript-index"):
         subprocess.run(["transcript-index", "update"], check=False, timeout=180)
+
+
+def month_range(first: str, last: str) -> list[str]:
+    start, end = (int(m[:4]) * 12 + int(m[5:]) - 1 for m in (first, last))
+    return [f"{n // 12:04d}-{n % 12 + 1:02d}" for n in range(start, end + 1)]
 
 
 def build_archive(
@@ -376,6 +378,7 @@ def build_archive(
 
     # Stats accumulators
     seen_human_dedup: set[tuple[str, str, str, str, int]] = set()
+    seen_asst_dedup: set[tuple[str, str, str, str, int]] = set()
     sess_turns: Counter[str] = Counter()
     sess_human_turns: Counter[str] = Counter()
     sess_user_words: Counter[str] = Counter()
@@ -391,11 +394,10 @@ def build_archive(
     hour_exp = [0] * 24
     exp_family_counts: Counter[str] = Counter()
     exp_exact_counts: Counter[str] = Counter()
-    exp_repo_counts: Counter[str] = Counter()
     exp_sessions: set[str] = set()
     praise_damn = 0
     polite_total = 0
-    repo_words: Counter[str] = Counter()
+    month_turns: Counter[str] = Counter()
     sample_quotes: dict[str, list[dict]] = defaultdict(list)
 
     # Stream turns in order and write directly to dst.
@@ -435,7 +437,8 @@ def build_archive(
         role = row["role"]
         origin = row["origin"]
         ts = row["timestamp"] or srow["started_at"] or ""
-        month = ts[:7] if len(ts) >= 7 else (srow["started_at"] or "")[:7]
+        when = central(ts)
+        month = f"{when:%Y-%m}" if when else ""
         raw_text = scrub(row["text"])
         if not raw_text.strip():
             continue
@@ -448,25 +451,30 @@ def build_archive(
             if first_clean:
                 sess_first_line[sk] = first_clean[:96]
 
+        # A forked session starts with a copy of the turns before the fork.
+        dk = (repo, ts[:19], origin, raw_text[:120], len(raw_text))
         words_len = len(raw_text.split())
-        repo_words[repo] += words_len
         if role == "assistant":
             sess_asst_words[sk] += words_len
-            if origin == "assistant":
+            if origin == "assistant" and dk not in seen_asst_dedup:
+                seen_asst_dedup.add(dk)
                 total_asst_words += words_len
+                if month and not is_sub:
+                    month_turns[month] += 1
         else:
             sess_user_words[sk] += words_len
 
-        hour_ct = parse_hour_ct(ts)
+        hour_ct = when.hour if when else None
         is_human = 0
         exp_tags_str = ""
 
         if role == "user" and origin in ("human", "queue_op", "attachment") and is_sub == 0:
-            dk = (repo, ts[:19], origin, raw_text[:120], len(raw_text))
             if dk not in seen_human_dedup:
                 seen_human_dedup.add(dk)
                 is_human = 1
                 total_human_turns += 1
+                if month:
+                    month_turns[month] += 1
                 sess_human_turns[sk] += 1
 
                 prose = re.sub(r"```[\s\S]*?```", " ", raw_text)
@@ -485,7 +493,6 @@ def build_archive(
                     for fam, exact, st, en in hits:
                         exp_family_counts[fam] += 1
                         exp_exact_counts[exact] += 1
-                        exp_repo_counts[repo] += 1
                         if hour_ct is not None:
                             hour_exp[hour_ct] += 1
                         if fam == "damn":
@@ -500,7 +507,7 @@ def build_archive(
                             "seq": int(row["seq"]),
                             "repo": repo,
                             "runtime": runtime,
-                            "date": ts[:10],
+                            "date": f"{when:%Y-%m-%d}" if when else "",
                             "family": first_fam,
                             "word": first_exact,
                             "text": build_snippet(raw_text, st, en, radius=70),
@@ -533,10 +540,6 @@ def build_archive(
     flush_turns()
 
     # Insert sessions (only those that exist in selected; resolve parent_id to full session_key when public).
-    month_stats: dict[str, Counter[str]] = defaultdict(Counter)
-    repo_stats: dict[str, Counter[str]] = defaultdict(Counter)
-    runtime_stats: dict[str, Counter[str]] = defaultdict(Counter)
-    active_days: set[date] = set()
     main_sessions_count = 0
     subagent_sessions_count = 0
 
@@ -548,7 +551,8 @@ def build_archive(
         is_sub = int(srow["is_subagent"])
         started = srow["started_at"] or ""
         ended = srow["ended_at"] or started
-        month = started[:7] if len(started) >= 7 else ""
+        began = central(started)
+        month = f"{began:%Y-%m}" if began else ""
         parent_key = None
         if srow["parent_id"]:
             cand = f"{rt}:{srow['parent_id']}"
@@ -556,19 +560,19 @@ def build_archive(
                 parent_key = cand
 
         raw_title = scrub(srow["title"] or "").strip()
-        if not raw_title or UUID_ONLY_RE.match(raw_title):
+        if not raw_title or ID_ONLY_RE.match(raw_title):
             if sk in sess_first_line:
                 raw_title = sess_first_line[sk]
             else:
                 parent_title = ""
                 if parent_key and parent_key in selected:
                     pt = scrub(selected[parent_key][1]["title"] or "").strip()
-                    if pt and not UUID_ONLY_RE.match(pt):
+                    if pt and not ID_ONLY_RE.match(pt):
                         parent_title = pt
                 if parent_title and is_sub:
                     raw_title = f"{parent_title} (subagent)"
                 else:
-                    raw_title = f"{repo} ({started[:10] or rt})"
+                    raw_title = f"{repo} ({began.date() if began else rt})"
 
         sess_rows_out.append(
             (
@@ -593,26 +597,6 @@ def build_archive(
             main_sessions_count += 1
         else:
             subagent_sessions_count += 1
-
-        if month:
-            month_stats[month]["total"] += 1
-            month_stats[month]["main" if is_sub == 0 else "subagents"] += 1
-            if rt in ("claude", "codex", "antigravity"):
-                month_stats[month][rt] += 1
-            else:
-                month_stats[month]["other"] += 1
-
-        repo_stats[repo]["sessions"] += 1
-        repo_stats[repo]["main" if is_sub == 0 else "subagents"] += 1
-        runtime_stats[rt]["sessions"] += 1
-        if is_sub == 0:
-            runtime_stats[rt]["main"] += 1
-
-        if len(started) >= 10:
-            try:
-                active_days.add(date.fromisoformat(started[:10]))
-            except ValueError:
-                pass
 
     dst.executemany(
         """
@@ -655,79 +639,8 @@ def build_archive(
                 tmp_db.unlink(missing_ok=True)
                 raise RuntimeError(f"Privacy/secret check failed ({label}) on turn {row[0]}")
 
-    # Compute streak & date range.
-    sorted_days = sorted(active_days)
-    best_streak = cur_streak = 1 if sorted_days else 0
-    best_end = sorted_days[0] if sorted_days else None
-    for i in range(1, len(sorted_days)):
-        if sorted_days[i] == sorted_days[i - 1] + timedelta(days=1):
-            cur_streak += 1
-            if cur_streak > best_streak:
-                best_streak = cur_streak
-                best_end = sorted_days[i]
-        else:
-            cur_streak = 1
-
-    # Continuous month range from first month to last month
-    all_months: list[str] = []
-    if month_stats:
-        first_m = min(month_stats)
-        last_m = max(month_stats)
-        y, mo = int(first_m[:4]), int(first_m[5:7])
-        ly, lmo = int(last_m[:4]), int(last_m[5:7])
-        while (y, mo) <= (ly, lmo):
-            all_months.append(f"{y:04d}-{mo:02d}")
-            mo += 1
-            if mo > 12:
-                mo = 1
-                y += 1
-
-    by_month = []
-    for m in all_months:
-        st = month_stats[m]
-        mo_idx = int(m[5:7]) - 1
-        by_month.append(
-            {
-                "month": m,
-                "label": MONTH_NAMES[mo_idx],
-                "total": st["total"],
-                "main": st["main"],
-                "subagents": st["subagents"],
-                "claude": st["claude"],
-                "codex": st["codex"],
-                "antigravity": st["antigravity"],
-                "other": st["other"],
-            }
-        )
-
-    by_repo = [
-        {
-            "repo": repo,
-            "sessions": st["sessions"],
-            "main": st["main"],
-            "subagents": st["subagents"],
-            "words": repo_words[repo],
-            "expletives": exp_repo_counts[repo],
-        }
-        for repo, st in sorted(repo_stats.items(), key=lambda kv: kv[1]["sessions"], reverse=True)
-    ]
-
-    rt_labels = {
-        "claude": "Claude",
-        "codex": "Codex",
-        "antigravity": "Antigravity",
-        "markdown": "Markdown",
-        "opencode": "OpenCode",
-    }
-    by_runtime = [
-        {
-            "runtime": rt,
-            "label": rt_labels.get(rt, rt),
-            "sessions": st["sessions"],
-            "main": st["main"],
-        }
-        for rt, st in sorted(runtime_stats.items(), key=lambda kv: kv[1]["sessions"], reverse=True)
-    ]
+    cases = knew.count(dst)
+    titles = {row[0]: row[5] for row in sess_rows_out}
 
     total_exp = sum(exp_family_counts.values())
     # Peak swear rate hour (among hours with >= 100 human turns so tiny hours don't skew)
@@ -760,18 +673,11 @@ def build_archive(
             "sessions": len(sess_rows_out),
             "main_sessions": main_sessions_count,
             "subagents": subagent_sessions_count,
-            "repos": len(by_repo),
             "turns": total_dialogue_turns,
             "human_turns": total_human_turns,
             "human_words": total_human_words,
             "assistant_words": total_asst_words,
             "ratio": round(total_asst_words / max(1, total_human_words), 1),
-            "active_days": len(sorted_days),
-            "streak_days": best_streak,
-            "streak_start": (best_end - timedelta(days=best_streak - 1)).isoformat() if best_end else None,
-            "streak_end": best_end.isoformat() if best_end else None,
-            "first_date": sorted_days[0].isoformat() if sorted_days else None,
-            "last_date": sorted_days[-1].isoformat() if sorted_days else None,
         },
         "expletives": {
             "total": total_exp,
@@ -791,10 +697,15 @@ def build_archive(
         ],
         "peak_turn_hour": peak_turn_hour,
         "night_pct": night_pct,
-        "by_month": by_month,
-        "by_repo": by_repo,
-        "by_runtime": by_runtime,
     }
+    if cases is not None and month_turns:
+        stats["pretends"] = {
+            "months": [
+                {"month": m, "label": MONTH_NAMES[int(m[5:]) - 1], "turns": month_turns[m]}
+                for m in month_range(min(month_turns), max(month_turns))
+            ],
+            "cases": [{**c, "title": titles[c["session_id"]]} for c in cases],
+        }
 
     stats_json = json.dumps(stats, separators=(",", ":"), ensure_ascii=False)
     dst.executemany(
@@ -937,12 +848,8 @@ def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_i
         if code == 200:
             try:
                 remote = json.loads(raw.decode("utf-8"))
-                if (
-                    remote.get("sessions") == manifest.get("sessions")
-                    and remote.get("turns") == manifest.get("turns")
-                    and remote.get("schema_version") == manifest.get("schema_version")
-                ):
-                    print("Remote R2 manifest already has identical session/turn counts; skipping upload.")
+                if all(remote.get(k) == manifest.get(k) for k in ("sessions", "turns", "pretends", "schema_version")):
+                    print("Remote R2 manifest already has identical counts; skipping upload.")
                     return False
             except Exception:
                 pass
@@ -1012,6 +919,7 @@ def main() -> None:
         "compressed_bytes": zst_bytes,
         "sessions": stats["totals"]["sessions"],
         "turns": stats["totals"]["turns"],
+        "pretends": len(stats["pretends"]["cases"]) if "pretends" in stats else None,
         "object": f"{R2_PREFIX}/latest.db.zst",
     }
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
@@ -1020,7 +928,7 @@ def main() -> None:
         f"Built {db_path} ({raw_bytes/1048576:.1f} MiB -> {zst_bytes/1048576:.1f} MiB zst, sha={sha256_zst[:12]}) | "
         f"{stats['totals']['sessions']:,} sessions ({stats['totals']['main_sessions']:,} main, "
         f"{stats['totals']['subagents']:,} subagents), {stats['totals']['turns']:,} turns, "
-        f"{stats['expletives']['total']} expletives"
+        f"{stats['expletives']['total']} expletives, {manifest['pretends']} pretends"
     )
 
     if args.upload:

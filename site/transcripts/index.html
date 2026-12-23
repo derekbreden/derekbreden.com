@@ -6,43 +6,50 @@
 <title>Transcripts · Derek Bredensteiner</title>
 <meta name="description" content="Searchable archive and visual stats from Derek Bredensteiner’s public repository AI transcripts.">
 <link rel="canonical" href="https://derekbreden.com/transcripts/">
-<meta name="theme-color" content="#f7d917" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#25241f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/workshop.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>if (new URLSearchParams(location.search).has("q")) document.documentElement.dataset.view = "results"</script>
 <script defer src="app.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#archive">Skip to search results</a>
 
 <header class="band">
-  <div class="band-inner">
-    <div class="brand-col">
-      <a class="crumb" href="/">← derekbreden.com</a>
-      <h1>TRANSCRIPTS</h1>
-    </div>
-
-    <div class="search-card">
-      <form id="search-form" class="search-row" role="search" aria-label="Search transcripts">
-        <label class="sr" for="q">Search transcripts</label>
-        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search transcripts…">
-        <button type="submit" class="btn-go">SEARCH</button>
-      </form>
-      <dl class="ticker" id="ticker" aria-label="Archive totals">
-        <div><dt>sessions</dt><dd id="stat-sessions">—</dd></div>
-        <div><dt>streak</dt><dd id="stat-streak">—</dd></div>
-        <div><dt>AI : human</dt><dd id="stat-ratio">—</dd></div>
-        <div><dt>polite : swear</dt><dd id="stat-polite">—</dd></div>
-      </dl>
-    </div>
+  <a class="crumb" href="/">← derekbreden.com</a>
+  <div class="front">
+    <h1><a id="home" href="/transcripts/" aria-label="Transcripts"><span aria-hidden="true">T</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span><span aria-hidden="true">S</span><span aria-hidden="true">C</span><span aria-hidden="true">R</span><span aria-hidden="true">I</span><span aria-hidden="true">P</span><span aria-hidden="true">T</span><span aria-hidden="true">S</span></a></h1>
+    <form id="search-form" class="search" role="search" aria-label="Search transcripts">
+      <label class="sr" for="q">Search transcripts</label>
+      <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <div class="go">
+        <button type="submit" class="key">SEARCH</button>
+        <button type="button" class="key" id="lucky">I'M FEELING LUCKY</button>
+      </div>
+    </form>
   </div>
 </header>
 
 <main class="wrap">
   <section class="posters" aria-label="Transcript visuals">
+    <article class="poster" id="card-pretends">
+      <div class="poster-head">
+        <h2>PRETENDS TO HAVE KNOWN</h2>
+        <button type="button" class="badge" id="badge-pretends"></button>
+      </div>
+      <div class="pair-legend" id="pretends-legend" role="group" aria-label="Show who pretended"></div>
+      <div class="chart-slot" id="chart-pretends"></div>
+      <button type="button" class="quote-bubble pair" id="pretends-quote" hidden>
+        <span class="pair-line"><b>BEFORE</b><span id="pretends-before"></span></span>
+        <span class="pair-line"><b>AFTER</b><span id="pretends-after"></span></span>
+        <span class="quote-cite" id="pretends-cite"></span>
+      </button>
+    </article>
+
     <article class="poster" id="card-swear">
       <div class="poster-head">
         <h2>THE SWEAR JAR</h2>
@@ -50,58 +57,30 @@
       </div>
       <div class="jar-body">
         <div class="donut-slot" id="chart-swear"></div>
-        <div class="jar-side">
-          <ul class="legend-grid" id="swear-legend" role="list"></ul>
-          <button type="button" class="quote-bubble" id="swear-quote" hidden>
-            <span class="quote-text" id="swear-quote-text"></span>
-            <span class="quote-cite" id="swear-quote-cite"></span>
-          </button>
-        </div>
+        <ul class="legend-grid" id="swear-legend" role="list"></ul>
       </div>
+      <button type="button" class="quote-bubble" id="swear-quote" hidden>
+        <span class="quote-text" id="swear-quote-text"></span>
+        <span class="quote-cite" id="swear-quote-cite"></span>
+      </button>
+    </article>
+
+    <article class="poster" id="card-talk">
+      <div class="poster-head">
+        <h2>HUMAN : AI</h2>
+        <span class="badge" id="badge-talk">—</span>
+      </div>
+      <div class="chart-slot" id="chart-talk"></div>
     </article>
 
     <article class="poster" id="card-hour">
       <div class="poster-head">
-        <h2>BY HOUR (CT)</h2>
+        <h2>BY HOUR</h2>
         <span class="badge" id="badge-hour">—</span>
       </div>
       <div class="chart-slot" id="chart-hour"></div>
       <div class="chart-foot" id="foot-hour"></div>
     </article>
-
-    <article class="poster" id="card-month">
-      <div class="poster-head">
-        <h2>OVER TIME</h2>
-        <span class="badge" id="badge-month">—</span>
-      </div>
-      <div class="runtime-legend" id="runtime-legend" role="group" aria-label="Filter by harness"></div>
-      <div class="chart-slot" id="chart-month"></div>
-    </article>
-
-    <article class="poster" id="card-repo">
-      <div class="poster-head">
-        <h2>BY REPO</h2>
-        <span class="badge" id="badge-repo">—</span>
-      </div>
-      <div class="repo-bars" id="chart-repo"></div>
-    </article>
-  </section>
-
-  <section class="meters" aria-label="Volume proportions">
-    <div class="meter-card">
-      <div class="meter-head">
-        <span class="meter-title">WORDS</span>
-        <span class="meter-nums" id="meter-words-nums">—</span>
-      </div>
-      <div class="meter-track" id="meter-words-track" aria-hidden="true"></div>
-    </div>
-    <div class="meter-card">
-      <div class="meter-head">
-        <span class="meter-title">SESSIONS</span>
-        <span class="meter-nums" id="meter-agents-nums">—</span>
-      </div>
-      <div class="meter-track" id="meter-agents-track" aria-hidden="true"></div>
-    </div>
   </section>
 
   <section class="archive" id="archive" aria-label="Searchable archive">
@@ -154,9 +133,12 @@
     </div>
   </div>
   <div class="reader-rel" id="reader-rel" hidden></div>
-  <div class="reader-body" id="reader-body"></div>
+  <div class="reader-body" id="reader-body" tabindex="-1" autofocus>
+    <button type="button" id="reader-earlier" class="btn-more" hidden>EARLIER TURNS</button>
+    <div class="turns" id="reader-turns"></div>
+  </div>
   <div class="reader-foot" id="reader-foot" hidden>
-    <button type="button" id="reader-more" class="btn-more">LOAD MORE TURNS</button>
+    <button type="button" id="reader-more" class="btn-more">LATER TURNS</button>
   </div>
 </dialog>
 

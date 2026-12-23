@@ -319,8 +319,8 @@ def phone():
 
 
 def welder():
-    """48x52 XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun pitched nose-down (holstered pose)."""
-    angle = math.radians(75)
+    """72x52 XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun pitched 38° nose-down."""
+    angle = math.radians(38)
     ca, sa = math.cos(angle), math.sin(angle)
 
     def raw_pt(x, y):
@@ -340,8 +340,8 @@ def welder():
     min_x, max_x = min(p[0] for p in bounds), max(p[0] for p in bounds)
     min_y, max_y = min(p[1] for p in bounds), max(p[1] for p in bounds)
     span_x, span_y = max_x - min_x, max_y - min_y
-    scale = min(47.0 / span_y, 58.0 / span_x)
-    w, h = 48, 52
+    scale = min(1.0, 47.0 / span_y)
+    w, h = 72, 52
     ox = (w - span_x * scale) / 2 - min_x * scale
     oy = (h - span_y * scale) / 2 - min_y * scale
 

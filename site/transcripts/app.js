@@ -455,11 +455,11 @@
 
     const toolsRow = (cls, items) => {
       const row = make("div", `tools ${cls}`);
-      items.forEach(([file, label]) => {
+      items.forEach(([file, label, width, height]) => {
         const img = make("img", "tool-art");
         img.src = file;
-        img.width = 50;
-        img.height = 52;
+        img.width = width;
+        img.height = height;
         img.alt = label;
         tipOn(img, label);
         row.appendChild(img);
@@ -471,18 +471,18 @@
     youSide.append(
       you,
       toolsRow("you", [
-        ["canon.png", "Canon EOS R50 V"],
-        ["phone.png", "iPhone"],
-        ["welder.png", "Laser welding gun"],
+        ["canon.png", "Canon EOS R50 V", 64, 52],
+        ["phone.png", "iPhone", 32, 52],
+        ["welder.png", "Laser welding gun", 66, 52],
       ]),
     );
     const aiSide = make("div", "talk-side ai");
     aiSide.append(
       ai,
       toolsRow("ai", [
-        ["laptop.png", "Laptop"],
-        ["agents.png", "Agents"],
-        ["terminal.png", "Terminal"],
+        ["laptop.png", "Laptop", 50, 52],
+        ["agents.png", "Agents", 50, 52],
+        ["terminal.png", "Terminal", 50, 52],
       ]),
     );
 

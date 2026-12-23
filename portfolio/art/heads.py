@@ -16,7 +16,7 @@ OUT = Path(__file__).resolve().parents[2] / "site" / "transcripts"
 SIZE = (50, 52)
 SMALL = (26, 24)
 
-# Shared palette for the 50x52 tool sprites sitting beneath the talking heads.
+# Shared palette for the tool sprites sitting beneath the talking heads (all 52px tall).
 C = {
     "ink": "#" + INK,
     "gold": "#f7d917",
@@ -37,7 +37,9 @@ C = {
     "green_l": "#87ffab",
     "cam_hi": "#8a94a6",
     "cam_top": "#646d7e",
+    "cam_rim": "#566073",
     "cam_mid": "#454c5c",
+    "cam_edge": "#3b4252",
     "cam_sh": "#2e3342",
     "cam_dk": "#1f2330",
     "cam_sl": "#c6cbd4",
@@ -184,167 +186,219 @@ def outlined_image(body):
     return out
 
 
-def canvas():
-    image = Image.new("RGBA", SIZE)
+def canvas(size=SIZE):
+    image = Image.new("RGBA", size)
     return image, ImageDraw.Draw(image)
 
 
 def canon():
-    """3/4 angled Canon EOS R50 V showing body depth, flip-out LCD, and protruding RF-S lens."""
-    im, d = canvas()
-    # Flip-out vari-angle screen hinged off the left rear
-    d.polygon([(3, 21), (10, 18), (10, 34), (3, 36)], fill=C["cam_top"])
-    d.polygon([(4, 22), (9, 20), (9, 33), (4, 35)], fill=C["scr_x"])
-    d.polygon([(5, 23), (8, 21), (8, 32), (5, 34)], fill=C["cyan"])
-    d.polygon([(5, 28), (8, 27), (8, 32), (5, 34)], fill=C["rob_d"])
-    d.line([(5, 23), (8, 21)], fill=C["ivory"])
+    """64x52 3/4 angled Canon EOS R50 V with closed screen, sculpted body/grip, and protruding RF-S lens."""
+    im, d = canvas((64, 52))
 
-    # Flat-top cinema body in 3/4 view
-    d.polygon([(10, 14), (26, 10), (37, 15), (21, 19)], fill=C["cam_top"])
-    d.line([(11, 14), (26, 10), (36, 15)], fill=C["cam_hi"])
-    d.polygon([(10, 14), (21, 19), (21, 41), (10, 36)], fill=C["cam_sh"])
-    d.line([(11, 15), (11, 35)], fill=C["cam_mid"])
-    d.rectangle([13, 24, 16, 29], fill=C["cam_dk"])
-    d.line([14, 24, 15, 24], fill=C["cam_hi"])
+    # Sculpted right-hand grip flank (left visible side in 3/4 view; rear screen closed flush)
+    d.polygon([(5, 13), (19, 17), (19, 44), (5, 39)], fill=C["cam_edge"])
+    d.line([(5, 14), (5, 38)], fill=C["cam_rim"])
+    d.line([(6, 15), (6, 38)], fill=C["cam_top"])
+    d.line([(6, 39), (18, 43)], fill=C["cam_rim"])
+    d.line([(8, 16), (8, 38)], fill=C["cam_dk"])
+    d.line([(9, 17), (9, 39)], fill=C["cam_mid"])
+    d.polygon([(10, 19), (16, 21), (16, 41), (10, 39)], fill=C["cam_sh"])
+    for gy in range(22, 39, 3):
+        d.point((12, gy), fill=C["cam_dk"])
+        d.point((14, gy + 1), fill=C["cam_dk"])
+    d.rectangle([4, 21, 6, 25], fill=C["cam_sl"])
+    d.point((5, 23), fill=C["cam_dk"])
 
-    # Front body face + contoured right-side grip + front red REC button
-    d.polygon([(21, 19), (37, 15), (37, 37), (21, 41)], fill=C["cam_mid"])
-    d.line([(22, 19), (36, 15)], fill=C["cam_hi"])
-    d.polygon([(21, 36), (37, 32), (37, 37), (21, 41)], fill=C["cam_sh"])
-    d.line([(22, 41), (36, 37)], fill=C["cam_dk"])
-    d.polygon([(18, 20), (24, 19), (24, 41), (18, 40)], fill=C["cam_dk"])
-    d.line([(19, 21), (19, 39)], fill=C["cam_mid"])
-    d.line([(20, 21), (20, 38)], fill=C["cam_top"])
-    d.ellipse([19, 31, 23, 35], fill=C["cam_sl"])
-    d.ellipse([20, 32, 22, 34], fill=C["red_b"])
+    # Flat-top cinema deck (R50 V has no EVF hump)
+    d.polygon([(5, 13), (27, 7), (44, 12), (19, 17)], fill=C["cam_top"])
+    d.line([(6, 13), (27, 7)], fill=C["cam_sl"])
+    d.line([(27, 7), (43, 12)], fill=C["cam_hi"])
+    d.polygon([(20, 9), (30, 6), (36, 8), (26, 11)], fill=C["cam_sl"])
+    d.polygon([(22, 9), (29, 7), (33, 8), (26, 10)], fill=C["cam_dk"])
+    d.line([(21, 9), (30, 6)], fill=C["white"])
+    for mx in (32, 34, 36):
+        d.point((mx, 10), fill=C["cam_dk"])
+        d.point((mx + 1, 11), fill=C["cam_dk"])
+    d.rounded_rectangle([8, 10, 15, 14], radius=1, fill=C["cam_mid"])
+    d.line([9, 10, 14, 10], fill=C["cam_sl"])
+    d.line([9, 13, 14, 13], fill=C["cam_dk"])
+    d.ellipse([16, 11, 21, 15], fill=C["cam_sl"])
+    d.ellipse([17, 12, 20, 14], fill=C["red_b"])
+    d.point((18, 12), fill=C["ivory"])
 
-    # Top deck: hot shoe/mic grill, mode dial, red top REC button
-    d.polygon([(20, 11), (27, 9), (31, 11), (24, 13)], fill=C["cam_sl"])
-    d.polygon([(22, 11), (26, 10), (29, 11), (25, 12)], fill=C["cam_dk"])
-    d.line([(21, 11), (27, 9)], fill=C["white"])
-    d.rounded_rectangle([13, 12, 18, 15], radius=1, fill=C["cam_mid"])
-    d.line([14, 12, 17, 12], fill=C["cam_hi"])
-    d.ellipse([18, 13, 22, 16], fill=C["cam_sl"])
-    d.rectangle([19, 13, 21, 15], fill=C["red_b"])
-    d.point((19, 13), fill=C["ivory"])
+    # Front body face + contoured front grip + front red REC button
+    d.polygon([(19, 17), (44, 12), (44, 39), (19, 44)], fill=C["cam_mid"])
+    d.line([(20, 17), (43, 12)], fill=C["cam_hi"])
+    d.polygon([(19, 37), (44, 32), (44, 39), (19, 44)], fill=C["cam_edge"])
+    d.line([(20, 43), (43, 38)], fill=C["cam_rim"])
+    d.line([(44, 13), (44, 38)], fill=C["cam_rim"])
+    d.polygon([(16, 18), (24, 17), (24, 44), (16, 43)], fill=C["cam_sh"])
+    d.line([(16, 19), (16, 42)], fill=C["cam_rim"])
+    d.line([(17, 19), (17, 42)], fill=C["cam_top"])
+    d.line([(18, 19), (18, 42)], fill=C["cam_hi"])
+    d.line([(17, 43), (23, 44)], fill=C["cam_rim"])
+    for gy in range(21, 31, 3):
+        d.point((20, gy), fill=C["cam_dk"])
+        d.point((22, gy + 1), fill=C["cam_dk"])
+    d.ellipse([17, 32, 23, 38], fill=C["cam_sl"])
+    d.ellipse([18, 33, 22, 37], fill=C["red_b"])
+    d.point((19, 34), fill=C["ivory"])
 
-    # Front glowing red tally lamp + white Canon badge pixels
-    d.rectangle([24, 19, 26, 21], fill=C["red_b"])
-    d.point((25, 20), fill=C["ivory"])
-    for x in (29, 31, 33, 35):
-        d.point((x, 18 - (x - 29) // 4), fill=C["white"])
+    # Front red tally lamp + Canon white badge
+    d.rectangle([26, 17, 28, 19], fill=C["red_b"])
+    d.point((26, 17), fill=C["ivory"])
+    d.line([(32, 16), (39, 14)], fill=C["white"])
+    d.point((34, 15), fill=C["cam_mid"])
+    d.point((37, 15), fill=C["cam_mid"])
 
     # Protruding RF-S 14-30mm cylindrical lens barrel extending forward-right
-    d.ellipse([24, 19, 38, 38], fill=C["cam_sl"])
-    d.ellipse([25, 20, 38, 37], fill=C["cam_dk"])
-    d.polygon([(29, 19), (42, 21), (42, 40), (29, 38)], fill=C["cam_sh"])
-    d.polygon([(30, 20), (42, 22), (42, 26), (30, 24)], fill=C["cam_top"])
-    d.line([(30, 21), (41, 23)], fill=C["cam_hi"])
-    d.line([(31, 20), (40, 22)], fill=C["cam_sl"])
-    for gx in (32, 34, 36):
-        d.line([(gx, 21), (gx, 38)], fill=C["cam_dk"])
-        d.line([(gx + 1, 21), (gx + 1, 26)], fill=C["cam_hi"])
-    d.arc([35, 21, 45, 40], 250, 110, fill=C["red"], width=2)
-    d.arc([35, 21, 45, 40], 255, 345, fill=C["red_b"], width=1)
+    d.ellipse([26, 18, 43, 42], fill=C["cam_sl"])
+    d.ellipse([27, 19, 43, 41], fill=C["cam_dk"])
+    d.polygon([(33, 18), (54, 20), (54, 43), (33, 42)], fill=C["cam_edge"])
+    d.polygon([(34, 18), (53, 20), (53, 25), (34, 23)], fill=C["cam_top"])
+    d.line([(34, 19), (53, 21)], fill=C["cam_hi"])
+    d.line([(36, 18), (52, 20)], fill=C["cam_sl"])
+    d.line([(34, 42), (53, 43)], fill=C["cam_rim"])
+    for gx in (35, 37, 39, 41, 43):
+        d.line([(gx, 20), (gx, 41)], fill=C["cam_dk"])
+        d.line([(gx + 1, 20), (gx + 1, 26)], fill=C["cam_hi"])
+        d.line([(gx + 1, 27), (gx + 1, 39)], fill=C["cam_mid"])
 
-    # Recessed front lens rim and multi-coated glass
-    d.ellipse([37, 21, 47, 40], fill=C["cam_dk"])
-    d.arc([37, 21, 47, 40], 190, 340, fill=C["cam_hi"])
-    d.ellipse([38, 22, 46, 39], fill=C["scr_x"])
-    d.ellipse([39, 24, 45, 37], fill=C["rob_v"])
-    d.ellipse([40, 26, 44, 35], fill=C["scr_x"])
-    d.arc([39, 23, 45, 38], 195, 290, fill=C["rob_d"], width=2)
-    d.arc([39, 24, 45, 37], 205, 275, fill=C["cyan"], width=1)
-    d.rectangle([40, 25, 41, 27], fill=C["white"])
-    d.point((42, 25), fill=C["ivory"])
-    d.point((44, 34), fill=C["rob_a"])
+    # Continuous curved Canon red ring just behind the front lens bezel
+    d.arc([45, 20, 58, 43], 95, 265, fill=C["red"], width=2)
+    d.arc([45, 20, 58, 43], 185, 262, fill=C["red_b"], width=2)
+    d.arc([45, 20, 58, 43], 215, 255, fill=C["orange"], width=1)
+
+    # Front lens rim and multi-coated glass
+    d.ellipse([48, 20, 61, 43], fill=C["cam_rim"])
+    d.ellipse([49, 21, 60, 42], fill=C["cam_dk"])
+    d.arc([48, 20, 61, 43], 185, 345, fill=C["cam_sl"])
+    d.ellipse([50, 22, 59, 41], fill=C["scr_x"])
+    d.ellipse([51, 24, 58, 39], fill=C["rob_v"])
+    d.ellipse([52, 26, 57, 37], fill=C["scr_x"])
+    d.arc([51, 23, 58, 40], 195, 295, fill=C["rob_d"], width=2)
+    d.arc([51, 24, 58, 39], 205, 278, fill=C["cyan"], width=1)
+    d.rectangle([52, 25, 53, 28], fill=C["white"])
+    d.point((54, 25), fill=C["ivory"])
+    d.point((56, 36), fill=C["rob_a"])
+    d.point((55, 37), fill=C["rob_d"])
     return outlined_image(im)
 
 
 def phone():
-    """iPhone with Dynamic Island, blue/gold chat bubbles, and voice button."""
-    im, d = canvas()
-    d.rectangle([11, 13, 12, 16], fill=C["cam_hi"])
-    d.rectangle([11, 18, 12, 22], fill=C["cam_hi"])
-    d.rectangle([37, 16, 38, 22], fill=C["cam_top"])
-    d.rounded_rectangle([12, 4, 37, 47], radius=5, fill=C["cam_mid"])
-    d.line([16, 4, 33, 4], fill=C["cam_sl"])
-    d.line([13, 7, 13, 43], fill=C["cam_hi"])
-    d.line([16, 47, 33, 47], fill=C["cam_dk"])
-    d.line([36, 7, 36, 43], fill=C["cam_sh"])
-    d.rounded_rectangle([14, 6, 35, 45], radius=4, fill=C["cam_dk"])
-    d.rounded_rectangle([15, 7, 34, 44], radius=3, fill=C["scr_x"])
-    d.rectangle([16, 8, 33, 21], fill=C["rob_v"])
-    d.rounded_rectangle([20, 8, 29, 10], radius=1, fill=C["ink"])
-    d.point((27, 9), fill=C["rob_d"])
-    d.rounded_rectangle([17, 14, 31, 21], radius=2, fill=C["rob_d"])
-    d.line([18, 14, 30, 14], fill=C["rob_a"])
-    d.line([19, 16, 28, 16], fill=C["cyan"])
-    d.line([19, 19, 25, 19], fill=C["cyan"])
-    d.rounded_rectangle([20, 24, 32, 30], radius=2, fill=C["gold"])
-    d.line([21, 24, 31, 24], fill=C["gold_l"])
-    d.line([22, 27, 29, 27], fill=C["ink"])
-    d.rounded_rectangle([17, 34, 28, 39], radius=2, fill=C["cam_mid"])
-    d.ellipse([29, 34, 33, 39], fill=C["orange"])
-    d.point((31, 36), fill=C["ivory"])
-    d.line([16, 10, 19, 7], fill=C["rob_a"])
-    d.line([21, 42, 28, 42], fill=C["cam_sl"])
+    """32x52 iPhone with Dynamic Island, blue/gold chat bubbles, and voice button."""
+    im, d = canvas((32, 52))
+    ox = -9
+    d.rectangle([11 + ox, 13, 12 + ox, 16], fill=C["cam_hi"])
+    d.rectangle([11 + ox, 18, 12 + ox, 22], fill=C["cam_hi"])
+    d.rectangle([37 + ox, 16, 38 + ox, 22], fill=C["cam_top"])
+    d.rounded_rectangle([12 + ox, 4, 37 + ox, 47], radius=5, fill=C["cam_mid"])
+    d.line([16 + ox, 4, 33 + ox, 4], fill=C["cam_sl"])
+    d.line([13 + ox, 7, 13 + ox, 43], fill=C["cam_hi"])
+    d.line([16 + ox, 47, 33 + ox, 47], fill=C["cam_rim"])
+    d.line([36 + ox, 7, 36 + ox, 43], fill=C["cam_rim"])
+    d.rounded_rectangle([14 + ox, 6, 35 + ox, 45], radius=4, fill=C["cam_dk"])
+    d.rounded_rectangle([15 + ox, 7, 34 + ox, 44], radius=3, fill=C["scr_x"])
+    d.rectangle([16 + ox, 8, 33 + ox, 21], fill=C["rob_v"])
+    d.rounded_rectangle([20 + ox, 8, 29 + ox, 10], radius=1, fill=C["ink"])
+    d.point((27 + ox, 9), fill=C["rob_d"])
+    d.rounded_rectangle([17 + ox, 14, 31 + ox, 21], radius=2, fill=C["rob_d"])
+    d.line([18 + ox, 14, 30 + ox, 14], fill=C["rob_a"])
+    d.line([19 + ox, 16, 28 + ox, 16], fill=C["cyan"])
+    d.line([19 + ox, 19, 25 + ox, 19], fill=C["cyan"])
+    d.rounded_rectangle([20 + ox, 24, 32 + ox, 30], radius=2, fill=C["gold"])
+    d.line([21 + ox, 24, 31 + ox, 24], fill=C["gold_l"])
+    d.line([22 + ox, 27, 29 + ox, 27], fill=C["ink"])
+    d.rounded_rectangle([17 + ox, 34, 28 + ox, 39], radius=2, fill=C["cam_mid"])
+    d.ellipse([29 + ox, 34, 33 + ox, 39], fill=C["orange"])
+    d.point((31 + ox, 36), fill=C["ivory"])
+    d.line([16 + ox, 10, 19 + ox, 7], fill=C["rob_a"])
+    d.line([21 + ox, 42, 28 + ox, 42], fill=C["cam_sl"])
     return outlined_image(im)
 
 
 def welder():
-    """XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun with copper nozzle and brass wire feeder."""
-    im, d = canvas()
-    # Matte-black strain-relief boot
-    d.polygon([(3, 42), (10, 36), (17, 42), (11, 48), (4, 47)], fill=C["cam_dk"])
-    d.polygon([(4, 42), (10, 37), (13, 40), (7, 45)], fill=C["cam_sh"])
-    d.line([(5, 42), (10, 37)], fill=C["cam_top"])
+    """66x52 XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun with copper nozzle and brass wire feeder."""
+    im, d = canvas((66, 52))
 
-    # Angled light-grey pistol grip + trigger + status LEDs
-    d.polygon([(9, 36), (18, 25), (26, 30), (16, 42)], fill=C["body_mid"])
-    d.polygon([(9, 36), (18, 25), (21, 27), (12, 38)], fill=C["body_hi"])
-    d.polygon([(14, 39), (23, 28), (26, 30), (16, 42)], fill=C["body_sh"])
-    d.polygon([(19, 35), (22, 31), (24, 33), (21, 36)], fill=C["body_hi"])
-    d.point((21, 33), fill=C["white"])
-    for sx, sy in ((16, 30), (18, 28)):
-        d.point((sx, sy), fill=C["rob_d"])
+    # Matte-charcoal strain-relief boot with lighter slate perimeter so it stays crisp on dark cards
+    d.polygon([(11, 41), (23, 41), (20, 49), (8, 49)], fill=C["cam_edge"])
+    d.polygon([(11, 38), (24, 38), (23, 42), (10, 42)], fill=C["cam_top"])
+    d.line([(11, 38), (23, 38)], fill=C["cam_hi"])
+    d.line([(11, 42), (22, 42)], fill=C["cam_dk"])
+    d.line([(10, 42), (8, 48)], fill=C["cam_hi"])
+    d.line([(11, 43), (10, 48)], fill=C["cam_rim"])
+    d.line([(23, 42), (20, 48)], fill=C["cam_rim"])
+    d.line([(9, 49), (19, 49)], fill=C["cam_rim"])
 
-    # Boxy laser head housing
-    d.polygon([(7, 23), (28, 12), (33, 21), (13, 32)], fill=C["body_mid"])
-    d.polygon([(7, 23), (28, 12), (30, 15), (9, 26)], fill=C["body_hi"])
-    d.line([(8, 23), (28, 12)], fill=C["white"])
-    d.polygon([(11, 29), (31, 18), (33, 21), (13, 32)], fill=C["body_sh"])
-    d.line([(15, 22), (24, 17)], fill=C["body_dk"])
-    d.line([(11, 24), (14, 22)], fill=C["cam_dk"])
-    d.rectangle([24, 10, 27, 12], fill=C["body_sh"])
-    d.line([24, 10, 27, 10], fill=C["white"])
+    # Raked light-grey pistol grip + trigger + status LEDs
+    d.polygon([(15, 22), (27, 21), (24, 38), (11, 38)], fill=C["body_mid"])
+    d.polygon([(15, 22), (19, 22), (15, 38), (11, 38)], fill=C["body_hi"])
+    d.line([(15, 22), (11, 37)], fill=C["white"])
+    d.polygon([(23, 21), (27, 21), (24, 38), (20, 38)], fill=C["body_sh"])
+    d.line([(27, 22), (24, 37)], fill=C["body_dk"])
+    d.line([(26, 25), (25, 32)], fill=C["cam_dk"])
+    d.polygon([(27, 25), (30, 25), (29, 32), (25, 32)], fill=C["body_hi"])
+    d.line([(27, 25), (30, 25)], fill=C["white"])
+    d.line([(26, 32), (29, 32)], fill=C["body_dk"])
+    for i, ly in enumerate((24, 27, 30)):
+        d.point((20 - i // 2, ly), fill=C["rob_d"])
+        d.point((21 - i // 2, ly), fill=C["body_dk"])
 
-    # Knurled focusing collar + stainless barrel + tapered copper nozzle
-    d.polygon([(29, 12), (33, 10), (37, 18), (33, 20)], fill=C["body_dk"])
-    d.line([(30, 12), (33, 10)], fill=C["body_hi"])
-    for ky in range(12, 19, 2):
-        d.line([(30 + (ky - 12) // 2, ky), (33 + (ky - 12) // 2, ky - 1)], fill=C["body_mid"])
-    d.polygon([(33, 11), (41, 7), (43, 12), (35, 16)], fill=C["body_sh"])
-    d.line([(33, 11), (41, 7)], fill=C["white"])
-    d.line([(34, 12), (41, 8)], fill=C["body_hi"])
-    d.polygon([(40, 7), (45, 5), (46, 8), (42, 12)], fill=C["copper"])
-    d.line([(40, 7), (45, 5)], fill=C["copper_hi"])
-    d.line([(42, 11), (46, 8)], fill=C["copper_sh"])
+    # Boxy overhanging laser head housing
+    d.polygon([(3, 14), (37, 10), (39, 22), (5, 25)], fill=C["body_mid"])
+    d.polygon([(3, 14), (37, 10), (37, 14), (4, 18)], fill=C["body_hi"])
+    d.line([(4, 14), (36, 10)], fill=C["white"])
+    d.polygon([(5, 22), (38, 19), (39, 22), (5, 25)], fill=C["body_sh"])
+    d.line([(5, 24), (38, 21)], fill=C["body_dk"])
+    d.polygon([(3, 14), (7, 14), (8, 24), (5, 25)], fill=C["body_sh"])
+    d.line([(4, 15), (5, 23)], fill=C["body_hi"])
+    d.point((5, 16), fill=C["cam_dk"])
+    d.point((6, 22), fill=C["cam_dk"])
+    d.line([(16, 16), (33, 13)], fill=C["body_dk"])
+    d.line([(16, 17), (33, 14)], fill=C["white"])
+    for mx in (9, 11, 13):
+        d.point((mx, 18), fill=C["cam_mid"])
+    d.rectangle([24, 8, 28, 11], fill=C["body_sh"])
+    d.line([24, 8, 28, 8], fill=C["white"])
+    d.line([24, 10, 28, 10], fill=C["body_dk"])
+
+    # Wide knurled focusing collar + stepped stainless barrel + tapered copper nozzle
+    d.polygon([(37, 10), (43, 9), (45, 21), (39, 22)], fill=C["body_dk"])
+    d.line([(38, 10), (43, 9)], fill=C["body_hi"])
+    for ky in range(11, 21, 2):
+        d.line([(38, ky), (43, ky - 1)], fill=C["body_mid"])
+        d.point((40, ky), fill=C["body_hi"])
+    d.polygon([(43, 11), (55, 9), (56, 17), (44, 19)], fill=C["body_sh"])
+    d.polygon([(43, 11), (55, 9), (55, 12), (43, 14)], fill=C["body_hi"])
+    d.line([(44, 11), (54, 9)], fill=C["white"])
+    d.line([(45, 18), (55, 16)], fill=C["body_dk"])
+    d.line([(49, 10), (50, 17)], fill=C["body_dk"])
+    d.line([(50, 10), (51, 17)], fill=C["white"])
+    d.polygon([(55, 9), (61, 8), (62, 13), (56, 16)], fill=C["copper"])
+    d.line([(55, 9), (61, 8)], fill=C["copper_hi"])
+    d.line([(55, 10), (60, 9)], fill=C["copper_hi"])
+    d.line([(56, 15), (61, 13)], fill=C["copper_sh"])
 
     # Connected crisp laser-weld glint right at the copper tip (no detached outline specks)
-    d.rectangle([45, 4, 47, 6], fill=C["cyan"])
-    d.point((46, 5), fill=C["white"])
-    d.point((45, 4), fill=C["gold_l"])
+    d.rectangle([61, 8, 63, 10], fill=C["cyan"])
+    d.point((62, 9), fill=C["white"])
+    d.point((61, 8), fill=C["gold_l"])
 
-    # Hinged grey arm + brass wire-feeder tip running parallel underneath
-    d.polygon([(27, 23), (36, 18), (37, 21), (28, 26)], fill=C["body_sh"])
-    d.line([(27, 23), (36, 18)], fill=C["body_hi"])
-    d.point((31, 22), fill=C["cam_dk"])
-    d.polygon([(35, 17), (43, 13), (45, 16), (37, 20)], fill=C["brass"])
-    d.line([(35, 17), (43, 13)], fill=C["brass_hi"])
-    d.line([(37, 19), (44, 16)], fill=C["brass_sh"])
-    d.line([(35, 20), (26, 26), (22, 32)], fill=C["body_sh"], width=2)
-    d.line([(35, 19), (26, 25)], fill=C["body_hi"])
+    # Articulated grey wire-feeder arm + brass feeder tip parallel underneath
+    d.polygon([(34, 22), (41, 21), (42, 26), (35, 27)], fill=C["body_sh"])
+    d.line([(35, 22), (40, 21)], fill=C["body_hi"])
+    d.point((38, 24), fill=C["cam_dk"])
+    d.polygon([(40, 23), (50, 20), (51, 24), (41, 27)], fill=C["body_mid"])
+    d.line([(40, 23), (50, 20)], fill=C["white"])
+    d.point((45, 23), fill=C["cam_dk"])
+    d.polygon([(49, 20), (57, 16), (59, 19), (51, 24)], fill=C["brass"])
+    d.line([(49, 20), (57, 16)], fill=C["brass_hi"])
+    d.line([(51, 23), (58, 19)], fill=C["brass_sh"])
+    d.polygon([(57, 16), (60, 14), (61, 16), (58, 18)], fill=C["brass_hi"])
+    d.line([(58, 18), (60, 16)], fill=C["brass_sh"])
+    d.polygon([(45, 25), (50, 22), (51, 25), (46, 28)], fill=C["body_sh"])
+    d.line([(45, 25), (49, 23)], fill=C["body_hi"])
     return outlined_image(im)
 
 

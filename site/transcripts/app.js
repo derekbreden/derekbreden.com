@@ -472,7 +472,7 @@
       you,
       toolsRow("you", [
         ["phone.png", "iPhone", 32, 52],
-        ["welder.png", "Laser welding gun", 66, 52],
+        ["welder.png", "Laser welding gun", 48, 52],
         ["canon.png", "Canon EOS R50 V", 64, 52],
       ]),
     );

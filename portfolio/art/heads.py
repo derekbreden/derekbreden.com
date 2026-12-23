@@ -5,6 +5,7 @@ Derek is the one from the front-page room. The robot shares his grid, palette an
 Each file is a strip: mouth closed, then open. The small pair is one chart mark each.
 """
 
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -318,88 +319,113 @@ def phone():
 
 
 def welder():
-    """66x52 XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun with copper nozzle and brass wire feeder."""
-    im, d = canvas((66, 52))
+    """48x52 XLaserlab X1 Pro (SUP29F-XH) handheld laser welding gun pitched nose-down (holstered pose)."""
+    angle = math.radians(75)
+    ca, sa = math.cos(angle), math.sin(angle)
+
+    def raw_pt(x, y):
+        fx = 65 - x
+        return (fx * ca + y * sa, -fx * sa + y * ca)
+
+    bounds = [
+        raw_pt(x, y)
+        for x, y in (
+            (11, 41), (23, 41), (20, 49), (8, 49),
+            (15, 22), (27, 21), (24, 38), (11, 38),
+            (3, 14), (37, 10), (39, 22), (5, 25),
+            (24, 8), (28, 8), (55, 9), (61, 8), (63, 9), (62, 13), (56, 16),
+            (61, 16), (58, 18), (51, 24), (46, 28),
+        )
+    ]
+    min_x, max_x = min(p[0] for p in bounds), max(p[0] for p in bounds)
+    min_y, max_y = min(p[1] for p in bounds), max(p[1] for p in bounds)
+    span_x, span_y = max_x - min_x, max_y - min_y
+    scale = min(47.0 / span_y, 58.0 / span_x)
+    w, h = 48, 52
+    ox = (w - span_x * scale) / 2 - min_x * scale
+    oy = (h - span_y * scale) / 2 - min_y * scale
+
+    def T(poly):
+        return [(round(raw_pt(x, y)[0] * scale + ox), round(raw_pt(x, y)[1] * scale + oy)) for x, y in poly]
+
+    def P(x, y):
+        rx, ry = raw_pt(x, y)
+        return (round(rx * scale + ox), round(ry * scale + oy))
+
+    im, d = canvas((w, h))
 
     # Matte-charcoal strain-relief boot with lighter slate perimeter so it stays crisp on dark cards
-    d.polygon([(11, 41), (23, 41), (20, 49), (8, 49)], fill=C["cam_edge"])
-    d.polygon([(11, 38), (24, 38), (23, 42), (10, 42)], fill=C["cam_top"])
-    d.line([(11, 38), (23, 38)], fill=C["cam_hi"])
-    d.line([(11, 42), (22, 42)], fill=C["cam_dk"])
-    d.line([(10, 42), (8, 48)], fill=C["cam_hi"])
-    d.line([(11, 43), (10, 48)], fill=C["cam_rim"])
-    d.line([(23, 42), (20, 48)], fill=C["cam_rim"])
-    d.line([(9, 49), (19, 49)], fill=C["cam_rim"])
+    d.polygon(T([(11, 41), (23, 41), (20, 49), (8, 49)]), fill=C["cam_edge"])
+    d.polygon(T([(11, 38), (24, 38), (23, 42), (10, 42)]), fill=C["cam_top"])
+    d.line(T([(11, 38), (23, 38)]), fill=C["cam_hi"])
+    d.line(T([(11, 42), (22, 42)]), fill=C["cam_dk"])
+    d.line(T([(10, 42), (8, 48)]), fill=C["cam_hi"])
+    d.line(T([(11, 43), (10, 48)]), fill=C["cam_rim"])
+    d.line(T([(23, 42), (20, 48)]), fill=C["cam_rim"])
+    d.line(T([(9, 49), (19, 49)]), fill=C["cam_rim"])
 
-    # Raked light-grey pistol grip + trigger + status LEDs
-    d.polygon([(15, 22), (27, 21), (24, 38), (11, 38)], fill=C["body_mid"])
-    d.polygon([(15, 22), (19, 22), (15, 38), (11, 38)], fill=C["body_hi"])
-    d.line([(15, 22), (11, 37)], fill=C["white"])
-    d.polygon([(23, 21), (27, 21), (24, 38), (20, 38)], fill=C["body_sh"])
-    d.line([(27, 22), (24, 37)], fill=C["body_dk"])
-    d.line([(26, 25), (25, 32)], fill=C["cam_dk"])
-    d.polygon([(27, 25), (30, 25), (29, 32), (25, 32)], fill=C["body_hi"])
-    d.line([(27, 25), (30, 25)], fill=C["white"])
-    d.line([(26, 32), (29, 32)], fill=C["body_dk"])
+    # Raised light-grey pistol grip + trigger + status LEDs
+    d.polygon(T([(15, 22), (27, 21), (24, 38), (11, 38)]), fill=C["body_mid"])
+    d.polygon(T([(15, 22), (19, 22), (15, 38), (11, 38)]), fill=C["body_hi"])
+    d.line(T([(15, 22), (11, 37)]), fill=C["white"])
+    d.polygon(T([(23, 21), (27, 21), (24, 38), (20, 38)]), fill=C["body_sh"])
+    d.line(T([(27, 22), (24, 37)]), fill=C["body_dk"])
+    d.line(T([(26, 25), (25, 32)]), fill=C["cam_dk"])
+    d.polygon(T([(27, 25), (30, 25), (29, 32), (25, 32)]), fill=C["body_hi"])
+    d.line(T([(27, 25), (30, 25)]), fill=C["white"])
+    d.line(T([(26, 32), (29, 32)]), fill=C["body_dk"])
     for i, ly in enumerate((24, 27, 30)):
-        d.point((20 - i // 2, ly), fill=C["rob_d"])
-        d.point((21 - i // 2, ly), fill=C["body_dk"])
+        d.point(P(20 - i // 2, ly), fill=C["rob_d"])
+        d.point(P(21 - i // 2, ly), fill=C["body_dk"])
 
     # Boxy overhanging laser head housing
-    d.polygon([(3, 14), (37, 10), (39, 22), (5, 25)], fill=C["body_mid"])
-    d.polygon([(3, 14), (37, 10), (37, 14), (4, 18)], fill=C["body_hi"])
-    d.line([(4, 14), (36, 10)], fill=C["white"])
-    d.polygon([(5, 22), (38, 19), (39, 22), (5, 25)], fill=C["body_sh"])
-    d.line([(5, 24), (38, 21)], fill=C["body_dk"])
-    d.polygon([(3, 14), (7, 14), (8, 24), (5, 25)], fill=C["body_sh"])
-    d.line([(4, 15), (5, 23)], fill=C["body_hi"])
-    d.point((5, 16), fill=C["cam_dk"])
-    d.point((6, 22), fill=C["cam_dk"])
-    d.line([(16, 16), (33, 13)], fill=C["body_dk"])
-    d.line([(16, 17), (33, 14)], fill=C["white"])
+    d.polygon(T([(3, 14), (37, 10), (39, 22), (5, 25)]), fill=C["body_mid"])
+    d.polygon(T([(3, 14), (37, 10), (37, 14), (4, 18)]), fill=C["body_hi"])
+    d.line(T([(4, 14), (36, 10)]), fill=C["white"])
+    d.polygon(T([(5, 22), (38, 19), (39, 22), (5, 25)]), fill=C["body_sh"])
+    d.line(T([(5, 24), (38, 21)]), fill=C["body_dk"])
+    d.polygon(T([(3, 14), (7, 14), (8, 24), (5, 25)]), fill=C["body_sh"])
+    d.line(T([(4, 15), (5, 23)]), fill=C["body_hi"])
+    d.line(T([(16, 16), (33, 13)]), fill=C["body_dk"])
+    d.line(T([(16, 17), (33, 14)]), fill=C["white"])
     for mx in (9, 11, 13):
-        d.point((mx, 18), fill=C["cam_mid"])
-    d.rectangle([24, 8, 28, 11], fill=C["body_sh"])
-    d.line([24, 8, 28, 8], fill=C["white"])
-    d.line([24, 10, 28, 10], fill=C["body_dk"])
+        d.point(P(mx, 18), fill=C["cam_mid"])
+    d.polygon(T([(24, 8), (28, 8), (28, 11), (24, 11)]), fill=C["body_sh"])
+    d.line(T([(24, 8), (28, 8)]), fill=C["white"])
 
     # Wide knurled focusing collar + stepped stainless barrel + tapered copper nozzle
-    d.polygon([(37, 10), (43, 9), (45, 21), (39, 22)], fill=C["body_dk"])
-    d.line([(38, 10), (43, 9)], fill=C["body_hi"])
+    d.polygon(T([(37, 10), (43, 9), (45, 21), (39, 22)]), fill=C["body_dk"])
+    d.line(T([(38, 10), (43, 9)]), fill=C["body_hi"])
     for ky in range(11, 21, 2):
-        d.line([(38, ky), (43, ky - 1)], fill=C["body_mid"])
-        d.point((40, ky), fill=C["body_hi"])
-    d.polygon([(43, 11), (55, 9), (56, 17), (44, 19)], fill=C["body_sh"])
-    d.polygon([(43, 11), (55, 9), (55, 12), (43, 14)], fill=C["body_hi"])
-    d.line([(44, 11), (54, 9)], fill=C["white"])
-    d.line([(45, 18), (55, 16)], fill=C["body_dk"])
-    d.line([(49, 10), (50, 17)], fill=C["body_dk"])
-    d.line([(50, 10), (51, 17)], fill=C["white"])
-    d.polygon([(55, 9), (61, 8), (62, 13), (56, 16)], fill=C["copper"])
-    d.line([(55, 9), (61, 8)], fill=C["copper_hi"])
-    d.line([(55, 10), (60, 9)], fill=C["copper_hi"])
-    d.line([(56, 15), (61, 13)], fill=C["copper_sh"])
+        d.line(T([(38, ky), (43, ky - 1)]), fill=C["body_mid"])
+    d.polygon(T([(43, 11), (55, 9), (56, 17), (44, 19)]), fill=C["body_sh"])
+    d.polygon(T([(43, 11), (55, 9), (55, 12), (43, 14)]), fill=C["body_hi"])
+    d.line(T([(44, 11), (54, 9)]), fill=C["white"])
+    d.line(T([(45, 18), (55, 16)]), fill=C["body_dk"])
+    d.line(T([(49, 10), (50, 17)]), fill=C["body_dk"])
+    d.line(T([(50, 10), (51, 17)]), fill=C["white"])
+    d.polygon(T([(55, 9), (61, 8), (62, 13), (56, 16)]), fill=C["copper"])
+    d.line(T([(55, 9), (61, 8)]), fill=C["copper_hi"])
+    d.line(T([(55, 10), (60, 9)]), fill=C["copper_hi"])
+    d.line(T([(56, 15), (61, 13)]), fill=C["copper_sh"])
 
-    # Connected crisp laser-weld glint right at the copper tip (no detached outline specks)
-    d.rectangle([61, 8, 63, 10], fill=C["cyan"])
-    d.point((62, 9), fill=C["white"])
-    d.point((61, 8), fill=C["gold_l"])
+    # Connected crisp laser-weld glint right at the copper tip
+    tx, ty = P(62, 9)
+    d.rectangle([tx - 1, ty - 1, tx + 1, ty + 1], fill=C["cyan"])
+    d.point((tx, ty), fill=C["white"])
+    d.point((tx + 1, ty - 1), fill=C["gold_l"])
 
     # Articulated grey wire-feeder arm + brass feeder tip parallel underneath
-    d.polygon([(34, 22), (41, 21), (42, 26), (35, 27)], fill=C["body_sh"])
-    d.line([(35, 22), (40, 21)], fill=C["body_hi"])
-    d.point((38, 24), fill=C["cam_dk"])
-    d.polygon([(40, 23), (50, 20), (51, 24), (41, 27)], fill=C["body_mid"])
-    d.line([(40, 23), (50, 20)], fill=C["white"])
-    d.point((45, 23), fill=C["cam_dk"])
-    d.polygon([(49, 20), (57, 16), (59, 19), (51, 24)], fill=C["brass"])
-    d.line([(49, 20), (57, 16)], fill=C["brass_hi"])
-    d.line([(51, 23), (58, 19)], fill=C["brass_sh"])
-    d.polygon([(57, 16), (60, 14), (61, 16), (58, 18)], fill=C["brass_hi"])
-    d.line([(58, 18), (60, 16)], fill=C["brass_sh"])
-    d.polygon([(45, 25), (50, 22), (51, 25), (46, 28)], fill=C["body_sh"])
-    d.line([(45, 25), (49, 23)], fill=C["body_hi"])
-    return outlined_image(im).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    d.polygon(T([(34, 22), (41, 21), (42, 26), (35, 27)]), fill=C["body_sh"])
+    d.line(T([(35, 22), (40, 21)]), fill=C["body_hi"])
+    d.polygon(T([(40, 23), (50, 20), (51, 24), (41, 27)]), fill=C["body_mid"])
+    d.line(T([(40, 23), (50, 20)]), fill=C["white"])
+    d.polygon(T([(49, 20), (57, 16), (59, 19), (51, 24)]), fill=C["brass"])
+    d.line(T([(49, 20), (57, 16)]), fill=C["brass_hi"])
+    d.line(T([(51, 23), (58, 19)]), fill=C["brass_sh"])
+    d.polygon(T([(57, 16), (60, 14), (61, 16), (58, 18)]), fill=C["brass_hi"])
+    d.polygon(T([(45, 25), (50, 22), (51, 25), (46, 28)]), fill=C["body_sh"])
+    return outlined_image(im)
 
 
 def laptop():

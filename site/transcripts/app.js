@@ -471,8 +471,8 @@
     youSide.append(
       you,
       toolsRow("you", [
-        ["canon.png", "Canon EOS R50 V", 64, 52],
         ["phone.png", "iPhone", 32, 52],
+        ["canon.png", "Canon EOS R50 V", 64, 52],
         ["welder.png", "Laser welding gun", 66, 52],
       ]),
     );
@@ -480,9 +480,9 @@
     aiSide.append(
       ai,
       toolsRow("ai", [
-        ["laptop.png", "Laptop", 50, 52],
         ["agents.png", "Agents", 50, 52],
         ["terminal.png", "Terminal", 50, 52],
+        ["laptop.png", "Laptop", 50, 52],
       ]),
     );
 

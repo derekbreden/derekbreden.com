@@ -399,7 +399,7 @@ def welder():
     d.line([(58, 18), (60, 16)], fill=C["brass_sh"])
     d.polygon([(45, 25), (50, 22), (51, 25), (46, 28)], fill=C["body_sh"])
     d.line([(45, 25), (49, 23)], fill=C["body_hi"])
-    return outlined_image(im)
+    return outlined_image(im).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
 
 def laptop():

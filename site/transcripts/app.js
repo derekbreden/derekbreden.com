@@ -472,16 +472,16 @@
       you,
       toolsRow("you", [
         ["phone.png", "iPhone", 32, 52],
-        ["canon.png", "Canon EOS R50 V", 64, 52],
         ["welder.png", "Laser welding gun", 66, 52],
+        ["canon.png", "Canon EOS R50 V", 64, 52],
       ]),
     );
     const aiSide = make("div", "talk-side ai");
     aiSide.append(
       ai,
       toolsRow("ai", [
-        ["agents.png", "Agents", 50, 52],
         ["terminal.png", "Terminal", 50, 52],
+        ["agents.png", "Agents", 50, 52],
         ["laptop.png", "Laptop", 50, 52],
       ]),
     );

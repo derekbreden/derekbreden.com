@@ -6,6 +6,11 @@
 <title>Transcripts · Derek Bredensteiner</title>
 <meta name="description" content="Searchable archive and visual stats from Derek Bredensteiner’s public repository AI transcripts.">
 <link rel="canonical" href="https://derekbreden.com/transcripts/">
+<meta property="og:site_name" content="Derek Bredensteiner">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transcripts · Derek Bredensteiner">
+<meta property="og:description" content="Searchable archive and visual stats from Derek Bredensteiner’s public repository AI transcripts.">
+<meta property="og:url" content="https://derekbreden.com/transcripts/">
 <meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -106,7 +111,9 @@
       </div>
     </div>
 
-    <div id="results" class="results" aria-live="polite"></div>
+    <div id="results" class="results" aria-live="polite">
+      <noscript><div class="empty-state">JavaScript is off — <a class="rel-link" href="/transcripts/archive/">browse all public transcripts</a>.</div></noscript>
+    </div>
 
     <div class="more-wrap">
       <button type="button" id="btn-more" class="btn-more" hidden>LOAD MORE</button>
@@ -116,6 +123,7 @@
 
 <footer class="site-foot">
   <a href="/">derekbreden.com</a>
+  <a href="/transcripts/archive/">Browse all</a>
   <span id="foot-updated"></span>
   <a href="/-/privacy">Privacy</a>
   <a href="#top">Top ↑</a>
@@ -128,6 +136,7 @@
       <h2 id="reader-title"></h2>
     </div>
     <div class="reader-actions">
+      <a id="reader-page" class="icon-btn" href="/transcripts/" title="Open standalone transcript page">Page ↗</a>
       <button type="button" id="reader-copy" class="icon-btn" title="Copy link">Link</button>
       <button type="button" id="reader-close" class="icon-btn icon-close" aria-label="Close">×</button>
     </div>

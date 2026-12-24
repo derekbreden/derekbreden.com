@@ -43,7 +43,7 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - `transcripts/build.py` builds the scrubbed, read-only SQLite FTS5 archive from `~/.local/share/transcript-index/index.db`, writes `site/transcripts/stats.json`, compresses it with `zstd`, and uploads `transcripts/latest.db.zst` + `transcripts/manifest.json` to the `door-records` Cloudflare R2 bucket (`--upload` via `lockbox run -e door-r2 -e anthropic --`). `transcripts/publish.sh` does that every four hours when something is new.
 - `transcripts/knew.py` finds the times Derek or an AI "pretends to have known", in his definition. Two Haiku readers flag moments in each main chat once it has been quiet for two hours, and Opus has to say yes to a moment twice. Take a wrong one off the page by adding it to `WRONG`.
 - `~/.config/transcript-publish/knew.sqlite3` holds every answer those models gave, so nothing is paid for twice. Without it the next runs read the whole archive again, for about $20.
-- `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`. Static UI lives in `site/transcripts/`; `press-python portfolio/art/heads.py` draws its heads and tool sprites.
+- `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, `/transcripts/api/session`, server-rendered pages under `/transcripts/s/...`, `/transcripts/archive/`, `/transcripts/repo/...`, and the dynamic `/transcripts/sitemap.xml` (referenced from `site/sitemap.xml` and `site/robots.txt`). Static UI lives in `site/transcripts/`; `press-python portfolio/art/heads.py` draws its heads and tool sprites.
 - Run `python3 -m unittest discover -s transcripts` after changing either script.
 
 ## door
@@ -69,7 +69,7 @@ and its paths start there.
 | `door-auth` | Passkey sign-in and sessions for the analysis site. |
 | `door-acme` | Certificates: storage, selection by server name, issuing and renewing with ACME. |
 | `door-update` | A machine replacing its own binary with the latest release. |
-| `door-transcripts` | Syncing the scrubbed public transcripts SQLite FTS5 archive from object storage and answering `/transcripts/api/...`. |
+| `door-transcripts` | Syncing the scrubbed public transcripts SQLite FTS5 archive from object storage and answering `/transcripts/api/...`, SSR session/archive pages, and `/transcripts/sitemap.xml`. |
 | `door` | The binary: configuration, wiring, the HTTP server loop, the recorder script every hosted page loads. |
 
 `crates/door-analysis/schema.sql` is the contract between `door-analysis` (writes) and `door-ui`

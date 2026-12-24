@@ -3,8 +3,11 @@
 use std::fs;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, OnceLock, RwLock};
 use std::time::Duration;
+
+use bytes::Bytes;
+use http::HeaderValue;
 
 use object_store::path::Path as StorePath;
 use object_store::{ObjectStore, ObjectStoreExt};
@@ -23,11 +26,19 @@ const DB_PREFIX: &str = "db-";
 const DB_SUFFIX: &str = ".sqlite3";
 
 #[derive(Debug, Clone)]
+pub(crate) struct CachedXml {
+    pub etag: HeaderValue,
+    pub plain: Bytes,
+    pub gzip: Option<Bytes>,
+}
+
+#[derive(Debug, Clone)]
 pub(crate) struct LiveDb {
     pub sha256: String,
     pub path: PathBuf,
     pub built_at: String,
     pub stats_json: String,
+    pub sitemap: Arc<OnceLock<CachedXml>>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -84,6 +95,7 @@ pub(crate) fn load_existing(dir: &Path) -> Option<LiveDb> {
                     path,
                     built_at: meta.built_at,
                     stats_json: meta.stats_json,
+                    sitemap: Arc::new(OnceLock::new()),
                 });
             }
             Err(error) => {
@@ -215,6 +227,7 @@ pub(crate) async fn sync_once(
             path: final_path,
             built_at: meta.built_at,
             stats_json: meta.stats_json,
+            sitemap: Arc::new(OnceLock::new()),
         })
     })
     .await

@@ -45,6 +45,27 @@
     el.type = "button";
     return el;
   }
+  function encodeSeg(s) {
+    return encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  }
+  function sessionHref(id, seq = null) {
+    const raw = String(id || "");
+    const colon = raw.indexOf(":");
+    const path = colon >= 0
+      ? `/transcripts/s/${encodeSeg(raw.slice(0, colon))}/${raw.slice(colon + 1).split("/").map(encodeSeg).join("/")}`
+      : `/transcripts/s/${encodeSeg(raw)}`;
+    return seq != null ? `${path}#turn-${seq}` : path;
+  }
+  function makeSessionLink(className, id, seq = null, text = "") {
+    const a = make("a", className, text);
+    a.href = sessionHref(id, seq);
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      openSession(id, seq);
+    });
+    return a;
+  }
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString("en-US");
@@ -631,20 +652,19 @@
   }
 
   function sessionRow(item) {
-    const btn = makeButton("session-row");
-    btn.onclick = () => openSession(item.id);
+    const link = makeSessionLink("session-row", item.id);
     const meta = make("span", "r-meta");
     if (item.is_subagent) meta.appendChild(make("span", "pill-sub", "sub"));
     if (item.expletive_count > 0) meta.appendChild(make("span", "pill-swear", `#! ${item.expletive_count}`));
     meta.appendChild(make("span", "", `${fmtNum(item.turn_count)}t`));
-    btn.append(
+    link.append(
       make("span", "r-date", fmtDate(item.started_at)),
       make("span", "r-repo", item.repo),
       make("span", "r-rt", item.runtime),
       make("span", "r-title", item.title),
       meta,
     );
-    return btn;
+    return link;
   }
 
   function hitTop(isHuman, who, item, when, title) {
@@ -659,32 +679,30 @@
   }
 
   function turnRow(item) {
-    const btn = makeButton("turn-hit");
-    btn.onclick = () => openSession(item.session_id, item.seq);
+    const link = makeSessionLink("turn-hit", item.session_id, item.seq);
     const who = (item.role === "assistant" ? item.runtime : item.origin).toUpperCase();
     const when = fmtDate(item.timestamp) + (item.hour_ct != null ? ` · ${fmtHour(item.hour_ct)}` : "");
     const top = hitTop(item.is_human, who, item, when, item.session_title);
     if (item.expletives && item.expletives.length) top.appendChild(make("span", "pill-swear", item.expletives.join(", ")));
     const snip = make("div", "hit-snippet");
     appendMarkedSnippet(snip, item.snippet);
-    btn.append(top, snip);
-    return btn;
+    link.append(top, snip);
+    return link;
   }
 
   function caseRow(c) {
-    const btn = makeButton("turn-hit");
-    btn.onclick = () => openSession(c.session_id, c.seq);
+    const link = makeSessionLink("turn-hit", c.session_id, c.seq);
     const line = (name, words) => {
       const el = make("span", "pair-line");
       el.append(make("b", "", name), make("span", "", said(words)));
       return el;
     };
-    btn.append(
+    link.append(
       hitTop(c.who === "human", c.runtime.toUpperCase(), c, fmtDate(c.ts), c.title),
       line("BEFORE", c.before),
       line("AFTER", c.after),
     );
-    return btn;
+    return link;
   }
 
   const ROWS = { sessions: sessionRow, turns: turnRow, cases: caseRow };
@@ -885,8 +903,7 @@
     const rel = $("reader-rel");
     rel.replaceChildren();
     const link = (text, id, turn = null) => {
-      const a = makeButton("rel-link", text);
-      a.onclick = () => openSession(id, turn);
+      const a = makeSessionLink("rel-link", id, turn, text);
       rel.appendChild(a);
       return a;
     };
@@ -919,6 +936,8 @@
     state.reader = r;
     hideTip();
     writeUrlState(true);
+    const pageLink = $("reader-page");
+    if (pageLink) pageLink.href = sessionHref(id, seq);
     $("reader-title").textContent = "Loading…";
     $("reader-badges").replaceChildren();
     $("reader-rel").hidden = true;
@@ -1018,7 +1037,10 @@
   $("reader-more").addEventListener("click", () => moreTurns(false));
   $("reader-earlier").addEventListener("click", () => moreTurns(true));
   $("reader-copy").addEventListener("click", () => {
-    navigator.clipboard?.writeText(window.location.href).then(() => {
+    const url = state.reader
+      ? new URL(sessionHref(state.reader.id, state.reader.seq), window.location.origin).href
+      : window.location.href;
+    navigator.clipboard?.writeText(url).then(() => {
       const btn = $("reader-copy");
       btn.textContent = "Copied";
       setTimeout(() => { btn.textContent = "Link"; }, 1400);

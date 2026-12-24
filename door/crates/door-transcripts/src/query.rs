@@ -792,6 +792,175 @@ pub(crate) fn default_session_limit() -> usize {
     DEFAULT_SESSION_TURNS
 }
 
+#[derive(Debug, Clone)]
+pub(crate) struct RepoCount {
+    pub repo: String,
+    pub sessions: i64,
+    pub latest_at: String,
+}
+
+#[derive(Debug)]
+pub(crate) struct ArchivePage {
+    pub repo: Option<String>,
+    pub repos: Vec<RepoCount>,
+    pub total_sessions: usize,
+    pub page: usize,
+    pub total_pages: usize,
+    pub built_at: String,
+    pub items: Vec<SessionSummary>,
+}
+
+#[derive(Debug)]
+pub(crate) struct SitemapSession {
+    pub id: String,
+    pub lastmod: String,
+}
+
+#[derive(Debug)]
+pub(crate) struct SitemapData {
+    pub built_at: String,
+    pub repos: Vec<RepoCount>,
+    pub sessions: Vec<SitemapSession>,
+}
+
+fn query_repos(conn: &Connection) -> Result<Vec<RepoCount>, TranscriptsError> {
+    let mut stmt = conn.prepare(
+        "SELECT repo, COUNT(*), \
+         COALESCE(MAX(COALESCE(NULLIF(ended_at, ''), started_at, '')), '') \
+         FROM sessions GROUP BY repo ORDER BY COUNT(*) DESC, repo ASC",
+    )?;
+    let rows = stmt.query_map([], |r| {
+        Ok(RepoCount {
+            repo: r.get(0)?,
+            sessions: r.get(1)?,
+            latest_at: r.get(2)?,
+        })
+    })?;
+    let mut out = Vec::new();
+    for row in rows {
+        out.push(row?);
+    }
+    Ok(out)
+}
+
+pub(crate) fn fetch_archive_page(
+    path: &Path,
+    built_at: &str,
+    repo: Option<&str>,
+    page: usize,
+    per_page: usize,
+) -> Result<Option<ArchivePage>, TranscriptsError> {
+    if page == 0 || per_page == 0 {
+        return Ok(None);
+    }
+    let conn = open_readonly(path)?;
+    let repos = query_repos(&conn)?;
+
+    let total_sessions: usize = match repo {
+        Some(target) => match repos.iter().find(|r| r.repo == target) {
+            Some(found) => found.sessions.max(0) as usize,
+            None => return Ok(None),
+        },
+        None => repos
+            .iter()
+            .map(|r| r.sessions.max(0) as usize)
+            .sum(),
+    };
+
+    let total_pages = total_sessions.div_ceil(per_page).max(1);
+    if page > total_pages {
+        return Ok(None);
+    }
+    let offset = (page - 1).saturating_mul(per_page);
+
+    let (sql, vals): (&str, Vec<Value>) = match repo {
+        Some(r) => (
+            "SELECT id, runtime, repo, is_subagent, parent_id, title, COALESCE(model, ''), \
+             COALESCE(started_at, ''), COALESCE(ended_at, ''), COALESCE(month, ''), \
+             turn_count, human_turns, user_words, assistant_words, expletive_count \
+             FROM sessions WHERE repo = ? ORDER BY started_at DESC, id DESC LIMIT ? OFFSET ?",
+            vec![
+                Value::Text(r.to_string()),
+                Value::Integer(per_page as i64),
+                Value::Integer(offset as i64),
+            ],
+        ),
+        None => (
+            "SELECT id, runtime, repo, is_subagent, parent_id, title, COALESCE(model, ''), \
+             COALESCE(started_at, ''), COALESCE(ended_at, ''), COALESCE(month, ''), \
+             turn_count, human_turns, user_words, assistant_words, expletive_count \
+             FROM sessions ORDER BY started_at DESC, id DESC LIMIT ? OFFSET ?",
+            vec![
+                Value::Integer(per_page as i64),
+                Value::Integer(offset as i64),
+            ],
+        ),
+    };
+
+    let mut stmt = conn.prepare(sql)?;
+    let rows = stmt.query_map(params_from_iter(vals.iter()), |r| {
+        Ok(SessionSummary {
+            id: r.get(0)?,
+            runtime: r.get(1)?,
+            repo: r.get(2)?,
+            is_subagent: r.get::<_, i64>(3)? != 0,
+            parent_id: r.get(4)?,
+            title: r.get(5)?,
+            model: r.get(6)?,
+            started_at: r.get(7)?,
+            ended_at: r.get(8)?,
+            month: r.get(9)?,
+            turn_count: r.get(10)?,
+            human_turns: r.get(11)?,
+            user_words: r.get(12)?,
+            assistant_words: r.get(13)?,
+            expletive_count: r.get(14)?,
+        })
+    })?;
+    let mut items = Vec::with_capacity(per_page.min(total_sessions));
+    for row in rows {
+        items.push(row?);
+    }
+
+    Ok(Some(ArchivePage {
+        repo: repo.map(str::to_string),
+        repos,
+        total_sessions,
+        page,
+        total_pages,
+        built_at: built_at.to_string(),
+        items,
+    }))
+}
+
+pub(crate) fn fetch_sitemap_data(
+    path: &Path,
+    built_at: &str,
+    max_sessions: usize,
+) -> Result<SitemapData, TranscriptsError> {
+    let conn = open_readonly(path)?;
+    let repos = query_repos(&conn)?;
+    let mut stmt = conn.prepare(
+        "SELECT id, COALESCE(NULLIF(ended_at, ''), started_at, '') \
+         FROM sessions ORDER BY is_subagent ASC, started_at DESC, id DESC LIMIT ?1",
+    )?;
+    let rows = stmt.query_map([max_sessions as i64], |r| {
+        Ok(SitemapSession {
+            id: r.get(0)?,
+            lastmod: r.get(1)?,
+        })
+    })?;
+    let mut sessions = Vec::new();
+    for row in rows {
+        sessions.push(row?);
+    }
+    Ok(SitemapData {
+        built_at: built_at.to_string(),
+        repos,
+        sessions,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

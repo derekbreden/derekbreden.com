@@ -1147,10 +1147,13 @@ name = "door-transcripts"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "bytes",
+ "flate2",
  "hex",
  "http",
  "http-body-util",
  "object_store",
+ "percent-encoding",
  "rusqlite",
  "serde",
  "serde_json",

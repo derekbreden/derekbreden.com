@@ -1,20 +1,23 @@
-//! Live read-only search and stats API over Derek's scrubbed public-repo AI transcripts.
+//! Live read-only search, server-rendered pages, and XML sitemap over Derek's scrubbed
+//! public-repo AI transcripts.
 //!
 //! Each `door` machine mirrors `transcripts/latest.db.zst` (verified against
 //! `transcripts/manifest.json`) from object storage into its local data directory and serves
-//! `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`.
+//! `/transcripts/api/*`, `/transcripts/s/*`, `/transcripts/archive/`, `/transcripts/repo/*`,
+//! and `/transcripts/sitemap.xml`.
 
 #![forbid(unsafe_code)]
 
 mod query;
 mod sync;
+mod web;
 
 use std::path::PathBuf;
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, OnceLock, RwLock};
 use std::time::Duration;
 
 use axum::extract::{Query, State};
-use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE, RETRY_AFTER};
+use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE, HeaderName, RETRY_AFTER};
 use axum::http::{HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
@@ -25,6 +28,18 @@ use tokio::sync::watch;
 
 use crate::query::{SearchParams, default_session_limit, fetch_session, run_search, validate_and_read_meta};
 use crate::sync::{LiveDb, load_existing, spawn_poller};
+
+const X_ROBOTS_TAG: HeaderName = HeaderName::from_static("x-robots-tag");
+
+/// Returns `true` for request paths answered dynamically by [`Transcripts::router`].
+pub fn handles_path(path: &str) -> bool {
+    path.starts_with("/transcripts/api/")
+        || path.starts_with("/transcripts/s/")
+        || path == "/transcripts/archive"
+        || path == "/transcripts/archive/"
+        || path.starts_with("/transcripts/repo/")
+        || path == "/transcripts/sitemap.xml"
+}
 
 #[derive(Debug, thiserror::Error)]
 pub enum TranscriptsError {
@@ -47,6 +62,11 @@ pub struct TranscriptsOptions {
     pub dir: PathBuf,
     pub prefix: String,
     pub poll: Duration,
+    /// Canonical scheme + host used in `<link rel="canonical">`, JSON-LD, and `sitemap.xml`
+    /// (e.g. `https://derekbreden.com`).
+    pub base_url: String,
+    /// Optional markup inserted before `</body>` on rendered HTML pages (e.g. the hand recorder).
+    pub html_insert: Option<String>,
 }
 
 impl TranscriptsOptions {
@@ -55,6 +75,8 @@ impl TranscriptsOptions {
             dir: dir.into(),
             prefix: prefix.into(),
             poll: Duration::from_secs(300),
+            base_url: "https://derekbreden.com".to_string(),
+            html_insert: None,
         }
     }
 }
@@ -62,6 +84,8 @@ impl TranscriptsOptions {
 pub struct Transcripts {
     live: Arc<RwLock<Option<LiveDb>>>,
     shutdown: watch::Sender<bool>,
+    pub(crate) base_url: String,
+    pub(crate) html_insert: Option<String>,
 }
 
 impl Transcripts {
@@ -95,6 +119,8 @@ impl Transcripts {
         Ok(Arc::new(Self {
             live,
             shutdown: shutdown_tx,
+            base_url: options.base_url.trim_end_matches('/').to_string(),
+            html_insert: options.html_insert,
         }))
     }
 
@@ -106,11 +132,14 @@ impl Transcripts {
             path,
             built_at: meta.built_at,
             stats_json: meta.stats_json,
+            sitemap: Arc::new(OnceLock::new()),
         })));
         let (shutdown_tx, _) = watch::channel(false);
         Ok(Arc::new(Self {
             live,
             shutdown: shutdown_tx,
+            base_url: "https://derekbreden.com".to_string(),
+            html_insert: None,
         }))
     }
 
@@ -119,16 +148,24 @@ impl Transcripts {
         let _ = self.shutdown.send(true);
     }
 
-    /// Axum router answering `/transcripts/api/stats`, `/transcripts/api/search`, and `/transcripts/api/session`.
+    /// Axum router answering `/transcripts/api/*`, server-rendered session and archive pages,
+    /// and `/transcripts/sitemap.xml`.
     pub fn router(self: &Arc<Self>) -> Router {
         Router::new()
             .route("/transcripts/api/stats", get(handle_stats))
             .route("/transcripts/api/search", get(handle_search))
             .route("/transcripts/api/session", get(handle_session))
+            .route("/transcripts/s/{runtime}/{*rest}", get(web::handle_session_page))
+            .route("/transcripts/archive", get(web::handle_archive_redirect))
+            .route("/transcripts/archive/", get(web::handle_archive_page))
+            .route("/transcripts/repo/{repo}", get(web::handle_repo_redirect))
+            .route("/transcripts/repo/{repo}/", get(web::handle_repo_page))
+            .route("/transcripts/sitemap.xml", get(web::handle_sitemap))
+            .fallback(web::handle_not_found)
             .with_state(self.clone())
     }
 
-    fn current(&self) -> Option<LiveDb> {
+    pub(crate) fn current(&self) -> Option<LiveDb> {
         self.live.read().unwrap_or_else(|e| e.into_inner()).clone()
     }
 }
@@ -157,9 +194,17 @@ fn server_error(msg: &str) -> Response {
     resp
 }
 
+fn noindex_api(mut resp: Response) -> Response {
+    // Allow crawlers to fetch the JSON API when rendering `/transcripts/`, while keeping raw
+    // API endpoints out of search results.
+    resp.headers_mut()
+        .insert(X_ROBOTS_TAG, HeaderValue::from_static("noindex"));
+    resp
+}
+
 async fn handle_stats(State(state): State<Arc<Transcripts>>) -> Response {
     let Some(db) = state.current() else {
-        return unavailable();
+        return noindex_api(unavailable());
     };
     let mut resp = (StatusCode::OK, db.stats_json).into_response();
     resp.headers_mut().insert(
@@ -168,7 +213,7 @@ async fn handle_stats(State(state): State<Arc<Transcripts>>) -> Response {
     );
     resp.headers_mut()
         .insert(CACHE_CONTROL, HeaderValue::from_static("public, max-age=120"));
-    resp
+    noindex_api(resp)
 }
 
 #[derive(Debug, Deserialize)]
@@ -191,7 +236,7 @@ async fn handle_search(
     Query(raw): Query<SearchQuery>,
 ) -> Response {
     let Some(db) = state.current() else {
-        return unavailable();
+        return noindex_api(unavailable());
     };
 
     let params = SearchParams {
@@ -216,15 +261,15 @@ async fn handle_search(
             let mut resp = Json(payload).into_response();
             resp.headers_mut()
                 .insert(CACHE_CONTROL, HeaderValue::from_static("public, max-age=30"));
-            resp
+            noindex_api(resp)
         }
         Ok(Err(error)) => {
             tracing::warn!(%error, "transcript search failed");
-            server_error("search query failed")
+            noindex_api(server_error("search query failed"))
         }
         Err(error) => {
             tracing::warn!(%error, "transcript search task failed");
-            server_error("search task failed")
+            noindex_api(server_error("search task failed"))
         }
     }
 }
@@ -241,14 +286,16 @@ async fn handle_session(
     Query(raw): Query<SessionQuery>,
 ) -> Response {
     let Some(db) = state.current() else {
-        return unavailable();
+        return noindex_api(unavailable());
     };
     let Some(id) = raw.id.as_deref().map(str::trim).filter(|s| !s.is_empty() && s.len() <= 200) else {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(serde_json::json!({ "error": "missing session id" })),
-        )
-            .into_response();
+        return noindex_api(
+            (
+                StatusCode::BAD_REQUEST,
+                Json(serde_json::json!({ "error": "missing session id" })),
+            )
+                .into_response(),
+        );
     };
     let id_owned = id.to_string();
     let offset = raw
@@ -270,20 +317,22 @@ async fn handle_session(
             let mut resp = Json(payload).into_response();
             resp.headers_mut()
                 .insert(CACHE_CONTROL, HeaderValue::from_static("public, max-age=120"));
-            resp
+            noindex_api(resp)
         }
-        Ok(Ok(None)) => (
-            StatusCode::NOT_FOUND,
-            Json(serde_json::json!({ "error": "session not found" })),
-        )
-            .into_response(),
+        Ok(Ok(None)) => noindex_api(
+            (
+                StatusCode::NOT_FOUND,
+                Json(serde_json::json!({ "error": "session not found" })),
+            )
+                .into_response(),
+        ),
         Ok(Err(error)) => {
             tracing::warn!(%error, "session read failed");
-            server_error("session lookup failed")
+            noindex_api(server_error("session lookup failed"))
         }
         Err(error) => {
             tracing::warn!(%error, "session read task failed");
-            server_error("session task failed")
+            noindex_api(server_error("session task failed"))
         }
     }
 }
@@ -334,6 +383,16 @@ mod tests {
                 'codex:s2', 'codex', 'homesodamachine', 1, 'codex:s1', 'Subagent check', 'gpt-6.3',
                 '2026-10-02T06:20:00Z', '2026-10-02T06:30:00Z', '2026-10', 1, 0, 5, 10, 0
             );
+            INSERT INTO sessions VALUES (
+                'markdown:may24chats/What is a bluff?', 'markdown', 'homesodamachine', 0, NULL,
+                'What is a bluff?', '', '2026-05-24T12:00:00Z', '2026-05-24T12:15:00Z', '2026-05',
+                1, 1, 8, 0, 0
+            );
+            INSERT INTO sessions VALUES (
+                'claude:abc-123/agent-ff00', 'claude', 'bomcad', 1, NULL,
+                'Agent check', 'claude-opus', '2026-11-01T10:00:00Z', '2026-11-01T10:05:00Z', '2026-11',
+                1, 0, 4, 9, 0
+            );
             INSERT INTO turns VALUES (
                 1, 'codex:s1', 1, 'user', 'human', 1, '2026-10-02T06:10:00Z', 1, '2026-10',
                 'homesodamachine', 'codex', 0, ',fuck,', 'What the actual fuck happened to the bend radius?'
@@ -345,6 +404,14 @@ mod tests {
             INSERT INTO turns VALUES (
                 3, 'codex:s2', 1, 'assistant', 'assistant', 0, '2026-10-02T06:21:00Z', 1, '2026-10',
                 'homesodamachine', 'codex', 1, '', 'Verified fillet clearance at 1.2 mm.'
+            );
+            INSERT INTO turns VALUES (
+                4, 'markdown:may24chats/What is a bluff?', 1, 'user', 'human', 1, '2026-05-24T12:00:00Z', 7, '2026-05',
+                'homesodamachine', 'markdown', 0, '', 'Wait: what counts as a bluff in five-handed Pitch?'
+            );
+            INSERT INTO turns VALUES (
+                5, 'claude:abc-123/agent-ff00', 1, 'assistant', 'assistant', 0, '2026-11-01T10:01:00Z', 5, '2026-11',
+                'bomcad', 'claude', 1, '', '```rust\nlet x = 1 < 2;\n```'
             );
             INSERT INTO turns_fts(turns_fts) VALUES('rebuild');
             ",
@@ -379,7 +446,7 @@ mod tests {
         let (st, browse) = json_get(&router, "/transcripts/api/search?repo=homesodamachine").await;
         assert_eq!(st, StatusCode::OK);
         assert_eq!(browse["mode"], "sessions");
-        assert_eq!(browse["total"], 2);
+        assert_eq!(browse["total"], 3);
 
         let (st, fts) = json_get(&router, "/transcripts/api/search?q=bend+radius").await;
         assert_eq!(st, StatusCode::OK);
@@ -406,6 +473,317 @@ mod tests {
         assert_eq!(st, StatusCode::OK);
         assert_eq!(sess["children"].as_array().unwrap().len(), 1);
         assert_eq!(sess["turns"].as_array().unwrap().len(), 2);
+
+        // API endpoints carry X-Robots-Tag: noindex so crawlers can render `/transcripts/`
+        // without indexing raw JSON responses.
+        let api_resp = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/api/stats")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(
+            api_resp.headers().get("x-robots-tag").unwrap(),
+            "noindex"
+        );
+    }
+
+    #[tokio::test]
+    async fn serves_ssr_session_archive_repo_and_sitemap() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = dir.path().join("fixture.sqlite3");
+        make_fixture_db(&db);
+        let svc = Transcripts::from_file(db).unwrap();
+        let router = svc.router();
+
+        // Standard session page
+        let resp = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/s1")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        let etag = resp.headers().get("etag").unwrap().clone();
+        let body = String::from_utf8(
+            resp.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(body.contains("<link rel=\"canonical\" href=\"https://derekbreden.com/transcripts/s/codex/s1\">"));
+        assert!(body.contains("<h1>Printer 2</h1>"));
+        assert!(body.contains("The fillet collapsed when the wall thickened."));
+        assert!(body.contains("/transcripts/s/codex/s2"));
+        assert!(body.contains("application/ld+json"));
+
+        // Conditional GET returns 304 Not Modified
+        let not_mod = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/s1")
+                    .header("if-none-match", etag)
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(not_mod.status(), StatusCode::NOT_MODIFIED);
+
+        // Percent-encoded question mark and spaces in markdown ID
+        let md = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/markdown/may24chats/What%20is%20a%20bluff%3F")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(md.status(), StatusCode::OK);
+        let md_body = String::from_utf8(
+            md.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(md_body.contains("five-handed Pitch"));
+
+        // Nested slash subagent ID with code block HTML escaping
+        let sub = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/claude/abc-123/agent-ff00")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(sub.status(), StatusCode::OK);
+        let sub_body = String::from_utf8(
+            sub.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(sub_body.contains("<pre><code>let x = 1 &lt; 2;</code></pre>"));
+
+        // ?page=1 redirects permanently to bare URL; out-of-range page is 404
+        let p1 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/s1?page=1")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(p1.status(), StatusCode::MOVED_PERMANENTLY);
+        assert_eq!(p1.headers().get("location").unwrap(), "/transcripts/s/codex/s1");
+
+        let p9 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/s1?page=9")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(p9.status(), StatusCode::NOT_FOUND);
+
+        // Archive and repo pages + redirects + 404
+        let arch_redir = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/archive")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(arch_redir.status(), StatusCode::MOVED_PERMANENTLY);
+        assert_eq!(arch_redir.headers().get("location").unwrap(), "/transcripts/archive/");
+
+        let arch = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/archive/")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(arch.status(), StatusCode::OK);
+        let arch_body = String::from_utf8(
+            arch.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(arch_body.contains("/transcripts/s/codex/s1"));
+        assert!(arch_body.contains("/transcripts/repo/bomcad/"));
+
+        let repo_ok = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/repo/bomcad/")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(repo_ok.status(), StatusCode::OK);
+
+        let repo_404 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/repo/nope/")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(repo_404.status(), StatusCode::NOT_FOUND);
+
+        // Dynamic XML sitemap + gzip compression
+        let sm = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/sitemap.xml")
+                    .header("accept-encoding", "gzip")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(sm.status(), StatusCode::OK);
+        assert_eq!(
+            sm.headers().get("content-type").unwrap(),
+            "application/xml; charset=utf-8"
+        );
+        assert_eq!(sm.headers().get("content-encoding").unwrap(), "gzip");
+        let packed = sm.into_body().collect().await.unwrap().to_bytes();
+        let mut xml = String::new();
+        std::io::Read::read_to_string(
+            &mut flate2::read::GzDecoder::new(&packed[..]),
+            &mut xml,
+        )
+        .unwrap();
+        assert!(xml.contains("<loc>https://derekbreden.com/transcripts/</loc>"));
+        assert!(xml.contains("<loc>https://derekbreden.com/transcripts/archive/</loc>"));
+        assert!(xml.contains("<loc>https://derekbreden.com/transcripts/repo/homesodamachine/</loc>"));
+        assert!(xml.contains("<loc>https://derekbreden.com/transcripts/s/codex/s1</loc>"));
+        assert!(xml.contains(
+            "<loc>https://derekbreden.com/transcripts/s/markdown/may24chats/What%20is%20a%20bluff%3F</loc>"
+        ));
+        assert!(xml.contains("<loc>https://derekbreden.com/transcripts/s/claude/abc-123/agent-ff00</loc>"));
+    }
+
+    #[tokio::test]
+    async fn paginates_long_sessions_with_self_referencing_canonicals() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = dir.path().join("long.sqlite3");
+        make_fixture_db(&db);
+        {
+            let conn = Connection::open(&db).unwrap();
+            let total = (web::SESSION_PAGE_TURNS + 5) as i64;
+            conn.execute(
+                "INSERT INTO sessions VALUES (
+                    'codex:long', 'codex', 'homesodamachine', 0, NULL, 'Long build', 'gpt-6.3',
+                    '2026-10-03T06:00:00Z', '2026-10-03T09:00:00Z', '2026-10', ?1, 1, 100, 200, 0
+                )",
+                [total],
+            )
+            .unwrap();
+            for seq in 1..=total {
+                conn.execute(
+                    "INSERT INTO turns VALUES (
+                        ?1, 'codex:long', ?2, 'assistant', 'assistant', 0, '2026-10-03T06:00:00Z', 1,
+                        '2026-10', 'homesodamachine', 'codex', 0, '', ?3
+                    )",
+                    rusqlite::params![1000 + seq, seq, format!("Turn body number {seq}")],
+                )
+                .unwrap();
+            }
+        }
+        let svc = Transcripts::from_file(db).unwrap();
+        let router = svc.router();
+
+        let p1 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/long")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(p1.status(), StatusCode::OK);
+        let p1_html = String::from_utf8(
+            p1.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(p1_html.contains("<link rel=\"canonical\" href=\"https://derekbreden.com/transcripts/s/codex/long\">"));
+        assert!(p1_html.contains("<link rel=\"next\" href=\"https://derekbreden.com/transcripts/s/codex/long?page=2\">"));
+        assert!(p1_html.contains("Turn body number 1"));
+        assert!(!p1_html.contains("Turn body number 405"));
+
+        let p2 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/long?page=2")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(p2.status(), StatusCode::OK);
+        let p2_html = String::from_utf8(
+            p2.into_body().collect().await.unwrap().to_bytes().to_vec(),
+        )
+        .unwrap();
+        assert!(p2_html.contains("<link rel=\"canonical\" href=\"https://derekbreden.com/transcripts/s/codex/long?page=2\">"));
+        assert!(p2_html.contains("<link rel=\"prev\" href=\"https://derekbreden.com/transcripts/s/codex/long\">"));
+        assert!(p2_html.contains("Turn body number 405"));
+
+        let p3 = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/transcripts/s/codex/long?page=3")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(p3.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[test]
+    fn handles_path_matches_only_dynamic_transcript_routes() {
+        assert!(handles_path("/transcripts/api/stats"));
+        assert!(handles_path("/transcripts/s/codex/abc"));
+        assert!(handles_path("/transcripts/archive"));
+        assert!(handles_path("/transcripts/archive/"));
+        assert!(handles_path("/transcripts/repo/bomcad/"));
+        assert!(handles_path("/transcripts/sitemap.xml"));
+        assert!(!handles_path("/transcripts/"));
+        assert!(!handles_path("/transcripts/app.js"));
+        assert!(!handles_path("/transcripts/style.css"));
+        assert!(!handles_path("/transcripts/stats.json"));
     }
 
     #[tokio::test]

@@ -264,15 +264,17 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
             bail!("site {} has neither a source nor a redirect", site.name);
         };
         let transcripts = if let Some(tcfg) = &site.transcripts {
-            let svc = door_transcripts::Transcripts::start(
-                store.clone(),
-                door_transcripts::TranscriptsOptions::new(
-                    config.data_dir.join("transcripts").join(&site.name),
-                    tcfg.prefix.clone(),
-                ),
-            )
-            .await
-            .with_context(|| format!("starting transcripts for site {}", site.name))?;
+            let mut options = door_transcripts::TranscriptsOptions::new(
+                config.data_dir.join("transcripts").join(&site.name),
+                tcfg.prefix.clone(),
+            );
+            if let Some(host) = site.hosts.first() {
+                options.base_url = format!("https://{host}");
+            }
+            options.html_insert = hand.then(|| hand::TAG.to_string());
+            let svc = door_transcripts::Transcripts::start(store.clone(), options)
+                .await
+                .with_context(|| format!("starting transcripts for site {}", site.name))?;
             let router = svc.router();
             transcript_services.push(svc);
             Some(router)

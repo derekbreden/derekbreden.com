@@ -59,7 +59,7 @@ pub struct SiteEntry {
     /// The site's pages load the recorder of pointer movement and scrolling, so this server
     /// answers for the recorder's script and takes what it posts. See [`crate::hand`].
     pub hand: bool,
-    /// Optional live transcript search API mounted under `/transcripts/api/...`.
+    /// Optional live transcript archive mounted under `/transcripts/{api,s,archive,repo,sitemap.xml}`.
     pub transcripts: Option<axum::Router>,
 }
 
@@ -424,7 +424,7 @@ async fn route(
         }
         Handler::Static(_)
             if entry.transcripts.is_some()
-                && req.uri().path().starts_with("/transcripts/api/") =>
+                && door_transcripts::handles_path(req.uri().path()) =>
         {
             let router = entry.transcripts.as_ref().cloned();
             if let Some(router) = router {

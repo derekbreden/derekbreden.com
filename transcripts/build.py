@@ -38,6 +38,7 @@ R2_PREFIX = "transcripts"
 CLOUDFLARE_API = "https://api.cloudflare.com/client/v4"
 SCHEMA_VERSION = "1"
 CT_TZ = ZoneInfo("America/Chicago")
+PERSONAL_CLI_ROOT = Path.home() / "Developer"
 
 # Confirmed public repos under github.com/derekbreden (augmented dynamically via `gh` when available).
 KNOWN_PUBLIC_REPOS = {
@@ -211,9 +212,13 @@ def resolve_public_repo(project: str | None, cwd: str | None, public_repos: set[
     return None
 
 
+FENCED_CODE = re.compile(r"```[\s\S]*?```")
+QUOTED_LINE = re.compile(r"^[ \t]*>.*$", re.M)
+
+
 def find_expletives(text: str) -> list[tuple[str, str, int, int]]:
     """Return list of (family, exact_lower, start, end) in non-code-fenced prose."""
-    clean = re.sub(r"```[\s\S]*?```", lambda m: " " * (m.end() - m.start()), text)
+    clean = FENCED_CODE.sub(lambda m: " " * (m.end() - m.start()), text)
     hits: list[tuple[str, str, int, int]] = []
     for m in EXPLETIVE_RE.finditer(clean):
         w = m.group(1).lower()
@@ -232,6 +237,39 @@ def central(ts: str | None) -> datetime | None:
         return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(CT_TZ)
     except (ValueError, OverflowError):
         return None
+
+
+def codex_exec_sessions(path: Path) -> set[str]:
+    """Noninteractive jobs can have user-role prompts even without a parent thread."""
+    if not path.is_file():
+        return set()
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        return {f"codex:{row[0]}" for row in db.execute("SELECT id FROM threads WHERE source = 'exec'")}
+    finally:
+        db.close()
+
+
+def human_input(origin: str, cwd: str | None) -> bool:
+    # Match transcript-index --human-only. Phone conversations also arrive via the CLI.
+    if origin == "cli_input":
+        return bool(cwd) and Path(cwd).is_relative_to(PERSONAL_CLI_ROOT)
+    return origin in ("human", "queue_op", "attachment")
+
+
+def human_prose(text: str) -> str:
+    """Leave the archive intact, but don't attribute client labels or selections to Derek."""
+    if text.startswith("# Selected text:\n") and "\n## My request:\n" in text:
+        text = text.partition("\n## My request:\n")[2]
+    text = re.sub(r"^\[Attached(?: image|: [^\n]+)\]\s*$", "", text, flags=re.M).lstrip()
+    text = re.sub(r"^\[Chat Mode — Intellectual Partner\][\s\S]*?\n---\n+", "", text)
+    text = re.sub(r"\n\[Attached files on Mac:\n[\s\S]*?\]\s*$", "", text)
+    return text.replace("@[Quote]", " ")
+
+
+def word_count(text: str) -> int:
+    """Apply the same prose boundaries on both sides of the conversation."""
+    return len(QUOTED_LINE.sub("", FENCED_CODE.sub(" ", text)).split())
 
 
 ID_ONLY_RE = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(/agent-\w+)?$", re.I)
@@ -268,6 +306,7 @@ def build_archive(
     use_gh: bool = True,
 ) -> dict:
     public_repos = discover_public_repos(use_gh=use_gh)
+    automated = codex_exec_sessions(Path.home() / ".codex/state_5.sqlite") if index_db == DEFAULT_INDEX_DB else set()
     src = sqlite3.connect(f"file:{index_db}?mode=ro", uri=True)
     src.row_factory = sqlite3.Row
 
@@ -378,7 +417,7 @@ def build_archive(
 
     # Stats accumulators
     seen_human_dedup: set[tuple[str, str, str, str, int]] = set()
-    seen_asst_dedup: set[tuple[str, str, str, str, int]] = set()
+    replies: dict[tuple[str, str, str, str, int], tuple[str, int, int]] = {}
     sess_turns: Counter[str] = Counter()
     sess_human_turns: Counter[str] = Counter()
     sess_user_words: Counter[str] = Counter()
@@ -388,8 +427,9 @@ def build_archive(
 
     total_dialogue_turns = 0
     total_human_turns = 0
-    total_human_words = 0
-    total_asst_words = 0
+    human_words: Counter[str] = Counter()
+    assistant_words: Counter[str] = Counter()
+    subagent_words: Counter[str] = Counter()
     hour_turns = [0] * 24
     hour_exp = [0] * 24
     exp_family_counts: Counter[str] = Counter()
@@ -436,9 +476,12 @@ def build_archive(
         is_sub = int(srow["is_subagent"])
         role = row["role"]
         origin = row["origin"]
+        if sk in automated and role == "user" and origin in ("human", "attachment"):
+            origin = "agent_brief"
         ts = row["timestamp"] or srow["started_at"] or ""
         when = central(ts)
-        month = f"{when:%Y-%m}" if when else ""
+        day = when.date().isoformat() if when else ""
+        month = day[:7]
         raw_text = scrub(row["text"])
         if not raw_text.strip():
             continue
@@ -456,11 +499,9 @@ def build_archive(
         words_len = len(raw_text.split())
         if role == "assistant":
             sess_asst_words[sk] += words_len
-            if origin == "assistant" and dk not in seen_asst_dedup:
-                seen_asst_dedup.add(dk)
-                total_asst_words += words_len
-                if month and not is_sub:
-                    month_turns[month] += 1
+            # A copy in a subagent's history is still a main reply, in either scan order.
+            if origin == "assistant" and (dk not in replies or not is_sub):
+                replies[dk] = (day, word_count(raw_text), is_sub)
         else:
             sess_user_words[sk] += words_len
 
@@ -468,7 +509,7 @@ def build_archive(
         is_human = 0
         exp_tags_str = ""
 
-        if role == "user" and origin in ("human", "queue_op", "attachment") and is_sub == 0:
+        if role == "user" and not is_sub and human_input(origin, srow["cwd"]):
             if dk not in seen_human_dedup:
                 seen_human_dedup.add(dk)
                 is_human = 1
@@ -477,8 +518,8 @@ def build_archive(
                     month_turns[month] += 1
                 sess_human_turns[sk] += 1
 
-                prose = re.sub(r"```[\s\S]*?```", " ", raw_text)
-                total_human_words += len(prose.split())
+                prose = FENCED_CODE.sub(" ", raw_text)
+                human_words[day] += word_count(human_prose(raw_text))
                 if hour_ct is not None:
                     hour_turns[hour_ct] += 1
 
@@ -538,6 +579,14 @@ def build_archive(
             flush_turns()
 
     flush_turns()
+
+    for day, words, is_sub in replies.values():
+        assistant_words[day] += words
+        if is_sub:
+            subagent_words[day] += words
+        elif day:
+            month_turns[day[:7]] += 1
+    del replies
 
     # Insert sessions (only those that exist in selected; resolve parent_id to full session_key when public).
     main_sessions_count = 0
@@ -642,6 +691,9 @@ def build_archive(
     cases = knew.count(dst)
     titles = {row[0]: row[5] for row in sess_rows_out}
 
+    # An undated turn still counts in the overall figure, never in an invented day.
+    total_human_words = sum(human_words.values())
+    total_asst_words = sum(assistant_words.values())
     total_exp = sum(exp_family_counts.values())
     # Peak swear rate hour (among hours with >= 100 human turns so tiny hours don't skew)
     peak_exp_hour = 1
@@ -677,8 +729,18 @@ def build_archive(
             "human_turns": total_human_turns,
             "human_words": total_human_words,
             "assistant_words": total_asst_words,
-            "ratio": round(total_asst_words / max(1, total_human_words), 1),
+            "subagent_words": sum(subagent_words.values()),
+            "ratio": round(total_asst_words / total_human_words, 1) if total_human_words else None,
         },
+        "words_by_day": [
+            {
+                "date": day,
+                "human_words": human_words[day],
+                "assistant_words": assistant_words[day],
+                "subagent_words": subagent_words[day],
+            }
+            for day in sorted(human_words.keys() | assistant_words.keys()) if day
+        ],
         "expletives": {
             "total": total_exp,
             "sessions": len(exp_sessions),
@@ -848,7 +910,8 @@ def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_i
         if code == 200:
             try:
                 remote = json.loads(raw.decode("utf-8"))
-                if all(remote.get(k) == manifest.get(k) for k in ("sessions", "turns", "pretends", "schema_version")):
+                fields = ("sessions", "turns", "pretends", "schema_version", "word_history_sha256")
+                if all(remote.get(k) == manifest.get(k) for k in fields):
                     print("Remote R2 manifest already has identical counts; skipping upload.")
                     return False
             except Exception:
@@ -919,6 +982,8 @@ def main() -> None:
         "compressed_bytes": zst_bytes,
         "sessions": stats["totals"]["sessions"],
         "turns": stats["totals"]["turns"],
+        # A corrected attribution or date can change the chart without adding a turn.
+        "word_history_sha256": hashlib.sha256(json.dumps(stats["words_by_day"]).encode()).hexdigest(),
         "pretends": len(stats["pretends"]["cases"]) if "pretends" in stats else None,
         "object": f"{R2_PREFIX}/latest.db.zst",
     }

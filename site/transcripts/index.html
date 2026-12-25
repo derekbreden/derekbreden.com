@@ -72,10 +72,33 @@
 
     <article class="poster" id="card-talk">
       <div class="poster-head">
-        <h2>HUMAN : AI</h2>
+        <h2><a href="#card-talk">HUMAN : AI</a></h2>
         <span class="badge" id="badge-talk">—</span>
       </div>
+      <div id="word-history" hidden>
+        <div class="word-controls">
+          <div class="word-ranges" role="group" aria-label="Word ratio over time">
+            <button type="button" data-range="days" aria-pressed="true">14 days</button>
+            <button type="button" data-range="weeks" aria-pressed="false">12 weeks</button>
+            <button type="button" data-range="months" aria-pressed="false">All time</button>
+          </div>
+          <label><input type="checkbox" id="word-agents" checked>Subagents</label>
+        </div>
+        <div id="word-plot" role="group" aria-label="Derek’s words to AI words" aria-describedby="word-help"></div>
+        <span class="sr" id="word-help">Use the arrow keys to compare periods. Select a point again to return to the summary.</span>
+        <div class="word-readout" aria-live="polite" aria-atomic="true">
+          <span id="word-period"></span>
+          <strong id="word-ratio"></strong>
+          <span id="word-previous"></span>
+        </div>
+      </div>
       <div class="chart-slot" id="chart-talk"></div>
+      <details id="word-foot" hidden>
+        <summary><span id="word-as-of"></span></summary>
+        <p>Each point shows how many words AI wrote for every word Derek wrote in public project chats. Tap a day, week or month to see both counts.</p>
+        <p>The daily view compares the last seven days with the previous seven. Each ratio uses the totals for that period, through the Central time shown above.</p>
+        <p>The count skips tools, automated prompts, marked quotes, fenced code and copies inherited from another chat. Turn off Subagents to count only the main AI replies.</p>
+      </details>
     </article>
 
     <article class="poster" id="card-hour">

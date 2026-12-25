@@ -70,12 +70,6 @@
   function fmtNum(n) {
     return Number(n || 0).toLocaleString("en-US");
   }
-  function fmtCompact(n) {
-    const v = Number(n || 0);
-    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
-    if (v >= 1_000) return `${Math.round(v / 1_000)}k`;
-    return String(v);
-  }
   function fmtHour(h) {
     const n = Number(h);
     if (n === 0) return "12 AM";
@@ -413,7 +407,130 @@
   }
 
   // --- Human : AI ---
-  // Word widths, two apart, that fill a line of 64. A full line stands for all of Derek's words.
+  // These are already Central calendar dates. Use UTC for date arithmetic so that
+  // a week containing a daylight saving change still takes in seven whole dates.
+  const dayMs = 864e5;
+  const shortDate = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  const monthName = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric" });
+  function wordPeriod(label, rows, agents) {
+    let human = 0, total = 0, subagents = 0;
+    for (const row of rows) {
+      human += row.human_words;
+      total += row.assistant_words;
+      subagents += row.subagent_words || 0;
+    }
+    // A quiet day mustn't weigh as much as a long conversation.
+    const ai = agents ? total : total - subagents;
+    const ratio = human ? ai / human : null;
+    const text = ratio === null ? (ai ? "AI only" : "No words") : `1 : ${ratio.toFixed(1)}`;
+    return { label, human, ai, ratio, text, fullRatio: human ? total / human : 0 };
+  }
+
+  function wordSeries(stats, range, agents) {
+    const days = stats.words_by_day;
+    const byDate = new Map(days.map((row) => [Date.parse(row.date), row]));
+    const end = Date.parse(fmtDate(stats.built_at) || days.at(-1).date);
+    const period = (start, finish, label) => {
+      const rows = [];
+      for (let t = start; t <= finish; t += dayMs) {
+        if (byDate.has(t)) rows.push(byDate.get(t));
+      }
+      return wordPeriod(label, rows, agents);
+    };
+    // Keep empty periods on the axis and leave a break in the line.
+    if (range === "months") {
+      let start = Date.parse(days[0].date.slice(0, 7) + "-01");
+      const points = [];
+      while (start <= end) {
+        const first = new Date(start);
+        const next = first.setUTCMonth(first.getUTCMonth() + 1);
+        points.push(period(start, next - dayMs, monthName.format(start)));
+        start = next;
+      }
+      return points;
+    }
+    const span = range === "weeks" ? 7 : 1;
+    const count = span === 7 ? 12 : 14;
+    return Array.from({ length: count }, (_, i) => {
+      const finish = end - (count - i - 1) * span * dayMs;
+      const start = finish - (span - 1) * dayMs;
+      return period(start, finish, shortDate.formatRange(start, finish).replace(/\s*–\s*/, "–"));
+    });
+  }
+
+  function drawWordPlot(points, range, show, pinned) {
+    const slot = $("word-plot");
+    const n = points.length;
+    // Keep the scale fixed when switching subagents on and off.
+    const peak = Math.max(1, ...points.map((p) => p.fullRatio));
+    const step = Math.max(2, 10 ** Math.floor(Math.log10(peak / 5)));
+    const top = Math.ceil(peak / step) * step;
+    const graph = make("div", "word-graph");
+    graph.style.setProperty("--n", n);
+    const svg = svgEl("svg", { viewBox: `0 0 ${n} 100`, preserveAspectRatio: "none", "aria-hidden": "true" });
+    for (const value of [0, top / 2, top]) {
+      const tick = make("span", "word-tick", `1:${+value.toFixed(1)}`);
+      tick.style.bottom = `${value / top * 100}%`;
+      tick.setAttribute("aria-hidden", "true");
+      graph.append(tick);
+    }
+    graph.append(svg);
+    let d = "", join = false;
+    const marks = points.map((p, i) => {
+      const btn = makeButton("word-point");
+      btn.setAttribute("aria-label", `${p.label}, ${p.text}. Derek ${fmtNum(p.human)} words, AI ${fmtNum(p.ai)} words`);
+      btn.setAttribute("aria-pressed", String(i === pinned));
+      if (p.ratio !== null) {
+        const y = p.ratio / top * 100;
+        d += `${join ? "L" : "M"}${i + 0.5} ${100 - y} `;
+        btn.style.setProperty("--y", `${y}%`);
+        btn.append(make("i"));
+        if (i === n - 1 && range !== "weeks") {
+          // Keep the latest label clear of the line, including on narrow screens.
+          const near = Math.ceil(72 * n / Math.max(1, slot.clientWidth)) + 1;
+          const high = Math.max(...points.slice(-near).map((point) => point.ratio || 0));
+          btn.style.setProperty("--label-y", `${high / top * 100}%`);
+          btn.append(make("span", "point-value", p.text));
+        }
+      }
+      join = p.ratio !== null;
+      btn.addEventListener("pointerenter", (e) => { if (byMouse(e)) pick(i); });
+      btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) pick(i); });
+      btn.addEventListener("click", () => {
+        pin(pinned === i ? -1 : i);
+      });
+      graph.append(btn);
+      return btn;
+    });
+    svg.append(svgEl("path", { d, "vector-effect": "non-scaling-stroke" }));
+    const axis = make("div", "word-axis");
+    axis.setAttribute("aria-hidden", "true");
+    const ticks = range === "months" && n <= 9 ? n : Math.min(n, 4);
+    for (let j = 0; j < ticks; j++) {
+      const i = Math.round((n - 1) * j / Math.max(1, ticks - 1));
+      const label = points[i].label;
+      const tick = make("span", "", range === "months" ? label.slice(0, 3) : label.split("–")[0]);
+      tick.style.left = `${(i + 0.5) * 100 / n}%`;
+      axis.append(tick);
+    }
+    function pick(i) {
+      marks.forEach((mark, j) => mark.classList.toggle("current", j === i));
+      show(i);
+    }
+    function pin(i) {
+      pinned = i;
+      marks.forEach((mark, j) => mark.setAttribute("aria-pressed", String(j === i)));
+      pick(i);
+    }
+    graph.addEventListener("keydown", (e) => { if (e.key === "Escape") pin(-1); });
+    graph.addEventListener("pointerleave", (e) => { if (byMouse(e)) pick(pinned); });
+    graph.addEventListener("focusout", (e) => { if (!graph.contains(e.relatedTarget)) pick(pinned); });
+    arrowKeys(marks, pinned >= 0 ? pinned : n - 1);
+    slot.replaceChildren(graph, axis);
+    pick(pinned);
+  }
+
+  // Word widths, two apart, that fill a line of 64. Both bubbles use the same scale.
   const TEXT_LINES = [
     [10, 6, 14, 10, 16],
     [5, 12, 9, 4, 11, 13],
@@ -423,8 +540,10 @@
     [6, 9, 14, 5, 8, 12],
     [19, 8, 13, 18],
   ];
-  function textLines(count) {
-    const svg = svgEl("svg", { viewBox: `0 0 64 ${Math.ceil(count) * 5 - 2}`, "aria-hidden": "true" });
+  const BUBBLE_ROWS = 8;
+  function textLines(count, empty) {
+    const rows = empty ? BUBBLE_ROWS : Math.max(1, Math.ceil(count));
+    const svg = svgEl("svg", { viewBox: `0 0 64 ${rows * 5 - 2}`, "aria-hidden": "true" });
     for (let row = 0; row < count; row++) {
       const end = 64 * Math.min(1, count - row);
       let x = 0;
@@ -437,18 +556,15 @@
     return svg;
   }
 
-  let talked = false;
   function renderTalk(s) {
-    const t = s.totals;
-    $("badge-talk").textContent = `1 : ${t.ratio}`;
-    const talker = (el, words, count) => {
+    // Search filters redraw the other posters. Keep the reader's place in this one.
+    if ($("chart-talk").childElementCount) return;
+    const talker = (el) => {
       const bubble = make("span", "bubble");
-      bubble.appendChild(textLines(count));
       const who = make("span", "who");
       const total = make("span");
-      total.append(make("b", "", fmtCompact(words)), make("small", "", "words"));
+      total.append(make("b"), make("small", "", "words"));
       who.append(make("span", "face"), total);
-      el.style.cssText = `--rows:${count};--steps:${Math.ceil(count)}`;
       el.append(bubble, who);
       el.addEventListener("pointerenter", (e) => { if (byMouse(e)) talk(el); });
       el.addEventListener("animationend", () => {
@@ -461,18 +577,15 @@
       el.classList.add("talking");
     };
 
-    const you = talker(makeButton("talker you"), t.human_words, 1);
-    you.setAttribute("aria-label", `Derek: ${fmtNum(t.human_words)} words. Show his messages`);
+    const you = talker(makeButton("talker you"));
     you.addEventListener("click", () => {
       state.scope = state.scope === "human" ? "all" : "human";
       state.pretends = "";
       applyFilter(true);
     });
-    tipOn(you, `Derek: ${fmtNum(t.human_words)} words in ${fmtNum(t.human_turns)} messages`);
-    const ai = talker(make("div", "talker ai"), t.assistant_words, t.ratio);
+    tipOn(you, "Show Derek’s messages");
+    const ai = talker(make("div", "talker ai"));
     ai.setAttribute("role", "img");
-    ai.setAttribute("aria-label", `AI: ${fmtNum(t.assistant_words)} words`);
-    tipOn(ai, `AI: ${fmtNum(t.assistant_words)} words`);
 
     const toolsRow = (cls, items) => {
       const row = make("div", `tools ${cls}`);
@@ -511,16 +624,70 @@
     wrap.append(youSide, aiSide);
     $("chart-talk").replaceChildren(wrap);
 
-    if (!talked) {
-      new IntersectionObserver((seen, watch) => {
-        if (!seen.some((x) => x.isIntersecting)) return;
-        watch.disconnect();
-        talked = true;
-        talk(you);
-        ai.classList.add("after-you");
-        talk(ai);
-      }, { threshold: 0.6 }).observe(wrap);
+    function show(now, prev) {
+      $("word-period").textContent = now.label;
+      $("word-ratio").textContent = now.text;
+      const previous = $("word-previous");
+      previous.replaceChildren();
+      if (prev) previous.append(make("span", "", prev.label), make("span", "", prev.text));
+      // A fixed height keeps the pointer over the same day while scrubbing.
+      const max = Math.max(1, now.human, now.ai);
+      const empty = !now.human && !now.ai;
+      wrap.classList.toggle("silent", empty);
+      for (const [el, words] of [[you, now.human], [ai, now.ai]]) {
+        const rows = BUBBLE_ROWS * words / max;
+        el.style.cssText = `--rows:${Math.max(1, rows)};--steps:${Math.max(1, Math.ceil(rows))}`;
+        el.querySelector(".bubble").replaceChildren(textLines(rows, empty));
+        el.querySelector("b").textContent = fmtNum(words);
+      }
+      you.setAttribute("aria-label", `Derek: ${fmtNum(now.human)} words. Show his messages`);
+      ai.setAttribute("aria-label", `AI: ${fmtNum(now.ai)} words`);
     }
+
+    const agents = $("word-agents");
+    const ranges = $("word-history").querySelectorAll("button[data-range]");
+    let range = "days";
+    function draw(pinned = -1) {
+      const all = wordPeriod("All time", [s.totals], agents.checked);
+      $("badge-talk").textContent = `ALL TIME  ${all.text}`;
+      if (!s.words_by_day?.length) {
+        show(all);
+        return;
+      }
+      ranges.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range)));
+      const points = wordSeries(s, range, agents.checked);
+      const weeks = range === "days" ? wordSeries(s, "weeks", agents.checked) : points;
+      drawWordPlot(points, range, (i) => {
+        if (i >= 0) show(points[i], points[i - 1]);
+        else if (range === "months") show(all);
+        else show(weeks.at(-1), weeks.at(-2));
+      }, pinned);
+    }
+    if (s.words_by_day?.length) {
+      $("word-history").hidden = false;
+      $("word-foot").hidden = false;
+      const time = new Date(s.built_at).toLocaleString("en-US", {
+        month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago",
+      });
+      $("word-as-of").textContent = `Public chats · ${time} CT`;
+      ranges.forEach((b) => b.addEventListener("click", () => {
+        range = b.dataset.range;
+        draw();
+      }));
+      agents.addEventListener("change", () => {
+        const marks = [...$("word-plot").querySelectorAll(".word-point")];
+        draw(marks.findIndex((b) => b.getAttribute("aria-pressed") === "true"));
+      });
+    }
+    draw();
+
+    new IntersectionObserver((seen, watch) => {
+      if (!seen.some((x) => x.isIntersecting)) return;
+      watch.disconnect();
+      talk(you);
+      ai.classList.add("after-you");
+      talk(ai);
+    }, { threshold: 0.6 }).observe(wrap);
   }
 
   // --- By hour ---
@@ -1079,7 +1246,7 @@
     const deep = readUrlState();
     syncControls();
     renderChips();
-    if (mouse.matches && !deep.session) $("q").focus({ preventScroll: true });
+    if (mouse.matches && !deep.session && !location.hash) $("q").focus({ preventScroll: true });
 
     for (const url of [`${API_BASE}/stats`, FALLBACK_STATS]) {
       try {
@@ -1090,6 +1257,9 @@
       }
     }
     renderCharts();
+    if (!state.view && location.hash === "#card-talk") {
+      $("card-talk").scrollIntoView({ block: "center", behavior: "instant" });
+    }
     await runSearch();
     if (deep.session) openSession(deep.session, deep.turn);
   }

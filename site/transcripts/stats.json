@@ -1,22 +1,1117 @@
 {
   "schema_version": "1",
-  "built_at": "2026-12-23T04:56:09Z",
+  "built_at": "2026-12-25T04:39:56Z",
   "totals": {
-    "sessions": 5213,
-    "main_sessions": 1765,
-    "subagents": 3448,
-    "turns": 141467,
-    "human_turns": 11129,
-    "human_words": 893356,
-    "assistant_words": 8608696,
-    "ratio": 9.6
+    "sessions": 5259,
+    "main_sessions": 1771,
+    "subagents": 3488,
+    "turns": 141800,
+    "human_turns": 11146,
+    "human_words": 755663,
+    "assistant_words": 8433972,
+    "subagent_words": 2101133,
+    "ratio": 11.2
   },
+  "words_by_day": [
+    {
+      "date": "2026-04-28",
+      "human_words": 20,
+      "assistant_words": 702,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-04-29",
+      "human_words": 108,
+      "assistant_words": 372,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-04-30",
+      "human_words": 905,
+      "assistant_words": 4488,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-01",
+      "human_words": 873,
+      "assistant_words": 2601,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-02",
+      "human_words": 2994,
+      "assistant_words": 10210,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-03",
+      "human_words": 31,
+      "assistant_words": 820,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-04",
+      "human_words": 668,
+      "assistant_words": 2384,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-16",
+      "human_words": 407,
+      "assistant_words": 1578,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-17",
+      "human_words": 76,
+      "assistant_words": 1841,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-20",
+      "human_words": 27730,
+      "assistant_words": 105869,
+      "subagent_words": 11138
+    },
+    {
+      "date": "2026-05-22",
+      "human_words": 7188,
+      "assistant_words": 36163,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-23",
+      "human_words": 112,
+      "assistant_words": 1273,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-24",
+      "human_words": 35114,
+      "assistant_words": 158374,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-29",
+      "human_words": 339,
+      "assistant_words": 6046,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-30",
+      "human_words": 1320,
+      "assistant_words": 9469,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-05-31",
+      "human_words": 987,
+      "assistant_words": 17765,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-12",
+      "human_words": 277,
+      "assistant_words": 3596,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-13",
+      "human_words": 317,
+      "assistant_words": 24397,
+      "subagent_words": 10965
+    },
+    {
+      "date": "2026-07-14",
+      "human_words": 2116,
+      "assistant_words": 34363,
+      "subagent_words": 8631
+    },
+    {
+      "date": "2026-07-15",
+      "human_words": 170,
+      "assistant_words": 2036,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-16",
+      "human_words": 231,
+      "assistant_words": 786,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-17",
+      "human_words": 508,
+      "assistant_words": 3926,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-18",
+      "human_words": 480,
+      "assistant_words": 9014,
+      "subagent_words": 3182
+    },
+    {
+      "date": "2026-07-19",
+      "human_words": 863,
+      "assistant_words": 14453,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-20",
+      "human_words": 2282,
+      "assistant_words": 60125,
+      "subagent_words": 12225
+    },
+    {
+      "date": "2026-07-21",
+      "human_words": 1505,
+      "assistant_words": 35922,
+      "subagent_words": 1887
+    },
+    {
+      "date": "2026-07-22",
+      "human_words": 3542,
+      "assistant_words": 44685,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-23",
+      "human_words": 6185,
+      "assistant_words": 86809,
+      "subagent_words": 28335
+    },
+    {
+      "date": "2026-07-24",
+      "human_words": 3001,
+      "assistant_words": 144610,
+      "subagent_words": 101549
+    },
+    {
+      "date": "2026-07-25",
+      "human_words": 1936,
+      "assistant_words": 45337,
+      "subagent_words": 18040
+    },
+    {
+      "date": "2026-07-26",
+      "human_words": 3808,
+      "assistant_words": 48136,
+      "subagent_words": 3194
+    },
+    {
+      "date": "2026-07-27",
+      "human_words": 2744,
+      "assistant_words": 25649,
+      "subagent_words": 30
+    },
+    {
+      "date": "2026-07-28",
+      "human_words": 2882,
+      "assistant_words": 32679,
+      "subagent_words": 9712
+    },
+    {
+      "date": "2026-07-29",
+      "human_words": 2505,
+      "assistant_words": 29170,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-30",
+      "human_words": 2615,
+      "assistant_words": 44621,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-07-31",
+      "human_words": 5288,
+      "assistant_words": 57042,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-01",
+      "human_words": 3824,
+      "assistant_words": 52932,
+      "subagent_words": 13276
+    },
+    {
+      "date": "2026-08-02",
+      "human_words": 3977,
+      "assistant_words": 65344,
+      "subagent_words": 8354
+    },
+    {
+      "date": "2026-08-03",
+      "human_words": 6386,
+      "assistant_words": 74273,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-04",
+      "human_words": 7539,
+      "assistant_words": 66203,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-05",
+      "human_words": 8416,
+      "assistant_words": 56816,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-06",
+      "human_words": 6085,
+      "assistant_words": 61345,
+      "subagent_words": 12032
+    },
+    {
+      "date": "2026-08-07",
+      "human_words": 7791,
+      "assistant_words": 90781,
+      "subagent_words": 34826
+    },
+    {
+      "date": "2026-08-08",
+      "human_words": 8239,
+      "assistant_words": 78761,
+      "subagent_words": 24818
+    },
+    {
+      "date": "2026-08-09",
+      "human_words": 8923,
+      "assistant_words": 74302,
+      "subagent_words": 3007
+    },
+    {
+      "date": "2026-08-10",
+      "human_words": 9217,
+      "assistant_words": 71825,
+      "subagent_words": 22029
+    },
+    {
+      "date": "2026-08-11",
+      "human_words": 7463,
+      "assistant_words": 78531,
+      "subagent_words": 11142
+    },
+    {
+      "date": "2026-08-12",
+      "human_words": 6193,
+      "assistant_words": 82438,
+      "subagent_words": 16490
+    },
+    {
+      "date": "2026-08-13",
+      "human_words": 9263,
+      "assistant_words": 103248,
+      "subagent_words": 1172
+    },
+    {
+      "date": "2026-08-14",
+      "human_words": 5497,
+      "assistant_words": 102229,
+      "subagent_words": 9022
+    },
+    {
+      "date": "2026-08-15",
+      "human_words": 10035,
+      "assistant_words": 92079,
+      "subagent_words": 39712
+    },
+    {
+      "date": "2026-08-16",
+      "human_words": 10262,
+      "assistant_words": 136990,
+      "subagent_words": 16096
+    },
+    {
+      "date": "2026-08-17",
+      "human_words": 6041,
+      "assistant_words": 83927,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-18",
+      "human_words": 11931,
+      "assistant_words": 37784,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-08-19",
+      "human_words": 11000,
+      "assistant_words": 130664,
+      "subagent_words": 14775
+    },
+    {
+      "date": "2026-08-20",
+      "human_words": 3799,
+      "assistant_words": 119338,
+      "subagent_words": 32389
+    },
+    {
+      "date": "2026-08-21",
+      "human_words": 10200,
+      "assistant_words": 199661,
+      "subagent_words": 36719
+    },
+    {
+      "date": "2026-08-22",
+      "human_words": 3139,
+      "assistant_words": 143814,
+      "subagent_words": 67702
+    },
+    {
+      "date": "2026-08-23",
+      "human_words": 13610,
+      "assistant_words": 168163,
+      "subagent_words": 17668
+    },
+    {
+      "date": "2026-08-24",
+      "human_words": 4525,
+      "assistant_words": 56113,
+      "subagent_words": 5707
+    },
+    {
+      "date": "2026-08-25",
+      "human_words": 7775,
+      "assistant_words": 54591,
+      "subagent_words": 7445
+    },
+    {
+      "date": "2026-08-26",
+      "human_words": 8878,
+      "assistant_words": 122885,
+      "subagent_words": 14465
+    },
+    {
+      "date": "2026-08-27",
+      "human_words": 5808,
+      "assistant_words": 77357,
+      "subagent_words": 33578
+    },
+    {
+      "date": "2026-08-28",
+      "human_words": 6437,
+      "assistant_words": 67099,
+      "subagent_words": 6532
+    },
+    {
+      "date": "2026-08-29",
+      "human_words": 4574,
+      "assistant_words": 67873,
+      "subagent_words": 12496
+    },
+    {
+      "date": "2026-08-30",
+      "human_words": 7312,
+      "assistant_words": 110798,
+      "subagent_words": 23954
+    },
+    {
+      "date": "2026-08-31",
+      "human_words": 9270,
+      "assistant_words": 54080,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-01",
+      "human_words": 3892,
+      "assistant_words": 70587,
+      "subagent_words": 19455
+    },
+    {
+      "date": "2026-09-02",
+      "human_words": 3215,
+      "assistant_words": 54954,
+      "subagent_words": 20765
+    },
+    {
+      "date": "2026-09-03",
+      "human_words": 3493,
+      "assistant_words": 23437,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-04",
+      "human_words": 5172,
+      "assistant_words": 30291,
+      "subagent_words": 6112
+    },
+    {
+      "date": "2026-09-05",
+      "human_words": 3657,
+      "assistant_words": 76490,
+      "subagent_words": 27583
+    },
+    {
+      "date": "2026-09-06",
+      "human_words": 2785,
+      "assistant_words": 34453,
+      "subagent_words": 10884
+    },
+    {
+      "date": "2026-09-07",
+      "human_words": 3994,
+      "assistant_words": 49686,
+      "subagent_words": 3152
+    },
+    {
+      "date": "2026-09-08",
+      "human_words": 4589,
+      "assistant_words": 106670,
+      "subagent_words": 62542
+    },
+    {
+      "date": "2026-09-09",
+      "human_words": 2215,
+      "assistant_words": 54670,
+      "subagent_words": 14464
+    },
+    {
+      "date": "2026-09-10",
+      "human_words": 689,
+      "assistant_words": 9066,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-11",
+      "human_words": 1556,
+      "assistant_words": 11082,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-12",
+      "human_words": 3578,
+      "assistant_words": 26130,
+      "subagent_words": 8311
+    },
+    {
+      "date": "2026-09-13",
+      "human_words": 4988,
+      "assistant_words": 27620,
+      "subagent_words": 6909
+    },
+    {
+      "date": "2026-09-14",
+      "human_words": 3717,
+      "assistant_words": 26755,
+      "subagent_words": 1726
+    },
+    {
+      "date": "2026-09-15",
+      "human_words": 4908,
+      "assistant_words": 80339,
+      "subagent_words": 33184
+    },
+    {
+      "date": "2026-09-16",
+      "human_words": 3788,
+      "assistant_words": 47597,
+      "subagent_words": 18280
+    },
+    {
+      "date": "2026-09-17",
+      "human_words": 3076,
+      "assistant_words": 18214,
+      "subagent_words": 3303
+    },
+    {
+      "date": "2026-09-18",
+      "human_words": 3482,
+      "assistant_words": 27483,
+      "subagent_words": 3107
+    },
+    {
+      "date": "2026-09-19",
+      "human_words": 2284,
+      "assistant_words": 22451,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-20",
+      "human_words": 3715,
+      "assistant_words": 47845,
+      "subagent_words": 15291
+    },
+    {
+      "date": "2026-09-21",
+      "human_words": 3140,
+      "assistant_words": 35210,
+      "subagent_words": 10541
+    },
+    {
+      "date": "2026-09-22",
+      "human_words": 6058,
+      "assistant_words": 42533,
+      "subagent_words": 11313
+    },
+    {
+      "date": "2026-09-23",
+      "human_words": 3806,
+      "assistant_words": 65543,
+      "subagent_words": 25509
+    },
+    {
+      "date": "2026-09-24",
+      "human_words": 2844,
+      "assistant_words": 14192,
+      "subagent_words": 8
+    },
+    {
+      "date": "2026-09-25",
+      "human_words": 2840,
+      "assistant_words": 29402,
+      "subagent_words": 13117
+    },
+    {
+      "date": "2026-09-26",
+      "human_words": 1102,
+      "assistant_words": 6605,
+      "subagent_words": 508
+    },
+    {
+      "date": "2026-09-27",
+      "human_words": 1546,
+      "assistant_words": 5861,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-09-28",
+      "human_words": 12253,
+      "assistant_words": 75707,
+      "subagent_words": 56145
+    },
+    {
+      "date": "2026-09-29",
+      "human_words": 2008,
+      "assistant_words": 16961,
+      "subagent_words": 1466
+    },
+    {
+      "date": "2026-09-30",
+      "human_words": 2811,
+      "assistant_words": 14517,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-10-01",
+      "human_words": 2824,
+      "assistant_words": 36046,
+      "subagent_words": 14726
+    },
+    {
+      "date": "2026-10-02",
+      "human_words": 2284,
+      "assistant_words": 33813,
+      "subagent_words": 11790
+    },
+    {
+      "date": "2026-10-03",
+      "human_words": 2267,
+      "assistant_words": 52857,
+      "subagent_words": 32094
+    },
+    {
+      "date": "2026-10-04",
+      "human_words": 4328,
+      "assistant_words": 85116,
+      "subagent_words": 39699
+    },
+    {
+      "date": "2026-10-05",
+      "human_words": 4500,
+      "assistant_words": 30368,
+      "subagent_words": 4478
+    },
+    {
+      "date": "2026-10-06",
+      "human_words": 1678,
+      "assistant_words": 41671,
+      "subagent_words": 13280
+    },
+    {
+      "date": "2026-10-07",
+      "human_words": 2415,
+      "assistant_words": 65531,
+      "subagent_words": 32199
+    },
+    {
+      "date": "2026-10-08",
+      "human_words": 3954,
+      "assistant_words": 56134,
+      "subagent_words": 28120
+    },
+    {
+      "date": "2026-10-09",
+      "human_words": 4205,
+      "assistant_words": 24696,
+      "subagent_words": 4044
+    },
+    {
+      "date": "2026-10-10",
+      "human_words": 6146,
+      "assistant_words": 36276,
+      "subagent_words": 6692
+    },
+    {
+      "date": "2026-10-11",
+      "human_words": 6548,
+      "assistant_words": 76407,
+      "subagent_words": 44821
+    },
+    {
+      "date": "2026-10-12",
+      "human_words": 3743,
+      "assistant_words": 15456,
+      "subagent_words": 624
+    },
+    {
+      "date": "2026-10-13",
+      "human_words": 3795,
+      "assistant_words": 34712,
+      "subagent_words": 9822
+    },
+    {
+      "date": "2026-10-14",
+      "human_words": 5325,
+      "assistant_words": 46246,
+      "subagent_words": 10093
+    },
+    {
+      "date": "2026-10-15",
+      "human_words": 4704,
+      "assistant_words": 48460,
+      "subagent_words": 10242
+    },
+    {
+      "date": "2026-10-16",
+      "human_words": 1648,
+      "assistant_words": 22921,
+      "subagent_words": 7528
+    },
+    {
+      "date": "2026-10-17",
+      "human_words": 2994,
+      "assistant_words": 11333,
+      "subagent_words": 1204
+    },
+    {
+      "date": "2026-10-18",
+      "human_words": 2894,
+      "assistant_words": 50887,
+      "subagent_words": 20977
+    },
+    {
+      "date": "2026-10-19",
+      "human_words": 2739,
+      "assistant_words": 61565,
+      "subagent_words": 14317
+    },
+    {
+      "date": "2026-10-20",
+      "human_words": 1602,
+      "assistant_words": 24948,
+      "subagent_words": 5366
+    },
+    {
+      "date": "2026-10-21",
+      "human_words": 1953,
+      "assistant_words": 13731,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-10-22",
+      "human_words": 2701,
+      "assistant_words": 34175,
+      "subagent_words": 13529
+    },
+    {
+      "date": "2026-10-23",
+      "human_words": 4598,
+      "assistant_words": 31377,
+      "subagent_words": 7008
+    },
+    {
+      "date": "2026-10-24",
+      "human_words": 6148,
+      "assistant_words": 64746,
+      "subagent_words": 20928
+    },
+    {
+      "date": "2026-10-25",
+      "human_words": 5064,
+      "assistant_words": 90737,
+      "subagent_words": 44373
+    },
+    {
+      "date": "2026-10-26",
+      "human_words": 4525,
+      "assistant_words": 31678,
+      "subagent_words": 7136
+    },
+    {
+      "date": "2026-10-27",
+      "human_words": 5575,
+      "assistant_words": 43647,
+      "subagent_words": 14581
+    },
+    {
+      "date": "2026-10-28",
+      "human_words": 7778,
+      "assistant_words": 56096,
+      "subagent_words": 16151
+    },
+    {
+      "date": "2026-10-29",
+      "human_words": 4267,
+      "assistant_words": 40269,
+      "subagent_words": 11912
+    },
+    {
+      "date": "2026-10-30",
+      "human_words": 6230,
+      "assistant_words": 44589,
+      "subagent_words": 5677
+    },
+    {
+      "date": "2026-10-31",
+      "human_words": 4176,
+      "assistant_words": 106317,
+      "subagent_words": 4887
+    },
+    {
+      "date": "2026-11-01",
+      "human_words": 5525,
+      "assistant_words": 76688,
+      "subagent_words": 36489
+    },
+    {
+      "date": "2026-11-02",
+      "human_words": 4336,
+      "assistant_words": 52553,
+      "subagent_words": 27998
+    },
+    {
+      "date": "2026-11-03",
+      "human_words": 2618,
+      "assistant_words": 55871,
+      "subagent_words": 26220
+    },
+    {
+      "date": "2026-11-04",
+      "human_words": 1907,
+      "assistant_words": 39963,
+      "subagent_words": 15337
+    },
+    {
+      "date": "2026-11-05",
+      "human_words": 2768,
+      "assistant_words": 51238,
+      "subagent_words": 7729
+    },
+    {
+      "date": "2026-11-06",
+      "human_words": 5471,
+      "assistant_words": 81565,
+      "subagent_words": 19429
+    },
+    {
+      "date": "2026-11-07",
+      "human_words": 3009,
+      "assistant_words": 32753,
+      "subagent_words": 2604
+    },
+    {
+      "date": "2026-11-08",
+      "human_words": 4066,
+      "assistant_words": 23392,
+      "subagent_words": 1501
+    },
+    {
+      "date": "2026-11-09",
+      "human_words": 4738,
+      "assistant_words": 36993,
+      "subagent_words": 14398
+    },
+    {
+      "date": "2026-11-10",
+      "human_words": 3509,
+      "assistant_words": 15370,
+      "subagent_words": 5126
+    },
+    {
+      "date": "2026-11-11",
+      "human_words": 3307,
+      "assistant_words": 24103,
+      "subagent_words": 4903
+    },
+    {
+      "date": "2026-11-12",
+      "human_words": 6121,
+      "assistant_words": 45901,
+      "subagent_words": 8642
+    },
+    {
+      "date": "2026-11-13",
+      "human_words": 4297,
+      "assistant_words": 33880,
+      "subagent_words": 12774
+    },
+    {
+      "date": "2026-11-14",
+      "human_words": 6213,
+      "assistant_words": 72747,
+      "subagent_words": 40461
+    },
+    {
+      "date": "2026-11-15",
+      "human_words": 9731,
+      "assistant_words": 91528,
+      "subagent_words": 47914
+    },
+    {
+      "date": "2026-11-16",
+      "human_words": 2237,
+      "assistant_words": 16302,
+      "subagent_words": 4304
+    },
+    {
+      "date": "2026-11-17",
+      "human_words": 2698,
+      "assistant_words": 13196,
+      "subagent_words": 5712
+    },
+    {
+      "date": "2026-11-18",
+      "human_words": 3840,
+      "assistant_words": 25085,
+      "subagent_words": 7348
+    },
+    {
+      "date": "2026-11-19",
+      "human_words": 1002,
+      "assistant_words": 20288,
+      "subagent_words": 5054
+    },
+    {
+      "date": "2026-11-20",
+      "human_words": 1342,
+      "assistant_words": 25265,
+      "subagent_words": 7270
+    },
+    {
+      "date": "2026-11-21",
+      "human_words": 3483,
+      "assistant_words": 25613,
+      "subagent_words": 3447
+    },
+    {
+      "date": "2026-11-22",
+      "human_words": 1853,
+      "assistant_words": 21147,
+      "subagent_words": 7757
+    },
+    {
+      "date": "2026-11-23",
+      "human_words": 1330,
+      "assistant_words": 11579,
+      "subagent_words": 3204
+    },
+    {
+      "date": "2026-11-24",
+      "human_words": 1935,
+      "assistant_words": 9231,
+      "subagent_words": 2582
+    },
+    {
+      "date": "2026-11-25",
+      "human_words": 2165,
+      "assistant_words": 32992,
+      "subagent_words": 21120
+    },
+    {
+      "date": "2026-11-26",
+      "human_words": 2042,
+      "assistant_words": 34487,
+      "subagent_words": 8154
+    },
+    {
+      "date": "2026-11-27",
+      "human_words": 3553,
+      "assistant_words": 34939,
+      "subagent_words": 6301
+    },
+    {
+      "date": "2026-11-28",
+      "human_words": 5430,
+      "assistant_words": 73923,
+      "subagent_words": 16365
+    },
+    {
+      "date": "2026-11-29",
+      "human_words": 3536,
+      "assistant_words": 38248,
+      "subagent_words": 1105
+    },
+    {
+      "date": "2026-11-30",
+      "human_words": 2869,
+      "assistant_words": 38096,
+      "subagent_words": 4338
+    },
+    {
+      "date": "2026-12-01",
+      "human_words": 1377,
+      "assistant_words": 24092,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-12-02",
+      "human_words": 517,
+      "assistant_words": 7129,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-12-03",
+      "human_words": 1277,
+      "assistant_words": 5311,
+      "subagent_words": 234
+    },
+    {
+      "date": "2026-12-04",
+      "human_words": 2574,
+      "assistant_words": 22389,
+      "subagent_words": 810
+    },
+    {
+      "date": "2026-12-05",
+      "human_words": 1232,
+      "assistant_words": 12003,
+      "subagent_words": 1087
+    },
+    {
+      "date": "2026-12-06",
+      "human_words": 1538,
+      "assistant_words": 15334,
+      "subagent_words": 995
+    },
+    {
+      "date": "2026-12-07",
+      "human_words": 1334,
+      "assistant_words": 9168,
+      "subagent_words": 1991
+    },
+    {
+      "date": "2026-12-08",
+      "human_words": 63,
+      "assistant_words": 9722,
+      "subagent_words": 1890
+    },
+    {
+      "date": "2026-12-09",
+      "human_words": 36,
+      "assistant_words": 2173,
+      "subagent_words": 0
+    },
+    {
+      "date": "2026-12-10",
+      "human_words": 432,
+      "assistant_words": 4316,
+      "subagent_words": 2068
+    },
+    {
+      "date": "2026-12-11",
+      "human_words": 2394,
+      "assistant_words": 20360,
+      "subagent_words": 5378
+    },
+    {
+      "date": "2026-12-12",
+      "human_words": 4765,
+      "assistant_words": 48398,
+      "subagent_words": 12938
+    },
+    {
+      "date": "2026-12-13",
+      "human_words": 2960,
+      "assistant_words": 40288,
+      "subagent_words": 8857
+    },
+    {
+      "date": "2026-12-14",
+      "human_words": 1594,
+      "assistant_words": 81446,
+      "subagent_words": 6101
+    },
+    {
+      "date": "2026-12-15",
+      "human_words": 1682,
+      "assistant_words": 98922,
+      "subagent_words": 39946
+    },
+    {
+      "date": "2026-12-16",
+      "human_words": 4919,
+      "assistant_words": 76338,
+      "subagent_words": 44365
+    },
+    {
+      "date": "2026-12-17",
+      "human_words": 1480,
+      "assistant_words": 32992,
+      "subagent_words": 11597
+    },
+    {
+      "date": "2026-12-18",
+      "human_words": 2645,
+      "assistant_words": 44007,
+      "subagent_words": 20160
+    },
+    {
+      "date": "2026-12-19",
+      "human_words": 5631,
+      "assistant_words": 54420,
+      "subagent_words": 11201
+    },
+    {
+      "date": "2026-12-20",
+      "human_words": 12661,
+      "assistant_words": 114952,
+      "subagent_words": 11347
+    },
+    {
+      "date": "2026-12-21",
+      "human_words": 7116,
+      "assistant_words": 53159,
+      "subagent_words": 11543
+    },
+    {
+      "date": "2026-12-22",
+      "human_words": 2462,
+      "assistant_words": 25383,
+      "subagent_words": 1564
+    },
+    {
+      "date": "2026-12-23",
+      "human_words": 1602,
+      "assistant_words": 15553,
+      "subagent_words": 613
+    },
+    {
+      "date": "2026-12-24",
+      "human_words": 96,
+      "assistant_words": 6470,
+      "subagent_words": 4595
+    }
+  ],
   "expletives": {
-    "total": 226,
+    "total": 225,
     "sessions": 149,
-    "per_1k_words": 0.25,
-    "polite_total": 3935,
-    "polite_ratio": 17.4,
+    "per_1k_words": 0.3,
+    "polite_total": 3948,
+    "polite_ratio": 17.5,
     "praise_damn": 11,
     "peak_hour_ct": 16,
     "peak_hour_rate": 4.6,
@@ -39,8 +1134,8 @@
         "key": "shit",
         "label": "shit*",
         "color": "#b84625",
-        "count": 47,
-        "detail": "29 shit · 18 bullshit"
+        "count": 46,
+        "detail": "28 shit · 18 bullshit"
       },
       {
         "key": "fuck",
@@ -419,12 +1514,12 @@
     },
     {
       "hour": 1,
-      "turns": 862,
+      "turns": 865,
       "expletives": 31
     },
     {
       "hour": 2,
-      "turns": 592,
+      "turns": 595,
       "expletives": 16
     },
     {
@@ -464,32 +1559,32 @@
     },
     {
       "hour": 10,
-      "turns": 274,
+      "turns": 282,
       "expletives": 0
     },
     {
       "hour": 11,
-      "turns": 386,
+      "turns": 391,
       "expletives": 4
     },
     {
       "hour": 12,
-      "turns": 325,
+      "turns": 323,
       "expletives": 6
     },
     {
       "hour": 13,
-      "turns": 269,
+      "turns": 271,
       "expletives": 5
     },
     {
       "hour": 14,
-      "turns": 307,
+      "turns": 304,
       "expletives": 6
     },
     {
       "hour": 15,
-      "turns": 321,
+      "turns": 322,
       "expletives": 10
     },
     {
@@ -499,12 +1594,12 @@
     },
     {
       "hour": 17,
-      "turns": 419,
+      "turns": 417,
       "expletives": 8
     },
     {
       "hour": 18,
-      "turns": 519,
+      "turns": 518,
       "expletives": 10
     },
     {
@@ -514,17 +1609,17 @@
     },
     {
       "hour": 20,
-      "turns": 701,
-      "expletives": 25
+      "turns": 704,
+      "expletives": 24
     },
     {
       "hour": 21,
-      "turns": 827,
+      "turns": 828,
       "expletives": 13
     },
     {
       "hour": 22,
-      "turns": 1034,
+      "turns": 1033,
       "expletives": 13
     },
     {
@@ -565,22 +1660,22 @@
       {
         "month": "2026-09",
         "label": "Sep",
-        "turns": 13957
+        "turns": 13956
       },
       {
         "month": "2026-10",
         "label": "Oct",
-        "turns": 19508
+        "turns": 19506
       },
       {
         "month": "2026-11",
         "label": "Nov",
-        "turns": 13575
+        "turns": 13582
       },
       {
         "month": "2026-12",
         "label": "Dec",
-        "turns": 7888
+        "turns": 8040
       }
     ],
     "cases": [

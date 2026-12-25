@@ -37,6 +37,14 @@ This repository holds derekbreden.com and door, the server that answers for it a
 
 - `site/summarized/index.html` is a standalone page served at `derekbreden.com/summarized/` holding Derek's short summaries (written by hand).
 
+## Words
+
+- `site/words/index.html` is derekbreden.com/words: Derek's words and nobody else's, each line exactly as he typed it,
+  in the order he said it. Nothing of ours goes on it: no heading, date or note. Its script lights his marks and leaves
+  the text alone.
+- To add a line, copy it from his own message (`jsonl2md search '...' --literal --human-only`). Add only what he has
+  already said in public or asked to have there.
+
 ## Transcripts
 
 - [Transcripts](https://derekbreden.com/transcripts/) is a search box, four charts, and a live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).

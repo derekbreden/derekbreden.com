@@ -50,9 +50,14 @@ for (const button of buttons) {
 }
 
 function revealLink() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (!target || !target.matches('details')) return;
-  for (const fold of folds) if (fold.contains(target)) fold.open = true;
+  const anchor = document.getElementById(location.hash.slice(1));
+  const target = anchor?.closest('details');
+  if (!target) return;
+  // A story can continue in a second chapter. Open both passages in place.
+  const next = anchor.dataset.alsoOpen && document.getElementById(anchor.dataset.alsoOpen);
+  for (const fold of folds) {
+    if (fold.contains(target) || (next && fold.contains(next))) fold.open = true;
+  }
   goTo(target);
 }
 window.addEventListener('hashchange', revealLink);

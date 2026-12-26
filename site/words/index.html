@@ -60,7 +60,7 @@
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
     body:has(#refine:target) section:not([data-do~=refine]),
-    body:has(#fbd:target) section:not([data-do~=fbd]),
+    body:has(#fbd:target, #fix:target) section:not([data-do~=fbd]),
     body:has(#addfine:target) section:not([data-do~=addfine]),
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
@@ -95,6 +95,7 @@
     <li><a id="build" href="#build">build</a></li>
     <li><a id="refine" href="#refine">refine</a></li>
     <li><a id="fbd" href="#fbd">fbd</a></li>
+    <li><a id="fix" href="#fbd">fix</a></li>
     <li><a id="addfine" href="#addfine">addfine</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
     <li><a id="ni" href="#ni">ni</a></li>
@@ -136,7 +137,7 @@
   <section data-do="help">
     <p class="c">Every aide has distinct purpose that involves more work to answer that **specific** request - it is not a general *anything* - it is a way for you to parse my written language as the programming language it is and I intend to</p>
   </section>
-  <section data-do="read">
+  <section data-do="read fbd">
     <p class="c">That does not sound right. Please read all I have said between  the lines and transcripts and since we last spoke and then either fix or explain</p>
   </section>
   <section data-do="charm define">
@@ -195,10 +196,10 @@
     <p class="b">- feel each reason for each word and utter (only) once certain it is necessary for your understanding</p>
     <p class="c">(To write a spell for you I do that. For you to write a spell to me, you must find a way to do the same (or a similar</p>
   </section>
-  <section data-do="help punctuate build">
+  <section data-do="help punctuate build fbd">
     <p class="b">Please fix the bridge ((with the engineering help you need)) that caused you to miss my use of opens without closes</p>
   </section>
-  <section data-do="punctuate spell build">
+  <section data-do="punctuate spell build fbd">
     <p class="b">Please fix the bridge that caused you to ignore my intentional use of ((lower)) case in a spell</p>
     <p class="c">(Please also tell me if () as things I’d like to drop but I need you (all) to specifically tell me if I can or cannot drop it and why, briefly, spelled out carefully for me</p>
   </section>
@@ -306,6 +307,11 @@ Fix broadly and deeply and define fbd</p>
   <section data-do="spell read permyate">
     <p class="a">token in zation</p>
   </section>
+  <section data-do="charm define fbd">
+    <p class="b">And point fix at fbd
+
+(</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -332,9 +338,10 @@ Fix broadly and deeply and define fbd</p>
       feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
       digest: /\bdigest\w*/gi,
       define: /\bde[- ]?fine\b/gi, refine: /\bre[- ]?fine\b/gi, addfine: /\badd(?:[- ]?|\(a\)de)fine\b/gi,
-      fbd: /\bfbd\b|\bfix broadly and deeply\b|\bdeeply\b/gi,
+      fbd: /\bfbd\b|\bfix(?: broadly and deeply)?\b|\bdeeply\b/gi,
       permyate: /\bPermyate\b/gi,
     };
+    said.fix = said.fbd;
     const light = () => {
       const word = new Highlight(), rx = said[location.hash.slice(1)];
       if (rx) for (const p of document.querySelectorAll('main p')) {
@@ -354,7 +361,7 @@ Fix broadly and deeply and define fbd</p>
 
   // Picking the lit word again brings every line back.
   document.querySelector('nav').addEventListener('click', e => {
-    if (e.target.hash && e.target.hash === location.hash) {
+    if (e.target.hash && (e.target.hash === location.hash || e.target.id === location.hash.slice(1))) {
       e.preventDefault();
       location.hash = '';
     }

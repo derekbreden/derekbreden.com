@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -12,6 +13,12 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build
+
+INDEX_TABLES = """
+    CREATE TABLE sessions(session_key, runtime, session_id, parent_id, is_subagent,
+                          title, project, cwd, model, started_at, ended_at, turn_count);
+    CREATE TABLE turns(session_key, seq, role, origin, timestamp, text);
+"""
 
 
 class Publisher(unittest.TestCase):
@@ -52,11 +59,78 @@ class DatesAndTitles(unittest.TestCase):
         self.assertEqual(build.month_range("2026-11", "2027-02"), ["2026-11", "2026-12", "2027-01", "2027-02"])
         self.assertEqual(build.month_range("2026-11", "2026-11"), ["2026-11"])
 
-    def test_an_id_is_not_a_title(self) -> None:
+    def test_an_id_or_a_stand_in_is_not_a_title(self) -> None:
         chat = "c0135ca2-8e00-4da3-80f2-b3cf2c5e88db"
-        for title in (chat, f"{chat}/agent-aa3bfe20f727eb9b6"):
-            self.assertTrue(build.ID_ONLY_RE.match(title))
-        self.assertFalse(build.ID_ONLY_RE.match(f"Look at {chat}"))
+        for title in (chat, f"{chat}/agent-aa3bfe20f727eb9b6", "Side chat", "Untitled session"):
+            self.assertTrue(build.NO_NAME_RE.match(title))
+        for title in (f"Look at {chat}", "Side chat colors"):
+            self.assertFalse(build.NO_NAME_RE.match(title))
+
+
+class Names(unittest.TestCase):
+    """Every row says what its chat was about, in plain words."""
+
+    def archive(self, folder: str, titles: dict[str, str]) -> Path:
+        """A teapot chat, with an aide who said something before it was asked anything."""
+        source, archive = Path(folder) / "index", Path(folder) / "archive"
+        source.unlink(missing_ok=True)
+        with closing(sqlite3.connect(source)) as db:
+            db.executescript(INDEX_TABLES)
+            for key, title in titles.items():
+                db.execute("INSERT INTO sessions VALUES (?,'claude',?,?,?,?,'harness','','','2026-09-01T04:12:00Z','',2)",
+                           (f"claude:{key}", key, "chat" if key != "chat" else None, key != "chat", title))
+                db.executemany("INSERT INTO turns VALUES (?,?,?,?,'2026-09-01T04:30:00Z',?)", [
+                    (f"claude:{key}", 1, "assistant", "assistant", "Findings sent to the parent agent."),
+                    (f"claude:{key}", 2, "user", "agent_brief", f"**Weigh** the `{key}` lid.\n\nThen report."),
+                ])
+            db.commit()
+        with patch.object(build.knew, "count", return_value=None):
+            build.build_archive(source, archive, None, use_gh=False)
+        return archive
+
+    def test_marks_links_and_paths_come_off(self) -> None:
+        for title, name in {
+            "**Seam** audit of `lid.step`": "Seam audit of lid.step",
+            "## Teapot\nIt drips.": "Teapot",
+            "> Teapot": "Teapot",
+            "Read [the brief](file:///tmp/tea/brief.md) first": "Read the brief first",
+            "[the brief](/tmp/tea/bri": "the brief",
+            "Compare /tmp/tea/lid.step with ~/tea/cup.step": "Compare lid.step with cup.step",
+            "Set [value](NAME) on a <lid>": "Set [value](NAME) on a lid",
+            "Open https://www.example.com/3d#lid=2 and turn it": "Open example.com and turn it",
+            "# Files mentioned by the user:\n\n## lid.png: /tmp/lid.png\n\n## My request:\nFix the lid": "Fix the lid",
+            "Pour 2 > 1 cups - slowly": "Pour 2 > 1 cups - slowly",
+        }.items():
+            self.assertEqual(build.plain_name(title), name)
+        self.assertEqual(build.plain_name("Weigh the lid, then the cup", 14), "Weigh the lid…")
+        self.assertEqual(build.plain_name("Weigh the lid", 13), "Weigh the lid")
+
+    def test_a_helper_is_never_named_by_its_own_report(self) -> None:
+        with TemporaryDirectory() as folder:
+            archive = self.archive(folder, {"chat": "**Teapot**", "a": "Seam audit · **Teapot**", "b": ""})
+            with closing(sqlite3.connect(archive)) as db:
+                self.assertEqual(dict(db.execute("SELECT id, title FROM sessions")), {
+                    "claude:chat": "Teapot", "claude:a": "Seam audit · Teapot", "claude:b": "Weigh the b lid. Then report.",
+                })
+
+    def test_a_name_passes_the_same_privacy_check_as_a_turn(self) -> None:
+        with (TemporaryDirectory() as folder, patch.object(build, "scrub", str),
+              self.assertRaisesRegex(RuntimeError, "aws_key.*the name of claude:a")):
+            self.archive(folder, {"chat": "Teapot", "a": "Look at AKIA" + "TEAPOTLID" + "7" * 7})
+
+    def test_a_better_name_alone_is_published(self) -> None:
+        with TemporaryDirectory() as folder:
+            before, same, after = (
+                {"sessions": 2, "names_sha256": build.names_hash(self.archive(folder, {"chat": "Teapot", "a": name}))}
+                for name in ("a", "a", "Seam audit · Teapot")
+            )
+            snapshot = Path(folder) / "latest.db.zst"
+            snapshot.write_bytes(b"teapot")
+            remote = (200, json.dumps(before).encode())
+            with (patch.dict(build.os.environ, {"DOOR_R2_TOKEN": "test"}), patch.object(build, "_cf_token_id"),
+                  patch.object(build, "_r2_request", side_effect=lambda how, *_, **__: remote if how == "GET" else (200, b""))):
+                self.assertFalse(build.upload_to_r2(snapshot, same, only_if_changed=True))
+                self.assertTrue(build.upload_to_r2(snapshot, after, only_if_changed=True))
 
 
 class PublicationBoundary(unittest.TestCase):
@@ -117,11 +191,7 @@ class WordHistory(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             source, archive, fallback = (Path(tmp) / n for n in ("index", "archive", "stats.json"))
             db = sqlite3.connect(source)
-            db.executescript("""
-                CREATE TABLE sessions(session_key, runtime, session_id, parent_id, is_subagent,
-                                      title, project, cwd, model, started_at, ended_at, turn_count);
-                CREATE TABLE turns(session_key, seq, role, origin, timestamp, text);
-            """)
+            db.executescript(INDEX_TABLES)
             for key, repo, sub in (("a", "harness", 1), ("b", "harness", 0),
                                    ("c", "harness", 0), ("job", "harness", 0), ("p", "private", 0)):
                 db.execute("INSERT INTO sessions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (

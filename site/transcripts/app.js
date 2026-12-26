@@ -1086,7 +1086,8 @@
     }
     if (data.children && data.children.length) {
       rel.appendChild(make("span", "", `Subagents (${data.children.length}):`));
-      data.children.slice(0, 12).forEach((x) => link(x.title.slice(0, 42), x.id));
+      // Here a helper needs only its job. The rest of its name is this chat.
+      data.children.slice(0, 12).forEach((x) => link(x.title.split(" · ")[0], x.id));
     }
     rel.hidden = !rel.children.length;
   }

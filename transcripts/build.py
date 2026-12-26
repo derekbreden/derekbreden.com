@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from contextlib import closing
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -273,7 +274,31 @@ def word_count(text: str) -> int:
     return len(QUOTED_LINE.sub("", FENCED_CODE.sub(" ", text)).split())
 
 
-ID_ONLY_RE = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(/agent-\w+)?$", re.I)
+# What an app shows when nobody named the chat.
+NO_NAME_RE = re.compile(
+    r"^(?:Side chat|Untitled session|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(/agent-\w+)?)$", re.I
+)
+
+# A name is one line of plain words. `[value](NAME)` with no address in it stays as it is.
+NAME_MARKS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\A# (?:Files mentioned by the user|Selected text):.*?## My request:?\s*", re.S), ""),
+    (re.compile(r"!?\[([^\]\n]+)\]\((?:\w+:|[~/.#]|[\w.-]+/)[^)\s]*\)?"), r"\1"),
+    (re.compile(r"https?://(?:www\.)?([\w.-]+)\S*"), r"\1"),
+    (re.compile(r"(?:~|/(?:Users|private|tmp))(?:/[\w@.+-]+)*/([\w@.+-]+)"), r"\1"),
+    (re.compile(r"</?([A-Za-z][\w-]*)>"), r"\1"),
+    (re.compile(r"\*\*|`"), ""),
+    (re.compile(r"^\s*(?:#+|>|-)\s+", re.M), ""),
+]
+
+
+def plain_name(title: str, limit: int = 160) -> str:
+    """Take the marks off a name and end it at a whole word."""
+    for pat, repl in NAME_MARKS:
+        title = pat.sub(repl, title)
+    title = " ".join(title.strip().partition("\n")[0].split())
+    if len(title) > limit:
+        title = title[:limit + 1].rsplit(" ", 1)[0].rstrip(" ,;:·—–-(") + "…"
+    return title
 
 
 def build_snippet(text: str, start: int, end: int, radius: int = 75) -> str:
@@ -514,10 +539,11 @@ def build_archive(
         next_turn_id += 1
         total_dialogue_turns += 1
         sess_turns[sk] += 1
-        if sk not in sess_first_line:
-            first_clean = re.sub(r"^@\[Quote\]\s*", "", re.sub(r"\s+", " ", raw_text).strip())
-            if first_clean:
-                sess_first_line[sk] = first_clean[:96]
+        # A helper's own first words report back. Only what it was asked can name it.
+        if sk not in sess_first_line and (role == "user" or not is_sub):
+            first_line = plain_name(" ".join(human_prose(raw_text).split()), 96)
+            if first_line:
+                sess_first_line[sk] = first_line
 
         # A forked session starts with a copy of the turns before the fork.
         dk = (repo, ts[:19], origin, raw_text[:120], len(raw_text))
@@ -633,15 +659,15 @@ def build_archive(
             if cand in selected:
                 parent_key = cand
 
-        raw_title = scrub(srow["title"] or "").strip()
-        if not raw_title or ID_ONLY_RE.match(raw_title):
+        raw_title = plain_name(scrub(srow["title"] or ""))
+        if not raw_title or NO_NAME_RE.match(raw_title):
             if sk in sess_first_line:
                 raw_title = sess_first_line[sk]
             else:
                 parent_title = ""
                 if parent_key and parent_key in selected:
-                    pt = scrub(selected[parent_key][1]["title"] or "").strip()
-                    if pt and not ID_ONLY_RE.match(pt):
+                    pt = plain_name(scrub(selected[parent_key][1]["title"] or ""))
+                    if pt and not NO_NAME_RE.match(pt):
                         parent_title = pt
                 if parent_title and is_sub:
                     raw_title = f"{parent_title} (subagent)"
@@ -655,7 +681,7 @@ def build_archive(
                 repo,
                 is_sub,
                 parent_key,
-                raw_title[:240],
+                raw_title,
                 srow["model"] or "",
                 started,
                 ended,
@@ -705,13 +731,15 @@ def build_archive(
     )
 
     # Verify zero forbidden secrets or private paths slipped into the DB.
-    for row in dst.execute("SELECT id, text FROM turns"):
-        txt = row[1]
+    for where, txt in dst.execute(
+        "SELECT 'turn ' || id, text FROM turns UNION ALL SELECT 'the name of ' || id, title FROM sessions"
+    ):
         for label, pat in VERIFY_FORBIDDEN:
             if pat.search(txt):
                 dst.close()
+                src.close()
                 tmp_db.unlink(missing_ok=True)
-                raise RuntimeError(f"Privacy/secret check failed ({label}) on turn {row[0]}")
+                raise RuntimeError(f"Privacy/secret check failed ({label}) on {where}")
 
     cases = knew.count(dst)
     titles = {row[0]: row[5] for row in sess_rows_out}
@@ -814,6 +842,12 @@ def build_archive(
         stats_out.write_text(json.dumps(stats, indent=2, ensure_ascii=False) + "\n")
 
     return stats
+
+
+def names_hash(db_path: Path) -> str:
+    with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as db:
+        names = db.execute("SELECT id, title FROM sessions ORDER BY id").fetchall()
+    return hashlib.sha256(json.dumps(names).encode()).hexdigest()
 
 
 def compress_zstd(db_path: Path, zst_path: Path, level: int = 10) -> tuple[str, int, int]:
@@ -942,7 +976,7 @@ def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_i
         if code == 200:
             try:
                 remote = json.loads(raw.decode("utf-8"))
-                fields = ("sessions", "turns", "pretends", "schema_version", "word_history_sha256")
+                fields = ("sessions", "turns", "pretends", "schema_version", "word_history_sha256", "names_sha256")
                 if all(remote.get(k) == manifest.get(k) for k in fields):
                     print("Remote R2 manifest already has identical counts; skipping upload.")
                     return False
@@ -1028,6 +1062,8 @@ def publish(args: argparse.Namespace) -> None:
         "turns": stats["totals"]["turns"],
         # A corrected attribution or date can change the chart without adding a turn.
         "word_history_sha256": hashlib.sha256(json.dumps(stats["words_by_day"]).encode()).hexdigest(),
+        # So can a better name.
+        "names_sha256": names_hash(db_path),
         "pretends": len(stats["pretends"]["cases"]) if "pretends" in stats else None,
         "object": f"{R2_PREFIX}/latest.db.zst",
     }

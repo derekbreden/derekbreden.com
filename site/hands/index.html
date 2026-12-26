@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which hand? · Derek Bredensteiner</title>
+  <meta name="description" content="Put two spellings on a QWERTY keyboard. See what changed, which side it was on, and how far one key is from the other.">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="chart.js"></script>
+</head>
+<body>
+  <header><a href="../">derekbreden.com</a><span>Hands &amp; words</span></header>
+  <main>
+    <h1>Which hand?</h1>
+    <p class="lead">How far is <em>tangent</em> from <em>target</em>?</p>
+    <section aria-label="Compare two spellings">
+      <div class="inputs">
+        <label>Meant<input id="before" maxlength="32" value="tangent" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></label>
+        <button type="button" id="swap" aria-label="Swap the spellings" title="Swap">⇄</button>
+        <label>Got<input id="after" maxlength="32" value="target" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></label>
+      </div>
+      <div class="stage">
+        <div class="keyboard">
+          <div class="legend"><span>Left</span><span>QWERTY</span><span>Right</span></div>
+          <svg id="board" viewBox="0 0 500 156" role="img" aria-label="QWERTY key positions"></svg>
+        </div>
+        <div class="change">
+          <div id="spelling" aria-hidden="true"></div>
+          <div aria-live="polite" aria-atomic="true"><p id="result"></p><p id="distance"></p></div>
+        </div>
+      </div>
+      <div class="hint"><span>Edit either word or pick a pair below.</span> <span>Words stay in this tab.</span></div>
+    </section>
+    <section aria-labelledby="record">
+      <h2 id="record">Four pairs from Derek’s writing</h2>
+      <div id="examples"></div>
+      <p class="take">Two substitutions. One went each way. Both <em>n</em>’s in <em>tangent</em> came from the right. One became an <em>r</em> on the left. The other disappeared.</p>
+      <p>That first pair shares a beginning and an ending when spoken. The changed keys are far apart. The spellings alone can’t tell us whether a finger slipped, a suggestion took over or one word sounded like another.</p>
+      <details><summary>How I counted</summary>
+        <p>Derek gave both spellings in each pair. A follow-up supplied the intended word in the last three. This small selection can’t tell us which hand makes more mistakes.</p>
+        <p>The map splits QWERTY between T and Y, G and H, B and N. A key’s color marks its side. The actual thumb positions are unknown. Distance is measured from center to center in key widths on the staggered rows shown here.</p>
+        <p>Each substitution, deletion and insertion costs one. The chart shows one shortest sequence, preferring an unchanged letter and then a substitution when there’s a tie. Only A–Z count. Spaces, case and punctuation are left out.</p>
+      </details>
+    </section>
+    <footer><a href="../words/">Words</a> · <a href="../transcripts/">Transcripts</a></footer>
+  </main>
+</body>
+</html>

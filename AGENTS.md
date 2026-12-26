@@ -42,8 +42,12 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - `site/words/index.html` is derekbreden.com/words: Derek's words and nobody else's, each line exactly as he typed it,
   in the order he said it. Nothing of ours goes on it: no heading, date or note. Its script lights his marks and leaves
   the text alone.
-- To add a line, copy it from his own message (`jsonl2md search '...' --literal --human-only`). Add only what he has
-  already said in public or asked to have there.
+- Every word he teaches goes on it the same night, without his asking. He was asked just that on 2026-12-26 and said
+  “Yes.” Put the line that taught it in its place, copied from his own message
+  (`jsonl2md search '...' --literal --human-only`). Any other line needs to be one he has said in public or asked to
+  have there.
+- His private apps' names, private chats, notes and recordings stay off it. Where the line that taught a word has some
+  of that, use an unbroken piece of the line that doesn't. If there is no such piece, leave the word off and tell him.
 - The words at the top are “things we do around words”: do-words he typed, in the order the first line of each comes.
   `/words/#help` shows only the lines that do that, with or without scripts. `data-do` on a section names what its lines
   do, as many as fit. A new do-word needs a line of his, a link at the top, its place in the style sheet's filter list

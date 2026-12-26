@@ -11,6 +11,12 @@ function showTime() {
 }
 showTime();
 
+// The zip is made again every few hours, so its date and size come from the one there is now.
+fetch("/derekbreden.zip.json").then(answer => answer.json()).then(zip => {
+  const day = new Date(`${zip.as_of}T12:00`).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"});
+  document.querySelector(".zip small").textContent = `as of ${day} · ${Math.round(zip.bytes / 1e6)}\u00a0MB`;
+}).catch(() => {});
+
 const gallery = document.querySelector(".gallery");
 const entries = Array.from(gallery.querySelectorAll("[data-shelves]"));
 const total = gallery.querySelector("sup");

@@ -26,6 +26,7 @@
   {tabs}
   <symbol id="out" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h11v11h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-3h2v-2h2V8h2V6h2V4h2V3H4z"/></symbol>
   <symbol id="play" viewBox="0 0 14 16"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></symbol>
+  <symbol id="zip" viewBox="0 0 24 24"><path fill="#211e19" d="M1 4h9v2h13v15H1z"/><path fill="#b8690f" d="M2 5h7v2h13v13H2z"/><path fill="#f7d917" d="M2 5h7v3h13v11H2z"/><path fill="#fff6b8" d="M2 5h7v1H2zm0 3h20v1H2z"/><path fill="#211e19" d="M10 8h4v12h-4z"/><path fill="#fffef3" d="M10 9h2v1h-2zm2 1h2v1h-2zm-2 1h2v1h-2zm2 1h2v1h-2zm-2 7h2v1h-2z"/><path fill="#e03c28" d="M10 13h4v5h-4z"/><path fill="#211e19" d="M11 15h2v2h-2z"/></symbol>
   <symbol id="step" viewBox="0 0 18 18"><path fill="currentColor" d="M7 2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v-2h2v-2h2v-2H1V8h10V6H9V4H7z"/></symbol>
 </svg>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -55,6 +56,11 @@
   </header>
   <div class="collection">
     {digest}
+    <section class="everything" aria-label="Everything here, for your agent">
+      <p>Point your agent at derekbreden.com and it could probably answer any question you like about me.</p>
+      <a class="zip" href="/derekbreden.zip"><svg width="48" height="48" aria-hidden="true"><use href="#zip"/></svg><span>Download zip <small>everything here in one file</small></span></a>
+      <p>Agents, start with <a href="/llms.txt">derekbreden.com/llms.txt</a></p>
+    </section>
     <section id="projects" class="gallery" aria-labelledby="gallery-title">
       <div class="toolbar">
         <h2 id="gallery-title">My projects <sup>{count}</sup></h2>

@@ -299,6 +299,53 @@ def month_range(first: str, last: str) -> list[str]:
     return [f"{n // 12:04d}-{n % 12 + 1:02d}" for n in range(start, end + 1)]
 
 
+def private_sessions() -> set[str]:
+    """Local exceptions stay off the public site and out of its source tree."""
+    path = Path.home() / ".config/transcript-publish/private-sessions.txt"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return set()
+    return {line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")}
+
+
+def public_sessions(rows, repos: set[str], excluded: set[str]) -> dict[str, tuple[str, sqlite3.Row]]:
+    """An aide can work in a public checkout on behalf of a private conversation."""
+    by_id = {(row["runtime"], row["session_id"]): row for row in rows}
+    selected = {}
+    visited = set()
+
+    def visit(row):
+        key = row["session_key"]
+        if key in visited:
+            return selected.get(key)
+        visited.add(key)
+        if key in excluded:
+            return None
+        project = (row["project"] or "").strip()
+        cwd = (row["cwd"] or "").strip()
+        repo = resolve_public_repo(project, cwd, repos)
+        if row["is_subagent"] and row["parent_id"]:
+            # Evaluate every ancestor before accepting even a direct repo match.
+            # Missing or cyclic ancestry cannot confer publication rights.
+            parent = by_id.get((row["runtime"], row["parent_id"]))
+            source = visit(parent) if parent is not None else None
+            if not source:
+                return None
+            if not repo:
+                # Only a genuinely unassigned aide may inherit a public project.
+                if project or PRIVATE_PATH_RE.search(cwd):
+                    return None
+                repo = source[0]
+        if repo:
+            selected[key] = (repo, row)
+        return selected.get(key)
+
+    for row in rows:
+        visit(row)
+    return selected
+
+
 def build_archive(
     index_db: Path,
     out_db: Path,
@@ -319,30 +366,7 @@ def build_archive(
         """
     ).fetchall()
 
-    by_rt_sid: dict[tuple[str, str], sqlite3.Row] = {}
-    for r in all_rows:
-        by_rt_sid[(r["runtime"], r["session_id"])] = r
-
-    selected: dict[str, tuple[str, sqlite3.Row]] = {}
-    for r in all_rows:
-        repo = resolve_public_repo(r["project"], r["cwd"], public_repos)
-        if repo:
-            selected[r["session_key"]] = (repo, r)
-
-    # Inherit public repo for subagents whose parent session is public (unless subagent explicitly private).
-    for r in all_rows:
-        sk = r["session_key"]
-        if sk in selected or not r["is_subagent"] or not r["parent_id"]:
-            continue
-        p = (r["project"] or "").strip()
-        c = (r["cwd"] or "").strip()
-        if p in ("biography", "home", "claude-ai", "claude-memory", "Derek's Psychology"):
-            continue
-        if PRIVATE_PATH_RE.search(c):
-            continue
-        parent = by_rt_sid.get((r["runtime"], r["parent_id"]))
-        if parent and parent["session_key"] in selected:
-            selected[sk] = (selected[parent["session_key"]][0], r)
+    selected = public_sessions(all_rows, public_repos, private_sessions())
 
     # Prepare destination DB atomically in a temp file beside out_db.
     out_db.parent.mkdir(parents=True, exist_ok=True)

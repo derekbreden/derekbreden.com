@@ -32,6 +32,33 @@ class DatesAndTitles(unittest.TestCase):
         self.assertFalse(build.ID_ONLY_RE.match(f"Look at {chat}"))
 
 
+class PublicationBoundary(unittest.TestCase):
+    def test_public_checkout_does_not_make_a_private_order_public(self):
+        def chat(key, project, parent=None):
+            return dict(session_key="test:" + key, runtime="test", session_id=key, parent_id=parent,
+                        project=project, cwd="/Developer/" + project, is_subagent=parent is not None)
+
+        rows = [
+            chat("nested", "harness", "aide"), chat("aide", "harness", "root"),
+            chat("root", "Developer"), chat("missing", "harness", "unknown"),
+            chat("cycle1", "harness", "cycle2"), chat("cycle2", "harness", "cycle1"),
+            chat("exception", "harness"), chat("child", "harness", "exception"),
+            chat("ordinary", "harness"), chat("work", "harness", "ordinary"),
+            chat("unnamed", "", "ordinary"), chat("private", "other", "ordinary"),
+        ]
+        for order in (rows, list(reversed(rows))):
+            selected = build.public_sessions(order, {"harness"}, {"test:exception"})
+            self.assertEqual(set(selected), {"test:ordinary", "test:work", "test:unnamed"})
+
+    def test_only_local_session_keys_are_used(self):
+        with TemporaryDirectory() as root, patch.object(Path, "home", return_value=Path(root)):
+            path = Path(root) / ".config/transcript-publish/private-sessions.txt"
+            self.assertEqual(build.private_sessions(), set())
+            path.parent.mkdir(parents=True)
+            path.write_text("# Personal exception\n  test:item  \n\n")
+            self.assertEqual(build.private_sessions(), {"test:item"})
+
+
 class WordHistory(unittest.TestCase):
     def test_count_only_the_speakers_prose(self) -> None:
         text = "> Quoted from the other speaker\n\nStay here.\n```js\nlet code = true;\n```\nThanks."

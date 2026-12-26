@@ -1,16 +1,16 @@
 {
   "schema_version": "1",
-  "built_at": "2026-12-25T04:39:56Z",
+  "built_at": "2026-12-26T11:04:41Z",
   "totals": {
-    "sessions": 5259,
-    "main_sessions": 1771,
-    "subagents": 3488,
-    "turns": 141800,
-    "human_turns": 11146,
-    "human_words": 755663,
-    "assistant_words": 8433972,
-    "subagent_words": 2101133,
-    "ratio": 11.2
+    "sessions": 5193,
+    "main_sessions": 1770,
+    "subagents": 3423,
+    "turns": 141529,
+    "human_turns": 11145,
+    "human_words": 755579,
+    "assistant_words": 8422996,
+    "subagent_words": 2091473,
+    "ratio": 11.1
   },
   "words_by_day": [
     {
@@ -1018,14 +1018,14 @@
     {
       "date": "2026-12-10",
       "human_words": 432,
-      "assistant_words": 4316,
-      "subagent_words": 2068
+      "assistant_words": 3023,
+      "subagent_words": 775
     },
     {
       "date": "2026-12-11",
       "human_words": 2394,
-      "assistant_words": 20360,
-      "subagent_words": 5378
+      "assistant_words": 18506,
+      "subagent_words": 3524
     },
     {
       "date": "2026-12-12",
@@ -1072,8 +1072,8 @@
     {
       "date": "2026-12-19",
       "human_words": 5631,
-      "assistant_words": 54420,
-      "subagent_words": 11201
+      "assistant_words": 52502,
+      "subagent_words": 9283
     },
     {
       "date": "2026-12-20",
@@ -1101,16 +1101,16 @@
     },
     {
       "date": "2026-12-24",
-      "human_words": 96,
-      "assistant_words": 6470,
-      "subagent_words": 4595
+      "human_words": 12,
+      "assistant_words": 559,
+      "subagent_words": 0
     }
   ],
   "expletives": {
     "total": 225,
     "sessions": 149,
     "per_1k_words": 0.3,
-    "polite_total": 3948,
+    "polite_total": 3947,
     "polite_ratio": 17.5,
     "praise_damn": 11,
     "peak_hour_ct": 16,
@@ -1574,7 +1574,7 @@
     },
     {
       "hour": 13,
-      "turns": 271,
+      "turns": 270,
       "expletives": 5
     },
     {
@@ -1675,7 +1675,7 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "turns": 8040
+        "turns": 8030
       }
     ],
     "cases": [

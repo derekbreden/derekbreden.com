@@ -54,10 +54,13 @@
     body:has(#help:target) section:not([data-do~=help]),
     body:has(#punctuate:target) section:not([data-do~=punctuate]),
     body:has(#charm:target) section:not([data-do~=charm]),
+    body:has(#define:target) section:not([data-do~=define]),
     body:has(#compress:target) section:not([data-do~=compress]),
     body:has(#spell:target) section:not([data-do~=spell]),
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
+    body:has(#refine:target) section:not([data-do~=refine]),
+    body:has(#addfine:target) section:not([data-do~=addfine]),
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
     body:has(#digest:target) section:not([data-do~=digest]),
@@ -84,10 +87,13 @@
     <li><a id="help" href="#help">help</a></li>
     <li><a id="punctuate" href="#punctuate">punctuate</a></li>
     <li><a id="charm" href="#charm">charm</a></li>
+    <li><a id="define" href="#define">define</a></li>
     <li><a id="compress" href="#compress">compress</a></li>
     <li><a id="spell" href="#spell">spell</a></li>
     <li><a id="feel" href="#feel">feel</a></li>
     <li><a id="build" href="#build">build</a></li>
+    <li><a id="refine" href="#refine">refine</a></li>
+    <li><a id="addfine" href="#addfine">addfine</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
     <li><a id="ni" href="#ni">ni</a></li>
     <li><a id="digest" href="#digest">digest</a></li>
@@ -131,7 +137,7 @@
   <section data-do="read">
     <p class="c">That does not sound right. Please read all I have said between  the lines and transcripts and since we last spoke and then either fix or explain</p>
   </section>
-  <section data-do="charm">
+  <section data-do="charm define">
     <p class="c">Still, I think even you might have missed that my use of [[]] was meant to define the future use of that charm without [[]] from me.</p>
     <p class="c">One thing I didn’t say, that I will now, is that for photos specifically I expect part of the charm instruction to include that I expect a specific time frame of photos to be processed and what time frame is an exercise for the reader in that context and I expect them to report back the time frame they chose</p>
   </section>
@@ -179,7 +185,7 @@
     <p class="b">((And I get a feeling that [[my self]] wants to be appended to that spell</p>
     <p class="c">(My self being a superset of my biography at least … so may be not private</p>
   </section>
-  <section data-do="spell build">
+  <section data-do="spell build refine">
     <p class="c">(Appended for your understanding and mine … appended may simply mean added to context but actually we may need to engineer bridges and validate and refine them</p>
   </section>
   <section data-do="spell feel">
@@ -252,10 +258,10 @@
     <p class="a">(</p>
     <p class="c">The `((with whatever...` section may compress to `with attached` as well</p>
   </section>
-  <section data-do="charm compress">
+  <section data-do="charm compress refine">
     <p class="c">Last true pft is last time I said it unescaped "last true" should definetly be last time I spelled it unescaped.</p>
   </section>
-  <section data-do="charm compress">
+  <section data-do="charm compress define addfine">
     <p class="b">Add(a)define [[pft]] when any attach then please follow through those attach(es)</p>
     <p class="a">(</p>
     <p class="c">For examlle, on this messagd I attached two things for you to follow through</p>
@@ -278,8 +284,16 @@
   <section data-do="mean charm ni permyate">
     <p class="b">Hm, I don't want this shrubbery at all - that is not what I meant - do you see how the shrubbery is actually a ***massive*** thing that is the navigable entire story of language as I understand it?</p>
   </section>
-  <section data-do="charm build ni permyate">
+  <section data-do="charm build ni permyate digest refine addfine">
     <p class="b">The Permyate command is meant to digest and refine and addfine and GROW it as well - we are gardening here, and this is ... a twig (that image I sent, that's not even a twig)</p>
+  </section>
+  <section data-do="permyate ni read spell define refine addfine">
+    <p class="b">hm, I expected re-fine de-fine add-fine to be more obvious - why was it not?</p>
+    <p class="c">this is exactly (one part of) what I mean when I say permyate, this part being (identifying why things that would be obvious with more context are not and improving the obviousness with explicitly mentioning the thing at hand i.e. when derek has two words like "re fine" and "de fine" a 3rd word (or 4th word) with a different "re/de" should pretty obvious</p>
+  </section>
+  <section data-do="spell read permyate">
+    <p class="b">Did I not already specify you need to be parsing spells with phonetics *and* letter by latter so you don't miss things your tokeninzation hides?</p>
+    <p class="c">no tokeninzation is not a typo</p>
   </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
@@ -306,7 +320,8 @@
       charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpan(?:d|sion)\b|\btersely\b/gi, spell: /\bspell\w*/gi,
       feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
       digest: /\bdigest\w*/gi,
-      permyate: /\bPermyate\b/g,
+      define: /\bde[- ]?fine\b/gi, refine: /\bre[- ]?fine\b/gi, addfine: /\badd(?:[- ]?|\(a\)de)fine\b/gi,
+      permyate: /\bPermyate\b/gi,
     };
     const light = () => {
       const word = new Highlight(), rx = said[location.hash.slice(1)];

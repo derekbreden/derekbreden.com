@@ -58,7 +58,8 @@
     body:has(#spell:target) section:not([data-do~=spell]),
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
-    body:has(#wait:target) section:not([data-do~=wait]) { display: none }
+    body:has(#wait:target) section:not([data-do~=wait]),
+    body:has(#ni:target) section:not([data-do~=ni]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -86,6 +87,7 @@
     <li><a id="feel" href="#feel">feel</a></li>
     <li><a id="build" href="#build">build</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
+    <li><a id="ni" href="#ni">ni</a></li>
   </ul>
 </nav>
 <main>
@@ -160,6 +162,7 @@
   </section>
   <section data-do="mean charm">
     <p class="a">Its [[rich]] with ((multiple)) meanings</p>
+    <p class="c">(That first spell requires multiple frames applied</p>
   </section>
   <section data-do="read charm spell">
     <p class="c">I dont have time to spell it all out for you so I need you to read more into my words in my spells in the transcripts and spell it back to me ((in my own manner of speaking, use my words and my careful word order ((“spell” [[should]] already say this))))</p>
@@ -246,12 +249,20 @@
     <p class="c">The `((with whatever...` section may compress to `with attached` as well</p>
   </section>
   <section data-do="charm compress">
+    <p class="c">Last true pft is last time I said it unescaped "last true" should definetly be last time I spelled it unescaped.</p>
+  </section>
+  <section data-do="charm compress">
     <p class="b">Add(a)define [[pft]] when any attach then please follow through those attach(es)</p>
     <p class="a">(</p>
     <p class="c">For examlle, on this messagd I attached two things for you to follow through</p>
   </section>
   <section data-do="read charm wait">
     <p class="b">[[wait]](you are ahead of me on my thinking, I think, at that moment I said `wait`)</p>
+  </section>
+  <section data-do="read charm build ni">
+    <p class="a">[[ni]] Id like a shrubbery</p>
+    <p class="a">(</p>
+    <p class="b">one that looks nice and the more expensive the beautter, and make it neat</p>
   </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
@@ -276,7 +287,7 @@
     const said = {
       mean: /\bmean\w*/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
       charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpan(?:d|sion)\b|\btersely\b/gi, spell: /\bspell\w*/gi,
-      feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi,
+      feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
     };
     const light = () => {
       const word = new Highlight(), rx = said[location.hash.slice(1)];

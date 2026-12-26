@@ -185,13 +185,18 @@
   <section>
     <p class="a">Its all obvious in retrospect</p>
   </section>
+  <section id="tangent">
+    <p class="b">I’m basically just specifying shortcuts(and workflows and building and branching and … all of it) that happen to correspond to my own natural reactions by finding some meaning in them</p>
+    <p class="a">(</p>
+    <p class="c">You may not have seen that, but “by” started as “(and” so there *is* possible resolution of the tangent when the bridge is found &lt;&lt; please be sure this category is also on words</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
   // Light the marks. The words themselves are never touched.
   if (window.Highlight && CSS.highlights) {
     const charms = new Highlight(), marks = new Highlight();
-    const rx = /(\[\[[^\]]*\]\])|\(\(|\)\)|[()]|!!|\*+|~~|`|\||\.\.+|…/g;
+    const rx = /(\[\[[^\]]*\]\])|\(\(|\)\)|[()]|!!|<<|\*+|~~|`|\||\.\.+|…/g;
     for (const p of document.querySelectorAll('main p')) {
       const text = p.firstChild;
       for (const m of text.data.matchAll(rx)) {

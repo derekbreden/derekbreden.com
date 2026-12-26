@@ -188,6 +188,77 @@ footer a:hover { color: var(--active) }
 .location time::before { content: "·"; padding-right: 7px }
 
 .collection { padding: clamp(30px,3.3vw,64px) clamp(28px,4vw,80px) 0; max-width: 1280px; width: 100%; margin-inline: auto; container-type: inline-size }
+/* The open issue sits above the project shelves. Its links are the printed contents. */
+@font-face {
+  font-family: Literata;
+  src: url(fonts/literata.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+.edition {
+  --binding: #a3261f;
+  --volume: Literata, Georgia, serif;
+  display: grid;
+  grid-template-columns: min(38%,328px) minmax(0,1fr);
+  column-gap: clamp(24px,6cqw,68px);
+  padding: 0 1.5% clamp(28px,5cqw,58px);
+  margin: 0 0 clamp(24px,4cqw,46px);
+  border-bottom: 2px solid var(--ink);
+  align-items: center;
+}
+.jacket {
+  grid-row: 1/3;
+  position: relative;
+  width: 92%;
+  justify-self: center;
+  transform: rotate(-3.5deg);
+  background: #fff9eb;
+  box-shadow: 0 0 0 1px #44330f28, 1px 2px #d6cebc, 1px 3px #fffaeb, 2px 4px #c9baa3, 2px 5px #efe9d5, 2px 6px #ab9978, 5px 12px 16px #2419022b;
+  transition: transform .25s;
+}
+.jacket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#47330c40,transparent 1.6%,#422a0018 3.2%,#fff3 4%,transparent 8%);
+}
+.jacket img { width: 100%; height: auto }
+.jacket:hover, .jacket:focus-visible { transform: rotate(-1deg) translateY(-3px) }
+.issue-info { align-self: end }
+.issue-date { font-size: clamp(12px,1.93cqw,15px); letter-spacing: .032em; font-weight: 600; color: var(--dim) }
+.issue-date span { padding: 0 .22em }
+.edition h2 { font: 800 clamp(31px,6.65cqw,66px)/1.17 var(--volume); letter-spacing: -.055em; color: var(--binding); margin: 5px 0 16px }
+.issue-links { display: flex; align-items: center; gap: clamp(14px,3cqw,28px); font-weight: 650; font-size: clamp(15px,2.52cqw,18px) }
+.issue-links a { display: inline-flex; align-items: center; justify-content: center; gap: .38em; min-height: 44px }
+.issue-links span { font-size: 1.25em; line-height: 1 }
+.issue-links .read { padding: 6px 16px; background: var(--gold); color: var(--carbon); border: 2px solid var(--carbon); border-radius: 5px; box-shadow: 2px 2px var(--carbon) }
+.issue-links .read:active { transform: translate(2px,2px); box-shadow: none }
+.issue-stories { list-style: none; padding: 0; margin-top: clamp(16px,2.8cqw,30px); align-self: start }
+.issue-stories a { display: flex; align-items: baseline; font: 500 clamp(15px,2.42cqw,21px)/1.36 var(--volume); gap: .45em; padding-block: .29em }
+.issue-stories i { flex: auto; border-bottom: 1px dotted var(--dim) }
+.issue-stories b { font: 600 .88em var(--mono); color: var(--binding) }
+.edition a:hover:not(.jacket) { text-decoration: underline 1.5px; text-underline-offset: 3px }
+@media (prefers-color-scheme: dark) {
+  .edition { --binding: #ff9981 }
+}
+@container (max-width: 555px) {
+  .edition { grid-template-columns: 32% minmax(0,1fr); gap: 0 5cqw; padding-inline: 0 }
+  .jacket { grid-row: 1 }
+  .issue-info { align-self: center }
+  .edition h2 { font-size: 7.42cqw; margin-bottom: 10px }
+  .issue-date { font-size: clamp(11px,3.3cqw,14px); letter-spacing: 0 }
+  .issue-date span { padding: 0 }
+  .issue-stories { grid-column: 1/-1; margin-top: 20px }
+  .issue-stories a { padding-block: .56em; font-size: clamp(16px,4.55cqw,19px) }
+  .issue-links { gap: 3.4cqw; font-size: clamp(13px,3.95cqw,17px) }
+  .issue-links .read { padding: 5px 2.7cqw; min-height: 39px }
+}
+@container (max-width: 310px) {
+  .issue-links .read span { display: none }
+  .issue-links { gap: 2.5cqw }
+  .issue-date { text-wrap: balance }
+}
+
 .gallery, .about { scroll-margin-top: 24px }
 .toolbar { justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-bottom: clamp(24px,4cqw,40px) }
 .toolbar h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(35px,6cqw,52px) }
@@ -468,21 +539,22 @@ main > #studio { grid-column: 1/-1 }
   .collection { width: min(100%,840px) }
 }
 @media (max-width: 630px) {
-  .hero { padding: 22px 0 0 }
-  .identity { display: flex; flex-direction: column; width: min(88%,398px) }
-  h1 { font-size: 14.9cqw }
-  h1 span { font-size: 23cqw; margin-bottom: 2cqw }
-  h1 span::before, h1 span::after { font-size: 1.5cqw }
-  .introduction p { font-size: clamp(16px,4.95cqw,19px); margin: 16px auto 0; line-height: 1.36 }
-  .tour { display: flex; align-items: center; flex-direction: row-reverse; justify-content: center; width: 100%; padding: 0; margin: 14px auto 0; gap: 2cqw }
-  .tour .room { width: 58%; flex: none }
-  .tour .dialogue { left: auto; position: relative; translate: none; margin: 0 3px 8cqw 0; padding: 7px clamp(5px,2.7cqw,11px); white-space: normal; text-wrap: balance; text-align: left; gap: 7px; font-size: 5cqw }
-  .tour:is(:hover,:focus-visible) .dialogue { translate: 0 -3px }
-  .tour .dialogue::before, .tour .dialogue::after { left: auto; right: 100%; top: 35%; clip-path: polygon(100% 0,100% 75%,0 100%) }
-  .tour .dialogue::after { margin: 2px -1px 0 0; width: 14px; height: 13px }
-  nav { font-size: 16px; gap: 22px; margin-top: 1px }
-  .horizon { margin-top: 4px }
-  .horizon::after { display: block; margin-top: -3px }
+  .hero { padding: 16px 0 0 }
+  .identity { width: min(90%,445px); grid-template-columns: 62% 34% }
+  .introduction { display: contents }
+  h1 { grid-area: 1 / 1; font-size: 9.3cqw }
+  h1 span { font-size: 14cqw; margin-bottom: 1.3cqw }
+  h1 span::before, h1 span::after { font-size: .94cqw }
+  .introduction p { grid-area: 2 / 1 / auto / -1; font-size: clamp(15px,4.65cqw,17px); margin: 11px auto 0; line-height: 1.32 }
+  .tour { display: flex; flex-direction: column-reverse; align-items: center; padding: 0; grid-area: 1 / 2; gap: 2px }
+  .tour .room { width: 92% }
+  .tour .dialogue { left: auto; position: relative; translate: none; padding: .3em .42em; gap: .35em; font-size: 3.24cqw; border-radius: 3px; border-width: 1px; box-shadow: 1px 1px var(--ink) }
+  .tour .dialogue svg { width: .65em; height: .8em }
+  .tour:is(:hover,:focus-visible) .dialogue { translate: 0 -2px }
+  .tour .dialogue::before, .tour .dialogue::after { display: none }
+  nav { grid-area: 3 / 1 / auto / -1; font-size: 16px; gap: clamp(16px,6cqw,26px); margin-top: 3px }
+  .horizon { margin-top: 6px }
+  .horizon::after { display: block; margin-top: -3px; max-height: 76px }
   .collection { padding: 24px max(5vw,16px) 0; max-width: 530px }
   .toolbar h2 { font-size: clamp(27px,8.6vw,36px); gap: 8px }
   sup { font-size: 16px; padding: 4px 6px }

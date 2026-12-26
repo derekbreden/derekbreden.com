@@ -7,6 +7,8 @@ from pathlib import Path
 import tomllib
 from urllib.parse import urlsplit
 
+from digest import build_digest
+
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site"
 
@@ -70,7 +72,7 @@ def build():
         for value in ["all", *categories]
     )
     page = (HERE / "front.html").read_text().format(
-        count=len(projects), filters=filters, projects="\n".join(map(card, projects)),
+        digest=build_digest(), count=len(projects), filters=filters, projects="\n".join(map(card, projects)),
         tabs=(HERE / "art/tabs.svg").read_text().strip(),
         desk=(SITE / "art/desk.svg").read_text().strip(),
         table=(SITE / "art/table.svg").read_text().strip(),

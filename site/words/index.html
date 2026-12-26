@@ -60,6 +60,7 @@
     body:has(#build:target) section:not([data-do~=build]),
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
+    body:has(#digest:target) section:not([data-do~=digest]),
     body:has(#permyate:target) section:not([data-do~=permyate]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
@@ -89,6 +90,7 @@
     <li><a id="build" href="#build">build</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
     <li><a id="ni" href="#ni">ni</a></li>
+    <li><a id="digest" href="#digest">digest</a></li>
     <li><a id="permyate" href="#permyate">Permyate</a></li>
   </ul>
 </nav>
@@ -266,6 +268,13 @@
     <p class="a">(</p>
     <p class="b">one that looks nice and the more expensive the beautter, and make it neat</p>
   </section>
+  <section data-do="help spell compress digest">
+    <p class="a">When I am full of myself then help me digest by spelling something about it</p>
+    <p class="a">(</p>
+    <p class="b">This is a standing when spell</p>
+    <p class="c">To clarify what digest means, I mean both digested into myself, sharing my own words (or some refashion or rearrangement or edit) back compressed and cohered, as well as digested into the larger whole I am a part of, which includes anecdotes for my family, stories I can share that stand on their own sort of with just knowing me as a person and my work and my tendencies and my use of language</p>
+    <p class="c">A reader's digest where each article stands on its own, I would expect less than one page full of text if whatever page size "Reader's Digest" is, with some visuals when and where helpful</p>
+  </section>
   <section data-do="mean charm ni permyate">
     <p class="b">Hm, I don't want this shrubbery at all - that is not what I meant - do you see how the shrubbery is actually a ***massive*** thing that is the navigable entire story of language as I understand it?</p>
   </section>
@@ -296,6 +305,7 @@
       mean: /\bmean\w*/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
       charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpan(?:d|sion)\b|\btersely\b/gi, spell: /\bspell\w*/gi,
       feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
+      digest: /\bdigest\w*/gi,
       permyate: /\bPermyate\b/g,
     };
     const light = () => {

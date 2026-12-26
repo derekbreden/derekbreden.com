@@ -17,6 +17,28 @@ This repository holds derekbreden.com and door, the server that answers for it a
   from sibling checkouts via `portfolio/photograph.py` (requires ImageMagick and Poppler's `pdftoppm`).
 - The page loads nothing from another host: no fonts, scripts or images.
 
+## Derek’s Digest
+
+- [Derek’s standing when spell](https://derekbreden.com/words/#digest) has two readers.
+  Spell the moment back to him in his own words, “compressed and cohered”. He welcomes
+  a refashion, rearrangement or edit. Tell it so his family can read just that story,
+  knowing him but having seen none of the chat. Recheck the exchange through what he
+  said next. Keep direct quotes exact and give each speaker their words. A guess
+  about what he felt stays a guess. Keep private details out of the public edition.
+- [The latest edition](https://derekbreden.com/digest/) goes first on the front
+  page. Each story needs less than one small page of text. Use pictures when they
+  help tell it. The print size follows the [regular US Reader’s Digest trim](https://www.trustedmediabrands.com/wp-content/uploads/2025/10/RD_Media_Kit_2026_Final.pdf#page=8).
+- Write each edition once in `portfolio/editions/YYYY-MM-DD.toml`. A line is a
+  paragraph, `> ` sets off speech, `*words*` adds emphasis, and `[photos]` places
+  a strip of pictures from the dated site directory. Review the words, pictures
+  and metadata before publishing. Preserve dated paths and story slugs so that
+  a story sent to someone stays theirs to read.
+- Run `python3 portfolio/print_digest.py` with ReportLab, fontTools[woff] and
+  Poppler’s pdftoppm, then `python3 portfolio/build.py`. The first makes the PDF
+  and cover and checks the fit. The second builds the web issues, the individual
+  stories and the front page from the same source, newest date first. Verify the
+  print pages, phone layout and individual story links.
+
 ## The grail notebook
 
 - `grail/` draws the notebook at derekbreden.com/grail into `site/grail/`. Its limits, and how to

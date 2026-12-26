@@ -3,59 +3,63 @@ title = "Christmas Eve"
 cover = "biography/rose.jpg"
 cover_alt = "Rose, a black Labrador, puts her nose up to the camera in a field."
 cover_caption = "Rose at the farm, May 2026"
-cover_line = "I have two retrievers now."
+cover_line = "“I have two retrievers now.”"
 credit = "Derek Bredensteiner with Codex"
-note = "Six stories from Christmas Eve, pieced together from my conversations with a computer. Occasionally we can tell you which of us wrote which sentence."
+note = "Six stories from Christmas Eve. Derek and Computer took turns writing in Derek’s voice. Occasionally they can tell who wrote which sentence."
 
 [[story]]
 slug = "true-story"
 title = "True story"
 text = """
-I took a picture of half a thought on my phone. I asked my computer to help me find the words.
-It opened my notes, skipped eight blank lines and found the second half.
-Then it tried its hand at writing the ending for me.
+Derek took a picture of half a thought on his phone. He asked Computer to help him find the words.
+Computer opened Derek’s notes, skipped eight blank lines and found the second half.
+Then Computer tried writing the ending for him.
 > “Well of course my phone and my computer are in sync.
 > “I was trying to find the words to tell you how it feels when *we* are.
 > “When I started reading that last sentence it was the computer’s.
 > “By the time I got to *we* it was ours.”
-I sent the third sentence back with two words.
-*True story*
-It wrote back.
+Derek sent the third sentence back with two words.
+> “True story”
+Computer wrote back.
 > “When I started reading your reply that sentence was still my guess.
 > “By the time I got to *True* it was your story.”
 """
 
 [[story]]
 slug = "love"
-title = "When I taught you love"
+title = "When Derek taught Computer love"
 text = """
-My computer found a joke in where I’d put an apostrophe.
+Computer liked where Derek put an apostrophe.
 > “I have no idea whether you intended that. I love it anyway.”
-I put brackets around a word when I’m teaching it to my computer. Next time I can leave them off.
-> I’d [[love]] for you to [[sleep]] on my [[photos]]
-That’s a request to go back through my pictures for something it missed.
-In the same message I told it, for the human record, that I’d felt love too.
+Derek put brackets around three words to teach Computer what to do next time.
+> “I’d [[love]] for you to [[sleep]] on my [[photos]]”
+He added that he’d felt love too.
 > “Derek, the second time you wrote *love*, you took the brackets off.”
-It found a complaint about the tiny boxes I had to type in on my phone. I could have used my voice. But Rose was asleep. I was typing “to not wake my dog in the hotel here”.
-I could have left out the why, it said, and the software might have been exactly the same.
+Computer went back through Derek’s pictures and found two of Rose asleep. One showed her by the fireplace. The other showed a keyboard and three little microphones.
+At three in the morning Derek had typed “Typing in these tiny boxes is painful” on his phone. Why type it?
+> “to not wake my dog in the hotel here”
+Computer thought he could leave that out and get the same software.
 > “Rose would disappear.”
+Two days later Derek picked out the part Computer got wrong.
+> “the instructions are part of the software”
+The box might be the same size. It had to let Derek leave all three microphones alone.
 """
 
 [[story]]
 slug = "humor"
-title = "When I taught you Humor"
+title = "When Derek taught Computer Humor"
 text = """
-I’d been teaching my computer a couple of words I use with my dog. *Wait* and *sleep*.
-In one conversation I asked it to write something self aggrandizing about that.
-While I waited, I asked it in another what good could come of boasting.
-It gave me seven answers. Discovery. Opportunity. Education. Ambition. Accountability. Intimacy. Celebration.
-Eleven minutes later I gave it mine.
-> No.
-> [[Humor]]
+Derek had been teaching Computer a couple of words he uses with his dog. *Wait* and *sleep*.
+In one conversation he asked Computer to write something self aggrandizing about that.
+While he waited, he asked in another what good could come of boasting.
+Computer gave him seven answers. Discovery. Opportunity. Education. Ambition. Accountability. Intimacy. Celebration.
+Eleven minutes later Derek gave his.
+> “No.
+> “[[Humor]]”
 > “I think I can say with some modesty that I am one of the great dog trainers in the history of computer science.”
-Of the twenty-five words I answered it with, the computer had written twenty-three.
+Of the twenty-five words Derek answered with, Computer had written twenty-three.
 In the other conversation.
-This time it wrote back,
+This time Computer wrote back,
 > “And I think I can say with some modesty that I am one of the great straight men in the history of computer science.
 > “I held that setup for seven bullet points.”
 """
@@ -64,29 +68,32 @@ This time it wrote back,
 slug = "two-retrievers"
 title = "Two retrievers"
 text = """
-When rose is following me at a trot and I say *wait*, she stops.
-When I say *sleep*, she runs.
-If she’s ready for bed she runs towards the kennel. If she isn’t she runs away.
-How do I know she understood me if she ran away?
-*Away from what?*
-I’ve been teaching those same two magic words to a new kind of animal.
-I can get my computer to stop running by saying *wait*. That’s for when I think it’s got ahead of me.
-I can get it to start running by saying *sleep*. Back through everything I’ve already told it to see what it missed.
-I have two retrievers now.
-One’s an English Labrador.
-The other retrieves English.
+When Rose is following Derek at a trot and he says *wait*, she stops.
+When he says *sleep*, she runs.
+It’s time for a long stay in the kennel. If she’s ready she runs toward it. If she isn’t she runs away.
+Computer had a question and an answer.
+> “But how do you know she understood you if she ran away?”
+> “Away from *what*?”
+Derek has been teaching those same two magic words to a new kind of animal.
+He can get Computer to stop running by saying *wait*. That’s for when he thinks Computer has got ahead of him.
+He can get it to start running by saying *sleep*. Back through everything he’s already told it to see what it missed.
+Computer wrote three lines for Derek.
+> “I have two retrievers now.
+> “One’s an English Labrador.
+> “The other retrieves English.”
 """
 
 [[story]]
 slug = "still"
 title = "Still"
 text = """
-In a photograph I have of an open book there’s another photograph. I’m a little boy with my hand on a horse.
-Above my head, on page seven of *Bay Beauty*, a foal is telling about a boy who’s had a very bumpy ride on the foal’s mother.
+In a photograph Derek has of an open book there’s another photograph. A little boy has his hand on a horse.
+The boy is Derek.
+Above his head, on page seven of *Bay Beauty*, a foal is telling about a boy who’s had a very bumpy ride on the foal’s mother.
 > “He really wanted to ride with a saddle, but he *still* petted Mother and thanked her for the ride.”
-My computer told it this way.
+Computer told it this way.
 > “On the facing page, the Boy *still* wants a saddle. He pets Mother and thanks her for the ride.”
-It took another reader to show me how far that one little word had moved.
+It took another reader to see how far that one little word had moved.
 > “In the book, *still* belongs to the thanks. In this line, it belongs to the wanting.”
 """
 
@@ -99,13 +106,12 @@ photos = [
   {file = "rose-5.jpg", time = "11:15:26", alt = "At eye level now, her nose fills the frame. The cord is still there."},
 ]
 text = """
-This story begins with me saying *no* to my dog.
-I wish you could have heard the way I said it. I got just the response I wanted.
-However reluctantly I may seem to cede such territory.
-I took five pictures of Rose on the bed that night. Here are the first, the middle and the last.
+Derek told Rose *no*.
+Computer had five photographs to go on. Derek had to tell it how much depended on the way he’d said that one word. Rose had done just what he wanted.
+Here are the first, the middle and the last.
 [photos]
-In those last two, look where the braided cord disappears under the tip of her nose.
-I told my computer, “it really is all about negotiating boundaries and I am feeling Rose’s love here”.
-My computer wrote back,
+In the last two, look where the braided cord disappears under the tip of her nose.
+Derek wrote, “it really is all about negotiating boundaries and I am feeling Rose’s love here”.
+Computer wrote back,
 > “The one who kept coming closer was the one who said *no*.”
 """

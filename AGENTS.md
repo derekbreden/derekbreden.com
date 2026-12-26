@@ -22,9 +22,14 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - [Derek’s standing when spell](https://derekbreden.com/words/#digest) has two readers.
   Spell the moment back to him in his own words, “compressed and cohered”. He welcomes
   a refashion, rearrangement or edit. Tell it so his family can read just that story,
-  knowing him but having seen none of the chat. Recheck the exchange through what he
-  said next. Keep direct quotes exact and give each speaker their words. A guess
-  about what he felt stays a guess. Keep private details out of the public edition.
+  knowing him but having seen none of the chat. Tell who did what in the
+  Derek / Computer tense. Keep direct quotes exact, including a speaker’s “I”.
+  Recheck the exchange through what he said next. An old reply can be quoted
+  accurately and still be wrong. Show what the words asked Computer to do.
+  On [page three](https://derekbreden.com/digest/2026-12-26/love/) the typing
+  box could stay the same size. Derek still had to be able to write without
+  talking. Keep private details out of the public edition. A guess about what
+  he felt stays a guess.
 - [The latest edition](https://derekbreden.com/digest/) goes first on the front
   page. Each story needs less than one small page of text. Use pictures when they
   help tell it. The print size follows the [regular US Reader’s Digest trim](https://www.trustedmediabrands.com/wp-content/uploads/2025/10/RD_Media_Kit_2026_Final.pdf#page=8).

@@ -23,7 +23,7 @@ BIOGRAPHY = """<html><head><title>Not this</title><meta name="description" conte
 <p><a href="#top">Back to top ↑</a></p><span aria-hidden="true">#</span></main><footer>Nor that</footer></body></html>"""
 WORDS = """<main><section data-do="mean"><p class="a">So is (( ))  they are both</p><p>and &amp; [[ ]]</p></section>
 <section><p>(it may be difficult</p></section></main>"""
-GUIDE = "# Derek\n\n## In short\n\n- He lives in Lincoln.\n\n## What isn’t here\n\nAsk him.\n"
+GUIDE = "# Derek\n\n## In short\n\n- He lives in Lincoln.\n\n## How to reach him\n\n- Write to him.\n\n## What isn’t here\n\nAsk him.\n"
 
 
 def site() -> dict[str, bytes]:
@@ -107,7 +107,7 @@ class Zip(unittest.TestCase):
         self.assertNotIn("website/portfolio/sites.toml", inside)
 
         start = inside["START-HERE.txt"]
-        for words in ("AS OF Dec 26, 2026", "at 2:05 pm", "He lives in Lincoln.", "Ask him.", "the 2 messages"):
+        for words in ("AS OF Dec 26, 2026", "at 2:05 pm", "He lives in Lincoln.", "Write to him.", "Ask him.", "the 2 messages"):
             self.assertIn(words, start)
         # Each issue of the digest is in there once. Nobody has written a line for the recipes yet.
         self.assertEqual([name for name in inside if name.startswith("digest")], ["digest/2026-12-26.txt"])

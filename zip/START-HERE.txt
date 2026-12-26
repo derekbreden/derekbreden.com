@@ -11,6 +11,11 @@ IN SHORT
 {in short}
 
 
+HOW TO REACH HIM
+
+{how to reach him}
+
+
 WHAT TO OPEN
 
 biography.txt     his life in eight chapters: family, work, health, what he believes, the house, the dog

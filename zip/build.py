@@ -264,6 +264,7 @@ def start_here(guide: str, now: datetime, counted: dict, abouts: dict[str, str])
         "date": f"{now:%b} {now.day}, {now.year}",
         "time": f"{now.hour % 12 or 12}:{now:%M} {'am' if now.hour < 12 else 'pm'}",
         "in short": section(guide, "In short"),
+        "how to reach him": section(guide, "How to reach him"),
         "not here": section(guide, "What isn’t here"),
         **{name: f"{count:,}" for name, count in counted.items()},
     }

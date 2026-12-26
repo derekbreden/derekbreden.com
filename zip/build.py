@@ -150,16 +150,21 @@ def said_at(stamp: str) -> str:
     return f"{when:%b} {when.day}, {when.year}, {when.hour % 12 or 12}:{when:%M} {'am' if when.hour < 12 else 'pm'}"
 
 
+def day_of(session: sqlite3.Row) -> str:
+    when = transcripts.central(session["started_at"])
+    return f"{when:%Y-%m-%d}" if when else "undated"
+
+
 def code(session_id: str) -> str:
     return hashlib.sha256(session_id.encode()).hexdigest()[:8]
 
 
 def file_for(session: sqlite3.Row) -> str:
     """One conversation, one file, named so that a list of files already says something."""
-    when = transcripts.central(session["started_at"])
+    day = day_of(session)
     kind = "helpers" if session["is_subagent"] else "conversations"
     return (
-        f"transcripts/{kind}/{when:%Y-%m}/{when:%Y-%m-%d}-{slug(session['repo'], 30)}-"
+        f"transcripts/{kind}/{day[:7]}/{day}-{slug(session['repo'], 30)}-"
         f"{slug(session['title'])}-{code(session['id'])}.txt"
     )
 
@@ -207,18 +212,18 @@ def conversations(database: Path):
                 if turn["is_human"]:
                     # Only a code for the conversation. Its name and project here would answer a
                     # search for words he never typed.
-                    typed.setdefault(turn["month"], []).append(
+                    typed.setdefault(turn["month"] or "undated", []).append(
                         (turn["timestamp"], f"=== {when} · {code(key)} ===\n\n{turn['text'].strip()}")
                     )
             yield path[key], "\n\n".join(out) + "\n", row["ended_at"]
             rows["helpers" if row["is_subagent"] else "conversations"].writerow([
-                f"{transcripts.central(row['started_at']):%Y-%m-%d}", row["repo"], app, row["model"], row["human_turns"],
-                row["turn_count"], row["title"].strip(), path[key], web(key),
+                day_of(row), row["repo"], app, row["model"], row["human_turns"], row["turn_count"],
+                row["title"].strip(), path[key], web(key),
             ])
 
         for month, said in sorted(typed.items()):
             said.sort(key=lambda one: one[0])
-            title = f"# Everything Derek typed in {transcripts.MONTH_NAMES[int(month[5:]) - 1]} {month[:4]}"
+            title = f"# Everything Derek typed, {month}"
             yield f"transcripts/derek-typed/{month}.txt", "\n\n".join([title, *(text for _, text in said)]) + "\n", said[-1][0]
         for kind, sheet in lists.items():
             # Excel reads a list without the mark at its start as something other than UTF-8.
@@ -278,7 +283,9 @@ def make(out: Path, database: Path, commit: str, now: datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
     folder = f"derekbreden-as-of-{day}"
     files = website(commit)
-    contents = hashlib.sha256()
+    # What tells one zip from the next. The page to open first says the time, so only its
+    # wording counts.
+    contents = hashlib.sha256((HERE / START).read_bytes())
     counted = counts(database)
 
     with zipfile.ZipFile(out / f"{folder}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

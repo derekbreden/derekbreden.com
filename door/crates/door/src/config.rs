@@ -166,6 +166,17 @@ pub struct Site {
     pub hand: Option<bool>,
     /// Optional live searchable transcript archive mounted at `/transcripts/api/...`.
     pub transcripts: Option<TranscriptsConfig>,
+    /// Optional dated zip of the whole site, answered at one address.
+    pub zip: Option<ZipConfig>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ZipConfig {
+    /// Key prefix inside the object store holding `manifest.json` and the zip.
+    pub prefix: String,
+    /// The address it is answered at, such as `/derekbreden.zip`.
+    pub path: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -280,6 +291,17 @@ impl Config {
                     bail!("host {host:?} is listed twice");
                 }
             }
+            if let Some(zip) = &site.zip {
+                if site.source.is_none() {
+                    bail!(
+                        "site {:?} cannot enable `zip` without a static `source`",
+                        site.name
+                    );
+                }
+                if !is_prefix(&zip.prefix) || !door_zip::valid_path(&zip.path) {
+                    bail!("the zip of site {:?} is invalid: {zip:?}", site.name);
+                }
+            }
             if let Some(transcripts) = &site.transcripts {
                 if site.source.is_none() {
                     bail!(
@@ -287,13 +309,7 @@ impl Config {
                         site.name
                     );
                 }
-                let p = transcripts.prefix.trim_matches('/');
-                if p.is_empty()
-                    || p.contains("..")
-                    || !p
-                        .bytes()
-                        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'/' | b'.'))
-                {
+                if !is_prefix(&transcripts.prefix) {
                     bail!(
                         "transcripts prefix {:?} of site {:?} is invalid",
                         transcripts.prefix,
@@ -329,6 +345,15 @@ fn system_hostname() -> Option<String> {
     let text = std::fs::read_to_string("/etc/hostname").ok()?;
     let name = text.trim().split('.').next()?.to_ascii_lowercase();
     if name.is_empty() { None } else { Some(name) }
+}
+
+/// A key prefix inside the object store.
+fn is_prefix(prefix: &str) -> bool {
+    let p = prefix.trim_matches('/');
+    !p.is_empty()
+        && !p.contains("..")
+        && p.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'/' | b'.'))
 }
 
 fn is_label(name: &str) -> bool {

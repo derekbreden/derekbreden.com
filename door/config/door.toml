@@ -28,6 +28,7 @@ name = "derekbreden"
 hosts = ["derekbreden.com"]
 source = { repo = "derekbreden/derekbreden.com", dir = "site" }
 transcripts = { prefix = "transcripts" }
+zip = { prefix = "zip", path = "/derekbreden.zip" }
 
 [[site]]
 name = "derekbreden"

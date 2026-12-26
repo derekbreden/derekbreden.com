@@ -226,6 +226,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
     let mut sites: HashMap<String, Arc<SiteEntry>> = HashMap::new();
     let mut cert_groups: Vec<Vec<String>> = Vec::new();
     let mut transcript_services: Vec<Arc<door_transcripts::Transcripts>> = Vec::new();
+    let mut zip_services: Vec<Arc<door_zip::Zip>> = Vec::new();
 
     for site in &config.sites {
         let hand = site.source.is_some() && site.hand.unwrap_or(true);
@@ -281,11 +282,29 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         } else {
             None
         };
+        let zip = if let Some(zcfg) = &site.zip {
+            let svc = door_zip::Zip::start(
+                store.clone(),
+                door_zip::ZipOptions {
+                    dir: config.data_dir.join("zip").join(&site.name),
+                    prefix: zcfg.prefix.clone(),
+                    path: zcfg.path.clone(),
+                    poll: Duration::from_secs(300),
+                },
+            )
+            .await
+            .with_context(|| format!("starting the zip of site {}", site.name))?;
+            zip_services.push(svc.clone());
+            Some(svc)
+        } else {
+            None
+        };
         let entry = Arc::new(SiteEntry {
             name: site.name.clone(),
             handler,
             hand,
             transcripts,
+            zip,
         });
         for host in &site.hosts {
             sites.insert(host.clone(), entry.clone());
@@ -301,6 +320,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 handler: Handler::Node,
                 hand: false,
                 transcripts: None,
+                zip: None,
             }),
         );
         cert_groups.push(vec![node_host]);
@@ -350,6 +370,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 handler: Handler::Analysis(auth.protect(ui)),
                 hand: false,
                 transcripts: None,
+                zip: None,
             }),
         );
         cert_groups.push(vec![section.host.clone()]);
@@ -433,6 +454,9 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         analysis.shutdown().await;
     }
     for svc in &transcript_services {
+        svc.shutdown();
+    }
+    for svc in &zip_services {
         svc.shutdown();
     }
     drop(app);

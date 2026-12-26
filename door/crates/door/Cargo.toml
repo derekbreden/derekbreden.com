@@ -19,6 +19,7 @@ door-acme.workspace = true
 door-address.workspace = true
 door-update.workspace = true
 door-transcripts.workspace = true
+door-zip.workspace = true
 tokio.workspace = true
 hyper.workspace = true
 hyper-util.workspace = true

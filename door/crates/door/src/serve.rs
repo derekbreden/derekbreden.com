@@ -61,6 +61,8 @@ pub struct SiteEntry {
     pub hand: bool,
     /// Optional live transcript archive mounted under `/transcripts/{api,s,archive,repo,sitemap.xml}`.
     pub transcripts: Option<axum::Router>,
+    /// Optional dated zip of the whole site.
+    pub zip: Option<Arc<door_zip::Zip>>,
 }
 
 pub struct App {
@@ -421,6 +423,12 @@ async fn route(
             let (response, piece) = crate::hand::accept(req, earlier).await;
             *hand = piece;
             (named(&entry.name, "hand", Some("piece")), response)
+        }
+        Handler::Static(_)
+            if let Some(zip) = &entry.zip
+                && zip.handles_path(req.uri().path()) =>
+        {
+            (named(&entry.name, "zip", None), zip.respond(&req).await)
         }
         Handler::Static(_)
             if entry.transcripts.is_some()

@@ -5,7 +5,7 @@ on:
     branches: [main]
     # A push that changes only documentation or site sources releases nothing, so machines do
     # not restart for it. They pick `site/` up from this repository as they do any site.
-    paths-ignore: ['**.md', 'site/**', 'portfolio/**', 'grail/**', 'idioms/**', 'arrivals/**', 'transcripts/**', '.github/workflows/sync-arrivals.yml']
+    paths-ignore: ['**.md', 'site/**', 'portfolio/**', 'grail/**', 'idioms/**', 'arrivals/**', 'transcripts/**', 'zip/**', '.github/workflows/sync-arrivals.yml']
   workflow_dispatch:
 
 # Releases are made one at a time, in push order; machines always take the latest.

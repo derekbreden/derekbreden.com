@@ -62,7 +62,8 @@ repository and his own words.
 - Lettering is Shantell Sans, set as outlines. It has no ≈, →, ✓ or ₂: draw those. The build
   stops on a letter the font lacks.
 - `npm install` once, then `node build.mjs` writes `site/grail/`: a page's SVG, the manifest in
-  `index.html`, and the paper, cover and stain textures. `node build.mjs --look <dir>` also
+  `index.html`, the words on every page in `words.txt` (for searching, and for an agent), and the
+  paper, cover and stain textures. `node build.mjs --look <dir>` also
   writes each spread as a PNG to look at while drawing. The same marks always draw the same
   page. Nothing under `site/grail/pages/` or `site/grail/index.html` is edited by hand;
   `site/grail/grail.css` and `site/grail/grail.js` are.

@@ -1,6 +1,6 @@
 // Draws every page in pages/ and writes the notebook into site/grail/.
 //
-//   node build.mjs                 pages, paper and index.html
+//   node build.mjs                 pages, their words, paper and index.html
 //   node build.mjs --look <dir>    also each spread as a PNG in <dir>, to look at while drawing
 //
 // A file in pages/ is named for the pages it holds: 002-003.mjs is the spread of pages 2 and
@@ -8,6 +8,7 @@
 import { readdirSync, writeFileSync, readFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
 import { createCanvas, Path2D } from '@napi-rs/canvas'
 import { draw } from './kit/pen.mjs'
+import { apply } from './kit/geom.mjs'
 import { W, H } from './kit/sheet.mjs'
 import { SHAPES } from './kit/type.mjs'
 import { NOTEBOOK } from './notebook.mjs'
@@ -43,7 +44,17 @@ const svg = (list, x0) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} 0 ${W} ${H}" width="${W / 10}mm" height="${H / 10}mm">${defs ? `<defs>${defs}</defs>` : ''}<g fill="#1d1814">${body}</g></svg>\n`
 }
 
+// The words lettered on a page, in the order they were drawn. The page itself holds only their
+// outlines, which nothing can read or search.
+const words = (marks, x0) =>
+  marks
+    .filter((m) => m.kind === 'text')
+    .filter((m) => Math.floor(apply(m.matrix, [m.x, m.y])[0] / W) * W === x0)
+    .map((m) => m.text.trim())
+    .filter(Boolean)
+
 const drawn = []
+const lettered = []
 const files = readdirSync(here + 'pages')
   .filter((f) => /^\d{3}(-\d{3})?\.mjs$/.test(f))
   .sort()
@@ -61,6 +72,7 @@ for (const f of files) {
     if (!out) continue
     writeFileSync(`${site}pages/${String(page).padStart(3, '0')}.svg`, out)
     drawn.push(page)
+    lettered.push(`Page ${page}\n${words(marks, x0).join('\n')}\n`)
   }
   if (look) {
     const k = 0.5,
@@ -95,6 +107,10 @@ const manifest = { ...NOTEBOOK, drawn, ribbon: last + 1 }
 
 const template = readFileSync(here + 'index.html', 'utf8')
 const flat = drawn.map((n) => `<img src="pages/${String(n).padStart(3, '0')}.svg" alt="Page ${n}">`).join('')
+writeFileSync(
+  site + 'words.txt',
+  `The words on the pages of the notebook at https://derekbreden.com/grail/\nEvery page is a drawing. Its words are here in the order they were drawn.\n\n${lettered.join('\n')}`,
+)
 writeFileSync(site + 'index.html', template.replace('/*NOTEBOOK*/{}', JSON.stringify(manifest)).replace('<div class="flat"></div>', `<div class="flat">${flat}</div>`))
 
 for (const [name, make] of [

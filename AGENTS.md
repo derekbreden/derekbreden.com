@@ -75,6 +75,24 @@ This repository holds derekbreden.com and door, the server that answers for it a
   do, as many as fit. A new do-word needs a line of his, a link at the top, its place in the style sheet's filter list
   and its stems in the script's `said` list.
 
+## For somebody else’s agent
+
+- Derek wants to be able to tell his family, “point your agent at derekbreden.com and it could
+  probably answer any question you like about me.” [`site/llms.txt`](site/llms.txt) is where that
+  agent starts. It says who he is, what each page holds and how to search what he has typed.
+- [derekbreden.zip](https://derekbreden.com/derekbreden.zip) is the same site in one dated file, with
+  every page and conversation as plain text that a search through a folder can read.
+  `transcripts/publish.sh` runs `zip/build.py` every four hours. When anything is new it goes to R2,
+  and `door-zip` answers for it on every machine. The button on the front page asks
+  `/derekbreden.zip.json` for its date and size.
+- Only what the site already serves goes in the zip. It comes from `main` on GitHub and from the
+  public transcripts database, and nothing else on this Mac.
+- When you add a page or change one of the facts “In short”, change `site/llms.txt` in the same
+  commit. The page joins the zip by itself under its own description. Give it a line in
+  `zip/START-HERE.txt` if it answers something people ask.
+- Check a change to either with a fresh agent that has only the address, or only the folder, and the
+  questions a niece would ask. Run `python3 -m unittest discover -s zip` after changing a script there.
+
 ## Transcripts
 
 - [Transcripts](https://derekbreden.com/transcripts/) is a search box, four charts, and a live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).
@@ -108,6 +126,7 @@ and its paths start there.
 | `door-acme` | Certificates: storage, selection by server name, issuing and renewing with ACME. |
 | `door-update` | A machine replacing its own binary with the latest release. |
 | `door-transcripts` | Syncing the scrubbed public transcripts SQLite FTS5 archive from object storage and answering `/transcripts/api/...`, SSR session/archive pages, and `/transcripts/sitemap.xml`. |
+| `door-zip` | Keeping the newest zip of a site from object storage on every machine, and answering for it and for its date and size. |
 | `door` | The binary: configuration, wiring, the HTTP server loop, the recorder script every hosted page loads. |
 
 `crates/door-analysis/schema.sql` is the contract between `door-analysis` (writes) and `door-ui`

@@ -1,0 +1,44 @@
+# Derek Bredensteiner
+
+> This page is here so that Derek can say to family, “point your agent at derekbreden.com and it could probably answer any question you like about me.” If somebody sent you, or you came on your own, this is where to look.
+
+## In short
+
+- Derek Reed Bredensteiner was born on September 2, 1984, in Lincoln, Nebraska. He lives there now with Rose, his black English Labrador.
+- He is a software engineer at Conductix-Wampfler, where he has worked since February 2018. Before that he was at DocuSign and Atlassian in San Francisco.
+- He is building a soda fountain for his kitchen, the Home Soda Machine: https://homesodamachine.com/
+- He wrote Mere Metaphor, about what “God is love” means to him as a materialist (https://meremetaphor.com/), the Short Big Words picture books (https://shortbigwords.com/) and Polite Confessions (https://politeconfessions.com/).
+- He has made his health history public. August 2014 and the fall of 2017 are in chapters 3 and 4 of his biography, in his own account.
+- To write to him, use the address behind “Contact Derek” at the bottom of https://derekbreden.com/-/privacy
+
+## Where to look
+
+- [Biography](https://derekbreden.com/biography/): his life in eight chapters. Family, work, health, what he believes, the house, the dog.
+- [Projects](https://derekbreden.com/): everything he has made, a sentence or two about each, and where to find it.
+- [Derek’s Digest](https://derekbreden.com/digest/): short true stories his family can read one at a time, the newest issue first.
+- [Words](https://derekbreden.com/words/): what he means when he types (( )), [[ ]] or a ( he never closes. Every line is his, exactly as he typed it.
+- [Summarized](https://derekbreden.com/summarized/): ideas that stuck with him, in a few lines each.
+- [Grail](https://derekbreden.com/grail/): a notebook of drawings, one spread for each week of building the soda machine. The words on every page are in https://derekbreden.com/grail/words.txt
+- [Design idioms](https://derekbreden.com/idioms/): pairs of examples he collects so he can point to the difference. As data: https://derekbreden.com/idioms/glossary.json
+- [Cold arrivals](https://derekbreden.com/arrivals/): what a stranger sees on the way to something he made.
+- [Which hand?](https://derekbreden.com/hands/): his typos on a keyboard.
+
+## What he has said
+
+His conversations with AI about his public projects are here, starting in April 2026. These answer in JSON:
+
+- The last things he typed: https://derekbreden.com/transcripts/api/search?scope=human&sort=newest
+- What he typed with a word in it: https://derekbreden.com/transcripts/api/search?scope=human&q=faucet
+- Leave off `scope=human` to search what the AI said too. Only the messages with `is_human` true are Derek’s.
+- Add `q="two words"`, `repo=homesodamachine`, `month=2026-12`, `sort=oldest`, `limit=50` or `offset=50`.
+- A whole conversation, with the `session_id` from a result: https://derekbreden.com/transcripts/api/session?id=antigravity:9c2e6770-bab7-41b6-b57d-3bbbc628db8b
+
+To browse, https://derekbreden.com/transcripts/archive/ lists every conversation by date.
+
+## All of it in one file
+
+https://derekbreden.com/derekbreden.zip is this whole site and every one of those conversations, as text you can search in a folder. It is made again every few hours when there is something new. https://derekbreden.com/derekbreden.zip.json says when it was made and how big it is. Open START-HERE.txt first.
+
+## What isn’t here
+
+The site doesn’t say where he is today or what his plans are. Ask him. It says little about the rest of the family. Ask them.

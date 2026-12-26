@@ -1,0 +1,2223 @@
+The words on the pages of the notebook at https://derekbreden.com/grail/
+Every page is a drawing. Its words are here in the order they were drawn.
+
+Page 1
+derekbreden.com/grail
+
+Page 2
+wk 1
+Mar 7 – 13, 2026
+soda
+2 flavor lines,
+zip-tied on
+Dew
+click!
+flavor
+disposal
+by Friday:
+Mar 12
+Mar 13
+
+Page 3
+under the sink
+CO2
+cold, fizzy
+Dew
+flavor
+carbonator
+ESP32
+flavor bag
+pumps · valves
+day 1
+?
+day 3
+valve
+drains back:
+order a valve
+stays full
+pump, paced by the flow
+flow
+pump
+slow ~8%
+full ~40%
+FLAVOR_RATIO
+6
+20
+4 numbers
+1 knob
+
+Page 4
+wk 2
+Mar 14 – 20
+phone
+Bluetooth
+knob screen
+ESP32
+round screen
+a flavor’s logo, squeezed to 64 colors:
+100 KB down to 7–18 KB
+SerialTransfer
+L2CAP
+UartLink
+GATT again
+TinyProto
+Fri 11:09 pm
+revert ×5
+11:55 pm
+again.
+
+Page 5
+serving size
+12
+16
+20 oz
+the app counts servings,
+by the hour
+what hour is it?
++
+I kept count.
+Wed: a clock module, so the
+hour survives a reboot
+clean cycle
+tap
+fill
+flush
+round after round
+
+Page 6
+wk 3
+Mar 21 – 27
+Sat: a splash screen,
+bubbles rising
+“probably the worst
+possible way to fix
+the stats … but it
+worked”
+– the commit, Sat 10:28 am
+Mon: the hardware begins
+funnel
+bags,
+tilted ~20°
+10 valves
+pump
+cartridge
+screens
+
+Page 7
+Wed night: the calipers come out
+115.48
+mm
+the pump, end to end
+41.80
+56.00
+every part
+photographed,
+measured
+55
+Ø6.75
+28
+43
+R2
+18 label collisions
+Thu 2:40 am:
+a checker for that
+build123d
+CadQuery
+Fri 9 am
+0
+1
+2a
+2b
+3
+4a
+4b
+5
+6
+“Derek attempting to
+clean it all out”
+– the commit, Fri 10:33 pm
+
+Page 8
+wk 4
+Mar 28 – Apr 3
+Sat: every part
+through the pipeline
+Researcher
+Chief of Staff
+Eng. Manager
+Investigator
+Haiku
+4d
+4s
+4b
+5
+6g
+44/44 checks passed
+Sat 10:41 pm
+v1
+v1.5
+“v one point something”
+“another failed pump
+cartridge” ×2
+Sun 3:17 pm
+Why don’t they commit anything?!
+Ugh
+WHY IS THIS SO HARD FOR THEM?
+Mon 5:04 pm
+5:04 pm
+5:28 pm
+
+Page 9
+Mon 7:22 pm: the pipeline comes out
+pipeline.md
+steps/
+9:47 pm: reading the CadQuery
+PASS_THRU_GAP
+so a panel can slide
+past the other rails
+“the AI confused trying to
+ambitiously implement more
+rails it did not understand”
+Mon 11:50 pm, the motor bore:
+round
+diamond, 43 mm
+fd, lt 45°, fd, lt 45° …
+Wed 7:26 pm: a Logo turtle
+walks the octagon’s ledges
+Thu: three struts, printed to test
+Fri 12:41 am: the split
+tip, after test fitting
+
+Page 10
+wk 5
+Apr 4 – 10
+commits a day
+43
+S
+30
+S
+32
+M
+12
+T
+W
+T
+F
+quiet
+11 cartridge parts
+Sun 1:14 am
+70
+76
+one case
+for each pump
+cut on a step
+Sat night: snap tests, printed
+0.5
+0.4
+0.3
+cracked
+won
+“…from 2 deflection to 1.5 deflection
+based on testing from case snaps” – Tue 1:15 am
+Mon night: one name, four drafts
+wall_base
+snap_base_in_wall
+9:10 pm
+lowest_possible_snap_base_in_wall
+9:17
+coordinate_lowest_possible_snap_base_in_wall
+9:57
+
+Page 11
+Sun 1 am: clearing out
+11 scripts
+36 files
+“Hardware requirements are
+clearer without this AI written
+non-specific FDM advice”
+– Sun 1:09 am
+and Tue 12:43 am:
+“Clean out outdated vision”
+Mon 3:47 am: odds a rival ships
+one within 10 years
+Aarke
+1%
+Coca-Cola
+3%
+SodaStream
+was 8
+5%
+5%
+Ninja
+5%
+PepsiCo
+was 12
+10%
+10%
+Tue: how a case docks
+2 tubes
+12 V + GND
+buckle
+Tue 3:58 am: the bags
+wrap the cold core
+tank
+foam
+bag
+bag
+~21 cm across
+
+Page 12
+wk 6
+Apr 11 – 17
+commits a day
+S
+S
+33
+M
+10
+T
+34
+W
+11
+T
+14
+F
+away
+Mon: the welder arrives
+signed for
+Ar
+argon
+a cart, Mon night
+Mon 1:30 am: the end-cap ports, five ways
+1:30
+1:33
+1:44
+1:51
+1:58
+top cap
+tapped
+3 + 1
+weld bungs
+Ø4.860" plates for a 5" tube
+disposal
+“Every inch of width,
+every inch of height,
+that we add to this thing
+is one fewer potential
+customers”
+– Thu, to the Professor
+
+Page 13
+Mon–Tue: the shell’s corners
+15 patches
+“the problem was operation
+order, not geometry”
+– an agent, Tue 9:06 pm
+Wed–Thu: the tank flip-flop
+$56
+Wed 9:22 pm
+press dies
+Thu 2:19 am
+buy a tank
+Thu 3:42 pm
+roll a sheet
+Thu 5:33 pm
+build it
+“The pressure tank flip flop was taking
+that same feeling of “missing something”
+and putting that energy elsewhere
+momentarily.” – Thu 10:43 pm
+Thu: the Professor
+Speak to me in fluid oz
+Oh dear lord – what makes
+you think there’s a faucet
+anywhere near the enclosure?
+
+Page 14
+wk 7
+Apr 18 – 24
+plastic
+steel
+Sat 12:38 am: an ice maker, opened
+compressor
+condenser
+drier
+capillary,
+hair-thin
+evaporator:
+8 cubes / 6 min
+bypass valve: delete
+Mon–Wed: a printed tank, 1.5 L
+Ø40
+Ø50
+Ø60
+Ø80
+Ø152
+its printed thread
+wept by 5 psi
+Wed: the first welds
+“the thin 304 stainless
+warps aggressively
+under heat”
+
+Page 15
+Mon–Fri: five tanks, one plan A
+sphere
+pressed
+squashed
+milled
+plain tube
+Fri 8:09 pm: plan A, locked
+water in, from the top
+a float on a rod
+reed switches, outside:
+no wires through steel
+sparge stone
+soda out
+CO2 in
+5" stainless tube, 6" tall, 1/4" plates
+“(stainless steel welding and
+external copper coil and all)
+All in all, feeling pretty good
+about things and the direction.”
+– Wed night
+plan-b/
+“Move some items
+to plan B”
+– Fri 10:15 pm
+
+Page 16
+wk 8
+Apr 25 – May 1
+midnight
+3
+6
+9
+12
+15
+18
+21
+127 of 266 commits:
+midnight to 5 am
+Sun 11:01 am: the cold core, from one disc
+849 lines, Sat 11:49 pm
+141 × 1 mm
+tank
+cup, wedge ring, pockets, slit,
+foam gap, a lid, pins
+“Make a hole first, but we will be
+making this a slit momentarily”
+– Sun 11:06 pm
+Tue 5:34–5:48 pm: bisection 1–7
+1
+2
+3
+4
+5
+6
+7
+the wedge ring
+Thu 6:55 pm: the exhaust fan on
+warped
+M106 P2 S153
+flat
+
+Page 17
+Mon: the Touch-Flo, measured
+“Add lever”
+pressed –18°
+46
+Ø31.50
+17
+port Ø9.75
+and 41, 39, 13
+Tue–Thu: zones 1 to 6
+1
+2
+3
+4
+5
+6
+tip 50° below level
+Thu 1:08 am:
+“OHHH ... the tap wrench
+can be attached at the same
+time that drill press is
+“fingering” the tap.”
+1
+2
+3
+4
+5
+6
+7
+8
+8 tacks, then the weld:
+leak-free on pass three
+soda-flavor-injector
+homesodamachine
+Fri 3:30 am
+“You are my hardware engineer friend.
+We used to work together at Apple decades
+ago. You’ve since worked for Tesla and
+Bambu.” – Fri 10:21 pm, to Codex
+
+Page 18
+wk 9
+May 2 – 8
+Sat 3:32–4:12 am: five fresh friends
+3:32 am
+4:12 am
+The faucet is the product.
+– the friend, 4:18 am
+Sat 1:29 am: hard reservoirs?
+a bag
+printed, 1.063 L
+“With a small hole and a micro
+filter to allow fluid to be
+sucked out.”
+“The traditional notion of
+“FDM can’t do water tight” is
+woefully out of sync with the
+current reality”
+Sat 11:45 pm: attempt 5, overnight
+11:45 pm
+start
+layer 33: clean
+layer 40: dryer on
+11:25 am
+air gaps
+strings, above layer 10
+
+Page 19
+Mon: a bad day
+a pincer snapped
+#2
+Mon 9:55 pm
+“We had a bad day, and
+broke some parts on
+the H2C” … “I’ve
+ordered a second
+H2C.”
+Mon: attempt 6, every dial at once
+280 °C
+0.12 mm
+fan 0 %
+100 mm/s
+45°
+dried 12 h
+Mon: test with water, not air
+air
+200 J
+water
+1 J
+at 150 psi
+“Oh, hydro is for safety
+for me as I am testing?”
+Fri: one hole of forty
+2 ports × 2 plates
+× 10 vessels
+“play with the toys I’ve got before buying new
+toys” … “this makes me happy even if nobody
+ever buys one” – Mon 1:44 pm
+
+Page 20
+wk 10
+May 9 – 15
+Sat–Sun: the faucet, attempts 7, 8, 9
+8: the tower fell in
+9: on 20 mm feet
+“I’ve got a printer down, and getting it back up
+would be a major boost to my learning curve here.”
+– Sat night
+Sun: the coil mandrel
+rings
+plain tube
+a helix
+“Derek was right”
+– an agent’s commit,
+Sun 12:57 pm
+Mon: the corners lift
+“Haha, well fan did fire at layer 16 …
+but within a layer or so it had
+lifted up at the corners.”
+
+Page 21
+Tue 6:50 pm: a nap
+z
+z
+Z
+“I am going to be taking a nap. I want you
+to be the manager, to do what I’ve been doing.”
+1
+2
+3
+4
+4 commits, 6:57–7:18 pm, in his order
+Tue night: the copper plugs
+space invader
+X-wing
+I-beam
+“It is a space invader.” …
+“I just don’t understand how you can
+understand so much and understand
+so little at the same time.” – Tue night
+Thu: ten reeds became four
+full
+¾
+½
+¼
+5 states,
+about 13 servings a step
+“I don’t know how you don’t know
+which inner edge I mean.” – Tue 1 am
+Fri: rulers
+in the viewer
+
+Page 22
+wk 11
+May 16 – 22
+Sat: one corner, many crashes
+“Dozens of agents of have been
+spawned. All have crashed.
+So now there is you.” – Sat 12:17 pm
++
+“I could not for the life of me get agents
+to do this - dozens of crashes later,
+here I did this” – Sat 8:55 pm
+then 14 agents carried it to 25 files
+43
+S
+222
+S
+56
+M
+45
+T
+29
+W
+8
+T
+35
+F
+59 in the
+5 a.m. hour
+steel rod
+0.88 L: two SodaStream
+bottles of flavor
+
+Page 23
+Sun–Thu: the faucet, in three pieces
+A
+B
+10
+11
+12
+13
+14
+15
+1.0 mm
+0
+attempts
+joint B
+joint A
+0.05
+“Print finished. Pretty good. Or good enough
+at least for now.” – Thu 2 am
+Mon–Tue: the welds
+1 of 3
+10 in a row
+“today, I had like 10 “no sticks” in a row,
+where my last video was “1 out of 3
+didn’t stick, yay!”.” – Tue 1 am
+Mon night: lessons
+MEMORY.md
+error
+“I want a canned response to an
+agent that does that, I want them
+to get an error FROM ME.”
+“You are an hourly task. I do not trust you
+to make changes to the repo on your own.”
+– to the hourly agent, Mon; its folder went Wed
+
+Page 24
+wk 12
+May 23 – 29
+should
+could
+would
+“There is only “could” and “would”. There is no
+“should”. Should is for priests and pastors, not us.”
+– Sat, before 3:12 am
+prototype
+it works in the kitchen: its doc
+and 8 photos go into a git tag
+Sun 4:16 pm: four zones
+A
+foam shell
+B
+electronics
+C
+hopper, pumps
+D
+compressor
+269 × 280 × 280 mm, the first box
+Sun–Mon: the front
+one knob screen,
+a spout at 40°,
+a button
+CO2
+
+Page 25
+Sat–Sun: pegs, and a thimble
+Ø4.0
+Ø3.9
+none
+“The dowels snapped off easily as I
+tried inserting the mounting plate
+into the faucet shell bottom.”
+“but attempting both at the same
+time? Nah, not happening.”
+Tue–Wed: one box, four pens
+line art
+hidden-line
+three.js
+Blender
+“Residue? That’s a backwards facing spike strip
+that stops us in our tracks. It deflates our
+tires entirely.” – Tue, about 3:30 am
+4 oz
+“Search far. Search wide. Spawn agents.”
+– Fri 12:47 am
+“1st print is holding water.”
+– Fri 4:18 am
+
+Page 26
+wk 13
+May 30 – Jun 5
+Sat 10 pm: it holds water
+foam shell
+gaskets in
+“It’s holding water for a few hours now.
+First successfully done so, and done so
+with gaskets and all.”
+“I am feeling a bit of a stupid sunk cost fallacy
+at the moment, because I just spent 16 hours
+printing a new foam shell” – that morning, 7:37
+the faucet seal
+95A
+85A
+Sat–Sun: the corners
+lifted
+a round boss, a teardrop
+“The thing I don’t like about a brim is
+having to cut it off afterwards.” – Sat 11:07 pm
+“The print is almost finished, and we do
+have success.” – Sun 4:47 pm
+
+Page 27
+Sun: twelve valves, four trays
+flat grid
+stacked
+four trays, each valve facing its flow
+Sat–Wed: Lite gets a body
+bags on a rod
+a clear box
+311.5 × 235 × 295 mm
+kg
+CO2 on a load cell:
++2.3 kg = a new cylinder
+Mon–Wed: rejected, then notched
+REJECTED
+no bend relief
+notches, 4.6 × 9.2 mm
+“Look, git history is for history” – Sun 7:18 pm
+
+Page 28
+wk 14
+Jun 6 – 12
+printer bed 325 × 320 × 320
+machine 323.3 × 320.0 × 295.4
+320 = 320
+Sun 11:53 pm:
+“ARGH the new claude
+system instructions have
+forced my hand again”
+CLAUDE.md
+Always commit and push to main.
+Don’t ask. Just do it.
+Sat 11:15 pm: 13 seals, one plate
+Thu: nine
+Mon: the faucet’s feet, from below
+two teardrops and a D,
+an M3 screw in each
+
+Page 29
+Tue 6:10 pm: a new hand
+Fable 5
+Wed: 37 of the
+day’s 49 commits,
+most of them
+between midnight
+and 4:36 am
+Tue–Wed night: a screen on the spout
+1
+a tap: the other flavor
+60 s idle: an ember
+4 wires down the neck
+depth: 10.6
+10.35
+by caliper, not the listing
+172 × 320 pixels,
+24.50 × 44.50 mm
+Thu: loosen until it fits
+boss slip 0.10 to 0.40
+joint slips 0.25 and 0.30
+counterbore Ø5.55 to 6.15
+
+Page 30
+wk 15
+Jun 13 – 19
+Sat–Sun: the faucet fits
+attempt 20
+“Most recent (faucet) print turned out well,
+things fit as well as I need them to for now.”
+layer 340
+40%
+“So my thought is ‘less velocity’ =>
+‘less force’.” – Sun, in the print log
+speed 40%, accel 20%, fan 70%
+Sun 12:34 am: the knob screen retires
+1.28" on a 1 m cord
+4.3", in a 45° corner
+Tue 3:45 am: choppy. 4:32 am: smooth.
+60 s idle: dark; a touch wakes it
+
+Page 31
+Sun: hug the wall, or go blind
+reed
+2 mm: click
+3 mm: silence
+the ring goes in at 5.18 mm up,
+the print paused
+measured 27.75 mm where the doc
+had assumed about 8
+Wed–Thu: too big? cut it in two
+179
+216
+each half inside the printer’s 325 × 320
+a corner first:
+2 h, not 16
++1 mm left, +2 mm up
+erased within the hour
+“Do not recess”
+17 min
+a dim screen, made dark
+7 min
+an agent’s commit, reverted
+2 min
+Fri: 377 to 342 mm deep
+one tray, homeless
+“Okay, I missed two, but damn, that’s good.” – on video, Fri
+
+Page 32
+wk 16
+Jun 20 – 26
+Sat 6:57–8:03 pm: five funnels
+to the shroud
+reverted 7:27
+his edit, 7:35
+“Dereks attempt to do what he was trying
+to tell the agents to do” – Sat 7:35 pm
+Mon: a mold for the funnel
+core
+silicone, Shore A 40
+cavity
+2052 g
+954 g
+502 g
+one night’s diet
+Tue: the supports toppled
+on 20 mm feet
+
+Page 33
+the board ate the week
+S
+S
+M
+T
+W
+T
+F
+circuit board
+everything else
+vias: 114, 52, 25, 0
+Thu
+HOME SODA MACHINE
+Fri 9:05 pm: none
+Thu: in the BOM, not on the board
+piezo
+gas sensor
+a script now fails if the
+BOM, pinout and board disagree
+ESP32
+“Add antenna that was missing
+on ESP32” – Fri 3:01 am
+Mon: the cartridge
+goes, at last
+
+Page 34
+wk 17
+Jun 27 – Jul 3
+Sat 3:03 am: the first board goes to fab
+ESP32
+HOME SODA MACHINE
++
+“Remove dirty plus” – his commit, 2:17 am
+ten boards
+Sat–Sun: modules out, bare chips in
+Sun 10:44 pm: one board left
+every part gets a catalog number
+9/33
+16/33
+27/33
+34/36
+37/39
+44/44
+77/77
+Fri
+
+Page 35
+Mon: layers 4, 6, 8, 6
+4
+6
+8
+6
+Wed: drill all the way through
+blind
+through
+“And I read “plumb the board layerCount”
+and I went “what?!?!?!!” …”
+“… it is only the code of tscircuit itself that can
+tell what the agent could have done.” – Wed night
+Thu: counting vias by hand
+112
+164
+USB-C
+151
+147
+143
+145
+“Micro adjustments to 147 vias but still unfortunately
+0.115 clearance floor” – Thu 3:10 pm
+Fri: 7 ports, spaced to the
+real 22.86 mm nuts
+sessions he named: Failure to blame · Just keep going · Hack vs Teach · Forking correctly
+
+Page 36
+wk 18
+Jul 4 – 10
+the board, five sizes
+Sat: 104.75 × 77.65
+Sun 3:47 am: 98 × 76
+Sun 4:14 pm: 95 × 76
+then: 85.05 × 76
+Fri night: 85.05 × 72.85
+mm, all from one corner
+“Human adjusting but left it at a broken point
+for agent to fix” – Sun 1:27 pm
+“Commiting point in time with degenerate trace
+that shows no error” – Sun 11:18 pm
+Sat: caps off, lid on
+two 20 mm caps
+one 3 mm lid: 40 mm shorter
+
+Page 37
+Tue: the USB-C corner
+no vias
+1:25 pm, an agent: “the hand-routing was the obstacle.”
+5:35 pm, Derek: “This is what manual traces with
+no vias through the hardest problem on the board
+looks like”
+Wed–Fri: the climb
+90%
+really 54%
+32
+Wed 11pm
+43
+Thu 5am
+54
+Fri 10am
+72
+12:14
+81
+12:27
+100
+2:44pm
+Fri: six layers to four
+Mon: “Phone power watcher watcher”
+shelved Tue 12:41 am over 3 µm of clearance
+“Comments are a code smell (human Derek
+committed this just now)” – Wed 11:05 pm
+
+Page 38
+wk 19
+Jul 11 – 17
+Tue: “boxed on all four sides”
+“I can’t look at this board anymore.” – Tue 11:08 am
+“Human moving things to show agent so many
+things can move” – his commit, Tue 12:52 pm
+“No. Stop.” … “you just say “blocked by X”
+instead of “how can X move”.” – 12:53 pm
+Sun–Mon: paste on every pad
+148 of 330 dry
+330 of 330
+Mon: two keys to run the compressor
+ESP32
+no gas
+compressor
+Y = A · B
+
+Page 39
+Wed 12:31 am: ten boards ordered
+×10
+4 layers, black, rails top and bottom
+“Alright, order has
+been placed.”
+“Board size is a concern,
+but it is much less of a
+concern than getting the
+board right on the first
+try” – Mon
+Thu 9:10 pm: the box, in four pieces
+390 tall would not fit: 352.1 now
+Fri: five funnels before 4 pm
+633
+707
+537
+576
+499
+a 440 mL bottle
+“The funnel is horrible. I want a simple shape. I want it to
+hold a full 440ml sodastream flavoring bottle easily.” – 11:29 am
+“just get me my damn simple funnel back.” – 1:16 pm
+Fri 11:10 pm:
+the report card
+gates
+6/6
+shaped
+92%
+located
+64%
+held
+28%
+placed
+12%
+routed
+0%
+
+Page 40
+wk 20
+Jul 18 – 24
+Sat: tubes routed like traces
+waypoints
+73 ports: 34 fluid, 6 refrigerant, 33 wires
+“I expect 100% of our tube paths in the enclosure
+assembly to be “routes” with waypoints relative to
+ports, precisely as we did … for the PCBA traces.”
+– Sat 4:13 pm
+routed, Sat to Fri: 0 to 41%
+Sun: a revert
+Tue: dropped
+27 of 66
+1
+35
+“First LLDPE route” Sat 10:21 pm … “LLDPE route 35” Fri 4:54 pm
+
+Page 41
+Sun 10:29 pm:
+“you have to show me your problem,
+by committing it.”
+10:49 pm: “DOES NOT CLOSE
+(committed to show the clash)”
+– an agent
+“NO!!! I WANT IT TO LAND!”
+Wed 9:13 pm. It landed at 9:15.
+Thu 6:46 pm: the leak sensor
+0.L
+“absolutely nothing when bone dry,
+`0.L` my multimeter says” …
+“It seems it is 4.3 - 5.5 M
+”
+“What?! I thought we had a 100 psi pump ...”
+– Thu 8:17 pm
+Fri: four pieces, one plate
+159 + 159 = 318 < 325
+“I can’t fit all 4 pieces on a single
+print plate as easily as I could last
+time.” – Fri 11:11 am
+Fri 9:28 pm: tap water reaches the cold core
+
+Page 42
+wk 21
+Jul 25 – 31
+Mon: what fits under a sink
+disposal
+CO2
+kitchen, 317 wide
+thin, 215 wide
+“I have a vision of a taller/narrower enclosure.”
+… “We are designing here.” – Sun 9:18 pm
+“width is the only real constraint.” – Mon 9:32 pm
+Sun: lay it flat
+115 down, 102 up
+256.2 to 107.9 mm
+“yes I want the whole damn thing horizontal, lol.”
+– Sun 8:31 pm
+13 tool cards, one per machine:
+“a great physical artifact for me to review
+our entire device and our production plan.”
+
+Page 43
+Lite
+58 files
+“Let’s just get rid of lite
+and simplify our lives
+greatly.” – Mon 5:59 pm
+“This is Tetris. A corridor can be made anywhere.”
+– Wed 11:13 am
+CLAUDE.md, in words
+1,353
+2,387
+606
+457
+774
+“CLAUDE.md changes are sacred” – Wed 11:20 pm
+“Okay I fixed it.” – his commit, 11:39 pm
+Thu: the collets stayed behind
+“Why aren’t the collets part of the assembly
+I rotated?” – Thu 2:57 pm
+“EVERYTHING MOVES.” – Fri 8:24 pm
+“I know it when I see it.” … “This thing is going to be shipped.”
+
+Page 44
+wk 22
+Aug 1 – 7
+“Our PCBAs from JLCPCB have arrived!”
+– Mon 2:22 pm
+no hole
+135 drilled for 152 vias:
+I²C finds 0 of 3
+Mon 4:10 pm: make it beep
+2.7 kHz
+“if you want *me* to test something, then you need
+to program it to beep when I have successfully connected.”
+“The three that should stay silent did stay silent,
+the others beeped.” – 4:50 pm
+“Kill kitchen.
+Thin is the
+new kitchen.”
+– Mon 4:23 pm
+Mon 8:41 pm: the motor ran
+“It worked beautifully!
+The motor ran!”
+
+Page 45
+Tue: tap the screen, the pump runs
+HOME
+FLAVOR
+SERVICE
+STATUS
+SETUP
+hold to prime
+7E 16 01 8F DF 7E
+“1:20 is our default ratio” – Tue 7:37 pm
+dark at 90 s, 2 min, 10 min
+Thu 6:51 pm: bend it tighter
+25.4
+14.0 mm
+“Alright, I’ve done some tests, let’s drop
+it to 14.0 mm minimum bend radius
+for LLDPE”
+297 to 175 mm long
+Fri: rebuilt, lower, no shroud
+400
+370
+362
+358
+compressor
+“We’re going to be removing the compressor
+shroud entirely. It is not necessary.” – 8:39 pm
+1:05 pm: “the machine dispenses”
+
+Page 46
+wk 23
+Aug 8 – 14
+“I can’t see arithmetic.
+I need you to commit things
+to show me things.” – Sat 4:17 pm
+every part gets a mount
+9/59
+Sat
+24/77
+Mon
+39/77
+Tue
+51/57
+Thu
+57/57
+Fri
+Mon: “anchor points”
+a tube held, half
+in a cradle, half by
+a tie
+“not having to do that zip in a place my hand
+can’t reach” – Mon 6:06 pm
+every port wears a color
+soda water
+tap water
+CO2
+flavor
+flavor
+
+Page 47
+Tue: the build-time revolt
+4¼ min
+47 s
+1.8 s
+a comment-only edit, by Friday
+“I want sub-minute times for everything.”
+– Tue 5:58 pm
+CLAUDE.md
+“Undo agents rewrite”
+– his commit, Tue 11:21 pm
+“the change itself is a message.”
+“WHY DID YOU MOVE THE
+COMPRESSOR FORWARD?!” – 11:32 pm
+Sun: Godot came, three.js stayed
+“I’ve made my decision, I’d like to stick
+with the “9,719-line three.js viewer”.”
+– Sun 9:23 pm; the Godot work went at 9:34
+Thu 1:49 am: tip it over, let it settle
+223 to 215 mm wide
+“rotate the enclosure-assembly onto its X+
+face down, and apply gravity”
+
+Page 48
+wk 24
+Aug 15 – 21
+“It’s all me through instances of you,
+so all of you own everything.”
+– Tue 9:20 am
+Sat: the first piece in PET-GF
+“very beautiful wall
+surface so far”
+– Sat 9:12 pm
+16 h, 1.751 kg
+Sun–Mon: a word at every port
+TAP
+SODA
+CO2
+FLAVOR
+FLAVOR
+SERIAL
+0001
+“I think 0001 is wildly optimistic enough.” – Mon 12:20 am
+“for the red background on CO2, the white works
+*so* much better.” – Mon 1:25 am
+Mon: the collars
+6.2 on 6.5
+“I measure 6.5 mm for the tube and 6.2 mm for
+our inner diameter on the collar” – 2:18 pm
+“Printed your new design and it works
+beautifully” – 6:14 pm
+
+Page 49
+Mon 10:48 am: “New PCBA boards arrived!”
+0x20
+0x21
+0x68
+the bus finds 3 (the first batch found 0)
+“Display works and hold to prime
+triggers the pump. All good.” – 1:55 pm
+Wed: “One of those appley things.”
+2093
+2637
+3136
+4186
+Hz: C7 E7 G7 C8
+Tue 9:03 pm: the pumps slide out
+a steel plate
+“The pumps are going to slide out, on rails.”
+“A stainless steel plate. A very thick plate.”
+lens
+“I would like the columns
+to be lens shaped.” Mon
+Thu: the flute wins
+“the most beautiful thing I’ve seen yet for an entirely
+flat surface from our printer.” – Thu 7:31 pm
+“Why does anything take 22 minutes?” – Tue 9:55 am
+“53 minutes now” – 11:04 am
+“I’m asking you to “fix slow”.” – Fri 4:38 pm
+
+Page 50
+wk 25
+Aug 22 – 28
+Sat: one agent, alone
+131 commits
+crashed, 1:24 pm
+“an experiment in this repo, to see if you can compete with the other
+agents that preceded you. At this point, it seems like a total failure …”
+– to Codex, Sun 1:49 am
+Sun: one thing, one name
+glossary
+tank
+carbonator
+hopper
+funnel
+11 names on Sunday, 51 by Friday
+“the hopper is the funnel.
+The funnel is the hopper.”
+– Sun 6:07 pm
+Mon: the gooseneck melts
+99 mm
+the last 25 mm
+four pieces to 99 mm,
+then the gooseneck alone
+layers 22 s to 10 s
+fan 0, all 994 layers
+“Just all melty and saggy. I mean, the layer lines are gone, lol,
+but so is the shape.” – Mon 11:37 pm
+10 screws became 4
+“I hate what they did,
+I want it reverted”
+– Tue 6:28 pm, of the barbed lips
+
+Page 51
+Wed: “the fluting buys insurance”
+– 7:48 pm
+flat
+fluted: 182 grooves, 4.986 mm apart
+Thu: the radio beats the wire
+update over J3
+9.2
+update over J9
+11.2
+J3, raw
+71–74
+WiFi and BLE
+99–135
+WiFi alone
+299–349
+KB a second
+“46 seconds ***at least*** before I see my two custom images?
+Are you insane?” – Thu 4:36 pm
+Thu–Fri: a picture of your own
+4 faces from us, 4 of yours
+a picture by radio: 169,632 bytes in 919 ms (by wire, about 15 s)
+“… the user is truly in complete control of the software/hardware
+we sold them …” – Thu 9:03 pm
+“Everything worked … flawlessly across all devices.” – Fri 7:41 pm
+?
+“If you put a round thing (say, a ball)
+on top of a flat thing (say, a floor),
+is there a gap …” – Fri 12:17 am
+
+Page 52
+wk 26
+Aug 29 – Sep 4
+“I’d like us to throw away all the
+words, and keep only the scenes.”
+– Thu 8:56 pm, of the Quick Start
+Sat: the pump cartridge, inside out
+69.25
+clearance
+0.15 to 0.5 mm
+“Basically the inverse of what we have now.” – Sat 8:38 pm
+“And it is 69.25 mm, and it always has been,
+and it did fit in an old case” – 10:45 pm
+Sat night: a turntable for welding
+motor
+pedal
+36 balls on a 165 mm race, a 90 to 20 belt, a foot pedal
+no pulley yet, so it cannot turn
+Sun: the new screen wakes 40 px off
+“5 out of 7 wakes”
+the maker’s own timing
+“The ruler is flush to all four edges.” – Sun 7:19 pm
+z-trim .01 to .20 and a .30: one plate turned out to be the variable
+settled at +0.04 on one printer, +0.18 on the other
+
+Page 53
+Mon: 73 checks deleted
+73
+checks
+from asking to seeing it:
+33 min
+8 min 57 s, by Thursday
+“309 seconds” an iteration – Mon 5:03 pm
+“… something that takes ***MINUTES*** instead of ***SECONDS***?”
+– Mon 5:43 pm
+Tue: a camera to see the screen
+3.6 camera pixels for every pixel on the screen
+“This camera has 0 purpose aside from this task” – Tue 5:46 pm
+“This looks like what I see.” – 8:34 pm
+“I hate countersunk (triangle head)
+screws. I love counterbored
+square heads.” – Thu 12:18 am
+Fri: a tool that fits the hand
+6.55 mm slot, a handle at 45 degrees
+“the “feel” I am going for is “fits in my hand”.” – Fri 2:44 am
+“The push connect tool we just printed worked so well that I’ve reconsidered …” – 9:39 pm
+
+Page 54
+wk 27
+Sep 5 – 11
+“Material is not a cost - more
+material is always a positive.”
+– Sat 7:06 pm
+Sat 2 am: calipers on the tee
+42.5
+pressed in: 39.2
+“my current measurement is (42.5-39.2)/2 = 1.65 mm
+of travel” – Sat 2:02 am
+Sat 4:47 pm: the phone jack
+Micro-Fit
+RJ11
+“The micro-fit is not really the “phone jack experience”
+I was hoping for.” – Sat 4:47 pm
+Sun 3:22 pm: “3 mm thick or delete it.”
+one 12 mm slab
+“Hands don’t work that way.
+Unless you have 4 of them.
+Humans have 2 hands.”
+– Mon 4:21 pm
+
+Page 55
+Tue: pottery, not paper mache
+“no paper mache (every change layered on),
+just beautiful pottery” – Tue 7:45 pm
+Wed–Fri: the funnel mold
+the brim lifts
+6.6 mm to spare
+stopped
+“Haha, wow, that is a tight fit” – Wed 11:16 am
+“I stopped the print, it was going pretty horribly, likely to
+explode at some point.” – Wed 11:40 pm
+cavity
+core
+“There’s a shape you need for
+the funnel itself, right?”
+– Thu 12:02 am
+2.65 kg, 40 h 11 min, for 135 mL
+a corner defect, kept
+Thu night: it pours
+4 s
+“I can measure about 8 oz
+of soda in about 4 seconds.”
+– Thu 8:35 pm
+“publish fast, fix slow.” – Wed 12:13 am
+“I WANT TO SEE THINGS BROKEN.” – Fri 9:09 pm
+
+Page 56
+wk 28
+Sep 12 – 18
+Sat 12:53 am: a cap where a resistor goes
+4.7
+3.3
+the motor moves
+“I had a cap instead of a resistor. … I found a 3.3 resistor.
+Motor moves on pedal press now.” – Sat 12:53 am
+“It works a treat.” – Tue 10:47 pm
+1.235 rpm, 48.6 s a turn, 8.0 mm/s at the weld
+Sun–Tue: the agents get the printers
+H2C
+Mark2
+0.24 mm gap
+0.48 mm gap
+0 of 8 came off clean
+8 of 8
+Mon–Fri: the funnel mold, again
+supports fell
+stopped at 374
+stopped at 375
+?
+flow 0.88, printing
+“Oh my goodness, we’re using high flow? Maybe that is the problem ...”
+– Thu 12:02 am
+
+Page 57
+Tue: a faucet and a drop
+falls in 1.6 s, 16 frames
+cobalt
+#1749D1
+navy
+#10319C
+ice
+#DCE6FF
+orange
+#FF9152
+“Falling drop looks good.” – Tue 12:28 pm
+Sat to Tue: the glass in the guide
+“It looks like yellow milk. Maybe try a cola color?” – Sat 10:52 pm
+“We need some ice in that glass.” – Tue 9:04 pm
+Fri: six covers, two snap on
+A
+B
+C
+D
+E
+F
+“Alright, only A/B were able to be snapped into place at all.” – Fri 12:29 pm
+the white faucet: “Came out great” – Fri 9:12 pm
+Fri: unit 0001 gets an address
+HOME
+SODA
+MACHINE
+“Perfect. Make it so.”
+– Fri 11:44 pm
+HTTPS://HOSM.US/0001
+and the sparge stone is out: a water jet, a 1/16 in hole in a 2 mm cap
+
+Page 58
+wk 29
+Sep 19 – 25
+Sat: spray it orange, then scan it
+next: the lever, a valve, the meter,
+the pumps, the tube ends
+“We have a ton of objects to scan … and this is just the first.” – Sat 7:55 pm
+Sun: a lever drawn from its scan
+“Yes. It works entirely. It functions.” – Sun 1:12 pm
+“The QR code scans clean from 2 feet away, but gets spotty at 3 feet,
+which is stellar performance” – Sun 8:50 pm
+Sun night: six sends for one first layer
+clump
+clump
+new hotend
+peels
+brim
+seasoning
+it sticks
+“I wouldn’t believe it if I hadn’t seen it all myself. The seasoning worked.”
+– Mon 2:47 am
+the countertop: 320 by 310 mm and 12 mm thick; it bowed, so the next one is 30
+Tue 5:51 pm: thinner layers on the curves
+0.24 mm
+0.08 mm
+a third as tall; the first try
+had them only in the top 2.6 mm
+of the curve, so it was stopped
+
+Page 59
+Tue: the tee carrier, deleted
+one plate: 215 mm, 4 tees, 4 springs, 2 mm of travel
+“… unreachable cavities nested within unreachable cavities.” – Tue 6:23 pm
+“No, it’s not next. We have serious problems.” – 7:39 pm
+“It is CHEAPER to make large solid blocks than it is to do this
+idiotic tiny geometry stuff anyways.” – Tue 2:27 pm
+QUEUE
+“There is no queue.
+That is some agent’s
+invention.” – Tue 8:40 pm
+Wed–Thu: printing the plate
+curled
+fan off
+six walls
+“That turned out worse. Exploded basically.” – Thu 10:59 am
+“Well, I can see it worked. We have no spaghetti explosion.” – Thu 2:51 pm
+“Oh ... oh ... you didn’t put any holes in the enclosure front top
+for the springs?!” – Wed 1:24 am
+Fri: the cord
+H2C picked up again
+at layer 1170 of 1502
+“What happened was I tripped on the power cord to both printers
+and unplugged both.” – Fri 1:25 pm
+
+Page 60
+wk 30
+Sep 26 – Oct 2
+“What I’m really seeking
+here is repeatability.”
+– Sun 10:38 pm
+Sun–Tue: holding the welding gun steady
+the gun at 45, 30 and -15 degrees
+“If I learn the skill on my own, how to hold the gun, how to release,
+then I become the bottleneck.” – Sun 10:38 pm
+“…only requiring my intervention when it knocks something over.” – Tue 9:42 pm
+Mon: the shake test
+0.5 mm reach: “workable”, 1:27 am
+then it fell apart, 1:36 am
+0.75 mm: it holds, 2:39 pm
+“Okay, changed my mind, I shook it a bit and it fell apart.” – Mon 1:36 am
+“Snaps clean, no noticeable bow, and shake test passes.” – Mon 2:39 pm
+both printers on one circuit: start them 3 minutes apart
+Tue: raised ink, face up
+8
+12
+the white moved -0.50 mm in X and +0.70 mm in Y
+“The lettering/ink looks incredible btw, like the best I’ve seen any
+“ink” in 0.4 mm PET-GF so far.” – Tue 7:08 pm
+“(should really rename that guy Mark1 shouldn’t I?)” – Tue 5:13 pm
+
+Page 61
+Wed–Thu: covers for the rough ceilings
+front-bottom: about 18.7 h, 599.8 g
+back-bottom: about 20.9 h
+Thu: out of range, a foot away
+1 ft
+out of range
+fixed by Thursday morning
+Fri: a cradle for the funnel, four tries
+11.24 mm
+“It inserted
+pretty easily.”
+4:46 pm
+9.24 mm
+“This one
+snapped.”
+5:57 pm
+12.24 mm
+“Very good.”
+7:24 pm
+12.49 mm
+“Alright, I think
+we’re good here.”
+8:36 pm
+Wed–Fri: a funnel you lift out
+300, 600, 300, then 456 mL
+“I like no moving parts.” – Wed 11:36 pm
+four pogo pins
+“I stopped it.” – Fri 10:45 pm
+a float whose first lines would not stick
+
+Page 62
+wk 31
+Oct 3 – 9
+“Everyone can defend keeping it once it’s there.
+No one can defend keeping something out of it.
+I will defend keeping something out of it.”
+– Thu 8:32 pm
+Sat: a magnet printed into the float
+paused at layer 79 of 140
+0
+10
+20
+30
+?
+reed switch, mm away
+limit 18
+“It worked. … the first layer on the magnet was a bit too tight,
+but the second layer went down beautifully.” – Sat 4:02 pm
+“the first layer on top of the magnet on front top turned out beautiful
+and perfect this time.” – Mon 9:40 am
+Sun: every port wears its word
+TAP
+SODA
+CO2
+FLAVOR
+FLAVOR
+raised letters, two colors in one print
+Sun–Wed: the welding side quest
+179
+pages
+two joints
+2
+3
+pins 2 and 3 swapped,
+and the welder answers
+“my foot is down on the pedal and I am pulling the trigger at the last frame
+of this comic strip” – Sun 12:53 am
+“I don’t care if this thing produces 1 complete carbonator a week,
+we have a week to spend.” – Sun 2:20 pm
+
+Page 63
+Tue: the blob, and a new name
+Mark1
+“the entire print had been swept up
+onto the extruder and was just
+blobbing around it.” – Tue 11:21 am
+“Oh, I need to rename
+this guy Mark1” – 11:25 am
+Tue: the reservoir, ironed or not
+ironed
+OFF
+“the “OFF” one is the best result
+by a long shot, smoothest and
+feels best.” – Tue 11:59 am
+Thu 11:19 am: “Delete all 49. Commit.”
+49 gates the agents had set up, and 319 hard stops
+Wed–Fri: a fourth tube in the faucet
+the vent empties into the sink
+DRAIN
+OVER
+Fri: four at 0.08 mm, all spaghetti
+0.08 mm all the way: 13 h 28 min, 2,747 layers; fine layers only where needed: 6 h 13 min
+“the variable layer height will be our compromise we are okay shipping.”
+– Fri 10:24 pm
+
+Page 64
+wk 32
+Oct 10 – 16
+“We care what the inside
+of our device looks like.”
+– Thu 4:07 pm
+Sat–Wed: one faucet, three tags
+shipping
+Sat 6:25 pm
+approved
+Tue 5:27 pm
+production
+Wed 9:27 am
+“Alright, the faucet looks good. Please commit it and git tag it.
+I am okay shipping this.” – Sat 6:19 pm
+Sat night: a press to push tubes in
+“I’m pretty sure that lever is going to snap, that is unless something else
+breaks first.” – Sat 10:15 pm
+“The tool works very well. Successful insertion, far easier than before.”
+– Tue 5:51 pm
+Sun 2:13 am: a work of art
+44 parts
+one 60 mm arch
+“Some might call it a mishmash
+of every print feature on the
+device. I call it a work of art,
+tailored to our project.”
+
+Page 65
+Tue–Fri: a soft elbow for the pump
+curls
+sags
+dried
+perfect
+two: strings
+“Turned out perfect. Try printing 2 now.” – Wed 1:38 am
+“Well that didn’t work at all. What did we miss?” – Fri 3:23 am
+the tube turns 4.27 mm past the barb, not 31.51, and stays inside the pump’s 95 mm
+Wed–Thu: fins under the faucet base
+stopped at layer 44
+arc fins, snapped off
+“this is the best faucet underside I have ever seen from any of our prints.”
+– Thu 11:06 am
+Thu: one seam, four screw plans
+disc springs
+undone
+four M5
+M5 x 150, M5 x 60
+5:32 am to 9:57 pm
+“SEATING FACES ARE NOT EXEMPT FROM THE RULES!” – Thu 8:24 pm
+Fri 11:15 pm: a new display wakes up
+blue
+resolder
+flavor 1
+2
+a tap: flavor 2
+the film: 64 s, then 18, 30 and 35.833. “Ship it.” – Wed 10:44 pm
+
+Page 66
+wk 33
+Oct 17 – 23
+“We really hobbled onto
+the finish line there.”
+– Sun 9:13 am, a flavor poured
+Sat: the cover held, the faucet broke
+fan off
+the cover
+the rest of the faucet
+“That new printed cover works great. In fact, it worked so well that the other
+parts of the faucet broke while I was trying to put that cover on…” – Sat 4:37 pm
+Sun: a flavor pours, an arrow read backwards
+an elbow
+for a valve
+“I had indeed read an arrow backwards” – Sun 1:04 pm
+“it’s basically hieroglyphics to me as far this knob on this thing.” – the multimeter
+Sun–Mon: the pump dock, made simple
+20 pieces, 13,000 edges
+13 pieces, 1,340
+“***YOU*** will be
+fixing this.”
+– Sun 11:45 pm
+glued, 5:07 pm
+printed in, 8:44 pm
+glued, 10:01 pm
+printed in, 12:09 am
+“We bought magnets that are intended to be printed in - what epoxy are you
+talking about?” – Mon 11:38 pm
+
+Page 67
+Wed–Fri: six clear reservoirs
+lifted
+curled
+drips
+drips
+drips
+dry
+“It leaked many places.” – Wed 2:41 pm
+“We’ve been holding water for an hour now” – Fri 2:03 am
+what held: flow 1.05, 5 walls, 30 percent overlap, 265 and 270 degrees
+Thu: 1 mm + 1 mm = 2.15
+1
+1
+2.15
+“Our clearance rules are not “we need more free space”, they are
+“this is the reality of what these surfaces are”” – Thu 2:15 am
+Thu night: no strings
+“That worked very well. I see no strings,
+and seal seems as good as before.”
+Sat: the J2 harness
+45
+10 min
+“I’m thinking more like 5 or 15
+minutes at *most* - certainly
+not 45.” – Sat 2:09 am
+Fri: the CO2 adapters, end to end
+“Oh my that CO2 adapter chain is a monster” – Fri 4:02 pm
+the black faucet started Fri 3:06 am: 5 parts, 1,245 layers, 6 h 48 min
+
+Page 68
+wk 34
+Oct 24 – 30
+“So our goal is 10 years.
+And I take that pretty
+seriously.” – Wed 10:02 pm
+Sat–Sun: the black faucet, approved
+the display, 4.5 mm lower
+three tubes, one face
+“There’s still a gap ... It’s fine. It’s good enough.” – Sun 3:33 pm
+Sat 10:39 pm: why do the pumps slide out?
+fixed in the bay by 11:28 pm
+“So please convince me, why do we bother with a slide out pump cartridge?”
+Sun–Mon: until the reservoirs hold
+30
+40
+50
+overlap, percent
+the older sibling
+the new one
+“It is holding water along with its older sibling that is still holding water.”
+– Sun 12:28 am; at 30 percent a drop showed after 2 hours, so 50
+Mon: nine bores for an M5
+4.8
+5.2
+5.6
+“5.2 is my choice for all threaded pass throughs. Make it so.” – Mon 9:59 pm
+
+Page 69
+Tue–Wed: the shell, and its seam
+one print: 31 h 37 min, 1,449.9 g, 889 layers
+a groove for the seam,
+9.5 mm wide, 1.5 deep:
+888 of 889 layers start in it
+“This will work, but just make a note of the pretty obvious visual defect
+we have there.” – Wed 11:58 am
+“Your goal is simple, not complex. Less awkwardness. Overall beauty.
+Individual beauty.” – Mon 11:38 pm
+Tue: tap to trust
+Trust this
+iPhone?
+a study for the app
+and How Carbonation Works,
+102 s, on YouTube Tue
+Thu: scanning night
+“...the ASSE which I have painted
+and puttied and framed and rotating
+and ready for you.” – Thu 5:58 pm
+686 frames for it, 1,191 for its chain
+Fri: tip the bottle, just past level
+upside down: 233 mm
+tipped 20 past level
+“who is going to
+actually turn the bottle
+completely vertical”
+– Fri 5:01 pm
+a 10 in sink basin leaves about 141 mm
+
+Page 70
+wk 35
+Oct 31 – Nov 6
+“I don’t want trials. I want
+“best attempt at finished results””
+– Mon 10:48 pm
+Sat: feet off, the power supply fits
+PSU
+“We can remove the rubber feet on the pump to make room for the PSU”
+– Sat 8:52 pm
+Sun: the cold core in three pieces
+lid
+a taller shell
+a bottom cap, four pour holes
+ten M5 x 100 screws to each closure
+Sun–Tue: seven rounds of snaps
+0 hold
+wings snap
+too stiff
+2.0, round root
+approved
+pointed tips
+screw holes: no
+the wing: 1.3 mm snapped, 2.6 too stiff, 2.0 with a rounded root
+“Okay, even without the pump inserted, this has basically 0 hold.” – Sun 3:46 pm
+“That type of screw hole release does not work. The one that we’ve got on the
+pumps is the right idea.” – Tue 10:41 pm
+“The things I care about are: (1) what I can see on the website and
+(2) what I can print” – Wed 10:57 pm
+
+Page 71
+Wed 9:54 am: “Let’s rename “OVER” to “DRAIN””
+OVER
+DRAIN
+DRAIN again: it had been OVER since Oct 9
+Wed: the nameplate, four screws
+snap
+88 by 100 mm
+“I need to see it in
+full context. Let’s go
+with 4 screws.”
+– Wed 10:15 pm
+Tue–Fri: the first full enclosure parts
+front top, Mark1
+36 h 30 min
+back top, Mark2
+27 h 13 min
+bores: teardrops,
+and the supports
+that would not come out
+“Looks good. Let’s start a print.” – Thu 7:45 am
+Fri: one job
+ON
+“The machine has one job,
+and it is to be on. Always.
+And the light lets you know
+it’s doing it.” – Fri 1:32 am
+Fri night: it lifted
+“lol, okay, print stopped,
+it lifted right off.”
+– Fri 9:57 pm
+
+Page 72
+wk 36
+Nov 7 – 13
+“I putty and spray and frame the shots, and you
+operate the machine and create the digital model”
+– Thu 7:01 pm
+Sat 10:29 am: “Full rewrite now”
+1,121
+0
+Oct 30
+944
+583
+Nov 6
+12
+675
+Nov 13
+Python
+Rust
+files, each
+Friday night
+the manifold stayed C++: 84.3 s against 121.5 in Rust
+Sun 12:34 pm: a relay for the scanner
+a Teyleten relay
+putty, spray, turntable
+“All right, the tailored tennis is putty, and spray, and foam, and rotating…”
+– dictated, 12:34 pm
+“Your transcription of my voice was not great.” – 12:37 pm
+Sat–Mon: the white keeps stopping
+24
+12
+humidity, percent
+TAP
+CO2
+SODA
+FLAVOR
+the chips came out Monday
+it stopped at the same spot three times; the spools were dried again
+and the right nozzle raised 0.05 mm
+
+Page 73
+Mon: supports A, B, C, and D
+A
+B
+C
+D
+fell off on their own
+came out whole
+gaps: D 0.24, E 0.12, F 0.06 mm
+“Color me shocked. Those all came off clean.” – Mon 9:42 pm
+Wed: the tip moved first
+181.2 s
+182.6 s
+188.2 s
+“Nope I was wrong, the print moves first” – Wed 11:24 pm
+filmed at 1 frame a second, played back 30 times as fast
+ON
+“LED lights it well. Photos
+don’t do it justice.” – Mon 8:19 pm
+Fri: the best fit yet
+a sloped underside
+“that is the best fit that we’ve
+had of anything ever. It’s
+amazing. I love it.” – Fri 10:14 pm
+the WAGO pockets, Fri 2:52 am:
+“We got a melty blob.” …
+“call it fitted close enough
+and good enough.”
+
+Page 74
+wk 37
+Nov 14 – 20
+“1. Fewer edges
+2. Thicker material
+(1) beats (2)”
+– Wed 4:33 pm
+Sat: the faucet base, and its oval
+mm/s
+15 here, up to 200 around it
+the support,
+in one piece
+“This circle on the back of the base of the sculpted faucet has been present
+since the earliest prints of it that we’ve done.” – Sat 12:37 pm
+“So on the faucet, the base support broke off beautifully.” – Sat 5:04 pm
+“I really do like the finish that we had before.” … “So seven layers total.” – 6:57 pm
+Sat–Sun: the back top, four starts
+peeled
+towers fell
+cancelled
+done
+“We had a failure to adhere.” – Sat 8:47 pm
+“we’ve got the impossibly tiny little circles building towers so tall.
+It just doesn’t work.” – Sun 5:29 pm
+the fix: no stem thinner than 2.5 mm rises more than about 2 mm; one shared trunk, 8 mm
+Sun: one thing at a time
+On tap.
+−
++
+ratio
+“the 3 part animation is too slow
+on the real hardware”
+– Sun 12:52 pm
+
+Page 75
+Tue night: two layers proud
+two layers
+“I think it’s actually just about perfect.” – Tue 10:37 pm
+and the alignment keys became flush triangle ribs, 3 mm tall to 1.5
+Wed–Fri: a faucet head that pulls out
+a valve in the head,
+one moving part
+“Fizzes and spurts out and goes flat, right?” – Wed 5:16 pm
+Thu–Fri: the rear corner
+“Delete that corbel - and then tell me why
+it was added - and then tell me why
+you kept it.” – Thu 9:38 pm
+“Fit is good.” – Fri 4:46 pm, the reprint
+the meter, the Pisco and the ASSE, in one corner
+and on paper: the first R600a fill, 16.0 g
+R600a
+16.0 g
+17.0 g if needed
+
+Page 76
+wk 38
+Nov 21 – 27
+“a final draft ready to ship to customers attempt
+- not a rough draft prototype try things attempt.”
+– Thu 11:07 pm
+Sat: clips for the bends
+a split clip,
+a quarter turn
+the meter, the Pisco, the ASSE
+“It worked. I have a full video for you on the desktop as loose.mp4”
+– Sat 9:52 pm, the rear corner
+Sat night–Sun: 72 blind pours
+A: out
+B: back
+mean error
+0.65 mL
+2.35, the old way
+11 of 12 kinds of pour passed
+“Please turn off the beeps.” – Sun 3:23 am
+Sun–Tue: the cover that rocked
+“If you made me pick one of these,
+I would pick two-diamond.”
+– Sun 6:08 pm
+then raised flat wing tips, 0.90 mm across, +0.20 or +0.40 mm:
+“The +0.20 mm cover is great. Works very well, more than just good enough.”
+– Mon 11:12 pm
+
+Page 77
+Tue–Thu: the snap, seen from the side
+“This fit is firm and holds well. But it is not perfect.” – Tue 7:43 pm
+the three-dot snap, in all five mounts
+“The water regulator fit very well.” – Thu 11:07 pm
+Wed: 12 oz in 8.1 s
+8.1 s
+F=23*Q
+about 44 mL a second; the meter says 1,380 pulses a liter,
+where the pump test had assumed 2,280
+Wed night: the screen, fewer words
+62°F
+2:05
+“I like the 62°F and 2:05, but I’d like to do without
+“Settings” and “Tank” and “Cooling starts in”.”
+– Wed 11:46 pm
+Fri: one tree per pocket
+“Oh! Well they’re missing supports then!” – Fri 3:00 am
+“Regarding the 5 way fit of the last print, it is good enough.” – Fri 11:20 pm
+
+Page 78
+wk 39
+Nov 28 – Dec 4
+“We need to solve the problem,
+not just make the signal go away.”
+– Fri 11:44 am, a clumping alert
+Sat: a bake-off, and Neon joins
+Sol
+13 min
+Neon
+19 min
+Sonnet
+28 min
+Inkling
+38 min
+the week’s commits by trailer: Neon 183, Codex 19, Claude 8
+3
+4
+9
+39
+“I tried typing 3 numbers “349” quickly and I got “39”. Please fix.”
+– Sat 6:55 pm; beeps 30 ms apart smear, 75 ms apart are crisp
+Sat night: start at the bottom
+the sump
+20 of 20 drips
+reach it
+“I’d rather start at the bottom and work our way up.” – Sat 10:27 pm
+Sun–Tue: the corner that kept lifting
+rubber band, corners for anchors
+1
+2
+3
+4
+5
+6
+7
+8
+“…imagine the layer as consisting of something with properties not unlike
+a rubber band, and you can imagine each corner as an anchor point…” – Sun 8:19 pm
+“I haven’t liked brims - they seem to do so little in situations like this.” – Mon 10:49 am
+“8 is the least risk of peeling the bottom layer.” – Mon 11:41 pm
+
+Page 79
+Tue: off by hand, and a firm snap
+the brim, snapped off
+“Turned out perfectly - worked perfectly -
+snapped together tight and firm
+all around…” – Tue 7:37 pm
+the three-dot snap test, on Mark2
+Tue–Wed: Mark1, out of commission
+a 13-part plate lifted four times;
+on the fifth, a part curled onto
+the left nozzle and grew a blob
+“the end result is that Mark 1 is now out of commission”
+– Wed 2:58 pm
+Wed–Fri: keep the copper touching
+a gap of 1 to 2 mm
+springs, 9 mm of preload
+Thu: “just one thing lifts and then tubes are exposed.”
+a hinged display wedge,
+pitched for swapping tubes
+– Thu 10:00 pm
+and the Kamoer pump, taken apart on camera and drawn inside out
+
+Page 80
+wk 40
+Dec 5 – 11
+“(mark 2 is the available printer,
+mark 1 is still out of service)”
+– Sat 1:18 pm
+Sat: forks for the collet press
+lifted, 45
+cooler, 45
+wispy, 45
+a strand
+63.4, clean
+1
+2
+one over,
+two up
+the first layers 265 and 270 degrees, not 280
+“So that is the best we’ve seen for that, and I’m quite excited.”
+– Sat evening, said on camera
+Sun 2:36 am: “..... what garage are you talking about?”
+indoors, as always
+Mon night: Mark1, fixed one, broke one
+new heater
+fan cable, pinched
+a new fan,
+shipped Friday
+“Broke the part cooling fan cable so need a new part cooling fan, while
+replacing left hotend heating assembly on mark 1” – Mon 10:31 pm
+“(cable got pinched between things it should not have been when doing
+final clamping)” – 10:32 pm
+
+Page 81
+Sun–Mon: the shell, final draft
+36 h 46 m
+1,015 layers, 1,218 g
+the walls: great
+layer 1 peeled off layer 2
+so the cool start stays on small parts
+“a lot of it did turn out amazing for a 30-hour print” – Mon, said on camera
+Tue–Wed: three passes and a lifted corner
+PASS
+PASS
+PASS
+a knife-edge, 14.65 mm
+“But please do stop the print if you see lifting.” – Tue 2:49 am
+seam
+the handhold moves off the seam,
+Y 174–254 to Y 230–310
+Thu: “it just feels like a real mess of a quagmire”
+eight forks of the board tool, deleted;
+an update had moved 117 of 132 traces
+board rev 2: 11 of 12 ground pads had no via
+– Thu 7:11 pm
+Mon–Fri: Mark2, every job
+36 min
+36 h 46 m
+“Alright, mark 2 bed is clear, let’s do front bottom
+on mark 2 next, thanks” – Fri 4:24 pm
+
+Page 102
+SOFTWARE PHILOSOPHY
+Dec 22, 2026
+start with a user
+& their needs
+conflicts
+others with overlap
+art of compromise
+draw a line
+excluding some needs
+height
+of need
+distance from us
+narrower /
+taller
+to reach the height
+of their need
+broader / shallower
+to reach their distance
+from us
+us
+our line
+other platforms meet the needs past our line
+
+Page 103
+room for all shapes & overlap
+overlap
+sometimes we find a user so interesting
+we build in a new direction for them:
+a new tower
+on a broad base
+or
+a catwalk between
+two existing towers
+It is all about user needs.

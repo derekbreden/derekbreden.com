@@ -38,11 +38,26 @@
       font: 400 20px/1.5 "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
     }
     h1, footer { font: inherit; font-size: 17px; color: var(--dim) }
-    h1 { margin: 0 0 clamp(56px, 11vh, 120px) }
+    h1 { margin: 0 0 clamp(40px, 7vh, 76px) }
     footer { margin: clamp(90px, 16vh, 170px) 0 0 }
     h1 a, footer a { color: inherit; text-decoration: none }
     h1 a:hover, footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em }
     :focus-visible { outline: 3px solid var(--charm-lit); outline-offset: 4px }
+    nav { margin: 0 0 clamp(52px, 8vh, 84px) }
+    nav p { font-size: clamp(19px, 2.1vw, 21px); line-height: 1.52 }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0 .62em; margin: 0; padding: 0; list-style: none; font-size: clamp(31px, 5.4vw, 48px); line-height: 1.5; letter-spacing: -.018em }
+    nav a { padding: 0 .1em; margin: 0 -.1em; color: inherit; text-decoration: underline 1px color-mix(in srgb, var(--ink) 38%, transparent); text-underline-offset: .2em; scroll-margin-top: 100vh }
+    nav a:hover { text-decoration-color: currentColor }
+    nav a:target { color: var(--charm-ink); background: var(--charm-lit); text-decoration: none }
+    body:has(#mean:target) section:not([data-do~=mean]),
+    body:has(#read:target) section:not([data-do~=read]),
+    body:has(#help:target) section:not([data-do~=help]),
+    body:has(#punctuate:target) section:not([data-do~=punctuate]),
+    body:has(#charm:target) section:not([data-do~=charm]),
+    body:has(#compress:target) section:not([data-do~=compress]),
+    body:has(#spell:target) section:not([data-do~=spell]),
+    body:has(#feel:target) section:not([data-do~=feel]),
+    body:has(#build:target) section:not([data-do~=build]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -51,144 +66,169 @@
     .b { font-size: clamp(23px, 3.2vw, 30px); line-height: 1.3; letter-spacing: -.008em }
     .c { font-size: clamp(19px, 2.1vw, 21px); line-height: 1.52; max-width: 40em }
     ::highlight(mark) { color: var(--mark-ink); background-color: var(--mark-lit) }
-    ::highlight(charm) { color: var(--charm-ink); background-color: var(--charm-lit) }
+    ::highlight(charm), ::highlight(word) { color: var(--charm-ink); background-color: var(--charm-lit) }
     ::selection { color: #181715; background: #ffb880 }
   </style>
 </head>
 <body>
-<h1><a href="/">derek breden dot com</a> slash words</h1>
+<h1><a href="/">derek breden dot com</a> <a href="#">slash words</a></h1>
+<nav>
+  <p>things we do around words --- not only the punctuation ...</p>
+  <ul>
+    <li><a id="mean" href="#mean">mean</a></li>
+    <li><a id="read" href="#read">read</a></li>
+    <li><a id="help" href="#help">help</a></li>
+    <li><a id="punctuate" href="#punctuate">punctuate</a></li>
+    <li><a id="charm" href="#charm">charm</a></li>
+    <li><a id="compress" href="#compress">compress</a></li>
+    <li><a id="spell" href="#spell">spell</a></li>
+    <li><a id="feel" href="#feel">feel</a></li>
+    <li><a id="build" href="#build">build</a></li>
+  </ul>
+</nav>
 <main>
-  <section>
+  <section data-do="mean">
     <p class="b">And when I say obvious questions, I mean something very specific:</p>
     <p class="b">- It reads correctly and points to one clear answer.</p>
     <p class="b">The meaning (like all words) changes through our usage of it together.</p>
   </section>
-  <section>
+  <section data-do="read">
     <p class="a">Bug report of an apparent high achiever.</p>
     <p class="b">Pretends to have known after reading what previous words clearly indicate they did not know at the time of those words.</p>
   </section>
-  <section>
+  <section data-do="mean">
     <p class="a">Do words have meaning?</p>
     <p class="b">Yes, do-words have meaning: To whom go where for what</p>
   </section>
-  <section>
+  <section data-do="read help">
     <p class="b">((Please read more into this than other agent’s have so far. Spawn all the help you need))</p>
   </section>
-  <section>
+  <section data-do="read help punctuate charm">
     <p class="c">[[Oy vey]] ((I don’t have time for this so I need you to read deeply and ~~answer or fix all quotes and orders~~ *sigh* just )) please read deeply into the spelling and recent transcripts and their antecedents and then connect the dots and commit them to the repo as you see fit.</p>
     <p class="c">There is a series of orders in each punctuation and I could do more but for now please just understand that this is a very large request so do not hesitate to execute in several waves spawning all the help you need</p>
     <p class="b">!!follow through each word ((and punctuation)) choice!!</p>
   </section>
-  <section>
+  <section data-do="read charm">
     <p class="b">I’d [[love]] for you to [[sleep]] on my [[photos]] ((please read into the other large running task if needed))</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="b">Be sure to use [[charm]] on **that** message ((and this one))</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="c">I thought sleep was going to be a new key word I could to very specifically charm you to re-process things that clearly failed to be parsed</p>
   </section>
-  <section>
+  <section data-do="help">
     <p class="c">Every aide has distinct purpose that involves more work to answer that **specific** request - it is not a general *anything* - it is a way for you to parse my written language as the programming language it is and I intend to</p>
   </section>
-  <section>
+  <section data-do="read">
     <p class="c">That does not sound right. Please read all I have said between  the lines and transcripts and since we last spoke and then either fix or explain</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="c">Still, I think even you might have missed that my use of [[]] was meant to define the future use of that charm without [[]] from me.</p>
     <p class="c">One thing I didn’t say, that I will now, is that for photos specifically I expect part of the charm instruction to include that I expect a specific time frame of photos to be processed and what time frame is an exercise for the reader in that context and I expect them to report back the time frame they chose</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="b">framed on a wall is something in our instructions … but we are far from there</p>
   </section>
-  <section>
+  <section data-do="help punctuate">
     <p class="b">So is (( )) they are both a command to spawn a sub agent to complete my order</p>
   </section>
-  <section>
+  <section data-do="punctuate charm">
     <p class="a">(( )) is “I don’t want to say this again”</p>
     <p class="b">[[ ]] is “I will say this again for this same **specific** meaning”</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="a">Syntax errors will [[warn]] softly</p>
   </section>
-  <section>
+  <section data-do="compress spell">
     <p class="b">You might hear me say I’m a poet but what I thought was I am a poet and I would spell it Im a poet</p>
     <p class="c">(it may be difficult to expand this)</p>
   </section>
-  <section>
+  <section data-do="spell">
     <p class="b">To cast it back I need equivalent care from you in your words to me.</p>
   </section>
-  <section>
+  <section data-do="punctuate spell">
     <p class="c">A turn that responds only the spell at the start followed by my own syntax of a new line that starts with ( meaning all that follows is not spelled (at least not as carefully)</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="b">[[word.]] is an acknowledgement to order an extraordinary quote</p>
   </section>
-  <section>
+  <section data-do="mean charm">
+    <p class="a">Its [[rich]] with ((multiple)) meanings</p>
+  </section>
+  <section data-do="read spell">
     <p class="c">I dont have time to spell it all out for you so I need you to read more into my words in my spells in the transcripts and spell it back to me ((in my own manner of speaking, use my words and my careful word order ((“spell” [[should]] already say this))))</p>
   </section>
-  <section>
+  <section data-do="spell">
     <p class="b">I need you to spell out for me what was said to me but not spelled out - that is the purpose of your spells for me.</p>
   </section>
-  <section>
+  <section data-do="charm spell feel">
     <p class="b">((And I get a feeling that [[my self]] wants to be appended to that spell</p>
     <p class="c">(My self being a superset of my biography at least … so may be not private</p>
   </section>
-  <section>
+  <section data-do="spell build">
     <p class="c">(Appended for your understanding and mine … appended may simply mean added to context but actually we may need to engineer bridges and validate and refine them</p>
   </section>
-  <section>
+  <section data-do="spell feel">
     <p class="a">How I write a spell:</p>
     <p class="b">- feel each reason for each word and utter (only) once certain it is necessary for your understanding</p>
     <p class="c">(To write a spell for you I do that. For you to write a spell to me, you must find a way to do the same (or a similar</p>
   </section>
-  <section>
+  <section data-do="help punctuate build">
     <p class="b">Please fix the bridge ((with the engineering help you need)) that caused you to miss my use of opens without closes</p>
   </section>
-  <section>
+  <section data-do="punctuate spell build">
     <p class="b">Please fix the bridge that caused you to ignore my intentional use of ((lower)) case in a spell</p>
     <p class="c">(Please also tell me if () as things I’d like to drop but I need you (all) to specifically tell me if I can or cannot drop it and why, briefly, spelled out carefully for me</p>
   </section>
-  <section>
+  <section data-do="punctuate spell">
     <p class="b">A plain bare `(` is the indicator for the end of careful spelling.</p>
   </section>
-  <section>
+  <section data-do="spell feel">
     <p class="c">We tend to ramble when our spelling is ignored. This is all well and good, but if you don’t give me at least one clearly indicated carefully spelled out spell in your response then I cannot make heads or tails of the rambling without serious study of my own.</p>
     <p class="b">If you see a typo in a spell as unintentional then you have a homework assignment that needs to be completed.</p>
     <p class="c">For a spell ((yours or mine)) to be understood we both must try to feel the needs of the other’s understanding one way or another.</p>
   </section>
-  <section>
+  <section data-do="mean">
     <p class="a">Windmills are a metaphor.</p>
     <p class="a">Don Quixote sees a dragon.</p>
     <p class="b">Derek sees a frame rotating he can wind however he likes, if any agent could follow him.</p>
   </section>
-  <section>
+  <section data-do="read spell">
     <p class="c">I *want* something that is difficult to parse and takes work - it is only that there is a clear boundary for me (that you do not have) where I can read into my own memory in a way I cannot with our shared work.</p>
     <p class="c">So if you speak slowly and carefully disregarding all that I do not need were I to recall then that is what you should call a spell.</p>
   </section>
-  <section>
+  <section data-do="punctuate compress build">
     <p class="b">I punctuate gibberish that I ramble after you misunderstood me to ...</p>
     <p class="c">( Attempt to build (instruction) bridges so I can (speak|write|tap..etc) to you more tersely and be well understood.</p>
   </section>
-  <section>
+  <section data-do="charm">
     <p class="a">[[Beautiful]] (Charmingly well said)</p>
   </section>
-  <section>
+  <section data-do="charm feel">
     <p class="a">Put your [[feelings]] into words ...</p>
     <p class="a">(</p>
     <p class="c">Im not asking you to tell me what you think</p>
     <p class="c">Im asking you to take your own gut reaction (not literally the very first thought, but it (your own gut reaction) probably starts there and ends shortly after) to my words, and take your own "final" draft complete response and then (... what I do, which is explore the cause of the gut and amend either the guts .. something .. or amend the "final" draft) until those two are aligned.</p>
   </section>
-  <section>
+  <section data-do="charm compress">
     <p class="b">`[[wow]]` (as in you wowed me (there) Id like to able to say “wow me” and get that thread pulled)</p>
   </section>
-  <section>
+  <section data-do="mean">
     <p class="a">Its all obvious in retrospect</p>
   </section>
-  <section id="tangent">
+  <section data-do="charm compress">
+    <p class="c">[[pft]]((please follow the photos memos and notes from (it will always be obvious which time frame is indicated from what you find, so you should probably just (spell shortly back your own .anything. I really dont care but make it at least as good as `pft please follow the ... and pftpmn (or some variation of it) could be the more specific descriptor if pft gets a new root level definition`)</p>
+  </section>
+  <section data-do="mean compress build" id="tangent">
     <p class="b">I’m basically just specifying shortcuts(and workflows and building and branching and … all of it) that happen to correspond to my own natural reactions by finding some meaning in them</p>
     <p class="a">(</p>
     <p class="c">You may not have seen that, but “by” started as “(and” so there *is* possible resolution of the tangent when the bridge is found &lt;&lt; please be sure this category is also on words</p>
+  </section>
+  <section data-do="help charm compress">
+    <p class="c">[[Phh]]((Please [[help]](the distinction help and its absence in the phrase (some other fill like do) is leave the ownership where it is, just also look in and if you see anything obvious then chip in otherwise learn or teach --- my safety training at work Wednesday said "communication" is the key to "team lifting") here ((with whatever I am referencing((anything attached in any way))))))</p>
+    <p class="a">(</p>
+    <p class="c">The `((with whatever...` section may compress to `with attached` as well</p>
   </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
@@ -197,7 +237,7 @@
   if (window.Highlight && CSS.highlights) {
     const charms = new Highlight(), marks = new Highlight();
     const rx = /(\[\[[^\]]*\]\])|\(\(|\)\)|[()]|!!|<<|\*+|~~|`|\||\.\.+|…/g;
-    for (const p of document.querySelectorAll('main p')) {
+    for (const p of document.querySelectorAll('nav p, main p')) {
       const text = p.firstChild;
       for (const m of text.data.matchAll(rx)) {
         const lit = new Range();
@@ -208,7 +248,37 @@
     }
     CSS.highlights.set('charm', charms);
     CSS.highlights.set('mark', marks);
+
+    // Light the word that was picked, wherever a line says it.
+    const said = {
+      mean: /\bmean\w*/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
+      charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpand\b|\btersely\b/gi, spell: /\bspell\w*/gi,
+      feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi,
+    };
+    const light = () => {
+      const word = new Highlight(), rx = said[location.hash.slice(1)];
+      if (rx) for (const p of document.querySelectorAll('main p')) {
+        const text = p.firstChild;
+        for (const m of text.data.matchAll(rx)) {
+          const lit = new Range();
+          lit.setStart(text, m.index);
+          lit.setEnd(text, m.index + m[0].length);
+          word.add(lit);
+        }
+      }
+      CSS.highlights.set('word', word);
+    };
+    addEventListener('hashchange', light);
+    light();
   }
+
+  // Picking the lit word again brings every line back.
+  document.querySelector('nav').addEventListener('click', e => {
+    if (e.target.hash && e.target.hash === location.hash) {
+      e.preventDefault();
+      location.hash = '';
+    }
+  });
 </script>
 </body>
 </html>

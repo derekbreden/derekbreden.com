@@ -44,6 +44,10 @@ This repository holds derekbreden.com and door, the server that answers for it a
   the text alone.
 - To add a line, copy it from his own message (`jsonl2md search '...' --literal --human-only`). Add only what he has
   already said in public or asked to have there.
+- The words at the top are “things we do around words”: do-words he typed, in the order the first line of each comes.
+  `/words/#help` shows only the lines that do that, with or without scripts. `data-do` on a section names what its lines
+  do, as many as fit. A new do-word needs a line of his, a link at the top, its place in the style sheet's filter list
+  and its stems in the script's `said` list.
 
 ## Transcripts
 

@@ -14,6 +14,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build
 
 
+class Publisher(unittest.TestCase):
+    def test_large_upload_writes_small_blocks_with_the_original_length(self):
+        body = b"abc" * 50000
+        with patch.object(build.urllib.request, "urlopen") as open_request:
+            build._r2_request("PUT", "test", "bucket", "test.db", "test", "test", body)
+            request = open_request.call_args.args[0]
+            blocks = list(request.data)
+            self.assertEqual(request.get_header("Content-length"), str(len(body)))
+            self.assertLessEqual(max(map(len, blocks)), 65536)
+            self.assertEqual(b"".join(blocks), body)
+
+    def test_upload_serializes_snapshot_and_manifest_but_local_build_does_not(self):
+        with TemporaryDirectory() as temp, patch.object(build, "DEFAULT_OUT_DIR", Path(temp)):
+            def try_lock(args):
+                with (Path(temp) / "publish.lock").open("a") as other:
+                    def attempt():
+                        build.fcntl.flock(other, build.fcntl.LOCK_EX | build.fcntl.LOCK_NB)
+                    if args.upload:
+                        self.assertRaises(BlockingIOError, attempt)
+                    else:
+                        attempt()
+
+            for flags in (["--upload"], []):
+                with patch.object(sys, "argv", ["build.py", *flags]), patch.object(build, "publish", try_lock):
+                    build.main()
+
+
 class DatesAndTitles(unittest.TestCase):
     def test_a_late_chat_belongs_to_the_day_it_was_typed(self) -> None:
         self.assertEqual(f"{build.central('2026-09-01T04:30:00Z'):%Y-%m-%d %H}", "2026-08-31 23")

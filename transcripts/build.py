@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import hmac
 import json
@@ -911,7 +912,14 @@ def _r2_request(
         req_headers["Content-Type"] = content_type
 
     url = f"https://{host}{canonical_uri}"
-    req = urllib.request.Request(url, data=body if method == "PUT" else None, headers=req_headers, method=method)
+    # The socket timeout applies to one sendall. Bound each write so a
+    # healthy slow connection can take more than five minutes in total.
+    data = None
+    if method == "PUT":
+        req_headers["Content-Length"] = str(len(body))
+        block_size = 64 * 1024
+        data = (body[i:i + block_size] for i in range(0, len(body), block_size))
+    req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=300) as resp:
             return resp.status, resp.read()
@@ -985,6 +993,18 @@ def main() -> None:
     parser.add_argument("--zstd-level", type=int, default=10)
     args = parser.parse_args()
 
+    if args.upload:
+        # A slow manual publication can overlap the scheduled job. Take the
+        # lock before building, so the waiting publisher uses a fresh snapshot.
+        DEFAULT_OUT_DIR.mkdir(parents=True, exist_ok=True)
+        with (DEFAULT_OUT_DIR / "publish.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            publish(args)
+    else:
+        publish(args)
+
+
+def publish(args: argparse.Namespace) -> None:
     ensure_local_index_fresh(args.refresh_index)
 
     db_path = args.out_dir / "transcripts.sqlite3"

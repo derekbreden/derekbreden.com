@@ -236,7 +236,7 @@
   // Light the marks. The words themselves are never touched.
   if (window.Highlight && CSS.highlights) {
     const charms = new Highlight(), marks = new Highlight();
-    const rx = /(\[\[[^\]]*\]\])|\(\(|\)\)|[()]|!!|<<|\*+|~~|`|\||\.\.+|…/g;
+    const rx = /(\[\[[^\]]*\]\])|\(\(|\)\)|[()]|!!|<<|\*+|~~|`|\||---|\.\.+|…/g;
     for (const p of document.querySelectorAll('nav p, main p')) {
       const text = p.firstChild;
       for (const m of text.data.matchAll(rx)) {

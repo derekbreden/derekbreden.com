@@ -60,6 +60,7 @@
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
     body:has(#refine:target) section:not([data-do~=refine]),
+    body:has(#fbd:target) section:not([data-do~=fbd]),
     body:has(#addfine:target) section:not([data-do~=addfine]),
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
@@ -93,6 +94,7 @@
     <li><a id="feel" href="#feel">feel</a></li>
     <li><a id="build" href="#build">build</a></li>
     <li><a id="refine" href="#refine">refine</a></li>
+    <li><a id="fbd" href="#fbd">fbd</a></li>
     <li><a id="addfine" href="#addfine">addfine</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
     <li><a id="ni" href="#ni">ni</a></li>
@@ -224,7 +226,7 @@
   <section data-do="charm">
     <p class="a">[[Beautiful]] (Charmingly well said)</p>
   </section>
-  <section data-do="read charm">
+  <section data-do="read charm fbd">
     <p class="a">Please fix ([[deeply]])</p>
     <p class="a">(</p>
     <p class="c">my base level expectation has always been for you to derive the categories to investigate from the sample and fix all of it</p>
@@ -295,6 +297,12 @@
     <p class="b">Did I not already specify you need to be parsing spells with phonetics *and* letter by latter so you don't miss things your tokeninzation hides?</p>
     <p class="c">no tokeninzation is not a typo</p>
   </section>
+  <section data-do="charm define compress fbd">
+    <p class="b">Fbd
+
+(
+Fix broadly and deeply and define fbd</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -321,6 +329,7 @@
       feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
       digest: /\bdigest\w*/gi,
       define: /\bde[- ]?fine\b/gi, refine: /\bre[- ]?fine\b/gi, addfine: /\badd(?:[- ]?|\(a\)de)fine\b/gi,
+      fbd: /\bfbd\b|\bfix broadly and deeply\b|\bdeeply\b/gi,
       permyate: /\bPermyate\b/gi,
     };
     const light = () => {

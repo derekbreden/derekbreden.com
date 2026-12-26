@@ -59,7 +59,8 @@
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
     body:has(#wait:target) section:not([data-do~=wait]),
-    body:has(#ni:target) section:not([data-do~=ni]) { display: none }
+    body:has(#ni:target) section:not([data-do~=ni]),
+    body:has(#permyate:target) section:not([data-do~=permyate]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -88,6 +89,7 @@
     <li><a id="build" href="#build">build</a></li>
     <li><a id="wait" href="#wait">wait</a></li>
     <li><a id="ni" href="#ni">ni</a></li>
+    <li><a id="permyate" href="#permyate">Permyate</a></li>
   </ul>
 </nav>
 <main>
@@ -264,6 +266,12 @@
     <p class="a">(</p>
     <p class="b">one that looks nice and the more expensive the beautter, and make it neat</p>
   </section>
+  <section data-do="mean charm ni permyate">
+    <p class="b">Hm, I don't want this shrubbery at all - that is not what I meant - do you see how the shrubbery is actually a ***massive*** thing that is the navigable entire story of language as I understand it?</p>
+  </section>
+  <section data-do="charm build ni permyate">
+    <p class="b">The Permyate command is meant to digest and refine and addfine and GROW it as well - we are gardening here, and this is ... a twig (that image I sent, that's not even a twig)</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -288,6 +296,7 @@
       mean: /\bmean\w*/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
       charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpan(?:d|sion)\b|\btersely\b/gi, spell: /\bspell\w*/gi,
       feel: /\bfeel\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
+      permyate: /\bPermyate\b/g,
     };
     const light = () => {
       const word = new Highlight(), rx = said[location.hash.slice(1)];

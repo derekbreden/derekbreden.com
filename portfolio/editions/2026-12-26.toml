@@ -12,7 +12,7 @@ slug = "true-story"
 title = "True story"
 text = """
 Derek took a picture of half a thought on his phone. He asked Computer to help him find the words.
-Computer opened Derek’s notes, skipped eight blank lines and found the second half.
+Computer opened Derek’s notes, skipped nine blank lines and found the second half.
 Then Computer tried writing the ending for him.
 > “Well of course my phone and my computer are in sync.
 > “I was trying to find the words to tell you how it feels when *we* are.
@@ -35,7 +35,7 @@ Derek put brackets around three words to teach Computer what to do next time.
 > “I’d [[love]] for you to [[sleep]] on my [[photos]]”
 He added that he’d felt love too.
 > “Derek, the second time you wrote *love*, you took the brackets off.”
-Computer went back through Derek’s pictures and found two of Rose asleep. One showed her by the fireplace. The other showed a keyboard and three little microphones.
+Computer counted two pictures of Rose asleep. One showed her by the fireplace. The other showed a keyboard and three little microphones. Where was Rose?
 At three in the morning Derek had typed “Typing in these tiny boxes is painful” on his phone. Why type it?
 > “to not wake my dog in the hotel here”
 Computer thought he could leave that out and get the same software.
@@ -49,17 +49,17 @@ The box might be the same size. It had to let Derek leave all three microphones 
 slug = "humor"
 title = "When Derek taught Computer Humor"
 text = """
-Derek had been teaching Computer a couple of words he uses with his dog. *Wait* and *sleep*.
-In one conversation he asked Computer to write something self aggrandizing about that.
-While he waited, he asked in another what good could come of boasting.
+Derek asked Computer to write him a boast about teaching it two words he uses with his dog.
+While he waited, he asked in another conversation what good could come of boasting.
 Computer gave him seven answers. Discovery. Opportunity. Education. Ambition. Accountability. Intimacy. Celebration.
-Eleven minutes later Derek gave his.
-> “No.
+Eleven minutes later Derek gave an eighth.
+> “No.”
 > “[[Humor]]”
 > “I think I can say with some modesty that I am one of the great dog trainers in the history of computer science.”
-Of the twenty-five words Derek answered with, Computer had written twenty-three.
-In the other conversation.
-This time Computer wrote back,
+Of the twenty-five words Derek sent back, Computer had written twenty-three for him in the other conversation.
+Computer went on with Derek’s boast.
+> “I say *one of* out of respect for the pioneering work done at Bell Labs.”
+Then Computer tried a boast of its own.
 > “And I think I can say with some modesty that I am one of the great straight men in the history of computer science.
 > “I held that setup for seven bullet points.”
 """
@@ -77,7 +77,7 @@ Computer had a question and an answer.
 Derek has been teaching those same two magic words to a new kind of animal.
 He can get Computer to stop running by saying *wait*. That’s for when he thinks Computer has got ahead of him.
 He can get it to start running by saying *sleep*. Back through everything he’s already told it to see what it missed.
-Computer wrote three lines for Derek.
+Before Derek told Computer which way Rose runs, it had already written him three lines.
 > “I have two retrievers now.
 > “One’s an English Labrador.
 > “The other retrieves English.”

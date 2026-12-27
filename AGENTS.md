@@ -24,6 +24,9 @@ This repository holds derekbreden.com and door, the server that answers for it a
   a refashion, rearrangement or edit. Tell it so his family can read just that story,
   knowing him but having seen none of the chat. Tell who did what in the
   Derek / Computer tense. Keep direct quotes exact, including a speaker’s “I”.
+  When Computer writes in Derek’s voice, check who “I” is in each line.
+  Restore the words between quotations and see who the story gives them to.
+  Check counts and the order of events against the originals too.
   Recheck the exchange through what he said next. An old reply can be quoted
   accurately and still be wrong. Show what the words asked Computer to do.
   On [page three](https://derekbreden.com/digest/2026-12-26/love/) the typing

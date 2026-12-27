@@ -375,7 +375,7 @@ fn excerpt_description(session: &SessionSummary, turns: &[SessionTurn], page: us
     }
 
     let summary = format!(
-        "{} ({}, {} turns) — public AI transcript from Derek Bredensteiner’s {} project.",
+        "{} ({}, {} turns) — Derek Bredensteiner’s conversations with AI, filed under {}.",
         session.title,
         session.runtime,
         fmt_num(session.turn_count),
@@ -793,11 +793,11 @@ fn render_archive_html(
     };
     let desc = match &archive.repo {
         Some(repo) => format!(
-            "Browse {} public AI transcripts from Derek Bredensteiner’s {repo} repository.",
+            "Browse {} of Derek Bredensteiner’s conversations with AI filed under {repo}.",
             fmt_num(archive.total_sessions as i64)
         ),
         None => format!(
-            "Browse all {} public AI transcripts across Derek Bredensteiner’s open-source repositories.",
+            "Browse all {} conversations between Derek Bredensteiner and AI, including the helpers they called on.",
             fmt_num(archive.total_sessions as i64)
         ),
     };
@@ -914,7 +914,7 @@ fn render_archive_html(
     );
 
     let all_total: i64 = archive.repos.iter().map(|r| r.sessions).sum();
-    out.push_str("  <nav class=\"repo-strip\" aria-label=\"Repositories\">\n");
+    out.push_str("  <nav class=\"repo-strip\" aria-label=\"Collections\">\n");
     let all_current = if archive.repo.is_none() {
         " aria-current=\"page\""
     } else {

@@ -1,5 +1,5 @@
 //! Live read-only search, server-rendered pages, and XML sitemap over Derek's scrubbed
-//! public-repo AI transcripts.
+//! AI conversations.
 //!
 //! Each `door` machine mirrors `transcripts/latest.db.zst` (verified against
 //! `transcripts/manifest.json`) from object storage into its local data directory and serves

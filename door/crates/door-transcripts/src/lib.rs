@@ -4,10 +4,11 @@
 //! Each `door` machine mirrors `transcripts/latest.db.zst` (verified against
 //! `transcripts/manifest.json`) from object storage into its local data directory and serves
 //! `/transcripts/api/*`, `/transcripts/s/*`, `/transcripts/archive/`, `/transcripts/repo/*`,
-//! and `/transcripts/sitemap.xml`.
+//! `/transcripts/sitemap.xml` and the recordings listed by the active archive.
 
 #![forbid(unsafe_code)]
 
+mod audio;
 mod query;
 mod sync;
 mod web;
@@ -34,6 +35,7 @@ const X_ROBOTS_TAG: HeaderName = HeaderName::from_static("x-robots-tag");
 /// Returns `true` for request paths answered dynamically by [`Transcripts::router`].
 pub fn handles_path(path: &str) -> bool {
     path.starts_with("/transcripts/api/")
+        || path.starts_with("/transcripts/audio/")
         || path.starts_with("/transcripts/s/")
         || path == "/transcripts/archive"
         || path == "/transcripts/archive/"
@@ -83,6 +85,7 @@ impl TranscriptsOptions {
 
 pub struct Transcripts {
     live: Arc<RwLock<Option<LiveDb>>>,
+    audio: Option<audio::Source>,
     shutdown: watch::Sender<bool>,
     pub(crate) base_url: String,
     pub(crate) html_insert: Option<String>,
@@ -107,6 +110,7 @@ impl Transcripts {
         }
 
         let live = Arc::new(RwLock::new(initial));
+        let audio = audio::Source::new(store.clone(), &options.prefix);
         let (shutdown_tx, shutdown_rx) = watch::channel(false);
         spawn_poller(
             store,
@@ -118,6 +122,7 @@ impl Transcripts {
         );
         Ok(Arc::new(Self {
             live,
+            audio,
             shutdown: shutdown_tx,
             base_url: options.base_url.trim_end_matches('/').to_string(),
             html_insert: options.html_insert,
@@ -132,11 +137,13 @@ impl Transcripts {
             path,
             built_at: meta.built_at,
             stats_json: meta.stats_json,
+            recordings: meta.recordings,
             sitemap: Arc::new(OnceLock::new()),
         })));
         let (shutdown_tx, _) = watch::channel(false);
         Ok(Arc::new(Self {
             live,
+            audio: None,
             shutdown: shutdown_tx,
             base_url: "https://derekbreden.com".to_string(),
             html_insert: None,
@@ -155,6 +162,7 @@ impl Transcripts {
             .route("/transcripts/api/stats", get(handle_stats))
             .route("/transcripts/api/search", get(handle_search))
             .route("/transcripts/api/session", get(handle_session))
+            .route("/transcripts/audio/{*rest}", get(audio::serve))
             .route("/transcripts/s/{runtime}/{*rest}", get(web::handle_session_page))
             .route("/transcripts/archive", get(web::handle_archive_redirect))
             .route("/transcripts/archive/", get(web::handle_archive_page))
@@ -349,7 +357,7 @@ mod tests {
     use sha2::{Digest, Sha256};
     use tower::ServiceExt;
 
-    fn make_fixture_db(path: &std::path::Path) {
+    pub(super) fn make_fixture_db(path: &std::path::Path) {
         let conn = Connection::open(path).unwrap();
         conn.execute_batch(
             "

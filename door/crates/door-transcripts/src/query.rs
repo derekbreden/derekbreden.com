@@ -20,6 +20,7 @@ const MAX_QUERY_LEN: usize = 200;
 pub(crate) struct DbMeta {
     pub built_at: String,
     pub stats_json: String,
+    pub recordings: crate::audio::Recordings,
 }
 
 pub(crate) fn open_readonly(path: &Path) -> Result<Connection, TranscriptsError> {
@@ -60,6 +61,7 @@ pub(crate) fn validate_and_read_meta(path: &Path) -> Result<DbMeta, TranscriptsE
     Ok(DbMeta {
         built_at,
         stats_json,
+        recordings: crate::audio::Recordings::load(&conn),
     })
 }
 

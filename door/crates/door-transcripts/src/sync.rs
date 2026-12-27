@@ -38,6 +38,7 @@ pub(crate) struct LiveDb {
     pub path: PathBuf,
     pub built_at: String,
     pub stats_json: String,
+    pub recordings: crate::audio::Recordings,
     pub sitemap: Arc<OnceLock<CachedXml>>,
 }
 
@@ -95,6 +96,7 @@ pub(crate) fn load_existing(dir: &Path) -> Option<LiveDb> {
                     path,
                     built_at: meta.built_at,
                     stats_json: meta.stats_json,
+                    recordings: meta.recordings,
                     sitemap: Arc::new(OnceLock::new()),
                 });
             }
@@ -227,6 +229,7 @@ pub(crate) async fn sync_once(
             path: final_path,
             built_at: meta.built_at,
             stats_json: meta.stats_json,
+            recordings: meta.recordings,
             sitemap: Arc::new(OnceLock::new()),
         })
     })

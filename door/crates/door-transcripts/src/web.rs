@@ -25,7 +25,7 @@ use crate::query::{
     ArchivePage, SessionResponse, SessionSummary, SessionTurn, SitemapData, fetch_archive_page,
     fetch_session, fetch_sitemap_data,
 };
-use crate::sync::CachedXml;
+use crate::sync::{CachedXml, LiveDb};
 
 /// Turns rendered per page on standalone transcript pages. Nearly all sessions fit on page 1;
 /// only the longest multi-hundred-turn transcripts paginate.
@@ -544,7 +544,7 @@ fn render_pager(out: &mut String, base_path: &str, page: usize, total_pages: usi
 fn render_session_html(
     base_url: &str,
     html_insert: Option<&str>,
-    built_at: &str,
+    db: &LiveDb,
     data: &SessionResponse,
     page: usize,
     total_pages: usize,
@@ -788,7 +788,18 @@ fn render_session_html(
             }
         }
         out.push_str("</a></div>\n      <div class=\"msg-text\">");
-        render_message_body(&mut out, &turn.text);
+        if s.runtime == "all-ears" && turn.origin == "recording" {
+            if let Some(src) = db.recordings.player_path(&turn.text) {
+                let _ = write!(
+                    out,
+                    r#"<audio controls preload="none" aria-label="Question recording" src="{src}"></audio> <a href="{src}">Open recording</a>"#
+                );
+            } else {
+                out.push_str(&html_escape(&turn.text));
+            }
+        } else {
+            render_message_body(&mut out, &turn.text);
+        }
         out.push_str("</div>\n    </article>\n");
     }
     out.push_str("  </section>\n");
@@ -798,7 +809,7 @@ fn render_session_html(
     }
 
     out.push_str("</main>\n");
-    render_footer(&mut out, built_at);
+    render_footer(&mut out, &db.built_at);
     if let Some(insert) = html_insert {
         out.push_str(insert);
         out.push('\n');
@@ -1127,7 +1138,7 @@ pub(crate) async fn handle_session_page(
     };
 
     let sha_tag = db.sha256.get(..16).unwrap_or(&db.sha256);
-    let etag = make_etag(&format!("s2-{sha_tag}-{page}"));
+    let etag = make_etag(&format!("s3-{sha_tag}-{page}"));
 
     let offset = (page - 1).saturating_mul(SESSION_PAGE_TURNS);
     let path = db.path.clone();
@@ -1159,7 +1170,7 @@ pub(crate) async fn handle_session_page(
     let html = render_session_html(
         &state.base_url,
         state.html_insert.as_deref(),
-        &db.built_at,
+        &db,
         &data,
         page,
         total_pages,

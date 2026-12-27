@@ -47,7 +47,8 @@ GITHUB = "https://github.com/derekbreden/derekbreden.com.git"
 DATABASE = transcripts.DEFAULT_OUT_DIR / "transcripts.sqlite3"
 PREFIX = "zip"
 START = "START-HERE.txt"
-APPS = {"claude": "Claude", "claude_web": "Claude", "codex": "Codex", "antigravity": "Antigravity", "opencode": "OpenCode"}
+APPS = {"claude": "Claude", "claude_web": "Claude", "codex": "Codex", "antigravity": "Antigravity", "opencode": "OpenCode",
+        "all-ears": "All Ears"}
 TYPED = ("human", "queue_op", "attachment", "cli_input")
 OTHERS = {"relay": "Another agent", "agent_brief": "The agent that asked", "system": "The app", "wrap_up_button": "Derek pressed Wrap up"}
 
@@ -170,6 +171,8 @@ def file_for(session: sqlite3.Row) -> str:
 
 
 def speaker(turn: sqlite3.Row, app: str) -> str:
+    if app == "All Ears" and turn["origin"] == "test_answer":
+        return "All Ears test answer"
     if turn["is_human"]:
         return "Derek"
     if turn["role"] == "assistant":
@@ -302,6 +305,8 @@ def make(out: Path, database: Path, commit: str, now: datetime) -> dict:
         for name, text, ended in conversations(database):
             check(name, text)
             add(name, text.encode(), transcripts.central(ended))
+        for name in transcripts.recordings.listed(database):
+            add("transcripts/audio/" + name, transcripts.recordings.read(name))
         guide = files["site/llms.txt"].decode()
         said[START] = start_here(guide, now, counted, abouts)
         for name in ("AGENTS.md", "CLAUDE.md"):

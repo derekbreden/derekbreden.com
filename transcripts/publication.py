@@ -21,8 +21,10 @@ ATTACHED = pattern(r"^[ \t]*(?:#{1,4} +Attachment:|> ?\[Attachment:|\[Attached f
 PRIVATE_KEY = pattern(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\Z)")
 CONTACT = pattern(r"(?<![\w.+-])[\w.+%-]{1,96}@(?:[\w-]{1,63}\.)+[a-z]{2,24}\b")
 NUMBER = pattern(r"(?<!\d)(?:(?:\+?1[ .-]?)?\(?[2-9]\d\d\)?[ .-]?[2-9]\d\d[ .-]?\d{4}|\d{3}[- ]\d{2}[- ]\d{4}|(?:\d[ -]?){13,19})(?!\d)")
+# Restrict this exception to citations of sessions actually in the index.
+CITATION = re.compile(r"https://derekbreden[.]com/transcripts/s/([a-z_-]+)/([a-z0-9-]+)(?=[?#)])")
 ADDRESS = pattern(
-    r"\b\d{1,6}[ -](?:[a-z\d.'’-]{1,27}[ \t]+){1,4}"
+    r"\b\d{1,6}[ -](?!with (?:both|all) parts in place\b)(?:[a-z\d.'’-]{1,27}[ \t]+){1,4}"
     r"(?:street|avenue|drive|lane|boulevard|blvd|court|road|way|circle|trail|place|terrace|"
     r"parkway|highway|plaza|ct|rd|cir|st|pl|dr|ln|ave|ter|trl|pkwy|hwy)\b"
     r"|(?<!\d)[+-]?\d{1,2}\.\d{4,}[, °\t]+[-+−]?\d{2,3}\.\d{4,}"
@@ -113,6 +115,7 @@ class Publication:
             raise ValueError("A private fragment must be a nonempty string")
         self.copied: set[tuple[str, ...]] = set()
         self.ids: set[str] = set()
+        self.numbered_paths: set[tuple[str, str]] = set()
         if self.personal:
             words = settings["private_terms"]
             if not words or any(not isinstance(w, str) or not w.strip() for w in words):
@@ -124,6 +127,8 @@ class Publication:
     def protect_copies(self, db, excluded: set[str]) -> None:
         """A later answer or an aide in another room can quote a private one."""
         self.ids.update(k.partition(":")[2] for k in excluded)
+        self.numbered_paths = {(runtime, sid) for runtime, sid in db.execute("SELECT runtime, session_id FROM sessions")
+                               if sid and NUMBER.search(sid) and f"{runtime}:{sid}" not in excluded}
         for key in excluded | self.hide.keys():
             for seq, text in db.execute(
                 "SELECT seq, text FROM turns WHERE session_key=? AND origin NOT IN ('tool','system','memory')",
@@ -182,6 +187,11 @@ class Publication:
             if regex is PRIVATE_LINK and ":" not in text and "/chat/" not in text and "/c/" not in text:
                 continue
             if regex is NET and not (any(host in flat for host in (".internal", ".local", ".corp", ".lan")) or (digits and text.count(".") >= 3) or text.count(":") >= 5 or text.count("-") >= 5):
+                continue
+            if regex is NUMBER and session.startswith("all-ears:") and "/transcripts/s/" in text:
+                spans = [m.span(2) for m in CITATION.finditer(text) if m.groups() in self.numbered_paths]
+                text = NUMBER.sub(lambda m: m.group() if any(a <= m.start() and m.end() <= b for a, b in spans)
+                                  else "[redacted number]", text)
                 continue
             text = regex.sub(f"[redacted {label}]", text)
         return text

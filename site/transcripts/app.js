@@ -143,7 +143,7 @@
 
   function readUrlState() {
     const p = new URLSearchParams(window.location.search);
-    setView(p.has("q") ? "results" : "");
+    setView(p.has("q") || p.get("runtime") === "all-ears" ? "results" : "");
     state.q = p.get("q") || "";
     FILTERS.forEach((f) => { state[f] = p.get(f) || ""; });
     state.scope = p.get("scope") === "human" ? "human" : "all";
@@ -822,6 +822,14 @@
     el.append(str);
   }
 
+  const appName = runtime => runtime === "all-ears" ? "All Ears" : runtime;
+  function speaker(turn, runtime) {
+    if (turn.is_human) return "Derek";
+    if (runtime === "all-ears" && turn.origin === "test_answer") return "Test answer";
+    if (turn.role === "assistant") return appName(runtime) || "AI";
+    return (turn.origin || turn.role).replaceAll("_", " ");
+  }
+
   function sessionRow(item) {
     const link = makeSessionLink("session-row", item.id);
     const meta = make("span", "r-meta");
@@ -831,7 +839,7 @@
     link.append(
       make("span", "r-date", fmtDate(item.started_at)),
       make("span", "r-repo", item.repo),
-      make("span", "r-rt", item.runtime),
+      make("span", "r-rt", appName(item.runtime)),
       make("span", "r-title", item.title),
       meta,
     );
@@ -852,7 +860,7 @@
   function turnRow(item) {
     const link = makeSessionLink("turn-hit", item.session_id, item.seq);
     if (item.permalink) link.href = item.permalink;
-    const who = (item.role === "assistant" ? item.runtime : item.origin).toUpperCase();
+    const who = speaker(item, item.runtime).toUpperCase();
     const when = fmtDate(item.timestamp) + (item.hour_ct != null ? ` · ${fmtHour(item.hour_ct)}` : "");
     const top = hitTop(item.is_human, who, item, when, item.session_title);
     if (item.expletives && item.expletives.length) top.appendChild(make("span", "pill-swear", item.expletives.join(", ")));
@@ -986,9 +994,10 @@
   async function lucky() {
     const q = $("q").value.trim();
     const p = new URLSearchParams({ limit: "1" });
+    if (state.runtime === "all-ears") p.set("runtime", state.runtime);
     if (q) {
       p.set("q", q);
-    } else {
+    } else if (!state.runtime) {
       p.set("subagents", "0");
       p.set("offset", String(Math.floor(Math.random() * (state.stats?.totals.main_sessions || 1))));
     }
@@ -1047,16 +1056,26 @@
     const card = make("article", `msg${t.is_human ? " human" : ""}${t.seq === target ? " target" : ""}`);
     card.id = `turn-${t.seq}`;
     const head = make("div", "msg-head");
-    let role = (t.origin || t.role).replace("_", " ");
-    if (t.is_human) role = "Derek";
-    else if (t.role === "assistant") role = session.runtime || "AI";
+    const role = speaker(t, session.runtime);
     head.append(
       make("span", "msg-role", role),
       make("span", "", `#${t.seq}${t.timestamp ? ` · ${fmtDate(t.timestamp)}` : ""}${t.hour_ct != null ? ` ${fmtHour(t.hour_ct)}` : ""}`),
     );
     const body = make("div", "msg-text");
     const quotes = casesIn(session.id).flatMap((c) => [[c.before_seq, c.before], [c.seq, c.after]]);
-    renderMessageBody(body, t.text, quotes.filter(([seq]) => seq === t.seq).map(([, words]) => words));
+    if (session.runtime === "all-ears" && t.origin === "recording" &&
+        /^https:\/\/derekbreden\.com\/transcripts\/audio\/[a-p]{32}\.m4a$/.test(t.text)) {
+      const audio = make("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = new URL(t.text).pathname;
+      audio.setAttribute("aria-label", "Question recording");
+      const link = make("a", "", "Open recording");
+      link.href = audio.src;
+      body.append(audio, " ", link);
+    } else {
+      renderMessageBody(body, t.text, quotes.filter(([seq]) => seq === t.seq).map(([, words]) => words));
+    }
     card.append(head, body);
     return card;
   }
@@ -1179,6 +1198,13 @@
       r.busy = false;
     }
   }
+
+  readerEl.addEventListener("play", event => {
+    readerEl.querySelectorAll("audio").forEach(clip => { if (clip !== event.target) clip.pause(); });
+  }, true);
+  readerEl.addEventListener("close", () => {
+    if (!readerEl.open) readerEl.querySelectorAll("audio").forEach(clip => clip.pause());
+  });
 
   function closeReader() {
     if (readerEl.open) readerEl.close();

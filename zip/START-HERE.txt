@@ -54,6 +54,10 @@ project and title. In each one, a line like this says who is speaking:
 
 Only the messages marked Derek are his. Read what he said next before taking a reply as his view.
 
+Look for All Ears in transcripts/conversations.csv. A guest can ask a question about Derek.
+The recording, transcript and answer go together. Look in transcripts/audio/ for the filename
+at the end of each recording link. The tests identify when a Mac voice read the question.
+
 transcripts/helpers/ has {helpers} more where one agent asked another for help. Derek isn’t in them. Look
 there last.
 

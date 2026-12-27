@@ -29,6 +29,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 import knew
+import recordings
 from publication import Publication, conversation_text
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -763,6 +764,9 @@ def build_archive(
         sess_rows_out,
     )
 
+    # Only the screened, published question can authorize its recording.
+    dst.execute("CREATE INDEX idx_turns_session_seq ON turns(session_id, seq)")
+    recordings.select(dst)
     # Populate FTS5 indexes & secondary indexes.
     dst.executescript(
         """
@@ -776,7 +780,6 @@ def build_archive(
         CREATE INDEX idx_sessions_parent ON sessions(parent_id);
         CREATE INDEX idx_sessions_expletives ON sessions(expletive_count DESC);
 
-        CREATE INDEX idx_turns_session_seq ON turns(session_id, seq);
         CREATE INDEX idx_turns_human_ts ON turns(is_human, timestamp DESC);
         CREATE INDEX idx_turns_repo_ts ON turns(repo, timestamp DESC);
         CREATE INDEX idx_turns_hour ON turns(hour_ct);
@@ -1025,7 +1028,8 @@ def _r2_request(
         return e.code, e.read()
 
 
-def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_if_changed: bool = False) -> bool:
+def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_if_changed: bool = False,
+                 audio: tuple[str, ...] = ()) -> bool:
     token = os.environ.get("DOOR_R2_TOKEN", "").strip()
     if not token:
         raise RuntimeError("DOOR_R2_TOKEN is not set (run via `lockbox run -e door-r2 -- ...`)")
@@ -1047,6 +1051,16 @@ def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_i
             except Exception:
                 pass
 
+    # Upload the recordings before exposing their links. A failed run can
+    # resume with only the missing objects on the next ordinary publication.
+    for name in audio:
+        key = f"{prefix}/audio/{name}"
+        code, _ = _r2_request("HEAD", R2_ACCOUNT_ID, R2_BUCKET, key, access_key, secret_key)
+        if code == 404:
+            code, _ = _r2_request("PUT", R2_ACCOUNT_ID, R2_BUCKET, key, access_key, secret_key,
+                                  body=recordings.read(name), content_type="audio/mp4")
+        if code not in (200, 201):
+            raise RuntimeError(f"Recording upload failed: HTTP {code}")
     db_bytes = zst_path.read_bytes()
     code, err = _r2_request(
         "PUT",
@@ -1144,7 +1158,8 @@ def publish(args: argparse.Namespace) -> None:
     )
 
     if args.upload:
-        uploaded = upload_to_r2(zst_path, manifest, only_if_changed=args.only_if_changed)
+        uploaded = upload_to_r2(zst_path, manifest, only_if_changed=args.only_if_changed,
+                                audio=tuple(recordings.listed(db_path)))
         if uploaded:
             print(f"Uploaded to R2 bucket {R2_BUCKET}/{R2_PREFIX}/ (sha={sha256_zst[:12]})")
 

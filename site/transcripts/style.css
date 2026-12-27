@@ -842,6 +842,7 @@ button.talker:hover .who b { text-decoration: underline; text-decoration-thickne
   white-space: pre-wrap;
   word-break: break-word;
 }
+.msg-text audio { max-width: 100%; vertical-align: middle; }
 .msg-text mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; }
 .msg-text a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .msg-text pre {

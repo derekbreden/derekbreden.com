@@ -33,6 +33,7 @@
 These links return JSON.
 
 - [The last things he typed](https://derekbreden.com/transcripts/api/search?scope=human&sort=newest)
+- [All Ears](https://derekbreden.com/transcripts/api/search?runtime=all-ears) includes questions from guests, their recordings, answers, sources and labeled tests. A guest can ask about Derek. Only attribute words to Derek when the source supports it. In a conversation, follow the recording link to hear the question as spoken.
 - [What he said about a faucet](https://derekbreden.com/transcripts/api/search?scope=human&q=faucet)
 - [Where he called himself “a peace maker or bridge”](https://derekbreden.com/transcripts/api/search?scope=human&q=%22a%20peace%20maker%20or%20bridge%22) in chapter one of the biography.
 - Leave off `scope=human` to search what the AI said too. Only the messages with `is_human` true are Derek’s. Read what he said next before taking a reply as his view.

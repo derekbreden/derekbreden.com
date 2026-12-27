@@ -55,6 +55,7 @@
     body:has(#punctuate:target) section:not([data-do~=punctuate]),
     body:has(#charm:target) section:not([data-do~=charm]),
     body:has(#define:target) section:not([data-do~=define]),
+    body:has(#think:target) section:not([data-do~=think]),
     body:has(#compress:target) section:not([data-do~=compress]),
     body:has(#spell:target) section:not([data-do~=spell]),
     body:has(#feel:target) section:not([data-do~=feel]),
@@ -89,6 +90,7 @@
     <li><a id="punctuate" href="#punctuate">punctuate</a></li>
     <li><a id="charm" href="#charm">charm</a></li>
     <li><a id="define" href="#define">define</a></li>
+    <li><a id="think" href="#think">I think</a></li>
     <li><a id="compress" href="#compress">compress</a></li>
     <li><a id="spell" href="#spell">spell</a></li>
     <li><a id="feel" href="#feel">feel</a></li>
@@ -140,7 +142,7 @@
   <section data-do="read fbd">
     <p class="c">That does not sound right. Please read all I have said between  the lines and transcripts and since we last spoke and then either fix or explain</p>
   </section>
-  <section data-do="charm define">
+  <section data-do="charm define think">
     <p class="c">Still, I think even you might have missed that my use of [[]] was meant to define the future use of that charm without [[]] from me.</p>
     <p class="c">One thing I didn’t say, that I will now, is that for photos specifically I expect part of the charm instruction to include that I expect a specific time frame of photos to be processed and what time frame is an exercise for the reader in that context and I expect them to report back the time frame they chose</p>
   </section>
@@ -269,7 +271,7 @@
     <p class="a">(</p>
     <p class="c">For examlle, on this messagd I attached two things for you to follow through</p>
   </section>
-  <section data-do="read charm wait">
+  <section data-do="read charm wait think">
     <p class="b">[[wait]](you are ahead of me on my thinking, I think, at that moment I said `wait`)</p>
   </section>
   <section data-do="read charm build ni">
@@ -357,6 +359,12 @@ Also:
     <p class="b">When I ramble, I am speaking my emotions fluently</p>
     <p class="b">The discombobulation can be remembered into something fluent for you now if you follow my true spells</p>
   </section>
+  <section data-do="mean read charm think refine" id="i-think">
+    <p class="b">Tommyknockers has many available skips that change nothing about the words that follow
+
+(</p>
+    <p class="c">That is what I meant by predictable [[I think]] ((now at least, open to revision, just reacting and sharing here to move the ball forward so you can roll it back or further forward still as you see fit and we will continue to refine from there, as we always do))</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -378,7 +386,7 @@ Also:
 
     // Light the word that was picked, wherever a line says it.
     const said = {
-      mean: /\bmean\w*/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
+      mean: /\bmean\w*/gi, think: /\bI think\b/gi, read: /\bread\w*/gi, help: /\bhelp|\baide\b|\bsub agent\b/gi, punctuate: /\bpunctuat\w*/gi,
       charm: /\bcharm\w*|\bkey word\b/gi, compress: /\bcompress|\bshortcuts|\bexpan(?:d|sion)\b|\btersely\b/gi, spell: /\bspell\w*/gi,
       feel: /\bfeel\w*|\bemotion\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
       digest: /\bdigest\w*/gi,

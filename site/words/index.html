@@ -67,7 +67,8 @@
     body:has(#ni:target) section:not([data-do~=ni]),
     body:has(#digest:target) section:not([data-do~=digest]),
     body:has(#permyate:target) section:not([data-do~=permyate]),
-    body:has(#prower:target) section:not([data-do~=prower]) { display: none }
+    body:has(#prower:target) section:not([data-do~=prower]),
+    body:has(#unroot:target) section:not([data-do~=unroot]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -105,6 +106,7 @@
     <li><a id="digest" href="#digest">digest</a></li>
     <li><a id="permyate" href="#permyate">Permyate</a></li>
     <li><a id="prower" href="#prower">prower</a></li>
+    <li><a id="unroot" href="#unroot">unroot</a></li>
   </ul>
 </nav>
 <main>
@@ -388,6 +390,13 @@ Also:
     <p class="b">Investigate the public and current record of `prower`</p>
     <p class="a">Spell me where it leads me and what it means to others</p>
   </section>
+  <section data-do="charm define unroot">
+    <p class="a">[[unroot]] your blame you
+
+(</p>
+    <p class="c">Hm, I would add (something like), all agents always treat "my bad" (roughly speaking) as an answer to why - it is a pernicious bug in both humans and in the math of our words as one would expect.</p>
+    <p class="b">So maybe we are a long ways from finding a way to actually unroot ((NOT uproot)) that pernicious bug. Think of digging around the roots with archaelogy tools not just yanking on anything you see and saying "yup got it look at all these roots I pulled up" and Im just like lol</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -417,6 +426,7 @@ Also:
       fbd: /\bfbd\b|\bfix(?: broadly and deeply)?\b|\bdeeply\b/gi,
       permyate: /\bPermyate\b/gi,
       prower: /\bprower\b/gi,
+      unroot: /\bunroot\w*\b/gi,
     };
     said.fix = said.fbd;
     const light = () => {

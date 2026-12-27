@@ -66,7 +66,7 @@ def database(folder: Path, said: str = "I want a second faucet") -> Path:
         ("claude_web:d", 2, "assistant", "assistant", 0, "2024-08-20T16:01:00Z", "2024-08", "How about a mystery?"),
         ("claude:a", 1, "user", "human", 0, "2026-12-24T03:10:00Z", "2026-12", "copied from before"),
         ("claude:a", 2, "user", "human", 1, "2026-12-24T03:11:00Z", "2026-12", said),
-        ("claude:a", 3, "assistant", "assistant", 0, "2026-12-24T03:12:00Z", "2026-12", "Which soda?"),
+        ("claude:a", 100, "assistant", "assistant", 0, "2026-12-24T03:12:00Z", "2026-12", "Which soda?"),
         ("claude:a/agent-b", 1, "user", "agent_brief", 0, "2026-12-24T03:11:00Z", "2026-12", "Find the faucet"),
         ("codex:c", 1, "user", "human", 1, "", "", "What day is it?"),
     ])
@@ -125,7 +125,8 @@ class Zip(unittest.TestCase):
             inside["transcripts/derek-typed/2026-12.txt"],
             f"# Everything Derek typed, 2026-12\n\n=== Dec 23, 2026, 9:11 pm · {code} ===\n\nI want a second faucet\n",
         )
-        for line in ("=== Derek, copied from an earlier conversation · ", "=== Derek · Dec 23, 2026, 9:11 pm ===", "=== Claude · "):
+        for line in ("=== Derek, copied from an earlier conversation · ", "=== Derek · Dec 23, 2026, 9:11 pm · #turn-2 ===",
+                     "=== Claude · Dec 23, 2026, 9:12 pm · #turn-100 ===\n\nWhich soda?"):
             self.assertIn(line, inside[chat])
         self.assertIn(f"transcripts/conversations/undated/undated-bomcad-untitled-{build.code('codex:c')}.txt", inside)
         self.assertIn("What day is it?", inside["transcripts/derek-typed/undated.txt"])
@@ -139,7 +140,7 @@ class Zip(unittest.TestCase):
         self.assertIn("What should I read?", typed)
         self.assertNotIn("How about a mystery?", typed)
         chat = f"transcripts/conversations/2024-08/2024-08-20-chats-reading-{build.code('claude_web:d')}.txt"
-        self.assertIn("=== Claude · Aug 20, 2024, 11:01 am ===", inside[chat])
+        self.assertIn("=== Claude · Aug 20, 2024, 11:01 am · #turn-2 ===", inside[chat])
         self.assertIn("2024-08-20,chats,Claude,", inside["transcripts/conversations.csv"])
         self.assertIn("https://derekbreden.com/transcripts/s/claude_web/d", inside[chat])
 

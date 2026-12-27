@@ -211,7 +211,8 @@ def conversations(database: Path):
             out = ["\n".join(head)]
             for turn in db.execute("SELECT * FROM turns WHERE session_id = ? ORDER BY seq, id", (key,)):
                 when = said_at(turn["timestamp"])
-                out.append(f"=== {speaker(turn, app)} · {when} ===\n\n{turn['text'].strip()}")
+                # Preserve the site's anchors, including gaps in the public sequence.
+                out.append(f"=== {speaker(turn, app)} · {when} · #turn-{turn['seq']} ===\n\n{turn['text'].strip()}")
                 if turn["is_human"]:
                     # Only a code for the conversation. Its name and project here would answer a
                     # search for words he never typed.

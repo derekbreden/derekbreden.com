@@ -50,13 +50,18 @@ transcripts/conversations/ that has the whole conversation:
 transcripts/conversations/ has all {conversations} conversations. transcripts/conversations.csv lists them by date,
 project and title. In each one, a line like this says who is speaking:
 
-    === Derek · Dec 24, 2026, 1:10 pm ===
+    === Derek · Dec 24, 2026, 1:10 pm · #turn-3 ===
 
 Only the messages marked Derek are his. Read what he said next before taking a reply as his view.
 
 Look for All Ears in transcripts/conversations.csv. A guest can ask a question about Derek.
 The recording, transcript and answer go together. Look in transcripts/audio/ for the filename
 at the end of each recording link. The tests identify when a Mac voice read the question.
+
+To follow a source offline, find the conversation address in transcripts/conversations.csv
+or transcripts/helpers.csv. Leave off any ?page= and #turn- part when you look it up.
+Open the file in that row and find the heading with the same #turn- number as the link.
+Use the number even when the headings skip a few.
 
 transcripts/helpers/ has {helpers} more where one agent asked another for help. Derek isn’t in them. Look
 there last.

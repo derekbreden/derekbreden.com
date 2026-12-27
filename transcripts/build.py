@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a scrubbed, read-only SQLite FTS5 archive of Derek's public-repo AI transcripts
+"""Build a scrubbed, read-only SQLite FTS5 archive of Derek's AI conversations
 and upload it to Cloudflare R2 for door to serve on derekbreden.com/transcripts.
 
 Standard library only (plus `zstd` CLI for compression and optional `gh` CLI to discover
@@ -9,7 +9,8 @@ newly created public repos). `knew.py` counts the times someone pretends to have
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 from datetime import datetime, timezone
 import fcntl
@@ -28,6 +29,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 import knew
+from publication import Publication, conversation_text
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INDEX_DB = Path.home() / ".local/share/transcript-index/index.db"
@@ -76,7 +78,7 @@ REPO_ALIASES = {
     "samples": "homesodamachine",
 }
 
-# Never publish under any circumstance (fail-closed denylist).
+# These folders are never public repositories. Conversation permission is separate.
 PRIVATE_PROJECTS = {
     "biography",
     "home",
@@ -167,6 +169,16 @@ def scrub(text: str | None) -> str:
         return ""
     out = text
     for pat, repl in SCRUB_RULES:
+        if repl == "[redacted token]" and "gh" not in out and "github_pat_" not in out:
+            continue
+        if repl == "[redacted key]" and "sk-" not in out and "AKIA" not in out:
+            continue
+        if repl == "~/[private]" and "/developer/" not in out.lower():
+            continue
+        if repl == "[redacted email]" and "@" not in out:
+            continue
+        if repl == "[redacted phone]" and not re.search(r"\d{3}", out):
+            continue
         out = pat.sub(repl, out)
     return out
 
@@ -335,7 +347,7 @@ def private_sessions() -> set[str]:
     return {line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")}
 
 
-def public_sessions(rows, repos: set[str], excluded: set[str]) -> dict[str, tuple[str, sqlite3.Row]]:
+def public_sessions(rows, repos: set[str], excluded: set[str], *, personal: bool = False) -> dict[str, tuple[str, sqlite3.Row]]:
     """An aide can work in a public checkout on behalf of a private conversation."""
     by_id = {(row["runtime"], row["session_id"]): row for row in rows}
     selected = {}
@@ -346,11 +358,14 @@ def public_sessions(rows, repos: set[str], excluded: set[str]) -> dict[str, tupl
         if key in visited:
             return selected.get(key)
         visited.add(key)
-        if key in excluded:
+        if key in excluded or row["project"] == "claude-memory":
             return None
         project = (row["project"] or "").strip()
         cwd = (row["cwd"] or "").strip()
         repo = resolve_public_repo(project, cwd, repos)
+        if personal and not repo:
+            # Never expose an arbitrary folder name as a public category.
+            repo = {"Developer": "Developer", "biography": "biography", "claude-ai": "claude-ai"}.get(project, "personal")
         if row["is_subagent"] and row["parent_id"]:
             # Evaluate every ancestor before accepting even a direct repo match.
             # Missing or cyclic ancestry cannot confer publication rights.
@@ -372,18 +387,53 @@ def public_sessions(rows, repos: set[str], excluded: set[str]) -> dict[str, tupl
     return selected
 
 
+def cleaned_batch(policy: Publication, batch: list[tuple]) -> list[str]:
+    return [
+        policy.clean(scrub(conversation_text(text, origin, runtime)), key, seq)
+        for key, seq, origin, runtime, text in batch
+    ]
+
+
+def dialogue_rows(cur, selected, policy: Publication):
+    """Keep the order of the source while cleaning a bounded number of turns at once."""
+    def batches():
+        while rows := cur.fetchmany(1000):
+            rows = [r for r in rows if r["session_key"] in selected]
+            texts = [(r["session_key"], r["seq"], r["origin"], selected[r["session_key"]][1]["runtime"],
+                      r["text"] or "") for r in rows]
+            if rows:
+                yield rows, texts
+
+    if len(selected) < 1000 or not policy.personal:
+        for rows, texts in batches():
+            yield from zip(rows, cleaned_batch(policy, texts), strict=True)
+        return
+
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        pending = deque()
+        for rows, texts in batches():
+            pending.append((rows, pool.submit(cleaned_batch, policy, texts)))
+            if len(pending) == 5:
+                ready, result = pending.popleft()
+                yield from zip(ready, result.result(), strict=True)
+        for ready, result in pending:
+            yield from zip(ready, result.result(), strict=True)
+
+
 def build_archive(
     index_db: Path,
     out_db: Path,
     stats_out: Path | None,
     use_gh: bool = True,
+    publication: Publication | None = None,
 ) -> dict:
+    policy = publication or Publication()
     public_repos = discover_public_repos(use_gh=use_gh)
     automated = codex_exec_sessions(Path.home() / ".codex/state_5.sqlite") if index_db == DEFAULT_INDEX_DB else set()
     src = sqlite3.connect(f"file:{index_db}?mode=ro", uri=True)
     src.row_factory = sqlite3.Row
 
-    # Pass 1: select public-repo sessions (direct match + subagents whose parent is public).
+    # Select conversations first. Keep every excluded parent’s entire tree private.
     all_rows = src.execute(
         """
         SELECT session_key, runtime, session_id, parent_id, is_subagent, title,
@@ -392,7 +442,13 @@ def build_archive(
         """
     ).fetchall()
 
-    selected = public_sessions(all_rows, public_repos, private_sessions())
+    excluded = private_sessions() | policy.exclude
+    selected = public_sessions(all_rows, public_repos, excluded, personal=policy.personal)
+    if policy.personal:
+        policy.protect_copies(src, excluded)
+
+    def clean(key: str, text: str | None, seq: int = 0) -> str:
+        return policy.clean(scrub(text), key, seq)
 
     # Prepare destination DB atomically in a temp file beside out_db.
     out_db.parent.mkdir(parents=True, exist_ok=True)
@@ -516,12 +572,9 @@ def build_archive(
         ORDER BY session_key, seq
         """
     )
-    for row in cur:
+    for row, raw_text in dialogue_rows(cur, selected, policy):
         sk = row["session_key"]
-        item = selected.get(sk)
-        if item is None:
-            continue
-        repo, srow = item
+        repo, srow = selected[sk]
         runtime = srow["runtime"]
         is_sub = int(srow["is_subagent"])
         role = row["role"]
@@ -532,7 +585,6 @@ def build_archive(
         when = central(ts)
         day = when.date().isoformat() if when else ""
         month = day[:7]
-        raw_text = scrub(row["text"])
         if not raw_text.strip():
             continue
 
@@ -656,17 +708,17 @@ def build_archive(
         parent_key = None
         if srow["parent_id"]:
             cand = f"{rt}:{srow['parent_id']}"
-            if cand in selected:
+            if cand in selected and sess_turns[cand]:
                 parent_key = cand
 
-        raw_title = plain_name(scrub(srow["title"] or ""))
+        raw_title = plain_name(clean(sk, conversation_text(srow["title"] or "", "title", rt)))
         if not raw_title or NO_NAME_RE.match(raw_title):
             if sk in sess_first_line:
                 raw_title = sess_first_line[sk]
             else:
                 parent_title = ""
                 if parent_key and parent_key in selected:
-                    pt = plain_name(scrub(selected[parent_key][1]["title"] or ""))
+                    pt = plain_name(clean(parent_key, conversation_text(selected[parent_key][1]["title"] or "", "title", rt)))
                     if pt and not NO_NAME_RE.match(pt):
                         parent_title = pt
                 if parent_title and is_sub:
@@ -682,7 +734,7 @@ def build_archive(
                 is_sub,
                 parent_key,
                 raw_title,
-                srow["model"] or "",
+                clean(sk, srow["model"] or ""),
                 started,
                 ended,
                 month,
@@ -844,6 +896,16 @@ def build_archive(
     return stats
 
 
+def dialogue_hash(db_path: Path) -> str:
+    """A redaction can change while counts, word lengths and names all stay the same."""
+    digest = hashlib.sha256()
+    with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as db:
+        for table in ("sessions", "turns"):
+            for row in db.execute(f"SELECT * FROM {table} ORDER BY id"):
+                digest.update(json.dumps(row, ensure_ascii=False).encode())
+    return digest.hexdigest()
+
+
 def names_hash(db_path: Path) -> str:
     with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as db:
         names = db.execute("SELECT id, title FROM sessions ORDER BY id").fetchall()
@@ -976,7 +1038,7 @@ def upload_to_r2(zst_path: Path, manifest: dict, prefix: str = R2_PREFIX, only_i
         if code == 200:
             try:
                 remote = json.loads(raw.decode("utf-8"))
-                fields = ("sessions", "turns", "pretends", "schema_version", "word_history_sha256", "names_sha256")
+                fields = ("sessions", "turns", "pretends", "schema_version", "word_history_sha256", "names_sha256", "dialogue_sha256")
                 if all(remote.get(k) == manifest.get(k) for k in fields):
                     print("Remote R2 manifest already has identical counts; skipping upload.")
                     return False
@@ -1021,6 +1083,7 @@ def main() -> None:
     parser.add_argument("--stats-out", type=Path, default=DEFAULT_STATS_PATH)
     parser.add_argument("--no-stats-out", action="store_true", help="Do not touch site/transcripts/stats.json")
     parser.add_argument("--no-gh", action="store_true", help="Skip `gh repo list` discovery")
+    parser.add_argument("--personal", type=Path, help="Local publication choices for all conversations")
     parser.add_argument("--refresh-index", action="store_true", help="Run `transcript-index update` first")
     parser.add_argument("--upload", action="store_true", help="Upload compressed DB and manifest to Cloudflare R2")
     parser.add_argument("--only-if-changed", action="store_true", help="Skip R2 upload when counts match remote manifest")
@@ -1050,6 +1113,7 @@ def publish(args: argparse.Namespace) -> None:
         out_db=db_path,
         stats_out=None if args.no_stats_out else args.stats_out,
         use_gh=not args.no_gh,
+        publication=Publication(args.personal),
     )
     sha256_zst, raw_bytes, zst_bytes = compress_zstd(db_path, zst_path, level=args.zstd_level)
     manifest = {
@@ -1064,6 +1128,7 @@ def publish(args: argparse.Namespace) -> None:
         "word_history_sha256": hashlib.sha256(json.dumps(stats["words_by_day"]).encode()).hexdigest(),
         # So can a better name.
         "names_sha256": names_hash(db_path),
+        "dialogue_sha256": dialogue_hash(db_path),
         "pretends": len(stats["pretends"]["cases"]) if "pretends" in stats else None,
         "object": f"{R2_PREFIX}/latest.db.zst",
     }

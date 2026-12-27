@@ -100,8 +100,20 @@ This repository holds derekbreden.com and door, the server that answers for it a
 
 ## Transcripts
 
-- [Transcripts](https://derekbreden.com/transcripts/) is a search box, four charts, and a live searchable archive of Derek's public-repo AI transcripts (including spawned subagents).
+- [Transcripts](https://derekbreden.com/transcripts/) lets readers search Derek’s conversations
+  with AI since August 2024. Four charts draw on the same archive. Include his personal and
+  project chats, the conversations behind his [biography](https://derekbreden.com/biography/)
+  and the exchanges between agents. Include them wherever they started, even outside a public
+  repository.
+- Publish the dialogue with sensitive details removed. Leave out conversations Derek has kept
+  private, raw tool calls and results, automatic memory imports and the contents of attachments,
+  including text read from pictures. Publishing a conversation leaves repository visibility alone.
 - `transcripts/build.py` builds the scrubbed, read-only SQLite FTS5 archive from `~/.local/share/transcript-index/index.db`, writes `site/transcripts/stats.json`, compresses it with `zstd`, and uploads `transcripts/latest.db.zst` + `transcripts/manifest.json` to the `door-records` Cloudflare R2 bucket (`--upload` via `lockbox run -e door-r2 -e anthropic --`). `transcripts/publish.sh` does that every four hours when something is new.
+- Keep the opt-in and redactions at `~/.config/transcript-publish/personal.json` on the publishing
+  Mac. Pass that path to `--personal` when building the full archive. The normal four-hour job
+  does this. The file lists private terms, excluded sessions and passages by their original
+  turn numbers. Never commit this file. Check the final searchable text, including titles and
+  replies copied into other rooms. The same database feeds the ZIP.
 - `transcripts/knew.py` finds the times Derek or an AI "pretends to have known", in his definition. Two Haiku readers flag moments in each main chat once it has been quiet for two hours, and Opus has to say yes to a moment twice. Take a wrong one off the page by adding it to `WRONG`.
 - `~/.config/transcript-publish/knew.sqlite3` holds every answer those models gave, so nothing is paid for twice. Without it the next runs read the whole archive again, for about $20.
 - `door-transcripts` mirrors that compressed archive from R2 on every `door` machine and answers `/transcripts/api/stats`, `/transcripts/api/search`, `/transcripts/api/session`, server-rendered pages under `/transcripts/s/...`, `/transcripts/archive/`, `/transcripts/repo/...`, and the dynamic `/transcripts/sitemap.xml` (referenced from `site/sitemap.xml` and `site/robots.txt`). Static UI lives in `site/transcripts/`; `press-python portfolio/art/heads.py` draws its heads and tool sprites.

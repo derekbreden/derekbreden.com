@@ -47,7 +47,7 @@ GITHUB = "https://github.com/derekbreden/derekbreden.com.git"
 DATABASE = transcripts.DEFAULT_OUT_DIR / "transcripts.sqlite3"
 PREFIX = "zip"
 START = "START-HERE.txt"
-APPS = {"claude": "Claude", "codex": "Codex", "antigravity": "Antigravity", "opencode": "OpenCode"}
+APPS = {"claude": "Claude", "claude_web": "Claude", "codex": "Codex", "antigravity": "Antigravity", "opencode": "OpenCode"}
 TYPED = ("human", "queue_op", "attachment", "cli_input")
 OTHERS = {"relay": "Another agent", "agent_brief": "The agent that asked", "system": "The app", "wrap_up_button": "Derek pressed Wrap up"}
 

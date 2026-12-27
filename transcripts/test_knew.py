@@ -102,6 +102,7 @@ class Counting(unittest.TestCase):
         self.path = Path(folder.name) / "knew.sqlite3"
 
     def count(self, model, db: sqlite3.Connection, key: str = "test") -> list[dict] | None:
+        self.addCleanup(db.close)
         self.printed = io.StringIO()
         with (
             mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": key}),
@@ -198,6 +199,7 @@ class Asking(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.memory = knew.Memory(Path(folder.name) / "knew.sqlite3")
+        self.addCleanup(self.memory.db.close)
         for patch in (mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test"}), mock.patch.object(knew.time, "sleep")):
             patch.start()
             self.addCleanup(patch.stop)

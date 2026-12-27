@@ -558,11 +558,14 @@ def count(archive: sqlite3.Connection, path: Path = MEMORY) -> list[dict] | None
     if not key and not path.exists():
         return None
     memory = Memory(path)
-    talks = conversations(archive)
-    if key:
-        try:
-            read_new(memory, talks, datetime.now(timezone.utc))
-        except Exception:
-            # A fault in here must not keep new transcripts off the site.
-            traceback.print_exc()
-    return cases(memory, talks)
+    try:
+        talks = conversations(archive)
+        if key:
+            try:
+                read_new(memory, talks, datetime.now(timezone.utc))
+            except Exception:
+                # A fault in here must not keep new transcripts off the site.
+                traceback.print_exc()
+        return cases(memory, talks)
+    finally:
+        memory.db.close()

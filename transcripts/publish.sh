@@ -15,6 +15,7 @@ fi
 
 failed=0
 lockbox run -e door-r2 -e anthropic -- /opt/homebrew/bin/python3 -u "$REPO/transcripts/build.py" \
+  --personal "$LOG_DIR/personal.json" \
   --no-stats-out \
   --upload \
   --only-if-changed \

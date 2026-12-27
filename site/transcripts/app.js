@@ -505,11 +505,12 @@
     svg.append(svgEl("path", { d, "vector-effect": "non-scaling-stroke" }));
     const axis = make("div", "word-axis");
     axis.setAttribute("aria-hidden", "true");
-    const ticks = range === "months" && n <= 9 ? n : Math.min(n, 4);
+    const everyMonth = range === "months" && n <= 9;
+    const ticks = everyMonth ? n : Math.min(n, 4);
     for (let j = 0; j < ticks; j++) {
       const i = Math.round((n - 1) * j / Math.max(1, ticks - 1));
       const label = points[i].label;
-      const tick = make("span", "", range === "months" ? label.slice(0, 3) : label.split("–")[0]);
+      const tick = make("span", "", everyMonth ? label.slice(0, 3) : label.split("–")[0]);
       tick.style.left = `${(i + 0.5) * 100 / n}%`;
       axis.append(tick);
     }
@@ -757,7 +758,7 @@
     const wrap = $("active-chips");
     wrap.replaceChildren();
     const names = {
-      repo: (v) => `repo: ${v}`,
+      repo: (v) => `collection: ${v}`,
       runtime: (v) => `app: ${v}`,
       month: (v) => `month: ${v}`,
       hour: (v) => `hour: ${fmtHour(v)}`,

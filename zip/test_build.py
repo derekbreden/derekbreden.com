@@ -56,11 +56,14 @@ def database(folder: Path, said: str = "I want a second faucet") -> Path:
             is_human INTEGER, timestamp TEXT, month TEXT, text TEXT);
     """)
     db.executemany("INSERT INTO sessions VALUES (?,?,?,?,?,?,?,?,?,?,?)", [
+        ("claude_web:d", "claude_web", "chats", 0, None, "Reading", "", "2024-08-20T16:00:00Z", "2024-08-20T16:01:00Z", 2, 1),
         ("claude:a", "claude", "homesodamachine", 0, None, "Faucet: café / two", "opus", "2026-12-24T03:10:00Z", "2026-12-24T03:12:00Z", 3, 1),
         ("claude:a/agent-b", "claude", "homesodamachine", 1, "claude:a", "Look it up", "haiku", "2026-12-24T03:11:00Z", "2026-12-24T03:11:00Z", 1, 0),
         ("codex:c", "codex", "bomcad", 0, None, "…", "", "", "", 1, 1),
     ])
     db.executemany("INSERT INTO turns (session_id,seq,role,origin,is_human,timestamp,month,text) VALUES (?,?,?,?,?,?,?,?)", [
+        ("claude_web:d", 1, "user", "human", 1, "2024-08-20T16:00:00Z", "2024-08", "What should I read?"),
+        ("claude_web:d", 2, "assistant", "assistant", 0, "2024-08-20T16:01:00Z", "2024-08", "How about a mystery?"),
         ("claude:a", 1, "user", "human", 0, "2026-12-24T03:10:00Z", "2026-12", "copied from before"),
         ("claude:a", 2, "user", "human", 1, "2026-12-24T03:11:00Z", "2026-12", said),
         ("claude:a", 3, "assistant", "assistant", 0, "2026-12-24T03:12:00Z", "2026-12", "Which soda?"),
@@ -101,13 +104,13 @@ class Zip(unittest.TestCase):
     def test_what_is_in_it(self):
         manifest, inside = self.make()
         self.assertEqual(manifest["name"], "derekbreden-as-of-2026-12-26.zip")
-        self.assertEqual((manifest["as_of"], manifest["conversations"]), ("2026-12-26", 2))
+        self.assertEqual((manifest["as_of"], manifest["conversations"]), ("2026-12-26", 3))
         self.assertEqual(inside["website/biography/rose.jpg"], "a picture")
         self.assertIn("website/biography/rose.jpg]", inside["biography.txt"])
         self.assertNotIn("website/portfolio/sites.toml", inside)
 
         start = inside["START-HERE.txt"]
-        for words in ("AS OF Dec 26, 2026", "at 2:05 pm", "He lives in Lincoln.", "Write to him.", "Ask him.", "the 2 messages"):
+        for words in ("AS OF Dec 26, 2026", "at 2:05 pm", "He lives in Lincoln.", "Write to him.", "Ask him.", "the 3 messages"):
             self.assertIn(words, start)
         # Each issue of the digest is in there once. Nobody has written a line for the recipes yet.
         self.assertEqual([name for name in inside if name.startswith("digest")], ["digest/2026-12-26.txt"])
@@ -129,6 +132,16 @@ class Zip(unittest.TestCase):
         helper = next(text for name, text in inside.items() if name.startswith("transcripts/helpers/"))
         self.assertIn(f"Started by {chat}", helper)
         self.assertIn(chat, inside["transcripts/conversations.csv"])
+
+    def test_claude_web_is_named_in_the_conversation_and_the_index(self):
+        _, inside = self.make()
+        typed = inside["transcripts/derek-typed/2024-08.txt"]
+        self.assertIn("What should I read?", typed)
+        self.assertNotIn("How about a mystery?", typed)
+        chat = f"transcripts/conversations/2024-08/2024-08-20-chats-reading-{build.code('claude_web:d')}.txt"
+        self.assertIn("=== Claude · Aug 20, 2024, 11:01 am ===", inside[chat])
+        self.assertIn("2024-08-20,chats,Claude,", inside["transcripts/conversations.csv"])
+        self.assertIn("https://derekbreden.com/transcripts/s/claude_web/d", inside[chat])
 
     def test_only_something_new_changes_what_it_holds(self):
         first, later = self.make()[0], self.make(hour=18)[0]

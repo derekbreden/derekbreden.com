@@ -28,7 +28,8 @@ grail.txt         the words in his notebook, a spread for each week of building 
 idioms.txt        pairs of examples he collects so he can point to the difference
 arrivals.txt      what a stranger sees on the way to something he made
 hands.txt         his typos on a keyboard
-{more pages}transcripts/      his conversations with AI about his public projects, starting in April 2026
+{more pages}transcripts/      his conversations with AI about his life and projects, starting in August 2024
+                  (including the ones behind the biography)
 website/          the website itself, with the pictures
                   (Derek, Rose, his kitchen and his welding are in website/biography/)
 
@@ -39,6 +40,7 @@ Start in transcripts/derek-typed/. It has the {messages} messages Derek typed, o
 nothing anybody else said. For example:
 
     grep -ri "faucet" transcripts/derek-typed
+    grep -ri "a peace maker or bridge" transcripts/derek-typed
 
 Above each message is a line with its date and a code. The code is at the end of the name of the file in
 transcripts/conversations/ that has the whole conversation:
@@ -50,13 +52,10 @@ project and title. In each one, a line like this says who is speaking:
 
     === Derek · Dec 24, 2026, 1:10 pm ===
 
-Only the messages marked Derek are his. An AI wrote most of the rest, so don’t quote it as him.
+Only the messages marked Derek are his. Read what he said next before taking a reply as his view.
 
 transcripts/helpers/ has {helpers} more where one agent asked another for help. Derek isn’t in them. Look
 there last.
-
-“[redacted email]” and the like mark where email addresses, phone numbers and keys were taken out before
-any of this went on the site.
 
 
 WHAT ISN’T HERE

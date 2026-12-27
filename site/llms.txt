@@ -28,13 +28,17 @@
 
 ## What he has said
 
-His conversations with AI about his public projects are here, starting in April 2026. These answer in JSON:
+[Search Derek’s conversations with AI](https://derekbreden.com/transcripts/) about his life and projects. They go back to August 2024 and include the conversations behind his biography. You can also read what one agent asked another to do.
 
-- The last things he typed: https://derekbreden.com/transcripts/api/search?scope=human&sort=newest
-- What he typed with a word in it: https://derekbreden.com/transcripts/api/search?scope=human&q=faucet
-- Leave off `scope=human` to search what the AI said too. Only the messages with `is_human` true are Derek’s.
-- Add `q="two words"`, `repo=homesodamachine`, `month=2026-12`, `sort=oldest`, `limit=50` or `offset=50`.
-- A whole conversation, with the `session_id` from a result: https://derekbreden.com/transcripts/api/session?id=antigravity:9c2e6770-bab7-41b6-b57d-3bbbc628db8b
+These links return JSON.
+
+- [The last things he typed](https://derekbreden.com/transcripts/api/search?scope=human&sort=newest)
+- [What he said about a faucet](https://derekbreden.com/transcripts/api/search?scope=human&q=faucet)
+- [Where he called himself “a peace maker or bridge”](https://derekbreden.com/transcripts/api/search?scope=human&q=%22a%20peace%20maker%20or%20bridge%22) in chapter one of the biography.
+- Leave off `scope=human` to search what the AI said too. Only the messages with `is_human` true are Derek’s. Read what he said next before taking a reply as his view.
+- Add `q="two words"`, `repo=homesodamachine`, `month=2026-12`, `subagents=0`, `sort=oldest`, `limit=50` or `offset=50`.
+- Read a conversation using the `session_id` from a result, as in https://derekbreden.com/transcripts/api/session?id=antigravity:9c2e6770-bab7-41b6-b57d-3bbbc628db8b
+- The session link returns up to 200 messages by default. For a longer conversation add `&offset=200`, then `&offset=400`, until you reach `total_turns`.
 
 To browse, https://derekbreden.com/transcripts/archive/ lists every conversation by date.
 
@@ -44,4 +48,6 @@ https://derekbreden.com/derekbreden.zip is this whole site and every one of thos
 
 ## What isn’t here
 
-The site doesn’t say where he is today or what his plans are. Ask him. It says little about the rest of the family. Ask them.
+The archive leaves out conversations Derek has kept private, tool logs, automatic memory notes and the contents of attachments. Labels like “[redacted email]” mark sensitive details removed from the dialogue.
+
+Ask Derek where he is today or what he has planned. For the rest of the family, ask them.

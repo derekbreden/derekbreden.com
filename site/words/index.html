@@ -70,6 +70,8 @@
     body:has(#prower:target) section:not([data-do~=prower]),
     body:has(#pddb:target, #dig:target) section:not([data-do~=pddb]),
     body:has(#ugh:target) section:not([data-do~=ugh]),
+    body:has(#ramble:target) section:not([data-do~=ramble]),
+    body:has(#rssr:target) section:not([data-do~=rssr]),
     body:has(#unroot:target) section:not([data-do~=unroot]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
@@ -100,6 +102,7 @@
     <li><a id="feel" href="#feel">feel</a></li>
     <li><a id="build" href="#build">build</a></li>
     <li><a id="refine" href="#refine">refine</a></li>
+    <li><a id="ramble" href="#ramble">ramble</a></li>
     <li><a id="fbd" href="#fbd">fbd</a></li>
     <li><a id="fix" href="#fbd">fix</a></li>
     <li><a id="addfine" href="#addfine">addfine</a></li>
@@ -113,6 +116,7 @@
     <li><a id="dig" href="#dig">dig</a></li>
     <li><a id="fdb" href="#fdb">fdb</a></li>
     <li><a id="ugh" href="#ugh">ugh</a></li>
+    <li><a id="rssr" href="#rssr">rssr</a></li>
   </ul>
 </nav>
 <main>
@@ -218,7 +222,7 @@
   <section data-do="punctuate spell">
     <p class="b">A plain bare `(` is the indicator for the end of careful spelling.</p>
   </section>
-  <section data-do="spell feel">
+  <section data-do="spell feel ramble">
     <p class="c">We tend to ramble when our spelling is ignored. This is all well and good, but if you don’t give me at least one clearly indicated carefully spelled out spell in your response then I cannot make heads or tails of the rambling without serious study of my own.</p>
     <p class="b">If you see a typo in a spell as unintentional then you have a homework assignment that needs to be completed.</p>
     <p class="c">For a spell ((yours or mine)) to be understood we both must try to feel the needs of the other’s understanding one way or another.</p>
@@ -232,7 +236,7 @@
     <p class="c">I *want* something that is difficult to parse and takes work - it is only that there is a clear boundary for me (that you do not have) where I can read into my own memory in a way I cannot with our shared work.</p>
     <p class="c">So if you speak slowly and carefully disregarding all that I do not need were I to recall then that is what you should call a spell.</p>
   </section>
-  <section data-do="punctuate compress build">
+  <section data-do="punctuate compress build ramble">
     <p class="b">I punctuate gibberish that I ramble after you misunderstood me to ...</p>
     <p class="c">( Attempt to build (instruction) bridges so I can (speak|write|tap..etc) to you more tersely and be well understood.</p>
   </section>
@@ -373,7 +377,7 @@ Also:
 
 ((It should go without saying that we are not speaking of interpretations as being entirely separate --- there are actually a great deal - most even? - which are very rich and so sharpest is not "one of those" but perhaps 3 and 7 together out of a list of 12))</p>
   </section>
-  <section data-do="spell feel read" id="register">
+  <section data-do="spell feel read ramble" id="register">
     <p class="b">The point (for me) of my spells for you is clarified emotionless register</p>
     <p class="b">When I ramble, I am speaking my emotions fluently</p>
     <p class="b">The discombobulation can be remembered into something fluent for you now if you follow my true spells</p>
@@ -428,6 +432,24 @@ Literarlly a missed take</p>
     <p class="b">[[ugh]]((Your goals have .... not anywhere close to what I said))
 Permyate</p>
   </section>
+  <section data-do="rssr ramble charm define feel spell mean unroot">
+    <p class="a">You feel the threads not pull them
+
+(</p>
+    <p class="b">[[rssr]]</p>
+    <p class="b">Ramble your initial reactions
+Ramble your complete work
+Spell me what this means to you
+Spell me what you do with it
+Ramble your complete thought</p>
+    <p class="c">(
+
+The spellings of yours that clicked most were in the middle
+
+(
+
+threads loops tangents gut-reaction/first-tokens unroot the mistakes so we can trans(port)plant it where it belongs</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -459,6 +481,7 @@ Permyate</p>
       prower: /\bprower\b/gi,
       pddb: /\bpddb\b/g, dig: /\bplease dig deeper and broader\b/g,
       ugh: /\bugh\b/gi,
+      ramble: /\brambl\w*/gi, rssr: /\brssr\b/g,
       unroot: /\bunroot\w*\b/gi,
     };
     said.fix = said.fbd;

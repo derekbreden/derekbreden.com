@@ -61,7 +61,7 @@
     body:has(#feel:target) section:not([data-do~=feel]),
     body:has(#build:target) section:not([data-do~=build]),
     body:has(#refine:target) section:not([data-do~=refine]),
-    body:has(#fbd:target, #fix:target) section:not([data-do~=fbd]),
+    body:has(#fbd:target, #fix:target, #fdb:target) section:not([data-do~=fbd]),
     body:has(#addfine:target) section:not([data-do~=addfine]),
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
@@ -110,6 +110,7 @@
     <li><a id="unroot" href="#unroot">unroot</a></li>
     <li><a id="pddb" href="#pddb">pddb</a></li>
     <li><a id="dig" href="#dig">dig</a></li>
+    <li><a id="fdb" href="#fdb">fdb</a></li>
   </ul>
 </nav>
 <main>
@@ -403,6 +404,22 @@ Also:
   <section data-do="charm define dig pddb">
     <p class="a">[[pddb]][[please dig deeper and broader]]</p>
   </section>
+  <section data-do="mean define fbd permyate spell">
+    <p class="a">fdb permyate
+
+(
+Spell me what you think deep and broad means</p>
+    <p class="a">`fdb === fbd`
+
+(</p>
+    <p class="b">Consider they ARE two different things, but that fdb or fbd are the combination that is exponentially larger
+
+(</p>
+    <p class="b">(
+A shallow lake with a bore hole at its center is broad and deep
+A bore hole into an aquifer is deep and broad
+I am asking for the ocean and getting puddles</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -429,13 +446,14 @@ Also:
       feel: /\bfeel\w*|\bemotion\w*/gi, build: /\bbuild\w*|\bbridges?\b/gi, wait: /\bwait\w*/gi, ni: /\bni\b/g,
       digest: /\bdigest\w*/gi,
       define: /\bde[- ]?fine\b/gi, refine: /\bre[- ]?fine\b/gi, addfine: /\badd(?:[- ]?|\(a\)de)fine\b/gi,
-      fbd: /\bfbd\b|\bfix(?: broadly and deeply)?\b|\bdeeply\b/gi,
+      fbd: /\bf(?:bd|db)\b|\bfix(?: broadly and deeply)?\b|\bdeeply\b/gi,
       permyate: /\bPermyate\b/gi,
       prower: /\bprower\b/gi,
       pddb: /\bpddb\b/g, dig: /\bplease dig deeper and broader\b/g,
       unroot: /\bunroot\w*\b/gi,
     };
     said.fix = said.fbd;
+    said.fdb = said.fbd;
     const light = () => {
       const word = new Highlight(), rx = said[location.hash.slice(1)];
       if (rx) for (const p of document.querySelectorAll('main p')) {

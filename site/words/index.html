@@ -66,7 +66,8 @@
     body:has(#wait:target) section:not([data-do~=wait]),
     body:has(#ni:target) section:not([data-do~=ni]),
     body:has(#digest:target) section:not([data-do~=digest]),
-    body:has(#permyate:target) section:not([data-do~=permyate]) { display: none }
+    body:has(#permyate:target) section:not([data-do~=permyate]),
+    body:has(#prower:target) section:not([data-do~=prower]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -103,6 +104,7 @@
     <li><a id="ni" href="#ni">ni</a></li>
     <li><a id="digest" href="#digest">digest</a></li>
     <li><a id="permyate" href="#permyate">Permyate</a></li>
+    <li><a id="prower" href="#prower">prower</a></li>
   </ul>
 </nav>
 <main>
@@ -381,6 +383,11 @@ Also:
     <p class="b">Fix it broadly and deeply here means ((consider how it could be applied more broadly (i.e. which ***other*** "short reactions" from me do you need to parse (.... .... it should be obvious that lol and lol no and no are three distinct ones already from what you already said and saw, but I would suspect there are mo ... I stopped reading your message where I quoted it here))))</p>
     <p class="b">... capital letters are me "yelling" (speaking loudly), I don't like to yell, but it seems necessary to put my emotion into the words somehow</p>
   </section>
+  <section data-do="mean charm define spell prower">
+    <p class="b">Investigate the [[prower]](a sliding scale from just a typo no connections can be made with to something that connects deeply and specifically to many - extreme richness ) of `prower`</p>
+    <p class="b">Investigate the public and current record of `prower`</p>
+    <p class="a">Spell me where it leads me and what it means to others</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -409,6 +416,7 @@ Also:
       define: /\bde[- ]?fine\b/gi, refine: /\bre[- ]?fine\b/gi, addfine: /\badd(?:[- ]?|\(a\)de)fine\b/gi,
       fbd: /\bfbd\b|\bfix(?: broadly and deeply)?\b|\bdeeply\b/gi,
       permyate: /\bPermyate\b/gi,
+      prower: /\bprower\b/gi,
     };
     said.fix = said.fbd;
     const light = () => {

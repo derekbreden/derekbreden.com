@@ -395,6 +395,32 @@ fn excerpt_description(session: &SessionSummary, turns: &[SessionTurn], page: us
     }
 }
 
+/// Keep the transcript verbatim, including Markdown punctuation. Only the visible
+/// HTTPS address of a citation is clickable, never a label chosen by the speaker.
+fn render_prose(out: &mut String, text: &str) {
+    let mut parts = text.split("](https://");
+    if let Some(first) = parts.next() {
+        out.push_str(&html_escape(first));
+    }
+    for part in parts {
+        out.push_str("](");
+        if let Some((dest, tail)) = part.split_once(')')
+            && !dest.contains(['(', '[', ']', '<', '>', '"', '\'', '`', '\\'])
+            && !dest.chars().any(|c| c.is_whitespace() || c.is_control())
+            && let Some(host) = dest.split(['/', '?', '#']).next()
+            && host.contains('.')
+            && host.bytes().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'-' | b'.'))
+        {
+            let addr = html_escape(dest);
+            let _ = write!(out, r#"<a href="https://{addr}" rel="nofollow noreferrer">https://{addr}</a>)"#);
+            out.push_str(&html_escape(tail));
+        } else {
+            out.push_str("https://");
+            out.push_str(&html_escape(part));
+        }
+    }
+}
+
 /// Renders turn body with fenced code blocks as `<pre><code>` and strictly HTML-escaped text.
 fn render_message_body(out: &mut String, text: &str) {
     let mut in_code = false;
@@ -408,7 +434,7 @@ fn render_message_body(out: &mut String, text: &str) {
                 out.push_str(&html_escape(code));
                 out.push_str("</code></pre>");
             } else {
-                out.push_str(&html_escape(chunk));
+                render_prose(out, chunk);
             }
         }
         in_code = !in_code;
@@ -421,7 +447,7 @@ fn render_message_body(out: &mut String, text: &str) {
             out.push_str(&html_escape(code));
             out.push_str("</code></pre>");
         } else {
-            out.push_str(&html_escape(rest));
+            render_prose(out, rest);
         }
     }
 }
@@ -472,6 +498,11 @@ fn page_href(base_path: &str, page: usize) -> String {
     } else {
         format!("{base_path}?page={page}")
     }
+}
+
+pub(crate) fn turn_path(id: &str, seq: i64, position: usize) -> String {
+    let path = page_href(&session_url_path(id), 1 + position / SESSION_PAGE_TURNS);
+    format!("{path}#turn-{seq}")
 }
 
 fn render_pager(out: &mut String, base_path: &str, page: usize, total_pages: usize) {
@@ -1342,6 +1373,18 @@ mod tests {
         assert!(out.contains("&lt;script&gt;x&lt;/script&gt;"));
         assert!(out.contains("<pre><code>fn main() { println!(&quot;&lt;a&gt;&quot;); }</code></pre>"));
         assert!(out.contains("After &amp; done"));
+    }
+
+    #[test]
+    fn citations_keep_the_destination_visible_and_code_inert() {
+        let mut out = String::new();
+        render_message_body(
+            &mut out,
+            "[book](https://example.org/a%20b?q=1&b=2#L8) [bad](javascript:x) [bad](https://x.org/\"onclick=x) [lost](https://x.org/[private])\n```\n[code](https://example.org/)\n```",
+        );
+        assert_eq!(out.matches("<a ").count(), 1);
+        assert!(out.contains(r#"[book](<a href="https://example.org/a%20b?q=1&amp;b=2#L8" rel="nofollow noreferrer">https://example.org/a%20b?q=1&amp;b=2#L8</a>)"#));
+        assert!(out.contains("<pre><code>[code](https://example.org/)</code></pre>"));
     }
 
     #[test]

@@ -118,6 +118,7 @@ pub struct SessionSummary {
 pub struct TurnHit {
     pub id: i64,
     pub session_id: String,
+    pub permalink: String,
     pub seq: i64,
     pub role: String,
     pub origin: String,
@@ -620,7 +621,7 @@ fn search_turns(
     let list_sql = format!(
         "SELECT t.id, t.session_id, t.seq, t.role, t.origin, t.is_human, \
          COALESCE(t.timestamp, ''), t.hour_ct, t.repo, t.runtime, t.is_subagent, \
-         s.title, t.expletives, {snippet_expr} \
+         s.title, t.expletives, {snippet_expr}, s.turn_count \
          {from_sql} {where_sql} {order_sql} LIMIT ? OFFSET ?"
     );
     let mut query_vals = vals;
@@ -628,6 +629,11 @@ fn search_turns(
     query_vals.push(Value::Integer(offset as i64));
 
     let mut stmt = conn.prepare(&list_sql)?;
+    // seq includes gaps where tool calls used to be. Count published messages
+    // only for a hit in a conversation long enough to need a second page.
+    let mut earlier = conn.prepare(
+        "SELECT count(*) FROM turns WHERE session_id=?1 AND (seq,id)<(?2,?3)",
+    )?;
     let exp_family = if fts_query.is_none() { expletive } else { None };
     let rows = stmt.query_map(params_from_iter(query_vals.iter()), |r| {
         let raw_exp: String = r.get(12)?;
@@ -636,10 +642,19 @@ fn search_turns(
             Some(fam) => expletive_snippet(&raw_snip, fam),
             None => raw_snip,
         };
+        let id: i64 = r.get(0)?;
+        let session_id: String = r.get(1)?;
+        let seq: i64 = r.get(2)?;
+        let position = if r.get::<_, i64>(14)? > crate::web::SESSION_PAGE_TURNS as i64 {
+            earlier.query_row((&session_id, seq, id), |row| row.get::<_, i64>(0))? as usize
+        } else {
+            0
+        };
         Ok(SearchItem::Turn(TurnHit {
-            id: r.get(0)?,
-            session_id: r.get(1)?,
-            seq: r.get(2)?,
+            id,
+            permalink: crate::web::turn_path(&session_id, seq, position),
+            session_id,
+            seq,
             role: r.get(3)?,
             origin: r.get(4)?,
             is_human: r.get::<_, i64>(5)? != 0,

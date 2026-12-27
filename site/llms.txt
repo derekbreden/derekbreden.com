@@ -36,6 +36,7 @@ These links return JSON.
 - [What he said about a faucet](https://derekbreden.com/transcripts/api/search?scope=human&q=faucet)
 - [Where he called himself “a peace maker or bridge”](https://derekbreden.com/transcripts/api/search?scope=human&q=%22a%20peace%20maker%20or%20bridge%22) in chapter one of the biography.
 - Leave off `scope=human` to search what the AI said too. Only the messages with `is_human` true are Derek’s. Read what he said next before taking a reply as his view.
+- To show someone the words in context, put https://derekbreden.com before the result’s `permalink`. It points to the message on the right page of the conversation.
 - Add `q="two words"`, `repo=homesodamachine`, `month=2026-12`, `subagents=0`, `sort=oldest`, `limit=50` or `offset=50`.
 - Read a conversation using the `session_id` from a result, as in https://derekbreden.com/transcripts/api/session?id=antigravity:9c2e6770-bab7-41b6-b57d-3bbbc628db8b
 - The session link returns up to 200 messages by default. For a longer conversation add `&offset=200`, then `&offset=400`, until you reach `total_turns`.

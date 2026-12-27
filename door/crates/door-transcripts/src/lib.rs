@@ -453,6 +453,7 @@ mod tests {
         assert_eq!(fts["mode"], "turns");
         assert_eq!(fts["total"], 1);
         assert_eq!(fts["items"][0]["session_id"], "codex:s1");
+        assert_eq!(fts["items"][0]["permalink"], "/transcripts/s/codex/s1#turn-1");
 
         // Hostile punctuation and FTS keywords must not fail.
         let (st, hostile_kw) = json_get(&router, "/transcripts/api/search?q=%22%22%20OR%20(((:::").await;
@@ -712,10 +713,11 @@ mod tests {
                         ?1, 'codex:long', ?2, 'assistant', 'assistant', 0, '2026-10-03T06:00:00Z', 1,
                         '2026-10', 'homesodamachine', 'codex', 0, '', ?3
                     )",
-                    rusqlite::params![1000 + seq, seq, format!("Turn body number {seq}")],
+                    rusqlite::params![1000 + seq, 3 * seq, format!("Turn body number {seq}")],
                 )
                 .unwrap();
             }
+            conn.execute("INSERT INTO turns_fts(turns_fts) VALUES('rebuild')", []).unwrap();
         }
         let svc = Transcripts::from_file(db).unwrap();
         let router = svc.router();
@@ -758,6 +760,11 @@ mod tests {
         assert!(p2_html.contains("<link rel=\"canonical\" href=\"https://derekbreden.com/transcripts/s/codex/long?page=2\">"));
         assert!(p2_html.contains("<link rel=\"prev\" href=\"https://derekbreden.com/transcripts/s/codex/long\">"));
         assert!(p2_html.contains("Turn body number 405"));
+        let (st, hits) = json_get(&router, "/transcripts/api/search?q=body&limit=6").await;
+        assert_eq!(st, StatusCode::OK);
+        assert_eq!(hits["items"][0]["permalink"], "/transcripts/s/codex/long?page=2#turn-1215");
+        assert_eq!(hits["items"][5]["permalink"], "/transcripts/s/codex/long#turn-1200");
+        assert!(p2_html.contains("id=\"turn-1215\""));
 
         let p3 = router
             .clone()

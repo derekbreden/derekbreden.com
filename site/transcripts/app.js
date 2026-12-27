@@ -48,13 +48,16 @@
   function encodeSeg(s) {
     return encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
   }
-  function sessionHref(id, seq = null) {
+  function sessionHref(id, seq = null, position = 0) {
     const raw = String(id || "");
     const colon = raw.indexOf(":");
     const path = colon >= 0
       ? `/transcripts/s/${encodeSeg(raw.slice(0, colon))}/${raw.slice(colon + 1).split("/").map(encodeSeg).join("/")}`
       : `/transcripts/s/${encodeSeg(raw)}`;
-    return seq != null ? `${path}#turn-${seq}` : path;
+    // Standalone pages contain 400 published messages. seq also counts omitted turns.
+    const page = 1 + Math.floor(position / 400);
+    const suffix = page > 1 ? `?page=${page}` : "";
+    return seq != null ? `${path}${suffix}#turn-${seq}` : path;
   }
   function makeSessionLink(className, id, seq = null, text = "") {
     const a = make("a", className, text);
@@ -848,6 +851,7 @@
 
   function turnRow(item) {
     const link = makeSessionLink("turn-hit", item.session_id, item.seq);
+    if (item.permalink) link.href = item.permalink;
     const who = (item.role === "assistant" ? item.runtime : item.origin).toUpperCase();
     const when = fmtDate(item.timestamp) + (item.hour_ct != null ? ` · ${fmtHour(item.hour_ct)}` : "");
     const top = hitTop(item.is_human, who, item, when, item.session_title);
@@ -1001,14 +1005,32 @@
     return (state.stats?.pretends?.cases || []).filter((c) => c.session_id === id);
   }
 
+  // Preserve the source text even when a citation is live. Match render_prose
+  // on standalone pages, including its exclusions for code and redactions.
+  function appendProse(el, text) {
+    const pattern = /\]\((https:\/\/([a-zA-Z0-9.-]+)(?:[/?#][^()\[\]<>"'`\\\s\x00-\x1f\x7f]*)?)\)/g;
+    let start = 0;
+    for (const match of text.matchAll(pattern)) {
+      const url = match[1];
+      if (!match[2].includes(".")) continue;
+      const link = make("a", "", url);
+      link.href = url;
+      link.rel = "nofollow noreferrer";
+      el.append(text.slice(start, match.index + 2), link);
+      start = match.index + 2 + url.length;
+    }
+    el.append(text.slice(start));
+  }
+
   function appendMarked(el, text, quotes) {
     const at = quotes.map((q) => [text.indexOf(q), q]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
     if (!at) {
-      el.append(text);
+      appendProse(el, text);
       return;
     }
     const [i, q] = at;
-    el.append(text.slice(0, i), make("mark", "", q));
+    appendProse(el, text.slice(0, i));
+    el.append(make("mark", "", q));
     appendMarked(el, text.slice(i + q.length), quotes);
   }
 
@@ -1121,6 +1143,9 @@
       r.end = start + data.turns.length;
       r.total = data.total_turns;
       r.session = data.session;
+      const index = data.turns.findIndex((t) => t.seq === seq);
+      r.permalink = sessionHref(id, seq, index < 0 ? 0 : start + index);
+      if (pageLink) pageLink.href = r.permalink;
       renderReaderHead(data, seq);
       $("reader-turns").replaceChildren(...data.turns.map((t) => turnCard(t, data.session, seq)));
       showTurnButtons();
@@ -1207,7 +1232,7 @@
   $("reader-earlier").addEventListener("click", () => moreTurns(true));
   $("reader-copy").addEventListener("click", () => {
     const url = state.reader
-      ? new URL(sessionHref(state.reader.id, state.reader.seq), window.location.origin).href
+      ? new URL(state.reader.permalink || sessionHref(state.reader.id, state.reader.seq), window.location.origin).href
       : window.location.href;
     navigator.clipboard?.writeText(url).then(() => {
       const btn = $("reader-copy");

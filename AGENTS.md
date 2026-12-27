@@ -103,8 +103,10 @@ This repository holds derekbreden.com and door, the server that answers for it a
 - [Transcripts](https://derekbreden.com/transcripts/) lets readers search Derek’s conversations
   with AI since August 2024. Four charts draw on the same archive. Include his personal and
   project chats, the conversations behind his [biography](https://derekbreden.com/biography/)
-  and the exchanges between agents. Include them wherever they started, even outside a public
-  repository.
+  and the exchanges between agents. Derek said “That includes ALL of ~/Developer” and
+  “all transcripts regardless of starting project”. The starting folder, including a private
+  project, a nested folder or no recorded folder, can affect the label only. Check coverage
+  by conversation ID. Several projects appear together under “personal”.
 - Publish the dialogue with sensitive details removed. Leave out conversations Derek has kept
   private, raw tool calls and results, automatic memory imports and the contents of attachments,
   including text read from pictures. Publishing a conversation leaves repository visibility alone.

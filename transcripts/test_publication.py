@@ -47,6 +47,29 @@ class PersonalArchive(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             Publication(self.root / "missing")
 
+    def test_full_archive_is_independent_of_the_starting_project(self):
+        root = Path.home() / "Developer"
+        rows = []
+        for project, path in [
+            ("Developer", root), ("known", root / "known"),
+            ("biography", root / "biography"), ("home", root / "home"),
+            ("new", root / "new" / "nested"), ("", root / "untracked"),
+            ("claude-memory", root / "claude-memory"), ("", None),
+        ]:
+            for parent in (None, "0"):
+                sid = str(len(rows))
+                rows.append(dict(session_key=f"codex:{sid}", runtime="codex", session_id=sid,
+                                 project=project, cwd=str(path) if path else None,
+                                 is_subagent=parent is not None, parent_id=parent))
+        expected = {r["session_key"] for r in rows}
+        rows.append(dict(session_key="claude_web:memory/note", runtime="claude_web",
+                         session_id="memory/note", project="known", cwd=str(root),
+                         is_subagent=False, parent_id=None))
+        for repos in (set(), {"known"}, {"known", "new"}):
+            with self.subTest(repos=repos):
+                selected = build.public_sessions(rows[::-1], repos, set(), personal=True)
+                self.assertEqual(set(selected), expected)
+
     def test_scrub_prose(self):
         for sample, unsafe in [
             ("person@sub.example.test", "person@"),

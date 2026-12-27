@@ -348,7 +348,7 @@ def private_sessions() -> set[str]:
 
 
 def public_sessions(rows, repos: set[str], excluded: set[str], *, personal: bool = False) -> dict[str, tuple[str, sqlite3.Row]]:
-    """An aide can work in a public checkout on behalf of a private conversation."""
+    """In the full archive a starting project supplies a label, never a veto."""
     by_id = {(row["runtime"], row["session_id"]): row for row in rows}
     selected = {}
     visited = set()
@@ -358,7 +358,9 @@ def public_sessions(rows, repos: set[str], excluded: set[str], *, personal: bool
         if key in visited:
             return selected.get(key)
         visited.add(key)
-        if key in excluded or row["project"] == "claude-memory":
+        # The importer gives automatic notes their own namespace. An ordinary
+        # conversation in a folder of the same name is still a conversation.
+        if key in excluded or key.startswith("claude_web:memory/"):
             return None
         project = (row["project"] or "").strip()
         cwd = (row["cwd"] or "").strip()

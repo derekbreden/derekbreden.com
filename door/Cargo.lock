@@ -1153,6 +1153,7 @@ dependencies = [
  "hex",
  "http",
  "http-body-util",
+ "jiff 1.1.1",
  "object_store",
  "percent-encoding",
  "rusqlite",

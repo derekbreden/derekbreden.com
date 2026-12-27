@@ -175,6 +175,15 @@ fn iso_date(ts: &str) -> &str {
     }
 }
 
+// The clock beside each message and the interactive reader both use Lincoln time.
+// Keep the original timestamps for machine-readable metadata and sitemap dates.
+fn central_date(ts: &str) -> String {
+    ts.parse::<jiff::Timestamp>()
+        .and_then(|instant| instant.in_tz("America/Chicago"))
+        .map(|local| local.date().to_string())
+        .unwrap_or_else(|_| iso_date(ts).to_owned())
+}
+
 fn accepts_gzip(headers: &HeaderMap) -> bool {
     headers
         .get_all(ACCEPT_ENCODING)
@@ -484,10 +493,10 @@ fn render_top_header(out: &mut String) {
 }
 
 fn render_footer(out: &mut String, built_at: &str) {
-    let updated = iso_date(built_at);
+    let updated = central_date(built_at);
     out.push_str("<footer class=\"site-foot\">\n  <a href=\"/\">derekbreden.com</a>\n  <a href=\"/transcripts/\">Search</a>\n  <a href=\"/transcripts/archive/\">Browse all</a>\n");
     if !updated.is_empty() {
-        let _ = writeln!(out, "  <span>Updated {}</span>", html_escape(updated));
+        let _ = writeln!(out, "  <span>Updated {}</span>", html_escape(&updated));
     }
     out.push_str("  <a href=\"/-/privacy\">Privacy</a>\n  <a href=\"#top\">Top ↑</a>\n</footer>\n");
 }
@@ -686,13 +695,13 @@ fn render_session_html(
     if s.is_subagent {
         out.push_str("<span>subagent</span>");
     }
-    let started_day = iso_date(&s.started_at);
+    let started_day = central_date(&s.started_at);
     if !started_day.is_empty() {
         let _ = write!(
             out,
             "<time datetime=\"{}\">{}</time>",
             html_escape(&s.started_at),
-            html_escape(started_day)
+            html_escape(&started_day)
         );
     }
     if !s.model.is_empty() {
@@ -768,9 +777,9 @@ fn render_session_html(
             "<a class=\"msg-anchor\" href=\"#turn-{}\">#{}",
             turn.seq, turn.seq
         );
-        let day = iso_date(&turn.timestamp);
+        let day = central_date(&turn.timestamp);
         if !day.is_empty() {
-            let _ = write!(out, " · {}", html_escape(day));
+            let _ = write!(out, " · {}", html_escape(&day));
         }
         if let Some(hr) = turn.hour_ct {
             let formatted = fmt_hour(hr);
@@ -983,7 +992,7 @@ fn render_archive_html(
         let _ = write!(
             out,
             "<span class=\"r-date\">{}</span>",
-            html_escape(iso_date(&item.started_at))
+            html_escape(&central_date(&item.started_at))
         );
         let _ = write!(
             out,
@@ -1118,7 +1127,7 @@ pub(crate) async fn handle_session_page(
     };
 
     let sha_tag = db.sha256.get(..16).unwrap_or(&db.sha256);
-    let etag = make_etag(&format!("s-{sha_tag}-{page}"));
+    let etag = make_etag(&format!("s2-{sha_tag}-{page}"));
 
     let offset = (page - 1).saturating_mul(SESSION_PAGE_TURNS);
     let path = db.path.clone();
@@ -1253,7 +1262,7 @@ async fn serve_archive(
 
     let tag_scope = repo.as_deref().unwrap_or("all");
     let sha_tag = db.sha256.get(..16).unwrap_or(&db.sha256);
-    let etag = make_etag(&format!("a-{sha_tag}-{tag_scope}-{page}"));
+    let etag = make_etag(&format!("a2-{sha_tag}-{tag_scope}-{page}"));
     let html = render_archive_html(&state.base_url, state.html_insert.as_deref(), &archive);
     cached_response(
         &headers,
@@ -1373,6 +1382,15 @@ mod tests {
         assert!(out.contains("&lt;script&gt;x&lt;/script&gt;"));
         assert!(out.contains("<pre><code>fn main() { println!(&quot;&lt;a&gt;&quot;); }</code></pre>"));
         assert!(out.contains("After &amp; done"));
+    }
+
+    #[test]
+    fn displays_the_date_of_the_central_hour() {
+        assert_eq!(central_date("2026-12-27T00:13:54Z"), "2026-12-26");
+        assert_eq!(central_date("2026-01-01T05:59:59.999999Z"), "2025-12-31");
+        assert_eq!(central_date("2026-07-01T05:00:00.000Z"), "2026-07-01");
+        assert_eq!(central_date("2026-07-01"), "2026-07-01");
+        assert_eq!(central_date(""), "");
     }
 
     #[test]

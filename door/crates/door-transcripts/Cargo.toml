@@ -10,6 +10,7 @@ axum.workspace = true
 bytes.workspace = true
 flate2 = "1"
 http.workspace = true
+jiff = "1.1.1"
 percent-encoding = "2"
 rusqlite.workspace = true
 object_store.workspace = true

@@ -69,6 +69,7 @@
     body:has(#permyate:target) section:not([data-do~=permyate]),
     body:has(#prower:target) section:not([data-do~=prower]),
     body:has(#pddb:target, #dig:target) section:not([data-do~=pddb]),
+    body:has(#ugh:target) section:not([data-do~=ugh]),
     body:has(#unroot:target) section:not([data-do~=unroot]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
@@ -111,6 +112,7 @@
     <li><a id="pddb" href="#pddb">pddb</a></li>
     <li><a id="dig" href="#dig">dig</a></li>
     <li><a id="fdb" href="#fdb">fdb</a></li>
+    <li><a id="ugh" href="#ugh">ugh</a></li>
   </ul>
 </nav>
 <main>
@@ -420,6 +422,12 @@ A shallow lake with a bore hole at its center is broad and deep
 A bore hole into an aquifer is deep and broad
 I am asking for the ocean and getting puddles</p>
   </section>
+  <section data-do="ugh charm define feel spell permyate">
+    <p class="a">Autocorrect was a mistake
+Literarlly a missed take</p>
+    <p class="b">[[ugh]]((Your goals have .... not anywhere close to what I said))
+Permyate</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -450,6 +458,7 @@ I am asking for the ocean and getting puddles</p>
       permyate: /\bPermyate\b/gi,
       prower: /\bprower\b/gi,
       pddb: /\bpddb\b/g, dig: /\bplease dig deeper and broader\b/g,
+      ugh: /\bugh\b/gi,
       unroot: /\bunroot\w*\b/gi,
     };
     said.fix = said.fbd;

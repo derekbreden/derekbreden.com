@@ -20,6 +20,7 @@
 - [Projects](https://derekbreden.com/): everything he has made, a sentence or two about each, and where to find it.
 - [Derek’s Digest](https://derekbreden.com/digest/): short true stories his family can read one at a time, the newest issue first.
 - [Words](https://derekbreden.com/words/): what he means when he types (( )), [[ ]] or a ( he never closes. Every line is his, exactly as he typed it.
+- [abrleth](https://derekbreden.com/abrleth/) has the four lines Derek wrote for https://abrleth.com/.
 - [Summarized](https://derekbreden.com/summarized/): ideas that stuck with him, in a few lines each.
 - [Grail](https://derekbreden.com/grail/): a notebook of drawings, one spread for each week of building the soda machine. The words on every page are in https://derekbreden.com/grail/words.txt
 - [Design idioms](https://derekbreden.com/idioms/): pairs of examples he collects so he can point to the difference. As data: https://derekbreden.com/idioms/glossary.json

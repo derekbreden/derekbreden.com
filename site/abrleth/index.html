@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>abrleth</title>
+  <link rel="canonical" href="https://abrleth.com/">
+  <style>
+    :root { color-scheme: light dark; --paper: #fcfbf7; --ink: #181715 }
+    @media (prefers-color-scheme: dark) { :root { --paper: #181815; --ink: #e9e6da } }
+    html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100% }
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 6vh 5vw;
+      display: grid;
+      place-items: center;
+    }
+    /* Each line is his, kept whole on one line. The longest sets the measure and the
+       others reach both of its edges. The size below fits the widest of the fallback
+       faces without a script; the script then fits the face this reader really has. */
+    main {
+      width: max-content;
+      font: 400 clamp(.7rem, 3.3vw, 2.5rem)/1.5 "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-variant-ligatures: none;
+      white-space: nowrap;
+      text-align: justify;
+      text-align-last: justify;
+    }
+    p { margin: 0 }
+  </style>
+</head>
+<body>
+<main>
+<p>All compresses to `abc...xyz&amp;` is obvious to many</p>
+<p>All compresses to abrletha is obvious to me</p>
+<p>Escape with a brea(th)e</p>
+<p>Or continue =&gt; start =&gt; and =&gt; a</p>
+</main>
+<script>
+  // Fit the longest line to the room there is, up to the largest size above.
+  (() => {
+    const lines = document.querySelector('main');
+    const fit = () => {
+      lines.style.fontSize = '100px';
+      const measure = lines.getBoundingClientRect().width;
+      const box = getComputedStyle(document.body);
+      const room = document.body.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+      const largest = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      lines.style.fontSize = Math.min(largest, Math.floor(room / measure * 1000) / 10) + 'px';
+    };
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+</body>
+</html>

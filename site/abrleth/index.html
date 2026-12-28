@@ -34,7 +34,7 @@
        quarter turn clockwise, as long as the screen is tall. Turn it with its top to the
        left and they are upright, and the rule above has them at about the same size. */
     @media screen and (pointer: coarse) and (orientation: portrait) {
-      main {
+      main:not(.landscape) {
         writing-mode: vertical-rl;
         text-orientation: sideways;
         font-size: min(2.5rem, 90svh / var(--ems, 27));
@@ -53,6 +53,14 @@
 <script>
   const lines = document.querySelector('main');
   lines.style.setProperty('--ems', Math.max(lines.offsetWidth, lines.offsetHeight) / parseFloat(getComputedStyle(lines).fontSize));
+  // On a tablet a window can be tall while the screen already lies landscape. There is
+  // nothing left to nudge then, so the lines stay level. A phone never gets this far.
+  if (screen.orientation && Math.min(screen.width, screen.height) > 600) {
+    const look = () => lines.classList.toggle('landscape', screen.orientation.type.startsWith('landscape'));
+    look();
+    addEventListener('resize', look);
+    screen.orientation.addEventListener('change', look);
+  }
 </script>
 </body>
 </html>

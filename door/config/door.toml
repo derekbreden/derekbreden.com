@@ -80,6 +80,17 @@ source = { repo = "derekbreden/htmelf", ref = "gh-pages" }
 # Sites on their own domains. The www name forwards to the bare domain, as it did on GitHub Pages.
 
 [[site]]
+name = "abrleth"
+hosts = ["abrleth.com"]
+source = { repo = "derekbreden/derekbreden.com", dir = "site/abrleth" }
+hand = false
+
+[[site]]
+name = "abrleth"
+hosts = ["www.abrleth.com"]
+redirect = { to = "https://abrleth.com" }
+
+[[site]]
 name = "politeconfessions"
 hosts = ["politeconfessions.com"]
 source = { repo = "derekbreden/polite-confessions", dir = "docs" }

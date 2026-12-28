@@ -14,20 +14,31 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      padding: 6vh 5vw;
+      padding: 4vh 4vw;
+      padding: 4svh 4vw;
       display: grid;
       place-items: center;
     }
     /* Each line is his, kept whole on one line. The longest sets the measure and the
-       others reach both of its edges. The size below fits the widest of the fallback
-       faces without a script; the script then fits the face this reader really has. */
+       others reach both of its edges. --ems is how long that line is in the face this
+       reader has. The script counts it. Without a script, 27 is enough for any of them. */
     main {
-      width: max-content;
-      font: 400 clamp(.7rem, 3.3vw, 2.5rem)/1.5 "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      inline-size: max-content;
+      font: 400 min(2.5rem, 90vw / var(--ems, 27))/1.5 "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
       font-variant-ligatures: none;
       white-space: nowrap;
       text-align: justify;
       text-align-last: justify;
+    }
+    /* "When mobile then rotate". A screen held upright in the hand gets the lines a
+       quarter turn clockwise, as long as the screen is tall. Turn it with its top to the
+       left and they are upright, and the rule above has them at about the same size. */
+    @media screen and (pointer: coarse) and (orientation: portrait) {
+      main {
+        writing-mode: vertical-rl;
+        text-orientation: sideways;
+        font-size: min(2.5rem, 90svh / var(--ems, 27));
+      }
     }
     p { margin: 0 }
   </style>
@@ -40,21 +51,8 @@
 <p>Or continue =&gt; start =&gt; and =&gt; a</p>
 </main>
 <script>
-  // Fit the longest line to the room there is, up to the largest size above.
-  (() => {
-    const lines = document.querySelector('main');
-    const fit = () => {
-      lines.style.fontSize = '100px';
-      const measure = lines.getBoundingClientRect().width;
-      const box = getComputedStyle(document.body);
-      const room = document.body.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
-      const largest = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-      lines.style.fontSize = Math.min(largest, Math.floor(room / measure * 1000) / 10) + 'px';
-    };
-    fit();
-    addEventListener('resize', fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  })();
+  const lines = document.querySelector('main');
+  lines.style.setProperty('--ems', Math.max(lines.offsetWidth, lines.offsetHeight) / parseFloat(getComputedStyle(lines).fontSize));
 </script>
 </body>
 </html>

@@ -67,6 +67,20 @@ This repository holds derekbreden.com and door, the server that answers for it a
 
 - `site/summarized/index.html` is a standalone page served at `derekbreden.com/summarized/` holding Derek's short summaries (written by hand).
 
+## abrleth.com
+
+- `site/abrleth/index.html` is abrleth.com: Derek's four lines exactly as he typed them, with
+  justified alignment, and nothing else on the page.
+- “When mobile then rotate”. On a touch screen the lines lie a quarter turn off, however the
+  screen goes. With the rotation lock on, turning the top of the device to the left brings them
+  level. Without the lock the screen follows the hand and the lines turn again: “Then they will
+  be stymied as they must be for safety”.
+- An agent called this a child-proof cap, “press and turn”, where the lock is the press. He
+  answered “Correct.” The page says nothing about it. To someone who hasn't met it, in his
+  words, “Nothing happens.”
+- After changing the page, hold a phone at 0, 90, 180 and 270 with the lock on and with it off.
+  The lines come level in one case only: lock on, top to the left.
+
 ## Words
 
 - `site/words/index.html` is derekbreden.com/words: Derek's words and nobody else's, each line exactly as he typed it,

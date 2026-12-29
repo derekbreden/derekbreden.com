@@ -73,7 +73,8 @@
     body:has(#ramble:target) section:not([data-do~=ramble]),
     body:has(#rssr:target) section:not([data-do~=rssr]),
     body:has(#psp:target) section:not([data-do~=psp]),
-    body:has(#unroot:target) section:not([data-do~=unroot]) { display: none }
+    body:has(#unroot:target) section:not([data-do~=unroot]),
+    body:has(#sync:target) section:not([data-do~=sync]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -119,6 +120,7 @@
     <li><a id="ugh" href="#ugh">ugh</a></li>
     <li><a id="rssr" href="#rssr">rssr</a></li>
     <li><a id="psp" href="#psp">psp</a></li>
+    <li><a id="sync" href="#sync">sync</a></li>
   </ul>
 </nav>
 <main>
@@ -469,6 +471,9 @@ So you clearly are still in the sunlit areas of the ocean
   <section data-do="psp spell charm">
     <p class="b">[[psp]](Please spell me (why this failure to syntax highlight correctly happened))</p>
   </section>
+  <section data-do="sync charm define">
+    <p class="a">[[sync]]</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -503,6 +508,7 @@ So you clearly are still in the sunlit areas of the ocean
       ramble: /\brambl\w*/gi, rssr: /\brssr\b/g,
       unroot: /\bunroot\w*\b/gi,
       psp: /\bpsp\b/g,
+      sync: /\bsync\b/gi,
     };
     said.fix = said.fbd;
     said.fdb = said.fbd;

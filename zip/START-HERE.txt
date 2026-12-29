@@ -22,6 +22,7 @@ biography.txt     his life in eight chapters: family, work, health, what he beli
 digest/           short true stories his family can read one at a time, a file for each issue
 projects.txt      everything he has made and where to find it
 words.txt         what he means when he types (( )), [[ ]] or a ( he never closes, exactly as he typed it
+disconnects.txt   the middle of Derek’s name, what he said and what Computer read into it
 summarized.txt    ideas that stuck with him, in a few lines each
 grail.txt         the words in his notebook, a spread for each week of building the soda machine
                   (the drawings are in website/grail/pages/)

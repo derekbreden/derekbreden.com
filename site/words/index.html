@@ -76,7 +76,8 @@
     body:has(#unroot:target) section:not([data-do~=unroot]),
     body:has(#sync:target) section:not([data-do~=sync]),
     body:has(#rhythm:target) section:not([data-do~=rhythm]),
-    body:has(#ack:target) section:not([data-do~=ack]) { display: none }
+    body:has(#ack:target) section:not([data-do~=ack]),
+    body:has(#wh:target) section:not([data-do~=wh]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -125,6 +126,7 @@
     <li><a id="sync" href="#sync">sync</a></li>
     <li><a id="rhythm" href="#rhythm">GET RHYTHM</a></li>
     <li><a id="ack" href="#ack">ACK</a></li>
+    <li><a id="wh" href="#wh">wh</a></li>
   </ul>
 </nav>
 <main>
@@ -491,6 +493,10 @@ You get no beat? No rhythm at all?! We gonna have a hard time here bud.
 
 And, I see you HINT SIX SEVEN but I not see you ACK SIX SEVEN REFERENCE so in our new rule book that will now be ................</p>
   </section>
+  <section data-do="wh charm define spell">
+    <p class="b">Are you keeping up?
+Please spell back yes or no or [[wh]](The sound that begins - with no specifity to any of the who when where what why or others)</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -528,6 +534,7 @@ And, I see you HINT SIX SEVEN but I not see you ACK SIX SEVEN REFERENCE so in ou
       sync: /\bsync\b/gi,
       rhythm: /\brhythm\b|\bbeat\b/gi,
       ack: /\back(?:nowledg\w*)?\b/gi,
+      wh: /\bwh(?=(?:o|om|ose|en|ere|at|y|ich|ether)?\b)/gi,
     };
     said.fix = said.fbd;
     said.fdb = said.fbd;

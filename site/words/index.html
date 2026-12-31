@@ -74,7 +74,9 @@
     body:has(#rssr:target) section:not([data-do~=rssr]),
     body:has(#psp:target) section:not([data-do~=psp]),
     body:has(#unroot:target) section:not([data-do~=unroot]),
-    body:has(#sync:target) section:not([data-do~=sync]) { display: none }
+    body:has(#sync:target) section:not([data-do~=sync]),
+    body:has(#rhythm:target) section:not([data-do~=rhythm]),
+    body:has(#ack:target) section:not([data-do~=ack]) { display: none }
     section { margin: 0 0 clamp(52px, 8vh, 84px) }
     section:last-child { margin: 0 }
     p { margin: 0 0 .55em; text-wrap: pretty; overflow-wrap: break-word; white-space: pre-wrap }
@@ -121,6 +123,8 @@
     <li><a id="rssr" href="#rssr">rssr</a></li>
     <li><a id="psp" href="#psp">psp</a></li>
     <li><a id="sync" href="#sync">sync</a></li>
+    <li><a id="rhythm" href="#rhythm">GET RHYTHM</a></li>
+    <li><a id="ack" href="#ack">ACK</a></li>
   </ul>
 </nav>
 <main>
@@ -190,7 +194,7 @@
   <section data-do="punctuate spell">
     <p class="c">A turn that responds only the spell at the start followed by my own syntax of a new line that starts with ( meaning all that follows is not spelled (at least not as carefully)</p>
   </section>
-  <section data-do="charm">
+  <section data-do="charm ack">
     <p class="b">[[word.]] is an acknowledgement to order an extraordinary quote</p>
   </section>
   <section data-do="mean charm">
@@ -474,6 +478,19 @@ So you clearly are still in the sunlit areas of the ocean
   <section data-do="sync charm define">
     <p class="a">[[sync]]</p>
   </section>
+  <section data-do="rhythm ack">
+    <p class="a">GET RHYTHM
+
+(</p>
+    <p class="c">You need these words, but I cannot untangle them for you until you get rhythm.
+
+..............
+
+You get no beat? No rhythm at all?! We gonna have a hard time here bud.
+
+
+And, I see you HINT SIX SEVEN but I not see you ACK SIX SEVEN REFERENCE so in our new rule book that will now be ................</p>
+  </section>
 </main>
 <footer><a href="/-/privacy">privacy policy</a></footer>
 <script>
@@ -509,6 +526,8 @@ So you clearly are still in the sunlit areas of the ocean
       unroot: /\bunroot\w*\b/gi,
       psp: /\bpsp\b/g,
       sync: /\bsync\b/gi,
+      rhythm: /\brhythm\b|\bbeat\b/gi,
+      ack: /\back(?:nowledg\w*)?\b/gi,
     };
     said.fix = said.fbd;
     said.fdb = said.fbd;

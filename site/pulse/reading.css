@@ -1,0 +1,42 @@
+@font-face{font-family:Literata;src:url(../fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/plex-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/plex-mono.woff2) format("woff2");font-display:swap}
+:root{--ink:#123832;--rust:#99391e;--line:#b6c1b4;--paper:#f7f4e9;background:var(--paper);color:var(--ink);font:18px/1.5 Plex,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{width:min(92%,1090px);margin:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--rust)}a:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:1.15rem 0;font-size:.89rem}
+header{border-bottom:1px solid var(--line)}
+header>a:first-child{text-decoration:none;font-weight:bold}
+footer{border-top:1px solid var(--line);margin:3rem 0 2rem}
+h1,h2,blockquote{font-family:Literata,Georgia,serif;font-weight:550;line-height:1.15;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(5rem,13vw,8rem);line-height:1;font-weight:600;letter-spacing:-.065em}
+.opening{display:flex;align-items:end;flex-wrap:wrap;gap:1.6rem 4rem;padding:2.5rem 0 1.8rem}
+.opening p{margin:0 0 .5rem;font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.25}
+.opening a{font-size:.88rem;color:var(--rust)}
+.lede{max-width:65ch;margin:.7rem 0 2.1rem;text-wrap:pretty}
+figure{margin:0}img{display:block;max-width:100%;height:auto}
+.runs figure{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(210px,1fr);align-items:center;gap:4%;border-top:1px solid var(--line);padding:2.1rem 0}
+.screen{position:relative;overflow:hidden;aspect-ratio:2556/1179;display:block;border-radius:18px}
+.screen img{position:absolute;top:50%;left:50%;width:46.12676056%;transform:translate(-50%,-50%) rotate(-90deg)}
+.screen:hover,.conversations a:hover{outline:2px solid var(--ink);outline-offset:4px}
+figcaption span{font: .8rem Mono,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--rust)}
+figcaption h2{font-size:clamp(1.4rem,2.5vw,1.75rem);margin:.35em 0}
+figcaption p{margin:0;font-size:.96rem;text-wrap:pretty}
+#six{border-top:2px solid var(--ink);margin-top:1rem;padding-top:2.5rem}
+#six h2{font-size:clamp(2.5rem,7vw,4.3rem)}
+.conversations{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;max-width:900px}
+.conversations figure{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+.conversations blockquote{font-size:clamp(1.1rem,2.5vw,1.4rem);letter-spacing:-.02em;line-height:1.4;margin:.7rem 0 1.4rem}
+.conversations a,.conversations img{border-radius:1rem;display:block}
+@media(max-width:740px){
+  body{width:90%}header,footer{font-size:.79rem}
+  .opening{padding:1.6rem 0 .7rem;gap:1.1rem}
+  .lede{font-size:.95rem;margin-bottom:1.5rem}
+  .runs figure{display:flex;flex-direction:column;align-items:stretch;padding:1.4rem 0;gap:1rem}
+  .runs figcaption h2{display:inline;font-size:1.2rem;margin-left:.8rem}
+  .runs figcaption p{margin-top:.45rem}
+  .conversations{display:block}.conversations figure{display:block;margin-bottom:2.4rem}
+  .conversations img,.conversations a{width:100%;max-width:420px}
+}

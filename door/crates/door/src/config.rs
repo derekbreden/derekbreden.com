@@ -20,6 +20,7 @@ pub struct Config {
     #[serde(default)]
     pub acme: Acme,
     pub analysis: Option<Analysis>,
+    pub joins: Option<JoinsConfig>,
     #[serde(default)]
     pub update: Update,
     #[serde(default, rename = "site")]
@@ -108,6 +109,13 @@ pub struct Analysis {
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct JoinsConfig {
+    /// Origin serving `/joins.json` and `/joins/stream`, e.g. `https://truce.net`.
+    pub origin: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Update {
     #[serde(default = "default_repo")]
     pub repo: String,
@@ -164,6 +172,9 @@ pub struct Site {
     /// Whether the site's pages load the recorder of pointer movement and scrolling
     /// ([`crate::hand`]). On unless set to `false`.
     pub hand: Option<bool>,
+    /// Whether the site's pages show the quiet Join broadcast trail past the bottom
+    /// ([`crate::joins`]). On when `[joins]` is configured unless set to `false`.
+    pub joins: Option<bool>,
     /// Optional live searchable transcript archive mounted at `/transcripts/api/...`.
     pub transcripts: Option<TranscriptsConfig>,
     /// Optional dated zip of the whole site, answered at one address.
@@ -331,6 +342,15 @@ impl Config {
                     );
                 }
             }
+        }
+        if let Some(joins) = &self.joins
+            && !joins.origin.starts_with("https://")
+            && !joins.origin.starts_with("http://")
+        {
+            bail!(
+                "joins origin {:?} must start with https:// or http://",
+                joins.origin
+            );
         }
         if let Some(analysis) = &self.analysis
             && !seen.insert(analysis.host.clone())

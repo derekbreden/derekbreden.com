@@ -28,6 +28,7 @@ grail.txt         the words in his notebook, a spread for each week of building 
                   (the drawings are in website/grail/pages/)
 idioms.txt        pairs of examples he collects so he can point to the difference
 arrivals.txt      what a stranger sees on the way to something he made
+joins.txt         live broadcast of truce.net Join presses and how the broadcast works
 hands.txt         his typos on a keyboard
 {more pages}transcripts/      his conversations with AI about his life and projects, starting in August 2024
                   (including the ones behind the biography)

@@ -163,7 +163,7 @@ and its paths start there.
 | `door-update` | A machine replacing its own binary with the latest release. |
 | `door-transcripts` | Syncing the scrubbed public transcripts SQLite FTS5 archive from object storage and answering `/transcripts/api/...`, SSR session/archive pages, and `/transcripts/sitemap.xml`. |
 | `door-zip` | Keeping the newest zip of a site from object storage on every machine, and answering for it and for its date and size. |
-| `door` | The binary: configuration, wiring, the HTTP server loop, the recorder script every hosted page loads. |
+| `door` | The binary: configuration, wiring, the HTTP server loop, the recorder script every hosted page loads, and the same-origin Join broadcast relay (`/-/joins`, `/-/joins/stream`, `/-/joins.js`). |
 
 `crates/door-analysis/schema.sql` is the contract between `door-analysis` (writes) and `door-ui`
 (reads). Add columns freely; never rename or repurpose one.

@@ -16,6 +16,10 @@ host = "door.derekbreden.com"
 # A passkey made for the bare domain signs in on any name under it.
 rp_id = "derekbreden.com"
 
+[joins]
+# Public Join broadcast relayed same-origin to every opted-in site.
+origin = "https://truce.net"
+
 [update]
 # ash takes each new build first; the others follow once it has run healthily for ten minutes.
 first = "ash"
@@ -84,6 +88,7 @@ name = "abrleth"
 hosts = ["abrleth.com"]
 source = { repo = "derekbreden/derekbreden.com", dir = "site/abrleth" }
 hand = false
+joins = false
 
 [[site]]
 name = "abrleth"

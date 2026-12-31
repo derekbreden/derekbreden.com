@@ -4,6 +4,7 @@
 mod config;
 mod hand;
 mod health;
+mod joins;
 mod privacy;
 mod record;
 mod serve;
@@ -223,6 +224,14 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         None
     };
 
+    let joins_relay = match &config.joins {
+        Some(cfg) => Some(joins::JoinsRelay::start(
+            cfg.origin.clone(),
+            shutdown_rx.clone(),
+        )?),
+        None => None,
+    };
+
     let mut sites: HashMap<String, Arc<SiteEntry>> = HashMap::new();
     let mut cert_groups: Vec<Vec<String>> = Vec::new();
     let mut transcript_services: Vec<Arc<door_transcripts::Transcripts>> = Vec::new();
@@ -230,9 +239,19 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
 
     for site in &config.sites {
         let hand = site.source.is_some() && site.hand.unwrap_or(true);
+        let joins_enabled =
+            site.source.is_some() && joins_relay.is_some() && site.joins.unwrap_or(true);
+        let mut inserts = Vec::new();
+        if hand {
+            inserts.push(hand::TAG);
+        }
+        if joins_enabled {
+            inserts.push(joins::TAG);
+        }
+        let html_insert = (!inserts.is_empty()).then(|| inserts.join(""));
         let handler = if let Some(source) = &site.source {
             let mut options = door_sites::StaticOptions {
-                html_insert: hand.then(|| hand::TAG.to_string()),
+                html_insert: html_insert.clone(),
                 ..door_sites::StaticOptions::default()
             };
             if let Some(value) = &site.cache_html {
@@ -272,7 +291,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
             if let Some(host) = site.hosts.first() {
                 options.base_url = format!("https://{host}");
             }
-            options.html_insert = hand.then(|| hand::TAG.to_string());
+            options.html_insert = html_insert.clone();
             let svc = door_transcripts::Transcripts::start(store.clone(), options)
                 .await
                 .with_context(|| format!("starting transcripts for site {}", site.name))?;
@@ -303,6 +322,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
             name: site.name.clone(),
             handler,
             hand,
+            joins: joins_enabled,
             transcripts,
             zip,
         });
@@ -319,6 +339,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 name: "node".to_string(),
                 handler: Handler::Node,
                 hand: false,
+                joins: false,
                 transcripts: None,
                 zip: None,
             }),
@@ -369,6 +390,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
                 name: "analysis".to_string(),
                 handler: Handler::Analysis(auth.protect(ui)),
                 hand: false,
+                joins: false,
                 transcripts: None,
                 zip: None,
             }),
@@ -394,6 +416,7 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         certs: certs.clone(),
         acme: acme.clone(),
         analysis: analysis.clone(),
+        joins: joins_relay,
         tls: Arc::new(tls),
         locator,
         keys: keys.clone(),

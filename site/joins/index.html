@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joins · Derek Bredensteiner</title>
+  <meta name="description" content="A quiet, live, infinitely scrollable broadcast of every press of Join the Discussion on truce.net — place and time only, relayed through door.">
+  <link rel="canonical" href="https://derekbreden.com/joins/">
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfbf7;
+      --ink: #181715;
+      --dim: #57534a;
+      --rule: #ddd9ce;
+      --live: #2e8b57;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #181815;
+        --ink: #e9e6da;
+        --dim: #a8a498;
+        --rule: #302f29;
+        --live: #5fd18c;
+      }
+    }
+    * { box-sizing: border-box }
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 720px;
+      padding: clamp(28px, 6vh, 64px) clamp(20px, 5vw, 44px) clamp(48px, 10vh, 96px);
+      font: 400 17px/1.55 "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--dim);
+    }
+    header a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      opacity: .6;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .45;
+    }
+    .status[data-live="1"] .dot {
+      background: var(--live);
+      opacity: 1;
+    }
+    details.how {
+      margin: 0 0 32px;
+      padding: 12px 15px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--dim);
+    }
+    details.how summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: .72;
+    }
+    details.how summary:hover { opacity: 1 }
+    details.how ol {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    details.how li {
+      margin: 6px 0;
+    }
+    details.how code {
+      font: 500 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+    .trail {
+      display: flex;
+      flex-direction: column;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 9px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+      opacity: .46;
+      transition: opacity .18s ease;
+    }
+    .row:hover { opacity: .92 }
+    .row time {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+    }
+    .empty {
+      padding: 20px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      opacity: .45;
+    }
+    .sentinel { height: 1px }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font: 400 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: var(--dim);
+      opacity: .72;
+    }
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    @media (max-width: 520px) {
+      .row {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><a href="/">derek breden dot com</a> / joins</div>
+    <span class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">connecting</span></span>
+  </header>
+
+  <details class="how">
+    <summary>How this broadcast works — learn, teach, learn</summary>
+    <ol>
+      <li><strong>A click on truce.net:</strong> Someone presses “Join the Discussion” and their browser sends a short HTTPS <code>POST /session</code> request to <code>truce.net</code>.</li>
+      <li><strong>Local lookup, address discarded:</strong> For website visits, <code>truce.net</code> looks up the connection’s IP address in a local DB-IP Lite file on its own disk to get the approximate city and region, then drops the IP address without writing it down. Inside the iPhone and Android apps, no location is looked up at all.</li>
+      <li><strong>Saved &amp; e-mailed:</strong> <code>truce.net</code> saves the press in Postgres and mails Derek through Cloudflare.</li>
+      <li><strong>Public origin broadcast:</strong> <code>truce.net</code> strips every private detail (network, browser, device, linking page, signed-in name, and automated presses) and emits only place and time on <code>/joins/stream</code> (Server-Sent Events) and <code>/joins.json</code> (cursor-paged history).</li>
+      <li><strong>Edge fan-out through door:</strong> Each <code>door</code> server holds one stream to <code>truce.net</code> and fans live events out in memory over same-origin <code>/-/joins/stream</code> and <code>/-/joins</code> — so this page and Derek’s other sites update live while your browser never connects to another host.</li>
+    </ol>
+  </details>
+
+  <main>
+    <div class="trail" id="trail" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden></div>
+    <div class="sentinel" id="sentinel"></div>
+  </main>
+
+  <footer>
+    <a href="https://truce.net/joins" rel="noopener">truce.net/joins</a>
+    <a href="https://truce.net/" rel="noopener">truce.net</a>
+    <a href="https://db-ip.com" rel="noopener" id="geo-credit" hidden>IP Geolocation by DB-IP</a>
+    <a href="/-/privacy">privacy policy</a>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var trail = document.getElementById("trail");
+    var empty = document.getElementById("empty");
+    var sentinel = document.getElementById("sentinel");
+    var statusEl = document.getElementById("status");
+    var statusText = document.getElementById("status-text");
+    var geoCredit = document.getElementById("geo-credit");
+
+    var ids = Object.create(null);
+    var nextBefore = null;
+    var finished = false;
+    var loading = false;
+
+    function formatPlace(j) {
+      if (j.app) return "In the " + j.app;
+      return j.place || "Place not known";
+    }
+
+    function formatTime(iso) {
+      if (!iso) return { text: "", title: "" };
+      var dt = new Date(iso);
+      if (isNaN(dt.getTime())) return { text: "", title: "" };
+      var opts = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+      if (dt.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
+      return {
+        text: dt.toLocaleString(undefined, opts),
+        title: dt.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" })
+      };
+    }
+
+    function makeRow(j) {
+      var row = document.createElement("div");
+      row.className = "row";
+      var place = document.createElement("span");
+      place.textContent = formatPlace(j);
+      var t = document.createElement("time");
+      var tf = formatTime(j.create_date);
+      if (j.create_date) t.dateTime = j.create_date;
+      if (tf.title) t.title = tf.title;
+      t.textContent = tf.text;
+      row.append(place, t);
+      return row;
+    }
+
+    function showGeo(attr, url) {
+      if (attr) geoCredit.textContent = attr;
+      if (url) geoCredit.href = url;
+      geoCredit.hidden = false;
+    }
+
+    function loadMore() {
+      if (loading || finished) return;
+      loading = true;
+      var q = nextBefore ? "/-/joins?limit=50&before=" + encodeURIComponent(nextBefore) : "/-/joins?limit=50";
+      fetch(q, { credentials: "omit" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var rows = data && Array.isArray(data.joins) ? data.joins : [];
+          for (var i = 0; i < rows.length; i++) {
+            var j = rows[i];
+            if (!j || ids[j.id]) continue;
+            ids[j.id] = 1;
+            if (j.place) showGeo(data.attribution, data.attribution_url);
+            trail.appendChild(makeRow(j));
+          }
+          if (data && data.next_before) nextBefore = data.next_before;
+          if (!data || !data.has_more || !rows.length) finished = true;
+          if (!trail.children.length) {
+            empty.textContent = "No joins recorded yet.";
+            empty.hidden = false;
+          } else {
+            empty.hidden = true;
+          }
+          loading = false;
+        })
+        .catch(function () {
+          loading = false;
+          finished = true;
+          if (!trail.children.length) {
+            empty.textContent = "Waiting for the broadcast relay to come online.";
+            empty.hidden = false;
+          }
+        });
+    }
+
+    if (window.EventSource) {
+      var es = new EventSource("/-/joins/stream");
+      es.addEventListener("open", function () {
+        statusEl.dataset.live = "1";
+        statusText.textContent = "live";
+      });
+      es.addEventListener("error", function () {
+        statusEl.dataset.live = "0";
+        statusText.textContent = "reconnecting";
+      });
+      es.addEventListener("join", function (ev) {
+        try {
+          var j = JSON.parse(ev.data);
+          if (!j || ids[j.id]) return;
+          ids[j.id] = 1;
+          empty.hidden = true;
+          if (j.place) showGeo("IP Geolocation by DB-IP", "https://db-ip.com");
+          trail.insertBefore(makeRow(j), trail.firstChild);
+        } catch (_) {}
+      });
+      window.addEventListener("pagehide", function () {
+        es.close();
+      });
+    } else {
+      statusText.textContent = "static";
+    }
+
+    loadMore();
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            loadMore();
+            break;
+          }
+        }
+      }, { rootMargin: "320px 0px" });
+      io.observe(sentinel);
+    }
+  })();
+  </script>
+</body>
+</html>

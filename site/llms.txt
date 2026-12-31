@@ -28,6 +28,7 @@
 - [Grail](https://derekbreden.com/grail/): a notebook of drawings, one spread for each week of building the soda machine. The words on every page are in https://derekbreden.com/grail/words.txt
 - [Design idioms](https://derekbreden.com/idioms/): pairs of examples he collects so he can point to the difference. As data: https://derekbreden.com/idioms/glossary.json
 - [Cold arrivals](https://derekbreden.com/arrivals/): what a stranger sees on the way to something he made.
+- [Joins](https://derekbreden.com/joins/): a live, quiet broadcast of every press of “Join the Discussion” on truce.net (place and time only), relayed same-origin through door to explain how the broadcast works.
 - [Which hand?](https://derekbreden.com/hands/): his typos on a keyboard.
 
 ## What he has said

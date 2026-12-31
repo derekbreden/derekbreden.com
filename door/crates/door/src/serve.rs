@@ -59,6 +59,8 @@ pub struct SiteEntry {
     /// The site's pages load the recorder of pointer movement and scrolling, so this server
     /// answers for the recorder's script and takes what it posts. See [`crate::hand`].
     pub hand: bool,
+    /// The site's pages can show the quiet Join broadcast trail past the bottom.
+    pub joins: bool,
     /// Optional live transcript archive mounted under `/transcripts/{api,s,archive,repo,sitemap.xml}`.
     pub transcripts: Option<axum::Router>,
     /// Optional dated zip of the whole site.
@@ -74,6 +76,8 @@ pub struct App {
     pub certs: Arc<Certs>,
     pub acme: Option<Arc<Acme>>,
     pub analysis: Option<Arc<Analysis>>,
+    /// Same-origin relay for truce.net's public Join broadcast.
+    pub joins: Option<Arc<crate::joins::JoinsRelay>>,
     pub tls: Arc<rustls::ServerConfig>,
     /// Where an address is and whose network it is on.
     pub locator: Arc<Locator>,
@@ -423,6 +427,28 @@ async fn route(
             let (response, piece) = crate::hand::accept(req, earlier).await;
             *hand = piece;
             (named(&entry.name, "hand", Some("piece")), response)
+        }
+        Handler::Static(_)
+            if entry.joins
+                && app.joins.is_some()
+                && req.uri().path() == crate::joins::SCRIPT_PATH =>
+        {
+            (
+                named(&entry.name, "joins", Some("script")),
+                crate::joins::script(&req),
+            )
+        }
+        Handler::Static(_)
+            if let Some(joins) = &app.joins
+                && req.uri().path() == crate::joins::DATA_PATH =>
+        {
+            (named(&entry.name, "joins", Some("data")), joins.data(&req).await)
+        }
+        Handler::Static(_)
+            if let Some(joins) = &app.joins
+                && req.uri().path() == crate::joins::STREAM_PATH =>
+        {
+            (named(&entry.name, "joins", Some("stream")), joins.stream(&req))
         }
         Handler::Static(_)
             if let Some(zip) = &entry.zip

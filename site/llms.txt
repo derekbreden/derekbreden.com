@@ -22,6 +22,7 @@
 - [Words](https://derekbreden.com/words/): what he means when he types (( )), [[ ]] or a ( he never closes. Every line is his, exactly as he typed it.
 - [abrleth](https://derekbreden.com/abrleth/) has the four lines Derek wrote for https://abrleth.com/.
 - [Pulse](https://derekbreden.com/pulse/) shows Derek’s thumbs arriving in the same millisecond at three different paces. The five pictures include his “six or seven” exchanges with Dot and Claude Duet. [Pulse for iPhone](https://github.com/derekbreden/pulse) has the code.
+- [App source](https://derekbreden.com/pulse/#apps) links to the public repositories for Pulse, PoeticI, All Ears and Dereks Wand. Each includes instructions for building and testing the app.
 - [Disconnects for Safety](https://derekbreden.com/disconnects/) shows what Computer read into Derek’s words. Compare the passages and try the count on his name.
 - [Summarized](https://derekbreden.com/summarized/): ideas that stuck with him, in a few lines each.
 - [Grail](https://derekbreden.com/grail/): a notebook of drawings, one spread for each week of building the soda machine. The words on every page are in https://derekbreden.com/grail/words.txt

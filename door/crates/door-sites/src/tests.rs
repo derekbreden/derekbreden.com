@@ -450,6 +450,7 @@ async fn cache_control_and_extra_headers() {
             "max-age=31536000".into(),
         )],
         html_insert: None,
+        html_inserts: Vec::new(),
     });
     let resp = get(&site, "/about", &[]).await;
     assert_eq!(h(&resp, "cache-control"), Some("max-age=60"));
@@ -604,4 +605,64 @@ async fn a_page_served_without_markup_has_another_etag() {
     // The rewritten copy is one of the cache files a sync must keep.
     assert_eq!(with.cached_hashes().count(), 1);
     assert_eq!(without.cached_hashes().count(), 0);
+}
+
+#[tokio::test]
+async fn conditional_html_inserts_skip_bare_paths_and_honor_root_only() {
+    let page = "<html><body><p>hi</p></body></html>";
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path().join("site");
+    fs::create_dir_all(root.join("joins")).unwrap();
+    fs::create_dir_all(root.join("words")).unwrap();
+    fs::create_dir_all(root.join("other")).unwrap();
+    fs::write(root.join("index.html"), page).unwrap();
+    fs::write(root.join("joins/index.html"), page).unwrap();
+    fs::write(root.join("words/index.html"), page).unwrap();
+    fs::write(root.join("other/index.html"), page).unwrap();
+    fs::write(root.join("demo-report.html"), page).unwrap();
+
+    let hand_tag = r#"<script src="/-/hand.js" defer></script>"#;
+    let joins_tag = r#"<script src="/-/joins.js" defer></script>"#;
+    let options = StaticOptions {
+        html_inserts: vec![
+            crate::HtmlInsert {
+                markup: hand_tag.into(),
+                skip_prefixes: vec!["joins/".into()],
+                root_only: false,
+            },
+            crate::HtmlInsert {
+                markup: joins_tag.into(),
+                skip_prefixes: vec!["joins/".into(), "words/".into(), "demo-report.html".into()],
+                root_only: false,
+            },
+        ],
+        ..StaticOptions::default()
+    };
+    let site = StaticSite::open(&root, options).unwrap();
+
+    let home = String::from_utf8(body(get(&site, "/", &[]).await).await).unwrap();
+    assert!(home.contains(hand_tag) && home.contains(joins_tag));
+    let joins_page = String::from_utf8(body(get(&site, "/joins/", &[]).await).await).unwrap();
+    assert_eq!(joins_page, page);
+    let words_page = String::from_utf8(body(get(&site, "/words/", &[]).await).await).unwrap();
+    assert!(words_page.contains(hand_tag) && !words_page.contains(joins_tag));
+    let report = String::from_utf8(body(get(&site, "/demo-report.html", &[]).await).await).unwrap();
+    assert!(report.contains(hand_tag) && !report.contains(joins_tag));
+
+    let root_only_site = StaticSite::open(
+        &root,
+        StaticOptions {
+            html_inserts: vec![crate::HtmlInsert {
+                markup: joins_tag.into(),
+                skip_prefixes: Vec::new(),
+                root_only: true,
+            }],
+            ..StaticOptions::default()
+        },
+    )
+    .unwrap();
+    let ro_home = String::from_utf8(body(get(&root_only_site, "/", &[]).await).await).unwrap();
+    assert!(ro_home.contains(joins_tag));
+    let ro_sub = String::from_utf8(body(get(&root_only_site, "/other/", &[]).await).await).unwrap();
+    assert_eq!(ro_sub, page);
 }

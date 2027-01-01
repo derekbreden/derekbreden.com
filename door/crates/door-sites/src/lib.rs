@@ -55,6 +55,37 @@ impl SitesError {
     }
 }
 
+/// Conditional markup inserted into HTML documents matching a site's path rules.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HtmlInsert {
+    /// Markup written just before `</body>` (or `</html>`).
+    pub markup: String,
+    /// Relative path prefixes (without leading `/`, e.g. `"joins/"` or `"demo-report.html"`)
+    /// that must not receive this markup.
+    pub skip_prefixes: Vec<String>,
+    /// When true, only the root `index.html` receives this markup.
+    pub root_only: bool,
+}
+
+impl HtmlInsert {
+    /// Whether `rel` (a site-relative path like `"joins/index.html"`) should receive this markup.
+    pub fn applies_to(&self, rel: &str) -> bool {
+        if self.markup.is_empty() {
+            return false;
+        }
+        if self.root_only && rel != "index.html" {
+            return false;
+        }
+        !self.skip_prefixes.iter().any(|prefix| {
+            let trimmed = prefix.trim_start_matches('/');
+            let dir = trimmed.trim_end_matches('/');
+            rel == trimmed
+                || rel.starts_with(trimmed)
+                || (!dir.is_empty() && (rel == dir || rel.starts_with(&format!("{dir}/"))))
+        })
+    }
+}
+
 /// How a [`StaticSite`] labels its responses.
 #[derive(Debug, Clone)]
 pub struct StaticOptions {
@@ -70,6 +101,8 @@ pub struct StaticOptions {
     /// before `</html>` when it has no body tag. A file with neither is served as it is, so
     /// fragments a page fetches for itself are never changed.
     pub html_insert: Option<String>,
+    /// Additional conditional HTML inserts filtered per site-relative path.
+    pub html_inserts: Vec<HtmlInsert>,
 }
 
 impl Default for StaticOptions {
@@ -80,6 +113,7 @@ impl Default for StaticOptions {
             not_found_file: "404.html".into(),
             extra_headers: Vec::new(),
             html_insert: None,
+            html_inserts: Vec::new(),
         }
     }
 }

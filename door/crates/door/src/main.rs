@@ -241,17 +241,57 @@ async fn serve(config_path: Option<PathBuf>) -> anyhow::Result<()> {
         let hand = site.source.is_some() && site.hand.unwrap_or(true);
         let joins_enabled =
             site.source.is_some() && joins_relay.is_some() && site.joins.unwrap_or(true);
-        let mut inserts = Vec::new();
+        let mut html_inserts = Vec::new();
         if hand {
-            inserts.push(hand::TAG);
+            let skip_prefixes = match site.name.as_str() {
+                // Keep the quiet /joins/ broadcast page free of pointer/scroll recording.
+                "derekbreden" => vec!["joins/".into()],
+                _ => Vec::new(),
+            };
+            html_inserts.push(door_sites::HtmlInsert {
+                markup: hand::TAG.into(),
+                skip_prefixes,
+                root_only: false,
+            });
         }
         if joins_enabled {
-            inserts.push(joins::TAG);
+            let (skip_prefixes, root_only) = match site.name.as_str() {
+                "derekbreden" => (
+                    vec![
+                        "abrleth/".into(),
+                        "words/".into(),
+                        "grail/".into(),
+                        "arrivals/".into(),
+                        "joins/".into(),
+                    ],
+                    false,
+                ),
+                "familycardhouse" => (vec!["solo/".into()], false),
+                "shuffler" => (
+                    vec!["subway-3d/".into(), "shuffler-physics/".into()],
+                    false,
+                ),
+                "repo-replay" => (vec!["demo-report.html".into()], false),
+                "howmuchshouldichargefor" | "pricing-preview" => (Vec::new(), true),
+                _ => (Vec::new(), false),
+            };
+            html_inserts.push(door_sites::HtmlInsert {
+                markup: joins::TAG.into(),
+                skip_prefixes,
+                root_only,
+            });
         }
-        let html_insert = (!inserts.is_empty()).then(|| inserts.join(""));
+        let mut transcript_inserts = Vec::new();
+        if hand {
+            transcript_inserts.push(hand::TAG);
+        }
+        if joins_enabled {
+            transcript_inserts.push(joins::TAG);
+        }
+        let html_insert = (!transcript_inserts.is_empty()).then(|| transcript_inserts.join(""));
         let handler = if let Some(source) = &site.source {
             let mut options = door_sites::StaticOptions {
-                html_insert: html_insert.clone(),
+                html_inserts,
                 ..door_sites::StaticOptions::default()
             };
             if let Some(value) = &site.cache_html {

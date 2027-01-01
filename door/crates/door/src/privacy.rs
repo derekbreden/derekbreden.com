@@ -33,7 +33,10 @@ const ORDERS: &str = r#"
 const ADAPT: &str = r#"
 <p>If you use the adaptation box at the bottom of a calculator, the numbers on the page and the note you type are sent to Cloudflare and an AI model to adapt the view. Uploaded files stay on your device. I scrub obvious contact details and keep those notes and interaction trails for <strong>30 days</strong> to improve the calculators, then delete them.</p>"#;
 
-pub fn html(host: &str, hand: bool) -> String {
+const JOINS: &str = r#"
+<p>Pages here may show a quiet, read-only broadcast of coarse region-and-minute “Join the Discussion” presses from <a href="https://truce.net/joins">truce.net</a>, relayed through this server so your browser never contacts truce.net directly (locations via <a href="https://db-ip.com">DB-IP</a>).</p>"#;
+
+pub fn html(host: &str, hand: bool, joins: bool) -> String {
     let orders = match host {
         "politeconfessions.com" | "shortbigwords.com" => ORDERS,
         _ => "",
@@ -44,6 +47,7 @@ pub fn html(host: &str, hand: bool) -> String {
     };
     let host = escape(host);
     let hand = if hand { HAND } else { "" };
+    let joins = if joins { JOINS } else { "" };
     format!(
         r#"<!doctype html>
 <html lang="en">
@@ -73,6 +77,7 @@ nav,footer{{font-size:.9rem}}
 <p>I store these records on my servers and with Cloudflare. I don’t sell them or use them for advertising.</p>
 {orders}
 {adapt}
+{joins}
 <footer><a href="https://github.com/derekbreden/derekbreden.com/tree/main/door#what-gets-recorded">Technical details</a> · <a href="mailto:derekbreden@gmail.com">Contact Derek</a></footer>
 </main>
 </body>
@@ -81,8 +86,8 @@ nav,footer{{font-size:.9rem}}
     )
 }
 
-pub fn respond(host: &str, hand: bool) -> Response<Body> {
-    let mut response = Response::new(full(html(host, hand)));
+pub fn respond(host: &str, hand: bool, joins: bool) -> Response<Body> {
+    let mut response = Response::new(full(html(host, hand, joins)));
     *response.status_mut() = StatusCode::OK;
     let headers = response.headers_mut();
     headers.insert(
@@ -103,32 +108,36 @@ mod tests {
     #[test]
     fn the_page_names_the_site_and_loads_nothing() {
         for hand in [false, true] {
-            let page = html("books.example", hand);
-            assert!(page.contains("<title>Privacy · books.example</title>"));
-            assert!(page.contains("approximate location associated with your IP address"));
-            assert!(page.contains("#what-gets-recorded"));
-            assert!(!page.contains("Stripe"));
-            for load in [
-                "<script", "<link", "<img", "<iframe", "@import", "url(", " src=",
-            ] {
-                assert!(
-                    !page.contains(load),
-                    "the page must not load anything: {load}"
-                );
+            for joins in [false, true] {
+                let page = html("books.example", hand, joins);
+                assert!(page.contains("<title>Privacy · books.example</title>"));
+                assert!(page.contains("approximate location associated with your IP address"));
+                assert!(page.contains("#what-gets-recorded"));
+                assert!(!page.contains("Stripe"));
+                assert_eq!(page.contains("truce.net/joins"), joins);
+                for load in [
+                    "<script", "<link", "<img", "<iframe", "@import", "url(", " src=",
+                ] {
+                    assert!(
+                        !page.contains(load),
+                        "the page must not load anything: {load}"
+                    );
+                }
             }
         }
     }
 
     #[test]
     fn the_recorder_is_described_only_where_pages_load_it() {
-        let with = html("books.example", true);
+        let with = html("books.example", true, true);
         assert!(with.contains("replay those movements"));
         assert!(with.contains("the text you type"));
         assert!(with.contains("30 days</strong>. Then I delete the recording"));
         assert_eq!(door_record::hand::RETENTION_US, 30 * 86_400_000_000);
-        let without = html("books.example", false);
+        let without = html("books.example", false, false);
         assert!(!without.contains("replay") && !without.contains("scroll"));
         assert!(!without.contains("{hand}") && !with.contains("{hand}"));
+        assert!(!without.contains("{joins}") && !with.contains("{joins}"));
     }
 
     #[test]
@@ -144,32 +153,40 @@ mod tests {
                 .find(|s| s.hosts.iter().any(|host| host == name))
                 .unwrap();
             assert_eq!(site.hand.unwrap_or(true), recorder);
-            let page = html(name, recorder);
+            let page = html(name, recorder, site.joins.unwrap_or(true));
             assert_eq!(page.contains("replay"), recorder);
             assert!(page.contains("Stripe"));
+            assert!(page.contains("truce.net/joins"));
         }
+        let abrleth = config
+            .sites
+            .iter()
+            .find(|s| s.hosts.iter().any(|host| host == "abrleth.com"))
+            .unwrap();
+        assert_eq!(abrleth.joins, Some(false));
+        assert!(!html("abrleth.com", false, false).contains("truce.net/joins"));
     }
 
     #[test]
     fn pricing_site_describes_optional_adaptation_box() {
-        let page = html("howmuchshouldichargefor.com", false);
+        let page = html("howmuchshouldichargefor.com", false, true);
         assert!(page.contains("adaptation box at the bottom"));
         assert!(page.contains("Uploaded files stay on your device"));
         assert!(page.contains("30 days</strong>"));
-        let other = html("derekbreden.com", true);
+        let other = html("derekbreden.com", true, true);
         assert!(!other.contains("adaptation box"));
     }
 
     #[test]
     fn a_host_cannot_inject_markup() {
-        let page = html("<script>alert(1)</script>\"'&", true);
+        let page = html("<script>alert(1)</script>\"'&", true, true);
         assert!(!page.contains("<script>"));
         assert!(page.contains("&lt;script&gt;alert(1)&lt;/script&gt;&quot;&#39;&amp;"));
     }
 
     #[test]
     fn it_is_answered_as_a_cacheable_html_page() {
-        let response = respond("books.example", true);
+        let response = respond("books.example", true, true);
         assert_eq!(response.status(), StatusCode::OK);
         assert_eq!(
             response.headers().get(CONTENT_TYPE).unwrap(),

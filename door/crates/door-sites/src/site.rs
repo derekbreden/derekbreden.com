@@ -144,6 +144,7 @@ impl StaticSite {
                 .as_deref()
                 .filter(|markup| !markup.is_empty())
                 .map(str::as_bytes),
+            html_inserts: &options.html_inserts,
         };
         walker.walk(&canonical, "", 0)?;
         Ok(StaticSite {
@@ -602,6 +603,8 @@ struct Walker<'a> {
     files: &'a mut HashMap<String, Arc<FileEntry>>,
     /// See [`StaticOptions::html_insert`].
     html_insert: Option<&'a [u8]>,
+    /// See [`StaticOptions::html_inserts`].
+    html_inserts: &'a [crate::HtmlInsert],
 }
 
 impl Walker<'_> {
@@ -645,16 +648,30 @@ impl Walker<'_> {
             if meta.is_dir() {
                 self.walk(&path, &rel, depth + 1)?;
             } else if meta.is_file() {
-                let entry = self.index_file(&path, &name, &meta)?;
+                let entry = self.index_file(&path, &rel, &name, &meta)?;
                 self.files.insert(rel, Arc::new(entry));
             }
         }
         Ok(())
     }
 
+    fn markup_for(&self, rel: &str) -> Vec<u8> {
+        let mut out = Vec::new();
+        if let Some(base) = self.html_insert {
+            out.extend_from_slice(base);
+        }
+        for insert in self.html_inserts {
+            if insert.applies_to(rel) {
+                out.extend_from_slice(insert.markup.as_bytes());
+            }
+        }
+        out
+    }
+
     fn index_file(
         &self,
         path: &Path,
+        rel: &str,
         name: &str,
         meta: &fs::Metadata,
     ) -> Result<FileEntry, SitesError> {
@@ -663,9 +680,15 @@ impl Walker<'_> {
         let (content_type, compressible) = mime::for_name(name);
         let html =
             content_type.starts_with("text/html") || content_type.starts_with("application/xhtml");
-        let rewritten = match self.html_insert {
-            Some(markup) if html && meta.len() <= INSERT_MAX => self.rewrite(path, markup)?,
-            _ => None,
+        let markup = if html && meta.len() <= INSERT_MAX {
+            self.markup_for(rel)
+        } else {
+            Vec::new()
+        };
+        let rewritten = if !markup.is_empty() {
+            self.rewrite(path, &markup)?
+        } else {
+            None
         };
         let (served, len, hash, rewritten) = match rewritten {
             Some((copy, len, hash)) => (copy, len, hash, true),

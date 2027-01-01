@@ -416,7 +416,7 @@ async fn route(
     match &entry.handler {
         Handler::Static(_) if req.uri().path() == crate::privacy::PATH => (
             named(&entry.name, "privacy", None),
-            crate::privacy::respond(host, entry.hand),
+            crate::privacy::respond(host, entry.hand, entry.joins),
         ),
         Handler::Static(_) if entry.hand && req.uri().path() == crate::hand::SCRIPT_PATH => (
             named(&entry.name, "hand", Some("script")),
@@ -439,13 +439,15 @@ async fn route(
             )
         }
         Handler::Static(_)
-            if let Some(joins) = &app.joins
+            if entry.joins
+                && let Some(joins) = &app.joins
                 && req.uri().path() == crate::joins::DATA_PATH =>
         {
             (named(&entry.name, "joins", Some("data")), joins.data(&req).await)
         }
         Handler::Static(_)
-            if let Some(joins) = &app.joins
+            if entry.joins
+                && let Some(joins) = &app.joins
                 && req.uri().path() == crate::joins::STREAM_PATH =>
         {
             (named(&entry.name, "joins", Some("stream")), joins.stream(&req))

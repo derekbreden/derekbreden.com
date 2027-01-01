@@ -6,6 +6,7 @@
 //! `/-/joins` and serving the optional bottom-of-page script at `/-/joins.js`. Because every
 //! request lands on the visitor's own host, hosted sites never connect to another origin.
 
+use std::collections::HashMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, OnceLock, RwLock};
@@ -32,6 +33,8 @@ pub const TAG: &str = r#"<script src="/-/joins.js" defer></script>"#;
 
 const DEFAULT_LIMIT: u64 = 30;
 const MAX_LIMIT: u64 = 100;
+const MAX_CURSOR_LEN: usize = 128;
+const MAX_CACHED_LIMITS: usize = 8;
 const FIRST_PAGE_TTL: Duration = Duration::from_secs(5);
 const UPSTREAM_TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_JSON_BYTES: usize = 256 * 1024;
@@ -147,10 +150,18 @@ pub fn script<B>(req: &Request<B>) -> Response<Body> {
 }
 
 /// Strict query parameters accepted by `/-/joins`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 struct PageParams {
-    before: Option<u64>,
+    before: Option<String>,
     limit: u64,
+}
+
+fn is_valid_cursor(raw: &str) -> bool {
+    !raw.is_empty()
+        && raw.len() <= MAX_CURSOR_LEN
+        && raw
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
 fn parse_query(query: Option<&str>) -> PageParams {
@@ -159,11 +170,8 @@ fn parse_query(query: Option<&str>) -> PageParams {
     if let Some(q) = query {
         for pair in q.split('&') {
             if let Some((key, raw)) = pair.split_once('=') {
-                if key == "before"
-                    && let Ok(val) = raw.parse::<u64>()
-                    && val > 0
-                {
-                    before = Some(val);
+                if key == "before" && is_valid_cursor(raw) {
+                    before = Some(raw.to_string());
                 } else if key == "limit"
                     && let Ok(val) = raw.parse::<u64>()
                     && val > 0
@@ -236,7 +244,7 @@ pub struct JoinsRelay {
     client: reqwest::Client,
     stream_client: reqwest::Client,
     tx: broadcast::Sender<String>,
-    first_page: RwLock<Option<(Instant, Bytes)>>,
+    first_pages: RwLock<HashMap<u64, (Instant, Bytes)>>,
     active_streams: Arc<AtomicUsize>,
     shutdown: watch::Receiver<bool>,
 }
@@ -259,7 +267,7 @@ impl JoinsRelay {
             client,
             stream_client,
             tx,
-            first_page: RwLock::new(None),
+            first_pages: RwLock::new(HashMap::new()),
             active_streams: Arc::new(AtomicUsize::new(0)),
             shutdown: shutdown.clone(),
         });
@@ -268,8 +276,24 @@ impl JoinsRelay {
     }
 
     fn invalidate_cache(&self) {
-        if let Ok(mut guard) = self.first_page.write() {
-            *guard = None;
+        if let Ok(mut guard) = self.first_pages.write() {
+            guard.clear();
+        }
+    }
+
+    fn cached_first_page(&self, limit: u64) -> Option<Bytes> {
+        let guard = self.first_pages.read().ok()?;
+        let (at, bytes) = guard.get(&limit)?;
+        (at.elapsed() < FIRST_PAGE_TTL).then(|| bytes.clone())
+    }
+
+    fn store_first_page(&self, limit: u64, bytes: Bytes) {
+        if let Ok(mut guard) = self.first_pages.write() {
+            guard.retain(|_, (at, _)| at.elapsed() < FIRST_PAGE_TTL);
+            if guard.len() >= MAX_CACHED_LIMITS && !guard.contains_key(&limit) {
+                guard.clear();
+            }
+            guard.insert(limit, (Instant::now(), bytes));
         }
     }
 
@@ -342,21 +366,17 @@ impl JoinsRelay {
             }
         };
         let params = parse_query(req.uri().query());
-        let cacheable = params.before.is_none() && params.limit == DEFAULT_LIMIT;
-        if cacheable
-            && let Ok(guard) = self.first_page.read()
-            && let Some((at, cached)) = guard.as_ref()
-            && at.elapsed() < FIRST_PAGE_TTL
-        {
+        let cacheable = params.before.is_none();
+        if cacheable && let Some(cached) = self.cached_first_page(params.limit) {
             return plain(
                 StatusCode::OK,
                 "application/json; charset=utf-8",
-                if head { Bytes::new() } else { cached.clone() },
+                if head { Bytes::new() } else { cached },
             );
         }
 
         let mut url = format!("{}/joins.json?limit={}", self.origin, params.limit);
-        if let Some(before) = params.before {
+        if let Some(before) = &params.before {
             url.push_str(&format!("&before={before}"));
         }
         let response = match self.client.get(&url).send().await {
@@ -396,8 +416,8 @@ impl JoinsRelay {
             }
         }
         let bytes = Bytes::from(collected);
-        if cacheable && let Ok(mut guard) = self.first_page.write() {
-            *guard = Some((Instant::now(), bytes.clone()));
+        if cacheable {
+            self.store_first_page(params.limit, bytes.clone());
         }
         plain(
             StatusCode::OK,
@@ -484,7 +504,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn query_parser_bounds_limit_and_ignores_junk() {
+    fn query_parser_accepts_opaque_cursors_and_bounds_limit() {
         assert_eq!(
             parse_query(None),
             PageParams {
@@ -493,26 +513,54 @@ mod tests {
             }
         );
         assert_eq!(
-            parse_query(Some("before=42&limit=50")),
+            parse_query(Some("before=aB3_-9xyzToken&limit=50")),
             PageParams {
-                before: Some(42),
+                before: Some("aB3_-9xyzToken".into()),
                 limit: 50
             }
         );
         assert_eq!(
-            parse_query(Some("before=abc&limit=9999&extra=1")),
+            parse_query(Some("before=bad%20cursor&limit=9999&extra=1")),
             PageParams {
                 before: None,
                 limit: 100
             }
         );
         assert_eq!(
-            parse_query(Some("before=0&limit=0")),
+            parse_query(Some("before=&limit=0")),
             PageParams {
                 before: None,
                 limit: 30
             }
         );
+    }
+
+    #[test]
+    fn first_page_cache_serves_each_caller_limit_and_invalidates_on_live_join() {
+        let (_shutdown_tx, shutdown_rx) = watch::channel(false);
+        let (tx, _) = broadcast::channel(16);
+        let relay = JoinsRelay {
+            origin: "https://example.invalid".into(),
+            client: reqwest::Client::new(),
+            stream_client: reqwest::Client::new(),
+            tx,
+            first_pages: RwLock::new(HashMap::new()),
+            active_streams: Arc::new(AtomicUsize::new(0)),
+            shutdown: shutdown_rx,
+        };
+        relay.store_first_page(20, Bytes::from_static(b"{\"joins\":[20]}"));
+        relay.store_first_page(50, Bytes::from_static(b"{\"joins\":[50]}"));
+        assert_eq!(
+            relay.cached_first_page(20),
+            Some(Bytes::from_static(b"{\"joins\":[20]}"))
+        );
+        assert_eq!(
+            relay.cached_first_page(50),
+            Some(Bytes::from_static(b"{\"joins\":[50]}"))
+        );
+        relay.publish_event(r#"{"id":"abcd1234","place":"Nebraska, United States"}"#.into());
+        assert_eq!(relay.cached_first_page(20), None);
+        assert_eq!(relay.cached_first_page(50), None);
     }
 
     #[test]
@@ -571,7 +619,7 @@ mod tests {
             client: reqwest::Client::new(),
             stream_client: reqwest::Client::new(),
             tx,
-            first_page: RwLock::new(None),
+            first_pages: RwLock::new(HashMap::new()),
             active_streams: Arc::new(AtomicUsize::new(0)),
             shutdown: shutdown_rx,
         };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joins · Derek Bredensteiner</title>
-  <meta name="description" content="A quiet, live, infinitely scrollable broadcast of every press of Join the Discussion on truce.net — place and time only, relayed through door.">
+  <meta name="description" content="A quiet, live, infinitely scrollable broadcast of presses of Join the Discussion on truce.net — coarse region (or app) and minute only, relayed through door.">
   <link rel="canonical" href="https://derekbreden.com/joins/">
   <link rel="icon" href="/favicon.svg">
   <style>
@@ -169,10 +169,11 @@
     <summary>How this broadcast works — learn, teach, learn</summary>
     <ol>
       <li><strong>A click on truce.net:</strong> Someone presses “Join the Discussion” and their browser sends a short HTTPS <code>POST /session</code> request to <code>truce.net</code>.</li>
-      <li><strong>Local lookup, address discarded:</strong> For website visits, <code>truce.net</code> looks up the connection’s IP address in a local DB-IP Lite file on its own disk to get the approximate city and region, then drops the IP address without writing it down. Inside the iPhone and Android apps, no location is looked up at all.</li>
-      <li><strong>Saved &amp; e-mailed:</strong> <code>truce.net</code> saves the press in Postgres and mails Derek through Cloudflare.</li>
-      <li><strong>Public origin broadcast:</strong> <code>truce.net</code> strips every private detail (network, browser, device, linking page, signed-in name, and automated presses) and emits only place and time on <code>/joins/stream</code> (Server-Sent Events) and <code>/joins.json</code> (cursor-paged history).</li>
-      <li><strong>Edge fan-out through door:</strong> Each <code>door</code> server holds one stream to <code>truce.net</code> and fans live events out in memory over same-origin <code>/-/joins/stream</code> and <code>/-/joins</code> — so this page and Derek’s other sites update live while your browser never connects to another host.</li>
+      <li><strong>Local lookup, address discarded:</strong> For website visits, <code>truce.net</code> looks up the connection’s IP address in a local DB-IP Lite file on its own disk, then drops the IP address without writing it down. Inside the iPhone and Android apps, no location is looked up at all.</li>
+      <li><strong>Saved &amp; e-mailed privately:</strong> <code>truce.net</code> saves the full press in Postgres and mails Derek privately through Cloudflare.</li>
+      <li><strong>Coarse public broadcast:</strong> Before broadcasting, <code>truce.net</code> strips the town, seconds, sequential row ID, network, device, linking page, signed-in user, and automated presses — emitting only the region (or app) and minute on <code>/joins/stream</code> (Server-Sent Events) and <code>/joins.json</code> (opaque-cursor history).</li>
+      <li><strong>Edge fan-out through door:</strong> Each <code>door</code> server holds one stream to <code>truce.net</code>, caches first pages in RAM, and fans live events out same-origin over <code>/-/joins/stream</code> and <code>/-/joins</code> without loading <code>hand.js</code> here (basic server visit logs still follow the <code>privacy policy</code> below).</li>
+      <li><strong>What remains even then:</strong> Truce threw your address away — and dropped the town, seconds, and row numbers too — and someone might still know it was you if they just sent you a link or see a new post on Truce a minute later.</li>
     </ol>
   </details>
 
